@@ -1,0 +1,555 @@
+{{ 'nw-product-offer.css' | asset_url | stylesheet_tag }}
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/ui@6.1/dist/fancybox/fancybox.css"/>
+<script src="https://cdn.jsdelivr.net/npm/@fancyapps/ui@6.1/dist/fancybox/fancybox.umd.js"></script>
+
+<div class="NW-Product-Offer NW-Product-Offer--{{ template.suffix }}">
+  <div class="NW-Product-Offer__container">
+    <div class="NW-Product-Offer__inner">
+      {% if section.settings.description != blank %}
+        <div class="NW-Product-Offer__content">
+          {{ section.settings.description }}
+        </div>
+      {% endif %}
+      {% if section.blocks.size > 0 %}
+        <div class="NW-Product-Offer__items">
+          {% for block in section.blocks %}
+            {% if block.type == 'offer' %}
+              <div class="NW-Product-Offer__item NW-Product-Offer__item--{{ block.settings.most_popular }}">
+                <div class="NW-Product-Offer__item-inner">
+                  {% if block.settings.tag != blank %}
+                    <div class="NW-Product-Offer__item-top-tag">
+                      {{ block.settings.tag }}
+                    </div>
+                  {% endif %}
+                  {% if block.settings.title != blank %}
+                    <h2 class="NW-Product-Offer__item-title">
+                      {{ block.settings.title }}
+                    </h2>
+                  {% endif %}
+                  {% if block.settings.sub_title != blank %}
+                    <div class="NW-Product-Offer__item-sub-title">
+                      {{ block.settings.sub_title }}
+                    </div>
+                  {% endif %}
+                  {% if block.settings.image != blank %}
+                    <div class="NW-Product-Offer__item-image">
+                      <img src="{{ block.settings.image | image_url }}" alt="{{ block.settings.image.alt }}" width="" height="">
+                    </div>
+                  {% endif %}
+                  {% if block.settings.see_what_s_inside_text != blank %}
+                    <a href="{{ block.settings.see_what_s_inside_url }}" data-fancybox class="NW-Product-Offer__item-see-what-s-inside-link">
+                        <span>
+                            <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M10.0001 18.3333C14.6025 18.3333 18.3334 14.6024 18.3334 10C18.3334 5.39762 14.6025 1.66666 10.0001 1.66666C5.39771 1.66666 1.66675 5.39762 1.66675 10C1.66675 14.6024 5.39771 18.3333 10.0001 18.3333Z" stroke="#8C8B8B" stroke-width="1.25"/>
+                                <path d="M10 14.1667V9.16666" stroke="#8C8B8B" stroke-width="1.25" stroke-linecap="round"/>
+                                <path d="M10.0001 5.83333C10.4603 5.83333 10.8334 6.20643 10.8334 6.66667C10.8334 7.1269 10.4603 7.5 10.0001 7.5C9.53984 7.5 9.16675 7.1269 9.16675 6.66667C9.16675 6.20643 9.53984 5.83333 10.0001 5.83333Z" fill="#8C8B8B"/>
+                            </svg>
+                        </span>
+                        <span class="NW-Product-Offer__item-see-what-s-inside-link-text">{{ block.settings.see_what_s_inside_text }}</span>
+                    </a>
+                  {% endif %}
+                  {% if block.settings.pro_tips != blank %}
+                    <div class="NW-Product-Offer__item-pro-tips">
+                      <span class="NW-Product-Offer__item-pro-tips-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                          <path fill-rule="evenodd" clip-rule="evenodd" d="M22 12C22 17.5228 17.5228 22 12 22C6.47715 22 2 17.5228 2 12C2 6.47715 6.47715 2 12 2C17.5228 2 22 6.47715 22 12ZM12 17.75C12.4142 17.75 12.75 17.4142 12.75 17V11C12.75 10.5858 12.4142 10.25 12 10.25C11.5858 10.25 11.25 10.5858 11.25 11V17C11.25 17.4142 11.5858 17.75 12 17.75ZM12 7C12.5523 7 13 7.44772 13 8C13 8.55228 12.5523 9 12 9C11.4477 9 11 8.55228 11 8C11 7.44772 11.4477 7 12 7Z" fill="#45B7CC"/>
+                        </svg>                          
+                      </span>
+                      <span class="NW-Product-Offer__item-pro-tips-text">
+                        {{ block.settings.pro_tips }}
+                      </span>
+                    </div>
+                  {% endif %}
+                  {% if block.settings.price != blank %}
+                    <div class="NW-Product-Offer__item-price">
+                      <span class="NW-Product-Offer__item-price-new">
+                        {{ block.settings.price }}
+                      </span>
+                      {% if block.settings.compare_price != blank %}
+                        <s class="NW-Product-Offer__item-compare-price">
+                          {{ block.settings.compare_price }}
+                        </s>
+                      {% endif %}
+                    </div>
+                  {% endif %}
+                  {% if block.settings.price_text != blank %}
+                    <div class="NW-Product-Offer__item-price-text">
+                      {{ block.settings.price_text }}
+                    </div>
+                  {% endif %}
+                  {% if block.settings.benefits_list != blank %}
+                    <div class="NW-Product-Offer__item-benefits-list">
+                      {{ block.settings.benefits_list }}
+                    </div>
+                  {% endif %}
+                  {% if block.settings.tag_text_1 != blank and block.settings.tag_icon_1 != blank or block.settings.tag_text_2 != blank and block.settings.tag_icon_2 != blank %}
+                    <div class="NW-Product-Offer__item-tag">
+                      {% for i in (1..2) %}
+                        {% assign tag_text = 'tag_text_' | append: i %}
+                        {% assign tag_icon = 'tag_icon_' | append: i %}
+                        {% if block.settings[tag_text] != blank and block.settings[tag_icon] != blank %}
+                          <div class="NW-Product-Offer__item-tag-item">
+                            <img src="{{ block.settings[tag_icon] | image_url }}" alt="{{ block.settings[tag_icon].alt }}" width="" height="">
+                            {{ block.settings[tag_text] }}
+                          </div>
+                        {% endif %}
+                      {% endfor %}
+                    </div>
+                  {% endif %}
+                  {% if block.settings.button_text != blank %}
+                    {% comment %} {% assign selling_plan_id = %}
+                    {% for selling_plan_allocation in block.settings.product.selected_or_first_available_variant.selling_plan_allocations %}
+                        {% assign selling_plan = selling_plan_allocation.selling_plan %}
+                        {% assign selling_plan_id = selling_plan.id %}
+                    {% endfor %} {% endcomment %}
+
+                    {% assign product = all_products[block.settings.product] %}
+                    {% if block.settings.variant_id != blank %}
+                      {% assign variant = product.variants | where: "id", block.settings.variant_id | first %}
+                    {% else %}
+                      {% assign variant = product.selected_or_first_available_variant %}
+                    {% endif %}
+
+                    {% assign selling_plan_id = "" %}
+                    {% if variant.selling_plan_allocations.size > 0 %}
+                      {% for allocation in variant.selling_plan_allocations %}
+                        {% assign selling_plan_id = allocation.selling_plan.id %}
+                      {% endfor %}
+                    {% endif %}
+
+
+                    <div class="NW-Product-Offer__item-button">
+                      {% if block.settings.button_link != blank %}
+                        <a href="{{ block.settings.button_link }}" class="NW-Product-Offer__item-button-button">
+                          {{ block.settings.button_text }}
+                        </a>
+                      {% else %}
+                        <button type="button" class="NW-Product-Offer__item-button-button"  {% if block.settings.product.selected_or_first_available_variant.selling_plan_allocations.size > 0 %} data-selling-plan-id="{{ selling_plan_id }}" {% endif block.settings.variant_id ! %} data-product-id="{% if block.settings.variant_id != blank %}{{ block.settings.variant_id }}{% else %} {{ block.settings.product.selected_or_first_available_variant.id }}{% endif %}">
+                          {{ block.settings.button_text }}
+                        </button>
+                      {% endif %}
+                    </div>
+                  {% endif %}
+                  {% if block.settings.money_back_text != blank %}
+                    <div class="NW-Product-Offer__item-money-back">
+                      {{ block.settings.money_back_text }}
+                    </div>
+                  {% endif %}
+                </div>
+              </div>
+            {% endif %}
+          {% endfor %}
+        </div>
+      {% endif %}
+      {% if section.settings.guarantee_text != blank or section.settings.guarantee_logo != blank %}
+        <div class="NW-Product-Offer__guarantee">
+          {% if section.settings.guarantee_text != blank %}
+            <div class="NW-Product-Offer__guarantee-text">
+              {{ section.settings.guarantee_text }}
+            </div>
+          {% endif %}
+          {% if section.settings.guarantee_logo != blank %}
+            <div class="NW-Product-Offer__guarantee-logo">
+              <img src="{{ section.settings.guarantee_logo | image_url }}" alt="{{ section.settings.guarantee_logo.alt }}" width="" height="">
+            </div>
+          {% endif %}
+        </div>
+      {% endif %}
+    </div>
+  </div>
+</div>
+{% if section.settings.info_title != blank or section.settings.info_list_1 != blank or section.settings.info_list_2 != blank %}
+    <div class="NW-Product-Offer__info">
+        <div class="NW-Product-Offer__info-inner">
+            {% if section.settings.info_title != blank %}
+            <div class="NW-Product-Offer__info-title">
+                {{ section.settings.info_title }}
+            </div>
+            {% endif %}
+            <div class="NW-Product-Offer__info-list-inner">
+            {% if section.settings.info_list_1 != blank %}
+            <div class="NW-Product-Offer__info-list">
+                {{ section.settings.info_list_1 }}
+            </div>
+            {% endif %}
+            {% if section.settings.info_list_2 != blank %}
+            <div class="NW-Product-Offer__info-list">
+                {{ section.settings.info_list_2 }}
+            </div>
+            {% endif %}
+            </div>
+        </div>
+    </div>
+{% endif %}
+
+{% for block in section.blocks %}
+  {% if block.type == 'popup' %}
+    <div class="NW-Product-Offer__popup" id="{{ block.settings.id }}">
+      <div class="NW-Product-Offer__popup-inner">
+        <div class="NW-Product-Offer__popup-grid">
+          {% for i in (1..5) %}
+            {% assign image = 'image_' | append: i %}
+            {% assign title = 'title_' | append: i %}
+            {% assign content = 'content_' | append: i %}
+            {% if block.settings[image] != blank and block.settings[title] != blank and block.settings[content] != blank %}
+              <div class="NW-Product-Offer__popup-grid-item">
+                {% if block.settings[image] != blank %}
+                  <div class="NW-Product-Offer__popup-grid-item-image">
+                    <img src="{{ block.settings[image] | image_url }}" alt="{{ block.settings[image].alt }}" width="" height="">
+                  </div>
+                {% endif %}
+                <div class="NW-Product-Offer__popup-grid-item-content">
+                    {% if block.settings[title] != blank %}
+                    <div class="NW-Product-Offer__popup-grid-item-content-title">
+                        {{ block.settings[title] }}
+                    </div>
+                    {% endif %}
+                    {% if block.settings[content] != blank %}
+                    <div class="NW-Product-Offer__popup-grid-item-content-content">
+                        {{ block.settings[content] }}
+                    </div>
+                    {% endif %}
+                </div>
+              </div>
+            {% endif %}
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+  {% endif %}
+{% endfor %}
+
+
+
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+    Fancybox.bind("[data-fancybox]", {});
+
+    document.addEventListener('click', async (e) => {
+        const btn = e.target.closest('button.NW-Product-Offer__item-button-button');
+        if(!btn) return;
+
+        // Add class when button is clicked
+        //document.body.classList.add('addtocart-button-trigger');
+
+        const variantId = btn.getAttribute('data-product-id');
+        const sellingPlanId = btn.getAttribute('data-selling-plan-id');
+
+        if(!variantId) {
+            console.warn('No product variant id found on button');
+            return;
+        }
+
+        // Quantity rules
+        let qty = 1;
+        if(variantId == '51439816376619') qty = 2;
+        if(variantId == '51439816409387') qty = 3;
+
+        const itemData = {
+            id: Number(variantId),
+            quantity: qty
+        };
+
+        if(sellingPlanId) {
+            itemData.selling_plan = Number(sellingPlanId);
+        }
+
+        try {
+            const res = await fetch('/cart/add.js', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Accept':'application/json'
+                },
+                body: JSON.stringify({ items: [ itemData ] })
+            });
+
+            const data = await res.json();
+            console.log('Add to Cart result', data);
+
+            // Dawn refresh, optional
+            document.dispatchEvent(new CustomEvent('cart:refresh'));
+
+            // Redirect to checkout after successful cart add
+            //window.location.href = '/checkout';
+
+        } catch(err) {
+            console.error('ATC Error', err);
+        }
+    });
+});
+</script>
+
+
+
+{% schema %}
+{
+  "name": "NW - Product Offer",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "richtext",
+      "label": "Description",
+      "id": "description"
+    },
+    {
+      "type": "inline_richtext",
+      "label": "Guarantee Text",
+      "id": "guarantee_text"
+    },
+    {
+      "type": "image_picker",
+      "label": "Guarantee Logo",
+      "id": "guarantee_logo"
+    },
+    {
+      "type": "header",
+      "content": "INFO BLOCK"
+    },
+    {
+      "type": "text",
+      "label": "Info Title",
+      "id": "info_title"
+    },
+    {
+      "type": "richtext",
+      "label": "Info List 1",
+      "id": "info_list_1"
+    },
+    {
+      "type": "richtext",
+      "label": "Info List 2",
+      "id": "info_list_2"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "offer",
+      "name": "Offer",
+      "settings": [
+        {
+          "type": "checkbox",
+          "label": "Most Popular",
+          "id": "most_popular",
+          "default": false
+        },
+        {
+          "type": "text",
+          "label": "Tag",
+          "id": "tag"
+        },
+        {
+          "type": "product",
+          "label": "Product",
+          "id": "product"
+        },
+            {
+      "type": "text",
+      "id": "variant_id",
+      "label": "Variant ID (optional)",
+      "info": "Enter the ID of the variant you want to pre-select."
+    },
+        {
+          "type": "text",
+          "label": "Title",
+          "id": "title"
+        },
+        {
+          "type": "text",
+          "label": "Sub Title",
+          "id": "sub_title"
+        },
+        {
+          "type": "image_picker",
+          "label": "Image",
+          "id": "image"
+        },
+        {
+          "type": "text",
+          "label": "See What’s Inside Text",
+          "id": "see_what_s_inside_text",
+          "default": "See What’s Inside"
+        },
+        {
+          "type": "url",
+          "label": "See What’s Inside URL",
+          "id": "see_what_s_inside_url",
+          "info": "Here should be the popup ID"
+        },
+        {
+          "type": "inline_richtext",
+          "label": "Pro Tips",
+          "id": "pro_tips"
+        },
+        {
+          "type": "text",
+          "label": "Price",
+          "id": "price"
+        },
+        {
+          "type": "text",
+          "label": "Compare Price",
+          "id": "compare_price"
+        },
+        {
+          "type": "text",
+          "label": "Price Text",
+          "id": "price_text"
+        },
+        {
+          "type": "richtext",
+          "label": "Benefits List",
+          "id": "benefits_list"
+        },
+        {
+          "type": "image_picker",
+          "label": "Tag Icon 1",
+          "id": "tag_icon_1"
+        },
+        {
+          "type": "text",
+          "label": "Tag Text 1",
+          "id": "tag_text_1"
+        },
+        {
+          "type": "image_picker",
+          "label": "Tag Icon 2",
+          "id": "tag_icon_2"
+        },
+        {
+          "type": "text",
+          "label": "Tag Text 2",
+          "id": "tag_text_2"
+        },
+        {
+          "type": "inline_richtext",
+          "label": "Button Text",
+          "id": "button_text"
+        },
+        {
+          "type": "url",
+          "label": "Button Link",
+          "id": "button_link"
+        },
+        {
+          "type": "text",
+          "label": "Money Back Text",
+          "id": "money_back_text",
+          "default": "30-Day money back guarantee"
+        }
+      ]
+    },
+    {
+      "type": "popup",
+      "name": "Popup",
+      "settings": [
+        {
+          "type": "text",
+          "label": "ID",
+          "id": "id"
+        },
+        {
+          "type": "header",
+          "content": "ITEM 1"
+        },
+        {
+          "type": "image_picker",
+          "label": "Image",
+          "id": "image_1"
+        },
+        {
+          "type": "text",
+          "label": "Title",
+          "id": "title_1"
+        },
+        {
+          "type": "richtext",
+          "label": "Content",
+          "id": "content_1"
+        },
+        {
+          "type": "header",
+          "content": "ITEM 2"
+        },
+        {
+          "type": "image_picker",
+          "label": "Image",
+          "id": "image_2"
+        },
+        {
+          "type": "text",
+          "label": "Title",
+          "id": "title_2"
+        },
+        {
+          "type": "richtext",
+          "label": "Content",
+          "id": "content_2"
+        },
+        {
+          "type": "header",
+          "content": "ITEM 3"
+        },
+        {
+          "type": "image_picker",
+          "label": "Image",
+          "id": "image_3"
+        },
+        {
+          "type": "text",
+          "label": "Title",
+          "id": "title_3"
+        },
+        {
+          "type": "richtext",
+          "label": "Content",
+          "id": "content_3"
+        },
+        {
+          "type": "header",
+          "content": "ITEM 4"
+        },
+        {
+          "type": "image_picker",
+          "label": "Image",
+          "id": "image_4"
+        },
+        {
+          "type": "text",
+          "label": "Title",
+          "id": "title_4"
+        },
+        {
+          "type": "richtext",
+          "label": "Content",
+          "id": "content_4"
+        },
+        {
+          "type": "header",
+          "content": "ITEM 5"
+        },
+        {
+          "type": "image_picker",
+          "label": "Image",
+          "id": "image_5"
+        },
+        {
+          "type": "text",
+          "label": "Title",
+          "id": "title_5"
+        },
+        {
+          "type": "richtext",
+          "label": "Content",
+          "id": "content_5"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "NW - Product Offer"
+    }
+  ]
+}
+{% endschema %}

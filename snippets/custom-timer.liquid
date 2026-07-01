@@ -1,0 +1,111 @@
+<div class="remaining__time">
+  <div class="time__text">
+    <span class="timer__clock">
+      <img src="https://cdn.shopify.com/s/files/1/0652/5380/2215/files/Clock3.svg">
+    </span>
+    Sale Now Ending - 53% OFF + Free Express Shipping
+  </div>
+  <div id="clockdiv">
+    <div class="clock__item">
+      <span class="days time"></span>
+      <div class="smalltext"><strong id="days">0</strong> days</div>
+    </div>
+    <div class="clock__item">
+      <span class="hours time"></span>
+      <div class="smalltext"><strong id="hrs">0</strong> hrs</div>
+    </div>
+    <div class="clock__item">
+      <span class="minutes time"></span>
+      <div class="smalltext"><strong id="mins">0</strong> mins</div>
+    </div>
+    <div class="clock__item">
+      <span class="seconds time"></span>
+      <div class="smalltext"><strong id="secs">00</strong> secs</div>
+    </div>
+  </div>
+</div>
+
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+<script>
+      var mins = document.getElementById("mins");
+  var secs = document.getElementById("secs");
+
+  // Set Your Duration Here as Minute
+  // var totalMins = XX;
+  var totalMins = 16.40;
+  var interval = totalMins * 60000;
+
+  function reset() {
+    localStorage.endTime = +new Date + interval;
+  }
+
+  if (!localStorage.endTime) {
+    reset();
+  }
+  var minsLeft, secsLeft;
+  setInterval(function () {
+    var remaining = localStorage.endTime - new Date();
+    secsLeft = Math.floor(remaining / 1000);
+    minsLeft = Math.floor(secsLeft / 60);
+
+    if (remaining >= 0) {
+      mins.innerHTML = Math.floor(minsLeft);
+      secs.innerHTML = Math.floor(secsLeft % 60);
+    } else {
+      reset();
+    }
+  }, 100);
+</script>
+
+<style>
+  .timer__clock img{
+    width: 20px;
+    height: 20px;
+  }
+  .remaining__time{
+  	font-size: 14px;
+  }
+  div#clockdiv{
+      display: none;
+  	align-items: center;
+  	gap: 5px;
+  	font-size: 14px;
+      margin-left: 2px;
+      margin-top: 5px;
+  }
+  .clock__item{
+  	display: flex;
+  	align-items: center;
+  	gap: 4px;
+  	font-size: 14px;
+  	color: #cb2ec6;;
+  }
+  .time__text{
+  	display: flex;
+  	align-items: center;
+    gap: 5px;
+  	color: #cb2ec6;;
+  }
+  .timer__clock{
+    display: flex;
+    align-items: center;
+  }
+  span.time{
+  	font-size: 16px;
+  	font-weight: 700;
+  }
+  .smalltext{
+  	font-size: 14px;
+  }
+  #days, #hrs, #mins #secs{
+  	font-size: 16px;
+  /* 	vertical-align: middle; */
+  }
+
+  @media(max-width:767px){
+    .timer__clock img{
+    width: 22px;
+    height: 22px;
+     }
+  }
+</style>

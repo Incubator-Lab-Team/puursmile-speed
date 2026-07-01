@@ -1,0 +1,213 @@
+.nw-research-backed-proof-main {
+    padding: 60px 0;
+    background: #e7e2d1;
+}
+.nw-research-backed-proof-heading {
+    font-size: 52px;
+    line-height: 1.2;
+    margin: 0;
+    width: 60%;
+    text-transform: unset !important;
+}
+.nw-research-backed-proof-block {
+    margin-top: 30px;
+    padding-bottom: 30px;
+    margin-bottom: 20px;
+    padding-left: 100px;
+    position: relative;
+    border-bottom: 1px solid #c5c5c5;
+}
+.nw-research-backed-proof-block:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+}
+.nw-research-backed-proof-block-img {
+    position: absolute;
+    left: 0;
+    top: 0px;
+    width: 70px;
+    height: 70px;
+    margin-bottom: 0px;
+}
+/* .nw-research-backed-proof-block-img:after {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: #dad4bf;
+} */
+.nw-research-backed-proof-block-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    /* z-index: 2;
+    position: absolute;
+    left: 3px;
+    bottom: 8px;
+    object-fit: contain; */
+}
+.nw-research-backed-proof-title {
+    margin: 0;
+    font-weight: 700;
+    color: #000;
+    font-size: 26px;
+    text-align: left;
+    line-height: 1.2;
+    text-transform: unset !important;
+}
+.nw-research-backed-proof-col {
+    width: 35%;
+}
+.nw-research-backed-proof-col.nw-research-backed-proof-col-img {
+    width: 35%;
+    position: relative;
+    margin-top: -80px;
+}
+.nw-research-backed-proof-row {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+}
+.nw-research-backed-proof-col-img img {
+    width: 95%;
+    margin-right: 5%;
+    z-index: 2;
+    border-radius: 20rem;
+}
+.nw-research-backed-proof-blocks {
+    margin-top: 50px;
+}
+
+
+.nw-research-backed-proof-cover .button {
+    display: inline-flex;
+    justify-content: space-between;
+    padding: 20px 30px;
+    background: linear-gradient(90deg,#049df7,#02e4ac);
+    color: #fff;
+    font-weight: 700;
+    font-size: 14px;
+    cursor: pointer;
+    text-align: center;
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    user-select: none;
+    align-items: center;
+    position: relative;
+    border: none;
+    border-radius: 40px;
+    letter-spacing: 0;
+    text-transform: uppercase;
+}
+.nw-research-backed-proof-cover .button svg {
+    width: 20px;
+    height: auto;
+    animation-duration: .6s;
+    animation-fill-mode: forwards;
+    margin-left: 20px;
+    margin-right: 20px;
+    margin-bottom: -2px;
+    flex-shrink: 0;
+}
+.nw-research-backed-proof-cover .button:hover svg {
+    animation-name: Button_slide;
+}
+
+@keyframes Button_slide {
+    0% {
+        transform: translateX(0)
+    }
+    50% {
+        transform: translateX(10px)
+    }
+    to {
+        transform: translateX(5px)
+    }
+}
+.nw-research-backed-proof-cover {
+    text-align: center;
+}
+.nw-research-backed-proof-main .page-width {
+    max-width: 1360px;
+}
+
+
+@media screen and (max-width:1199px) {
+    .nw-research-backed-proof-main {
+        padding: 50px 0;
+    }
+    .nw-research-backed-proof-title {
+        font-size: 23px;
+    }
+    .nw-research-backed-proof-heading {
+        font-size: 40px;
+    }
+    .nw-research-backed-proof-title {
+        font-size: 23px;
+    }
+    .nw-research-backed-proof-col {
+        width: 50%;
+    }
+}
+
+@media screen and (max-width:1023px) { 
+    .nw-research-backed-proof-cover {
+        margin-top: 20px;
+    }
+    .nw-research-backed-proof-block {
+        margin-top: 20px;
+        padding-bottom: 20px;
+    }
+    .nw-research-backed-proof-blocks {
+        margin-top: 30px;
+    }
+}
+
+@media screen and (max-width:749px) {
+
+    .nw-research-backed-proof-cover .button { 
+        min-width: auto;
+        padding: 15px 25px;
+        font-size: 13px;
+        width: 100%;
+    }
+    .nw-research-backed-proof-cover .button svg {
+        margin: 0;
+    }
+    .nw-research-backed-proof-col.nw-research-backed-proof-col-img {
+        display: none;
+    }
+    .nw-research-backed-proof-col {
+        width: 100%;
+    }
+    .nw-research-backed-proof-block {
+        padding-bottom: 20px;
+        margin-bottom: 20px;
+        margin-top: 30px;
+        width: 100%;
+        flex-wrap: wrap;
+        padding-left: 0;
+    }
+    .nw-research-backed-proof-block-img {
+        position: relative;
+    }
+    .nw-research-backed-proof-title {
+        font-size: 20px;
+        width: 100%;
+        margin-top: 30px;
+    }
+    .nw-research-backed-proof-heading {
+        width: 100%;
+        font-size: 24px;
+        line-height: 1.2;
+    }
+    .nw-research-backed-proof-cover {
+        margin-top: 10px;
+    }
+
+}
+
+

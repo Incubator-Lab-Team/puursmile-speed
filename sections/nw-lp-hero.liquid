@@ -1,0 +1,109 @@
+{{ 'nw-lp-hero.css' | asset_url | stylesheet_tag }}
+
+<div class="nw-lp-hero">
+    <div class="nw-lp-hero__inner">
+    {% if section.settings.logo != blank %}
+      <div class="nw-lp-hero__logo">
+        {{ section.settings.logo | image_url: width: 400 | image_tag }}
+      </div>
+    {% endif %}
+
+    {% if section.settings.heading != blank %}
+      <h1 class="nw-lp-hero__heading">
+        {{ section.settings.heading }}
+      </h1>
+    {% endif %}
+
+    {% if section.settings.tag != blank %}
+      <div class="nw-lp-hero__tag">
+        <span>{{ section.settings.tag }}</span>
+      </div>
+    {% endif %}
+
+    {% if section.settings.description != blank %}
+      <div class="nw-lp-hero__description">
+        {{ section.settings.description }}
+      </div>
+    {% endif %}
+
+    {% if section.settings.author_image != blank or section.settings.author_content != blank %}
+      <div class="nw-lp-hero__author">
+        <div class="nw-lp-hero__author-item">
+            {% if section.settings.author_image != blank %}
+            <div class="nw-lp-hero__author-image">
+                {{ section.settings.author_image | image_url: width: 80 | image_tag }}
+            </div>
+            {% endif %}
+
+            {% if section.settings.author_content != blank %}
+            <div class="nw-lp-hero__author-content">
+                {{ section.settings.author_content }}
+            </div>
+            {% endif %}
+        </div>
+      </div>
+    {% endif %}
+
+    {% if section.settings.button_text != blank and section.settings.button_url != blank %}
+      <div class="nw-lp-hero__button">
+        <a href="{{ section.settings.button_url }}" class="nw-lp-hero__btn">
+          {{ section.settings.button_text }}
+        </a>
+      </div>
+    {% endif %}
+
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "NW LP Hero",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "logo",
+      "label": "Logo"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading"
+    },
+    {
+      "type": "text",
+      "id": "tag",
+      "label": "Tag"
+    },
+    {
+      "type": "textarea",
+      "id": "description",
+      "label": "Description"
+    },
+    {
+      "type": "image_picker",
+      "id": "author_image",
+      "label": "Author Image"
+    },
+    {
+      "type": "richtext",
+      "id": "author_content",
+      "label": "Author Content"
+    },
+    {
+      "type": "text",
+      "id": "button_text",
+      "label": "Button Text"
+    },
+    {
+      "type": "url",
+      "id": "button_url",
+      "label": "Button URL"
+    }
+  ],
+  "presets": [
+    {
+      "name": "NW LP Hero"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,326 @@
+<div
+  class="dialcare-accordion-card"
+  data-group-code="{{ group_code }}"
+>
+  <div class="dialcare-accordion-header">
+
+    <div class="dialcare-accordion-heading">
+      <div class="dialcare-accordion-badge">
+        Free for 1 year
+      </div>
+
+      <h3>
+        Add Puur Smile Dental
+      </h3>
+
+      <p>
+        Get dental savings + teledentistry included free with your order.
+      </p>
+    </div>
+  </div>
+
+  <details class="dialcare-accordion-details">
+    <summary>
+      View included benefits
+    </summary>
+
+    <div class="dialcare-accordion-benefits">
+      <div>
+        <strong>20–60% savings</strong>
+        <span>At 100,000+ dentists nationwide</span>
+      </div>
+
+      <div>
+        <strong>Unlimited teledentistry</strong>
+        <span>Virtual dental consultations anytime</span>
+      </div>
+
+      <div>
+        <strong>No waiting periods</strong>
+        <span>No claim forms or delays</span>
+      </div>
+
+      <div>
+        <strong>Cancel anytime</strong>
+        <span>No commitment before renewal</span>
+      </div>
+    </div>
+  </details>
+
+  <label class="dialcare-accordion-checkbox">
+    <input
+      type="checkbox"
+      id="dialcare_optin"
+      value="Yes - Free 1 year, then $145/yr">
+
+    <span>
+      Yes, add my free 1-year Puur Smile Dental membership. After your first year, renews at $145/year — cancel anytime before renewal.
+    </span>
+  </label>
+  
+    <div id="dialcare_status" style="display:flex; align-items:center; gap:6px; font-size:12px; color:#2b7ff2; font-weight:600; margin-bottom:12px;">
+  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="animation: dialcare-spin 0.8s linear infinite;">
+    <circle cx="12" cy="12" r="10" stroke="#cfe2ff" stroke-width="3"/>
+    <path d="M12 2a10 10 0 0 1 10 10" stroke="#2b7ff2" stroke-width="3" stroke-linecap="round"/>
+  </svg>
+  Checking for existing plan...
+</div>
+
+  <div class="dialcare-accordion-legal">
+    By checking this box you agree to Puur Smile Dental membership terms.
+    Cancel at puursmile.com or call (844) 424-4723.
+  </div>
+</div>
+<script>
+  (function () {
+    function initDialcareSync() {
+      var checkbox = document.getElementById('dialcare_optin');
+      if (!checkbox) return;
+
+      var form = document.getElementById('{{ form_id }}');
+      if (!form) form = document.querySelector('form[action="/cart/add"]');
+      if (!form) return;
+
+      var existing = form.querySelector('#dialcare_hidden_prop');
+      if (existing) existing.parentNode.removeChild(existing);
+
+      var hidden = document.createElement('input');
+      hidden.type = 'hidden';
+      hidden.name = 'properties[Dental VIP Access]';
+      hidden.value = '';
+      hidden.id = 'dialcare_hidden_prop';
+      form.appendChild(hidden);
+
+      var label = checkbox.closest('label');
+      var status = document.getElementById('dialcare_status');
+
+      // Hide checkbox while checking
+      if (label) label.style.display = 'none';
+
+      fetch('/cart.js')
+        .then(function (res) { return res.json(); })
+        .then(function (cart) {
+          var alreadyOptedIn = (cart.items || []).some(function (item) {
+            var props = item.properties || {};
+            return props['Dental VIP Access'] && props['Dental VIP Access'] !== '';
+          });
+
+          if (alreadyOptedIn) {
+            checkbox.checked = false;
+            checkbox.disabled = true;
+            hidden.value = '';
+
+            if (label) {
+              label.style.display = 'flex';
+              label.style.opacity = '0.5';
+              label.style.pointerEvents = 'none';
+            }
+
+            if (status) {
+              status.textContent = '✓ Dental VIP Access already included with your order.';
+            }
+
+          } else {
+            if (label) label.style.display = 'flex';
+            if (status) status.style.display = 'none';
+
+            checkbox.addEventListener('change', function () {
+              hidden.value = this.checked ? this.value : '';
+            });
+          }
+        })
+        .catch(function () {
+          if (label) label.style.display = 'flex';
+          if (status) status.style.display = 'none';
+
+          checkbox.addEventListener('change', function () {
+            hidden.value = this.checked ? this.value : '';
+          });
+        });
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initDialcareSync);
+    } else {
+      initDialcareSync();
+    }
+
+    document.addEventListener('shopify:section:load', initDialcareSync);
+  })();
+</script>
+<style>
+     @keyframes dialcare-spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+.dialcare-accordion-card {
+  border: 1.5px solid #2b7ff2;
+  border-radius: 14px;
+  background: #ffffff;
+  margin: 20px 0;
+  padding: 16px;
+  color: #102a43;
+  box-shadow: 0 8px 22px rgba(43, 127, 242, 0.08);
+}
+
+.dialcare-accordion-header {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+}
+
+.dialcare-accordion-icon {
+  width: 34px;
+  height: 34px;
+  min-width: 34px;
+  border-radius: 10px;
+  background: #2b7ff2;
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+  line-height: 1;
+  font-weight: 700;
+}
+
+.dialcare-accordion-heading {
+  flex: 1;
+}
+
+.dialcare-accordion-badge {
+  display: inline-flex;
+  background: #eaf3ff;
+  color: #2b7ff2;
+  border: 1px solid #cfe2ff;
+  border-radius: 999px;
+  padding: 4px 10px;
+  font-size: 11px;
+  font-weight: 700;
+  margin-bottom: 6px;
+  text-transform: uppercase;
+  letter-spacing: .04em;
+}
+
+.dialcare-accordion-heading h3 {
+  margin: 0 0 4px;
+  font-size: 20px;
+  line-height: 1.25;
+  color: #102a43;
+  text-transform: none;
+}
+
+.dialcare-accordion-heading p {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.5;
+  color: #52677a;
+  text-transform: none;
+}
+
+.dialcare-accordion-details {
+  border-top: 1px solid #dce9ff;
+  border-bottom: 1px solid #dce9ff;
+  margin: 14px 0;
+  padding: 12px 0;
+}
+
+.dialcare-accordion-details summary {
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 700;
+  color: #2b7ff2;
+  text-transform: none;
+  list-style: none;
+}
+
+.dialcare-accordion-details summary::-webkit-details-marker {
+  display: none;
+}
+
+.dialcare-accordion-details summary:after {
+  content: "+";
+  float: right;
+  font-size: 18px;
+  line-height: 1;
+}
+
+.dialcare-accordion-details[open] summary:after {
+  content: "–";
+}
+
+.dialcare-accordion-benefits {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.dialcare-accordion-benefits div {
+  background: #f8fbff;
+  border: 1px solid #e3eeff;
+  border-radius: 10px;
+  padding: 10px;
+}
+
+.dialcare-accordion-benefits strong {
+  display: block;
+  font-size: 13px;
+  color: #2b7ff2;
+  margin-bottom: 3px;
+}
+
+.dialcare-accordion-benefits span {
+  display: block;
+  font-size: 11px;
+  line-height: 1.4;
+  color: #52677a;
+  text-transform: none;
+}
+
+.dialcare-accordion-checkbox {
+  display: none;
+  align-items: flex-start;
+  background: #f8fbff;
+  border: 1px dashed #9fc6ff;
+  border-radius: 12px;
+  padding: 13px;
+  margin-bottom: 12px;
+}
+
+.dialcare-accordion-checkbox input {
+  width: 16px;
+  height: 16px;
+  min-width: 16px;
+  margin-top: 4px;
+}
+
+.dialcare-accordion-checkbox span {
+  font-size: 13px;
+  line-height: 1.5;
+  color: #102a43;
+  text-transform: none !important;
+  letter-spacing: 0 !important;
+}
+
+.dialcare-accordion-legal {
+  font-size: 11px;
+  line-height: 1.5;
+  color: #6b7c8f;
+  text-transform: none;
+}
+
+@media(max-width: 767px) {
+  .dialcare-accordion-card {
+    padding: 14px;
+  }
+
+  .dialcare-accordion-heading h3 {
+    font-size: 17px;
+  }
+
+  .dialcare-accordion-benefits {
+    grid-template-columns: 1fr;
+  }
+}
+</style>

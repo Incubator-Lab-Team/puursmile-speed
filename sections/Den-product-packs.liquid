@@ -1,0 +1,119 @@
+<form method="post" id="custom-cart-form" action="/cart/add" data-productid="{{ product.id }}">
+  <input name="id" data-productid="{{ product.id }}" value="{{ product.variants.first.id }}" type="hidden" />
+  <input name="add" value="ORDER NOW" type="submit" />
+</form>
+<div class="Product-page-packs" id="scroll_pcks">
+{% if section.settings.section-heading != blank %} <h2 class="section-hds" >{{ section.settings.section-heading }}</h2>   {% endif %} 
+  <div class="packs-blocks">
+    <ul class="packs-list">
+      {% for block in section.blocks %}
+        
+            {% comment %} Content settings {% endcomment %}
+            {%- assign product = all_products[block.settings.featured_product] -%}
+            {% comment %} End content settings {% endcomment %}
+      
+            {%- assign collection_handles = product.collections | map: 'handle' -%}
+    
+           <li class="packs-item">
+            <h3>{{ block.settings.p-title }}</h3>
+            <img src="{{ product.featured_image | img_url: '600x600' }}" /> 
+             
+            <div class="product-details">
+              <h1 class="product_name">{{ product.title }}</h1>
+               
+              <p class="each-price">
+                  <span class="money">${{ product.metafields.custom.each_price }} </span> {% if product.title contains '1x' %} {% else %}each{% endif %}
+              </p>
+
+              <p class="pack-price">
+                  Total:  
+                          <span class="visually-hidden">{{ 'products.general.regular_price' | t }}</span>
+                          <span class="grid-product__price--original">{{ product.compare_at_price | money }}</span>
+                          <span class="visually-hidden">{{ 'products.general.sale_price' | t }}</span>
+                        {%- if product.price_varies -%}
+                          {%- assign price = product.price_min | money -%}
+                          {{ 'products.general.from_text_html' | t: price: price }}
+                        {%- else -%}
+                          {{ product.price  | money }}
+                        {%- endif -%}
+                          {%- if settings.product_save_amount -%}
+                              {%- capture saved_amount -%}{{ product.compare_at_price | minus: product.price | times: 100.0 | divided_by: product.compare_at_price | round }}% OFF{%- endcapture -%}
+                            <span class="grid-product__price--savings">
+                              {{ 'products.general.save_html' | t: saved_amount: saved_amount }}
+                            </span>
+                          {%- endif -%}
+              
+                        {%- assign product_variant = product.selected_or_first_available_variant -%}
+                        {%- if product_variant.unit_price_measurement -%}
+                          <div class="product__unit-price">
+                            {%- capture unit_price_base_unit -%}
+                              {%- if product_variant.unit_price_measurement -%}
+                                {%- if product_variant.unit_price_measurement.reference_value != 1 -%}
+                                  {{ product_variant.unit_price_measurement.reference_value }}
+                                {%- endif -%}
+                                {{ product_variant.unit_price_measurement.reference_unit }}
+                              {%- endif -%}
+                            {%- endcapture -%}
+              
+                            {{ product_variant.unit_price | money }}/{{ unit_price_base_unit }}
+                          </div>
+                        {%- endif -%}
+                    
+              </p>
+              <div class="product-data">{{ product.description }}</div>
+           </div>
+            {% if block.settings.text-sub != blank %} <p>{{ block.settings.text-sub }}</p>{% endif %}
+
+<!--               <form  method="post" action="/cart/add" data-productid="{{ product.id }}">
+                <button type="submit" name="add" class=" add_to_cart get_btn" data-label={{ add_to_cart_label | json }}>
+                  <span class="text">YES, I WANT CLEAN TEETH!</span>
+                </button>
+              </form> -->
+
+
+             <form method="post" action="/cart/{{ product.variants.first.id }}:1?channel=buy_button">
+                 <input type="hidden" name="id" data-productid="{{ product.id }}" value="{{ product.variants.first.id }}" />
+                <input class="hide1" min="1" type="number" id="quantity" name="quantity" value="1"/>
+              <input type="submit" value="YES, I WANT CLEAN TEETH!" class="btn add_to_cart get_btn" />
+            </form>
+            
+             <img class="payment" src="https://cdn.shopify.com/s/files/1/0735/4672/7723/files/IMAGE_3.png?v=1685452256" /> 
+          </li>
+               
+      
+      {% endfor %}
+    </ul>
+  </div>
+</div>
+
+{% schema %}
+  {
+    "name": "Product page packs",
+    "max_blocks": 3,
+    "settings": [
+       {
+        "type": "text",
+        "id": "section-heading",
+        "label": "Header"
+      }
+    ],
+    "blocks": [
+      {
+        "type": "product",
+        "name": "Product",
+        "settings": [
+          {
+            "type": "text",
+            "id": "p-title",
+            "label": "Pack Title"
+          },
+          {
+            "type": "product",
+            "id": "featured_product",
+            "label": "Product"
+          }
+        ]
+      }
+    ]
+  }
+{% endschema %}

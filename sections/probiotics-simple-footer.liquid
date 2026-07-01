@@ -1,0 +1,311 @@
+<section
+  id="ProbioticsSimpleFooter-{{ section.id }}"
+  class="probiotics-simple-footer"
+  style="
+    --footer-bg: {{ section.settings.bg_color }};
+    --footer-text: {{ section.settings.text_color }};
+    --footer-max-width: {{ section.settings.max_width }}px;
+    --footer-pt: {{ section.settings.padding_top }}px;
+    --footer-pb: {{ section.settings.padding_bottom }}px;
+  "
+>
+  <div class="probiotics-simple-footer__inner">
+    {% if section.settings.logo_text != blank %}
+      <div class="probiotics-simple-footer__logo">
+        <img src="https://puursmile.com/cdn/shop/files/footer-Logo_697f4634-6ab8-45e9-ac55-1751bbb3dbec.png?v=1770682114" width="222">
+      </div>
+    {% endif %}
+
+    {% assign footer_links_count = 0 %}
+    {% for block in section.blocks %}
+      {% if block.type == 'link' %}
+        {% assign footer_links_count = footer_links_count | plus: 1 %}
+      {% endif %}
+    {% endfor %}
+
+    {% if footer_links_count > 0 %}
+      <nav class="probiotics-simple-footer__nav" aria-label="Footer navigation">
+        {% for block in section.blocks %}
+          {% if block.type == 'link' %}
+            {% if block.settings.label != blank %}
+              <a
+                href="{{ block.settings.url | default: '#' }}"
+                class="probiotics-simple-footer__nav-link"
+                {{ block.shopify_attributes }}
+              >
+                {{ block.settings.label }}
+              </a>
+            {% endif %}
+          {% endif %}
+        {% endfor %}
+      </nav>
+    {% endif %}
+
+    {% if section.settings.description != blank %}
+      <div class="probiotics-simple-footer__description">
+        {{ section.settings.description }}
+      </div>
+    {% endif %}
+
+    {% if section.settings.copyright_text != blank %}
+      <div class="probiotics-simple-footer__copyright">
+        {{ section.settings.copyright_text }}
+      </div>
+    {% endif %}
+  </div>
+</section>
+
+<style>
+.new-footer {
+  display: none !important;
+}
+  #ProbioticsSimpleFooter-{{ section.id }} {
+    background: var(--footer-bg);
+    color: var(--footer-text);
+    padding-top: var(--footer-pt);
+    padding-bottom: var(--footer-pb);
+  }
+
+  #ProbioticsSimpleFooter-{{ section.id }} .probiotics-simple-footer__inner {
+    max-width: var(--footer-max-width);
+    margin: 0 auto;
+    padding-left: 24px;
+    padding-right: 24px;
+    text-align: center;
+  }
+
+  #ProbioticsSimpleFooter-{{ section.id }} .probiotics-simple-footer__logo {
+    margin: 0 0 16px;
+    font-family: "Tenor Sans", sans-serif;
+    font-size: 31px;
+    line-height: 1;
+    font-weight: 400;
+    letter-spacing: 0.08em;
+    color: #ffffff;
+    text-transform: uppercase;
+  }
+
+  #ProbioticsSimpleFooter-{{ section.id }} .probiotics-simple-footer__nav {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px 24px;
+    margin: 0 0 16px;
+  }
+
+  #ProbioticsSimpleFooter-{{ section.id }} .probiotics-simple-footer__nav-link {
+    font-family: "Outfit", sans-serif;
+    font-size: 14px;
+    line-height: 1.25;
+    font-weight: 600;
+    color: var(--footer-text);
+    text-decoration: none;
+    text-transform: none;
+    transition: opacity 0.2s ease;
+  }
+
+  #ProbioticsSimpleFooter-{{ section.id }} .probiotics-simple-footer__nav-link:hover {
+    opacity: 0.82;
+  }
+
+  #ProbioticsSimpleFooter-{{ section.id }} .probiotics-simple-footer__description {
+    max-width: 1180px;
+    margin: 0 auto 34px;
+    font-family: "Outfit", sans-serif;
+    font-size: 16px;
+    line-height: 1.35;
+    font-weight: 400;
+    color: var(--footer-text);
+    text-transform: none;
+  }
+
+  #ProbioticsSimpleFooter-{{ section.id }} .probiotics-simple-footer__copyright {
+    font-family: "Outfit", sans-serif;
+    font-size: 16px;
+    line-height: 1.25;
+    font-weight: 400;
+    color: var(--footer-text);
+    text-transform: none;
+  }
+
+  @media screen and (max-width: 768px) {
+    #ProbioticsSimpleFooter-{{ section.id }} .probiotics-simple-footer__inner {
+      padding-left: 16px;
+      padding-right: 16px;
+    }
+
+    #ProbioticsSimpleFooter-{{ section.id }} .probiotics-simple-footer__logo {
+      font-size: 28px;
+      margin-bottom: 14px;
+    }
+
+    #ProbioticsSimpleFooter-{{ section.id }} .probiotics-simple-footer__nav {
+      gap: 8px 16px;
+      margin-bottom: 14px;
+    }
+
+    #ProbioticsSimpleFooter-{{ section.id }} .probiotics-simple-footer__nav-link {
+      font-size: 13px;
+    }
+
+    #ProbioticsSimpleFooter-{{ section.id }} .probiotics-simple-footer__description {
+      font-size: 14px;
+      line-height: 1.45;
+      margin-bottom: 26px;
+    }
+
+    #ProbioticsSimpleFooter-{{ section.id }} .probiotics-simple-footer__copyright {
+      font-size: 14px;
+    }
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Probiotics simple footer",
+  "tag": "section",
+  "class": "section section-probiotics-simple-footer",
+  "settings": [
+    {
+      "type": "text",
+      "id": "logo_text",
+      "label": "Logo text",
+      "default": "RESILIA"
+    },
+    {
+      "type": "richtext",
+      "id": "description",
+      "label": "Description",
+      "default": "<p>At Puur Smile, we are committed to revolutionizing your oral care routine. Our goal is to provide you with easy, effective, and enjoyable solutions for a healthier and more beautiful smile. We pour our heart and soul into every product and innovation, ensuring that you experience the best in oral hygiene with unmatched convenience.</p>"
+    },
+    {
+      "type": "text",
+      "id": "copyright_text",
+      "label": "Copyright text",
+      "default": "© 2026 Resilia | All Rights Reserved"
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Background color",
+      "default": "#005D4C"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text color",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "range",
+      "id": "max_width",
+      "label": "Max width",
+      "min": 1000,
+      "max": 1800,
+      "step": 20,
+      "unit": "px",
+      "default": 1440
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Padding top",
+      "min": 20,
+      "max": 180,
+      "step": 4,
+      "unit": "px",
+      "default": 28
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Padding bottom",
+      "min": 20,
+      "max": 180,
+      "step": 4,
+      "unit": "px",
+      "default": 28
+    }
+  ],
+  "blocks": [
+    {
+      "type": "link",
+      "name": "Footer link",
+      "settings": [
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Label",
+          "default": "Blogs"
+        },
+        {
+          "type": "url",
+          "id": "url",
+          "label": "URL"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Probiotics simple footer",
+      "blocks": [
+        {
+          "type": "link",
+          "settings": {
+            "label": "Blogs"
+          }
+        },
+        {
+          "type": "link",
+          "settings": {
+            "label": "Contact us"
+          }
+        },
+        {
+          "type": "link",
+          "settings": {
+            "label": "Track your order"
+          }
+        },
+        {
+          "type": "link",
+          "settings": {
+            "label": "Shipping & delivery"
+          }
+        },
+        {
+          "type": "link",
+          "settings": {
+            "label": "Returns policy"
+          }
+        },
+        {
+          "type": "link",
+          "settings": {
+            "label": "Privacy policy"
+          }
+        },
+        {
+          "type": "link",
+          "settings": {
+            "label": "Terms of service"
+          }
+        },
+        {
+          "type": "link",
+          "settings": {
+            "label": "Purchase options cancellation policy"
+          }
+        },
+        {
+          "type": "link",
+          "settings": {
+            "label": "Accessibility"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

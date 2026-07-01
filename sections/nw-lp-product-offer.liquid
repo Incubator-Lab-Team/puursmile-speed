@@ -1,0 +1,148 @@
+{{ 'nw-lp-product-offer.css' | asset_url | stylesheet_tag }}
+
+<div class="nw-lp-product-offer" id="main-product">
+  <div class="nw-lp-product-offer__inner">
+
+    {% if section.settings.section_title != blank %}
+      <h2 class="nw-lp-product-offer__section-title">
+        {{ section.settings.section_title }}
+      </h2>
+    {% endif %}
+
+    {% if section.settings.section_description != blank %}
+      <div class="nw-lp-product-offer__section-description">
+        {{ section.settings.section_description }}
+      </div>
+    {% endif %}
+
+    <div class="nw-lp-product-offer__card">
+
+      {% if section.settings.sale_text != blank %}
+        <div class="nw-lp-product-offer__sale-text">
+          {{ section.settings.sale_text }}
+        </div>
+      {% endif %}
+
+      <div class="nw-lp-product-offer__card-item">
+
+      {% if section.settings.image != blank %}
+        <div class="nw-lp-product-offer__image">
+          {{ section.settings.image | image_url: width: 900 | image_tag }}
+        </div>
+      {% endif %}
+
+      <div class="nw-lp-product-offer__content">
+
+        {% if section.settings.pre_title != blank %}
+          <div class="nw-lp-product-offer__pre-title">
+            {{ section.settings.pre_title }}
+          </div>
+        {% endif %}
+
+        {% if section.settings.title != blank %}
+          <h3 class="nw-lp-product-offer__title">
+            {{ section.settings.title }}
+          </h3>
+        {% endif %}
+
+        {% if section.settings.tag != blank %}
+          <div class="nw-lp-product-offer__tag">
+            <span>{{ section.settings.tag }}</span>
+          </div>
+        {% endif %}
+
+        {% if section.settings.content != blank %}
+          <div class="nw-lp-product-offer__text">
+            {{ section.settings.content }}
+          </div>
+        {% endif %}
+
+        {% if section.settings.button_label != blank and section.settings.button_url != blank %}
+          <div class="nw-lp-product-offer__button">
+            <a href="{{ section.settings.button_url }}" class="nw-lp-product-offer__btn">
+              {{ section.settings.button_label }}
+            </a>
+          </div>
+        {% endif %}
+
+        {% if section.settings.button_below_text != blank %}
+          <div class="nw-lp-product-offer__button-below-text">
+            {{ section.settings.button_below_text }}
+          </div>
+        {% endif %}
+
+      </div>
+      </div>
+
+    </div>
+
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "NW LP Product Offer",
+  "settings": [
+    {
+      "type": "text",
+      "id": "section_title",
+      "label": "Section Title"
+    },
+    {
+      "type": "richtext",
+      "id": "section_description",
+      "label": "Section Description"
+    },
+    {
+      "type": "text",
+      "id": "sale_text",
+      "label": "Sale Text"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Image"
+    },
+    {
+      "type": "text",
+      "id": "pre_title",
+      "label": "Pre Title"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "title",
+      "label": "Title"
+    },
+    {
+      "type": "text",
+      "id": "tag",
+      "label": "Tag"
+    },
+    {
+      "type": "richtext",
+      "id": "content",
+      "label": "Content"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button Label"
+    },
+    {
+      "type": "url",
+      "id": "button_url",
+      "label": "Button URL"
+    },
+    {
+      "type": "text",
+      "id": "button_below_text",
+      "label": "Button Below Text"
+    }
+  ],
+  "presets": [
+    {
+      "name": "NW LP Product Offer"
+    }
+  ]
+}
+{% endschema %}

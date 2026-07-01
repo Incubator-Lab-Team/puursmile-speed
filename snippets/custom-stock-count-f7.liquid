@@ -1,0 +1,36 @@
+<div>
+  <span id="timer"></span>
+  <span> available. Due to low stock in United States & Canada, the sale is now ending for the hair styler. We are restocking in the U.S. on April 27th.</span>
+</div>
+
+<style>
+  #timer {
+     font-weight: bold;
+     color: black;
+  }
+</style>
+<script>
+  var interval = 62000;
+  function reset(){
+      localStorage.endTime = +new Date + interval;
+  }
+  if(!localStorage.endTime){
+      reset();
+  }
+  setInterval(function(){
+      var remaining = localStorage.endTime - new Date;
+      if(remaining >= 59000){
+        document.querySelector('#timer').innerHTML = 7;
+      }else if(remaining >= 51000){
+        document.querySelector('#timer').innerHTML = 6;
+      }else if(remaining >= 41000){
+        document.querySelector('#timer').innerHTML = 5;
+      }else if(remaining >= 34000){
+        document.querySelector('#timer').innerHTML = 4;
+      }else if(remaining >= 14000){
+        document.querySelector('#timer').innerHTML = 3;
+      }else{
+        document.querySelector('#timer').innerHTML = 2;
+      }
+  }, 1000);
+</script>

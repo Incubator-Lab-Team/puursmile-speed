@@ -1,0 +1,394 @@
+{% schema %}
+{
+  "name": "Probiotics Biofilm Shield",
+  "tag": "section",
+  "class": "section probiotics-biofilm-shield",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "THE REAL REASON PRODUCTS FAIL"
+    },
+    {
+      "type": "textarea",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Biofilm is the protective shield bad bacteria build so nothing can reach them."
+    },
+    {
+      "type": "textarea",
+      "id": "subtext",
+      "label": "Subtext",
+      "default": "Most mouthwashes and toothpastes never solve the root problem because bad bacteria hide inside a sticky biofilm layer that protects them all day long."
+    },
+    {
+      "type": "image_picker",
+      "id": "main_image",
+      "label": "Main Image"
+    },
+    {
+      "type": "color",
+      "id": "background",
+      "label": "Background",
+      "default": "#f7f6f1"
+    },
+    {
+      "type": "color",
+      "id": "accent",
+      "label": "Accent Color",
+      "default": "#0A5457"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "point",
+      "name": "Point",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Bad bacteria stay protected"
+        },
+        {
+          "type": "textarea",
+          "id": "text",
+          "label": "Text",
+          "default": "Biofilm acts like a shield that blocks oral care products from reaching the root cause."
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Probiotics Biofilm Shield",
+      "blocks": [
+        {
+          "type": "point"
+        },
+        {
+          "type": "point",
+          "settings": {
+            "title": "The cycle keeps repeating",
+            "text": "You temporarily feel clean, but the bacteria return fast because the biofilm never gets disrupted."
+          }
+        },
+        {
+          "type": "point",
+          "settings": {
+            "title": "Good bacteria get wiped out first",
+            "text": "Alcohol and SLS remove protective bacteria while harmful bacteria stay hidden inside the shield."
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}
+
+<section
+  id="ProbioticsBiofilmShield-{{ section.id }}"
+  class="probiotics-biofilm-shield"
+  style="background: {{ section.settings.background }};"
+>
+  <div class="probiotics-biofilm-shield__inner page-width">
+
+    <div class="probiotics-biofilm-shield__content">
+
+      {% if section.settings.eyebrow != blank %}
+        <div class="probiotics-biofilm-shield__eyebrow">
+          {{ section.settings.eyebrow }}
+        </div>
+      {% endif %}
+
+      {% if section.settings.heading != blank %}
+        <h2 class="probiotics-biofilm-shield__heading">
+          {{ section.settings.heading }}
+        </h2>
+      {% endif %}
+
+      {% if section.settings.subtext != blank %}
+        <div class="probiotics-biofilm-shield__subtext">
+          {{ section.settings.subtext }}
+        </div>
+      {% endif %}
+
+      <div class="probiotics-biofilm-shield__points">
+
+        {% for block in section.blocks %}
+          <div class="probiotics-biofilm-shield__point" {{ block.shopify_attributes }}>
+
+            <div class="probiotics-biofilm-shield__point-icon">
+              ✓
+            </div>
+
+            <div class="probiotics-biofilm-shield__point-content">
+              <div class="probiotics-biofilm-shield__point-title">
+                {{ block.settings.title }}
+              </div>
+
+              <div class="probiotics-biofilm-shield__point-text">
+                {{ block.settings.text }}
+              </div>
+            </div>
+
+          </div>
+        {% endfor %}
+
+      </div>
+
+    </div>
+
+    <div class="probiotics-biofilm-shield__media">
+
+      <div class="probiotics-biofilm-shield__image-wrap">
+
+        {% if section.settings.main_image != blank %}
+          {{
+            section.settings.main_image
+            | image_url: width: 1200
+            | image_tag:
+              loading: 'lazy',
+              widths: '400,600,800,1000,1200',
+              class: 'probiotics-biofilm-shield__image'
+          }}
+        {% else %}
+          <div class="probiotics-biofilm-shield__placeholder">
+
+            <div class="probiotics-biofilm-shield__biofilm-core">
+              BIOFILM
+            </div>
+
+            <div class="probiotics-biofilm-shield__shield"></div>
+
+            <div class="probiotics-biofilm-shield__particles">
+              <span></span>
+              <span></span>
+              <span></span>
+              <span></span>
+              <span></span>
+            </div>
+
+          </div>
+        {% endif %}
+
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+<style>
+#ProbioticsBiofilmShield-{{ section.id }} {
+  padding: 90px 20px;
+  overflow: hidden;
+}
+
+#ProbioticsBiofilmShield-{{ section.id }} .probiotics-biofilm-shield__inner {
+  max-width: 1320px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(420px, 560px);
+  gap: 80px;
+  align-items: center;
+}
+
+#ProbioticsBiofilmShield-{{ section.id }} .probiotics-biofilm-shield__eyebrow {
+  font-size: 13px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  font-weight: 700;
+  color: #085946;
+  margin-bottom: 16px;
+  font-family: Outfit, sans-serif;
+}
+
+#ProbioticsBiofilmShield-{{ section.id }} .probiotics-biofilm-shield__heading {
+  font-size: 34px;
+  line-height: 1.02;
+  color: #111;
+  margin: 0 0 24px;
+  max-width: 760px;
+  font-family: Tenor Sans, sans-serif;
+  font-weight: 400;
+      text-transform: capitalize;
+}
+
+#ProbioticsBiofilmShield-{{ section.id }} .probiotics-biofilm-shield__subtext {
+  font-size: 21px;
+  line-height: 1.6;
+  color: #4e4e4e;
+  max-width: 720px;
+  margin-bottom: 40px;
+  font-family: Outfit, sans-serif;
+}
+
+#ProbioticsBiofilmShield-{{ section.id }} .probiotics-biofilm-shield__points {
+  display: grid;
+  gap: 20px;
+}
+
+#ProbioticsBiofilmShield-{{ section.id }} .probiotics-biofilm-shield__point {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+  padding: 22px;
+  border-radius: 18px;
+  background: rgba(255,255,255,0.74);
+  border: 1px solid rgba(10,84,87,0.08);
+}
+
+#ProbioticsBiofilmShield-{{ section.id }} .probiotics-biofilm-shield__point-icon {
+  width: 28px;
+  height: 28px;
+  min-width: 28px;
+  border-radius: 999px;
+  background: {{ section.settings.accent }};
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+#ProbioticsBiofilmShield-{{ section.id }} .probiotics-biofilm-shield__point-title {
+  font-size: 20px;
+  line-height: 1.2;
+  font-weight: 700;
+  color: #151515;
+  margin-bottom: 8px;
+  font-family: Outfit, sans-serif;
+}
+
+#ProbioticsBiofilmShield-{{ section.id }} .probiotics-biofilm-shield__point-text {
+  font-size: 16px;
+  line-height: 1.6;
+  color: #666;
+  font-family: Outfit, sans-serif;
+}
+
+#ProbioticsBiofilmShield-{{ section.id }} .probiotics-biofilm-shield__image-wrap {
+  position: relative;
+}
+
+#ProbioticsBiofilmShield-{{ section.id }} .probiotics-biofilm-shield__image {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 20px;
+}
+
+#ProbioticsBiofilmShield-{{ section.id }} .probiotics-biofilm-shield__placeholder {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at center, rgba(10,84,87,0.12), transparent 72%),
+    radial-gradient(circle at center, rgba(12,180,160,0.14), transparent 58%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#ProbioticsBiofilmShield-{{ section.id }} .probiotics-biofilm-shield__biofilm-core {
+  width: 220px;
+  height: 220px;
+  border-radius: 50%;
+  background: linear-gradient(145deg, #ff8e7a, #ff5c4d);
+  color: #fff;
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2;
+  font-family: Outfit, sans-serif;
+  box-shadow: 0 20px 60px rgba(255,92,77,0.28);
+}
+
+#ProbioticsBiofilmShield-{{ section.id }} .probiotics-biofilm-shield__shield {
+  position: absolute;
+  width: 360px;
+  height: 360px;
+  border-radius: 50%;
+  border: 10px solid rgba(10,84,87,0.16);
+  z-index: 1;
+}
+
+#ProbioticsBiofilmShield-{{ section.id }} .probiotics-biofilm-shield__particles span {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(255,102,88,0.24);
+}
+
+#ProbioticsBiofilmShield-{{ section.id }} .probiotics-biofilm-shield__particles span:nth-child(1) {
+  width: 18px;
+  height: 18px;
+  top: 18%;
+  left: 24%;
+}
+
+#ProbioticsBiofilmShield-{{ section.id }} .probiotics-biofilm-shield__particles span:nth-child(2) {
+  width: 30px;
+  height: 30px;
+  right: 18%;
+  top: 28%;
+}
+
+#ProbioticsBiofilmShield-{{ section.id }} .probiotics-biofilm-shield__particles span:nth-child(3) {
+  width: 20px;
+  height: 20px;
+  bottom: 24%;
+  left: 18%;
+}
+
+#ProbioticsBiofilmShield-{{ section.id }} .probiotics-biofilm-shield__particles span:nth-child(4) {
+  width: 42px;
+  height: 42px;
+  bottom: 12%;
+  right: 20%;
+}
+
+#ProbioticsBiofilmShield-{{ section.id }} .probiotics-biofilm-shield__particles span:nth-child(5) {
+  width: 14px;
+  height: 14px;
+  top: 14%;
+  right: 32%;
+}
+
+@media screen and (max-width: 989px) {
+
+  #ProbioticsBiofilmShield-{{ section.id }} {
+    padding: 70px 20px;
+  }
+
+  #ProbioticsBiofilmShield-{{ section.id }} .probiotics-biofilm-shield__inner {
+    grid-template-columns: 1fr;
+    gap: 48px;
+  }
+
+  #ProbioticsBiofilmShield-{{ section.id }} .probiotics-biofilm-shield__heading {
+    font-size: 38px;
+  }
+
+  #ProbioticsBiofilmShield-{{ section.id }} .probiotics-biofilm-shield__subtext {
+    font-size: 18px;
+  }
+
+  #ProbioticsBiofilmShield-{{ section.id }} .probiotics-biofilm-shield__biofilm-core {
+    width: 160px;
+    height: 160px;
+    font-size: 22px;
+  }
+
+  #ProbioticsBiofilmShield-{{ section.id }} .probiotics-biofilm-shield__shield {
+    width: 260px;
+    height: 260px;
+  }
+}
+</style>

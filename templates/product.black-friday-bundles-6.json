@@ -1,0 +1,289 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "advanced_content_KWztnX": {
+      "type": "advanced-content",
+      "blocks": {
+        "liquid_4yhXTW": {
+          "type": "liquid",
+          "settings": {
+            "code": "<style>\n.fri-soon center{\nbackground: linear-gradient(to bottom, #61AEB7, #5BBA92);\nfont-size: 13.6px;\ncolor: #ffffff;\npadding: 10px 5px;\n}\n@media screen and (max-width: 768px){\n.fri-soon center{\nmargin-bottom: 30px;\npadding: 10px 25px;\n}\n}\n</style>\n<span class=\"fri-soon\"><center>INDEPENDENCE DAY SALE ENDS SOON - 50% OFF + 4 FREE GIFTS + FAST & FREE 3-5 DAY SHIPPING</center><span>",
+            "width": "100%",
+            "alignment": "center"
+          }
+        }
+      },
+      "block_order": [
+        "liquid_4yhXTW"
+      ],
+      "custom_css": [
+        ".custom__item.one-whole.align--center {margin: 0px !important; padding: 0px !important;}",
+        ".index-section {padding: 0px !important;}"
+      ],
+      "settings": {
+        "full_width": true,
+        "space_around": true
+      }
+    },
+    "main": {
+      "type": "main-product",
+      "blocks": {
+        "loox-rating": {
+          "type": "shopify://apps/loox-reviews/blocks/loox-rating/5c3b337f-fd14-4df5-b1d6-80ec13e6e28e",
+          "disabled": true,
+          "settings": {
+            "contentSize": 16,
+            "pattern": "",
+            "hideText": false,
+            "alignment": "",
+            "layout": "",
+            "textColor": "",
+            "starColor": "",
+            "showAllReviews": false,
+            "looxOpenFloatingWidget": false,
+            "emptyRatingWidget": false
+          }
+        },
+        "5ec483ec-ebac-4e76-a4af-db25e3ec6cd4": {
+          "type": "trust_badge",
+          "disabled": true,
+          "settings": {
+            "trust_image": "shopify://shop_images/Screenshot_2023-07-10_at_2.09.33_PM.png"
+          }
+        },
+        "ea430068-684e-4f37-8399-2fca0a02a1ee": {
+          "type": "text",
+          "disabled": true,
+          "settings": {
+            "text": "\"#1 Rated Water Flosser of 2024\""
+          }
+        },
+        "price": {
+          "type": "price",
+          "settings": {}
+        },
+        "21a845ce-0f0a-4810-a57e-c5da985e022f": {
+          "type": "variant_picker",
+          "disabled": true,
+          "settings": {
+            "variant_labels": true,
+            "picker_type": "dropdown",
+            "product_dynamic_variants_enable": true,
+            "color_swatches": false
+          }
+        },
+        "9e0e8ec9-e538-445a-a5d9-d2e212110967": {
+          "type": "shopify://apps/recharge-subscriptions/blocks/subscription-widget/371eed76-0b44-4869-9813-730372ea378e",
+          "disabled": true,
+          "settings": {
+            "product": "{{product}}"
+          }
+        },
+        "quantity_selector_YfQCyR": {
+          "type": "quantity_selector",
+          "settings": {}
+        },
+        "buy_buttons": {
+          "type": "buy_buttons",
+          "settings": {
+            "show_dynamic_checkout": true,
+            "surface_pickup_enable": true
+          }
+        },
+        "custom_nPHDxy": {
+          "type": "custom",
+          "settings": {
+            "code": "<style>\n.hard-text span{\nfont-size: 11px;\n}\n.hard-text {\n    line-height: 1.0;\n}\n</style>\n<div class=\"hard-text\">\n<span>FlossDrop & Backup attachments renew at $19.99/ea every 30 days for easy refills, at the lowest cost. Pause or cancel anytime.</span>\n</div>"
+          }
+        },
+        "custom_HdkNaf": {
+          "type": "custom",
+          "settings": {
+            "code": "<style>\n  .main-gift-card {\n    display: flex;\n    justify-content: center;\nmargin-top:10px;\n  }\n  .gift-card-img{\n    width: 90%;\n  }\n</style>\n<div class=\"main-gift-card\">\n  <img class=\"gift-card-img\" src=\"https://cdn.shopify.com/s/files/1/0735/4672/7723/files/12-06-product-giftps-gifts.jpg?v=1733512043\"> \n</div>"
+          }
+        },
+        "58aefb36-e6f9-47aa-85af-066f169be2a8": {
+          "type": "product_description",
+          "settings": {
+            "description_title": "",
+            "description_body": "<ul><li><strong>Powerful and efficient cleaning: </strong>With a 110 psi power, Puur Smile™ advanced 3D Pro patented technology removes debris and plaque effectively, providing a thorough and deep cleaning experience for your teeth and gums.</li><li><strong>Large water tank and functional modes: </strong>The water flosser comes with a large <strong>300ml</strong> water tank and six functional modes, making it suitable for people of all ages, including kids, and allowing for customizable and convenient flossing.</li><li><strong>Fast charging and long-lasting battery: </strong>Puur Smile's portable water flosser features a higher battery capacity (300mAh) that is fast-charge enabled, providing an efficient and reliable power source for your flossing needs.</li><li><strong>IPX7 water-proof and travel-friendly: </strong>With an IPX7 water-proof rating, Puur Smile's water flosser is safe and durable to use in wet environments, such as the shower, and comes with four replacement tips and a travel bag for easy and convenient storage and transportation.</li><li><strong>30-day money-back guarantee and expert-approved:</strong> Based in Florida, USA, Puur Smile™ offers a 30-day money-back guarantee and has received high ratings and reviews from both experts and users, making it a reliable and trustworthy option for your dental health needs.</li></ul>"
+          }
+        },
+        "50b2e22c-1738-465e-bca6-56f8c54e56dd": {
+          "type": "tab",
+          "disabled": true,
+          "settings": {
+            "title": "Whats in the box?",
+            "content": "<ul><li><strong>Water Flosser</strong></li><li><strong>2x Flosser Brush Tips -</strong> to floss and brush at the same time so you never miss a session</li><li><strong>1x Classic Orthodontic Tip -</strong> the basic water flosser tip to clean in between teeth and braces</li><li><strong>1x Jet Tip -</strong> strongest blaster for to blast away the toughest of plaque</li><li><strong>1x Hook Tip -</strong> designed to get the tough to reach plaque hiding behind your teeth</li><li><strong>1x Gumline Tip -</strong> softer tip designed for cleaning the gum lining and preventing gum disease</li><li><strong>1x Tongue Tip -</strong> to clean out your tongue and eliminate bad breath</li><li><strong>1x FREE FlossDrop Serum -</strong> Turn water into a delicious, minty, bacteria fighting serum!</li><li><strong>FREE Backup set of all 7x attachment heads </strong>- all of the 7 different attachment heads mentioned above so you have replacements ready!</li><li><strong>1x FREE Travel Bag -</strong> Bring your Puur smile anywhere with the included travel bag</li></ul><p><strong>1x Gift Box -</strong> beautiful package to store the product or gift it</p>",
+            "page": ""
+          }
+        },
+        "e9056230-9282-4465-82e8-92c52c343287": {
+          "type": "tab",
+          "disabled": true,
+          "settings": {
+            "title": "Shipping information",
+            "content": "<p>Please allow 2 - 3 business days for delivery in the United States, and 5 - 10 business days for delivery in Canada. Please allow 7 - 14 business days for delivery in all other regions.</p>",
+            "page": ""
+          }
+        },
+        "custom_rzJHDR": {
+          "type": "custom",
+          "settings": {
+            "code": "<style>\n  .main-faq {\n  display: flex;\n    max-width: 100%;\n    width: 100%;\n    position: relative;\n    justify-content: flex-end;\n  } \n  .main-faq ul.faq-1{\n    padding-left: 0px;\n    width: 100%;\nmargin: 0px;\n  }\n   .main-faq li.faq-q {\n    display: flex;\n    align-items: center;\n    justify-content: space-between;\n    margin-bottom: 0px;\n    font-size: 16px;\n    color: black;\n    padding: 15px 15px;\n     cursor: pointer;\n  }\n.faq-brd{\nborder: 1px solid #e8e8e1;\n}\nul.ans-1 {\n    margin-left: 10px;\n}\n  .my-ul-list::marker{\n    list-style-type: disc;\n  }\n  ul.faq-ul-save {\n    padding-left: 15px !important;\n}\nul.ans-3 {\n    padding: 0px !important;\n}\n.faq-a li{\nfont-size: 14px;\nlist-style-type: disc;\n}\n  .faq-q p{\nmargin-bottom: 0px;\n    text-transform: uppercase;\n    font-size: 13px;\n    font-family: var(--typeBasePrimary), var(--typeBaseFallback);\n    letter-spacing: 3px;\n  }\n  .faq-a p{\n    font-size: 14px;\n  }\n  li.faq-a {\n    list-style: none;\n}\n  ul.ans-1 {\n    padding: 10px 10px;\n}\n  ul.ans-2 {\n    padding: 10px 10px;\n}\n  .faq-ul-save li{\n    list-style: disc;\n  }\n  @media only screen and (max-width: 768px){\n    .main-faq{\n      width: 100%;\n      margin-top: 20px;\n      flex: 0 1 100%;\n    }\n    .faq-q p {\n      font-size: 14px;\n    }\n  \n  }\n</style>\n   \n   \n<div class=\"main-faq\">\n  <ul class=\"faq-1\">\n   <div class=\"faq-brd\">\n      <li class=\"faq-q\">\n        <p class=\"qus-2\" >What's in the box</p>\n        <i class=\"fas fa-chevron-down\"></i>\n      </li>\n      <li class=\"faq-a\" style=\"display: none;\">\n        <ul class=\"ans-2\">\n          <ul class=\"my-ul-list\">\n        \t<li><strong>Water Flosser</strong></li>\n        \t<li><strong>1x Flosser Brush Tips</strong> - to floss and brush at the same time so you never miss a session</li>\n        \t<li><strong>1x Classic Orthodontic Tip</strong> - the basic water flosser tip to clean in between teeth and braces</li>\n        \t<li><strong>1x Jet Tip</strong> - strongest tip for blasting away the toughest of plaque</li>\n        \t<li><strong>1x Hook Tip</strong> - designed to get the tough to reach plaque hiding behind your teeth</li>\n        \t<li><strong>1x Gumline Tip</strong> - softer tip designed for cleaning the gum lining and preventing gum disease</li>\n        \t<li><strong>1x Tongue Tip</strong> - to clean out your tongue and eliminate bad breath</li>\n        \t<li><strong>1x FREE FlossDrop Serum</strong> - Turn water into a delicious, minty, bacteria fighting serum!</li>\n\n        \t<li><strong>1x FREE Travel Bag</strong> - Bring your Puur smile anywhere with the included travel bag</li>\n        \t<li><strong>1x Gift Box</strong> - beautiful package to store the product or gift it</li>\n        </ul>\n        </ul>\n      </li>\n    </div>\n    <div class=\"faq-brd\">\n      <li class=\"faq-q\">\n        <p class=\"qus-1\" >How FlossDrop Serum Works:</p>\n        <i class=\"fas fa-chevron-down\"></i>\n      </li>\n      <li class=\"faq-a\" style=\"display: none;\">\n          <ul class=\"ans-1\">\n             <p>Turn your Water Flosser’s water into a delicious, minty, bacteria fighting serum!<br>\n\t\tYou simply add 3-5 drops into your water tank, shake, and use your water flosser as normal to get all of the following benefits:</p>\n<ul class=\"faq-ul-save\">\n\t<li><strong>Tastes Amazing!</strong> - Turn your water flosser’s water into a delicious mixture with many flavors to choose from!</li>\n\t<li><strong>Reverse Cavities</strong> - Floss Drop Serum uses xylitol, which is an ingredient proven to be able to reverse cavities according to over 117 clinical studies</li>\n\t<li><strong>Healthier Gums</strong>: Specially formulated to support gum health, our vegan mouthwash contains mint, clove and monk fruit that helps prevent oral issues, ensuring stronger gums and a more radiant smile.</li>\n\t<li><strong>Versatile and Convenient</strong>: Use Floss Drop Serum with your water flosser or dilute it as a mouthwash for the same benefits</li>\n\t<li><strong>All Natural Ingredients</strong>: Crafted with natural ingredients, including fruits extracts, Floss Drop Serum offers a gentle yet powerful solution for maintaining optimal oral health.</li>\n\t<li><strong>Fast & Easy</strong>: You get all the benefits of mouthwash at the same time as you floss!</li>\n\t<li><strong>Save Money</strong>: Never buy big bottles of mouthwash again!</li>\n</ul>\n<p><br><strong>FlossDrop Label:</strong></p>\n            <img src=\"https://cdn.shopify.com/s/files/1/0735/4672/7723/files/flossdrop-label.png?v=1730489678\">\n          </ul>\n      </li>\n    </div>\n    <div class=\"faq-brd\">\n      <li class=\"faq-q\">\n        <p class=\"qus-1\" >Shipping information</p>\n        <i class=\"fas fa-chevron-down\"></i>\n      </li>\n      <li class=\"faq-a\" style=\"display: none;\">\n          <ul class=\"ans-1\">\n             <p>Please allow 3 - 5 business days for delivery in the United States, and 5 - 7 business days for delivery in Canada. Please allow 9 - 15 business days for delivery in all other regions.</p>\n          </ul>\n      </li>\n    </div>\n    \n  </ul>\n</div>\n\n\n<script>\nvar action = 'click';\nvar speed = \"500\";\n\n$(document).ready(function() {\n  var preventClosing = false;\n\n  $('li.faq-q').on('click touchstart', function(e) {\n    if (preventClosing) return; // Prevent immediate closing on touch devices\n    preventClosing = true;\n    \n    var isOpen = $(this).hasClass('rotate');\n    $('li.faq-q').removeClass('rotate');\n    $('li.faq-a').slideUp(speed);\n    $('li.faq-q i').removeClass('fa-chevron-up').addClass('fa-chevron-down'); // Reset all icons to chevron down\n\n    if (!isOpen) {\n      $(this).addClass('rotate');\n      $(this).next().slideDown(speed);\n      $(this).find('i').removeClass('fa-chevron-down').addClass('fa-chevron-up'); // Change icon to chevron up\n    }\n\n    // Allow the user to finish the action\n    setTimeout(function() {\n      preventClosing = false;\n    }, 500); // Adjust this delay as needed\n  });\n});\n\n// Initially hide all answers\n$('li.faq-a').hide();\n\n</script>"
+          }
+        },
+        "4e170d98-d965-49f2-9627-509a84caee43": {
+          "type": "tab",
+          "disabled": true,
+          "settings": {
+            "title": "Shipping information",
+            "content": "<p>We offer free tracked shipping on all orders.</p><p>Available 24/7 for any questions at support@silklyteeth.co</p><p>Domestic US - 5-10 business days</p><p>International - 10-15 business days</p>",
+            "page": ""
+          }
+        }
+      },
+      "block_order": [
+        "loox-rating",
+        "5ec483ec-ebac-4e76-a4af-db25e3ec6cd4",
+        "ea430068-684e-4f37-8399-2fca0a02a1ee",
+        "price",
+        "21a845ce-0f0a-4810-a57e-c5da985e022f",
+        "9e0e8ec9-e538-445a-a5d9-d2e212110967",
+        "quantity_selector_YfQCyR",
+        "buy_buttons",
+        "custom_nPHDxy",
+        "custom_HdkNaf",
+        "58aefb36-e6f9-47aa-85af-066f169be2a8",
+        "50b2e22c-1738-465e-bca6-56f8c54e56dd",
+        "e9056230-9282-4465-82e8-92c52c343287",
+        "custom_rzJHDR",
+        "4e170d98-d965-49f2-9627-509a84caee43"
+      ],
+      "settings": {
+        "sku_enable": false,
+        "enable_skip_cart": true,
+        "image_position": "left",
+        "image_size": "small",
+        "product_zoom_enable": true,
+        "thumbnail_position": "below",
+        "thumbnail_height": "flexible",
+        "thumbnail_arrows": false,
+        "mobile_layout": "full",
+        "enable_video_looping": true,
+        "product_video_style": "muted"
+      }
+    },
+    "d92228ad-85fc-44e6-8417-60ad2ec7f770": {
+      "type": "rich-text-with-divider",
+      "blocks": {
+        "template--16665187254503__d92228ad-85fc-44e6-8417-60ad2ec7f770-1671744101360fe606-0": {
+          "type": "heading",
+          "settings": {
+            "title": "Try it at Home for 90 Days"
+          }
+        },
+        "template--16665187254503__d92228ad-85fc-44e6-8417-60ad2ec7f770-1671744101360fe606-1": {
+          "type": "text",
+          "settings": {
+            "enlarge_text": true,
+            "text": "<p>We are processing all the orders within 24 hours.<br/>Please allow 3 - 5 business days for delivery in the United States, and 5 - 7 business days for delivery in Canada. Please allow 9 - 15 business days for delivery in all other regions.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "template--16665187254503__d92228ad-85fc-44e6-8417-60ad2ec7f770-1671744101360fe606-0",
+        "template--16665187254503__d92228ad-85fc-44e6-8417-60ad2ec7f770-1671744101360fe606-1"
+      ],
+      "settings": {
+        "align_text": "center",
+        "narrow_column": true,
+        "divider": false
+      }
+    },
+    "sub": {
+      "type": "product-full-width",
+      "disabled": true,
+      "settings": {
+        "max_width": true
+      }
+    },
+    "product-recommendations": {
+      "type": "product-recommendations",
+      "disabled": true,
+      "settings": {
+        "show_product_recommendations": true,
+        "product_recommendations_heading": "You may also like",
+        "related_count": 5
+      }
+    },
+    "recently-viewed": {
+      "type": "recently-viewed",
+      "disabled": true,
+      "settings": {
+        "recent_count": 5
+      }
+    },
+    "collection-return": {
+      "type": "collection-return",
+      "disabled": true,
+      "settings": {}
+    },
+    "areviews_codes_new_8hDYWL": {
+      "type": "AreviewsCodes-New",
+      "settings": {
+        "hide_areviews_title_rating": false,
+        "areviews_theme_font": "inherit",
+        "areviews_stars_colors": "#f3c621",
+        "areviews_write_reviews_botton_color": "#373737"
+      }
+    },
+    "1629746450643786911": {
+      "type": "areviews-section",
+      "settings": {
+        "hide_areviews_title_rating": false,
+        "areviews_theme_font": "inherit",
+        "areviews_stars_colors": "#f3c621",
+        "areviews_write_reviews_botton_color": "#373737"
+      }
+    },
+    "areviews_1767811415_39a2b6": {
+      "type": "apps",
+      "blocks": {
+        "areviews_reviews_importer_areviews_display_reviews_2601BE": {
+          "type": "shopify://apps/areviews-reviews-importer/blocks/AreviewsDisplayReviews/ab0ec5fe-c95b-4fd6-bfb8-db2a30d0756f",
+          "settings": {
+            "hide_areviews_title_rating": false,
+            "areviews_theme_font": "inherit",
+            "areviews_stars_colors": "#f3c621",
+            "areviews_write_reviews_botton_color": "#373737"
+          }
+        }
+      },
+      "block_order": [
+        "areviews_reviews_importer_areviews_display_reviews_2601BE"
+      ],
+      "settings": {}
+    }
+  },
+  "order": [
+    "advanced_content_KWztnX",
+    "main",
+    "d92228ad-85fc-44e6-8417-60ad2ec7f770",
+    "sub",
+    "product-recommendations",
+    "recently-viewed",
+    "collection-return",
+    "areviews_codes_new_8hDYWL",
+    "1629746450643786911",
+    "areviews_1767811415_39a2b6"
+  ]
+}

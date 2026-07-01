@@ -1,0 +1,64 @@
+<div class="Product-page-video2">
+  {% if section.settings.section-heading != blank %} <h2 class="section-hds">{{ section.settings.section-heading }}</h2>   {% endif %} 
+
+  <div class="video2">
+  <video loop  id="media-video2" {% if section.settings.vdo_p != blank %}poster="{{ section.settings.vdo_p | img_url: 'master' }}" {% endif %}>
+    <source src="{{ section.settings.vdo }}" type="video/mp4">
+  </video>
+ <button id="play-pause-button2" ><svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512"><path fill="white" d="m96 448l320-192L96 64v384z"/></svg></button> 
+  </div>
+</div>
+
+<script>
+$(window).scroll(function() {
+    $('#media-video2').each(function() {
+    	var that = $(this);
+        if (that.is(':visible')) {
+        	setTimeout(function(){
+        	 //that[0].play();
+              // document.getElementById('play-pause-button2').innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" width="50" height="50" viewBox="0 0 24 24"><path fill="white" d="M14 19V5h4v14h-4Zm-8 0V5h4v14H6Z"/></svg>';
+        	},1000);
+            // console.log($('#media-video2').is(':visible'));          
+           // $(this).prop('muted', false);
+        } else {
+            that[0].pause();
+          document.getElementById('play-pause-button2').innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512"><path fill="white" d="m96 448l320-192L96 64v384z"/></svg>';
+        }
+    })
+});
+  
+$('#play-pause-button2').click(function () {
+   var mediaVideo = $("#media-video2").get(0);
+   if (mediaVideo.paused) {
+       mediaVideo.play();
+        document.getElementById('play-pause-button2').innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" width="50" height="50" viewBox="0 0 24 24"><path fill="white" d="M14 19V5h4v14h-4Zm-8 0V5h4v14H6Z"/></svg';
+   } else {
+       mediaVideo.pause();
+          document.getElementById('play-pause-button2').innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512"><path fill="white" d="m96 448l320-192L96 64v384z"/></svg>';
+  }
+});
+</script>
+
+
+{% schema %}
+  {
+    "name": "Video section autoplay",
+    "settings": [
+      {
+        "type": "text",
+        "id": "section-heading",
+        "label": "Header"
+      },
+      {
+          "type": "text",
+          "id": "vdo",
+          "label": "Video URL"
+      },
+      {
+          "type": "image_picker",
+          "id": "vdo_p",
+          "label": "Video Poster"
+      }
+    ]
+  }
+{% endschema %}

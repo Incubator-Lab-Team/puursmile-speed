@@ -1,0 +1,102 @@
+<div class="den-bann-outer2">
+<div class="den-bann2">
+  <div class="banner-content2">
+    <h2>
+      {{ section.settings.d_title }}
+    </h2> 
+     <p>
+      {{ section.settings.subhd }}
+    </p> 
+    <a class="get_btn" href="{{ section.settings.d_btn_url }}">{{ section.settings.d_btn }} </a>
+
+    <div class="badges">
+      <ul>
+         <li><img src="{{ section.settings.Badge1 | img_url: "master" }}"></li>
+         <li><img src="{{ section.settings.Badge2 | img_url: "master" }}"></li>
+         <li><img src="{{ section.settings.Badge3 | img_url: "master" }}"></li>
+         <li><img src="{{ section.settings.Badge4 | img_url: "master" }}"></li>
+      </ul>
+    </div>
+    
+    <div class="quot">
+      {{ section.settings.quot }}
+    </div>
+  </div>
+  <div class="banner-images2">
+    <div class="banner-images_right">     
+      {% if  section.settings.R_img != blank or  section.settings.R_img2 != blank %} 
+      <img class="desktop-img" src="{{  section.settings.R_img | img_url: 'master'}}">
+      <img class="mobile-img" src="{{  section.settings.R_img2 | img_url: 'master'}}">
+      {% endif %}
+    </div>
+  </div>
+</div>
+
+</div>
+{% schema %}
+  {
+    "name": "Product Badge Promo",
+    "settings": [
+      {
+        "type": "text",
+        "id": "d_title",
+        "label": "Title",
+        "default": "Heading"
+      },
+      {
+        "type": "text",
+        "id": "subhd",
+        "label": "Sub Text"
+      },
+      {
+        "type": "text",
+        "id": "d_btn",
+        "label": "Button Text"
+      },
+      {
+        "type": "text",
+        "id": "d_btn_url",
+        "label": "Button URL"
+      },
+      {
+        "type": "header",
+        "content": "Badges"
+      },
+      {
+        "type": "image_picker",
+        "id": "Badge1",
+        "label": "Badge1"
+      },
+      {
+        "type": "image_picker",
+        "id": "Badge2",
+        "label": "Badge2"
+      },
+      {
+        "type": "image_picker",
+        "id": "Badge3",
+        "label": "Badge3"
+      },
+      {
+        "type": "image_picker",
+        "id": "Badge4",
+        "label": "Badge4"
+      },
+      {
+        "type": "richtext",
+        "id": "quot",
+        "label": "Content"
+      },
+      {
+        "type": "image_picker",
+        "id": "R_img",
+        "label": "Banner Right Desktop image"
+      },
+      {
+        "type": "image_picker",
+        "id": "R_img2",
+        "label": "Banner Right Mobile image"
+      }
+    ]
+  }
+{% endschema %}

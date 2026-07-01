@@ -1,0 +1,69 @@
+{{ 'nw-visual-graphs.css' | asset_url | stylesheet_tag }}
+
+<div class="nw-main-section nw-visual-graphs-main {% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}" id="section-{{ section.id }}">
+    <div class="page-width">
+        {%  if section.settings.heading != blank %}
+            <h2 class="nw-visual-graphs-heading">{{ section.settings.heading }}</h2>
+        {% endif %}
+        <div class="nw-visual-graphs-blocks">
+            {% for block in section.blocks %}
+                {% if block.settings.image != blank %}
+                    <img loading="lazy" src="{{ block.settings.image | image_url: width: auto }}" width="" height="" alt="{{ block.settings.image.alt }}">
+                {% endif %}
+            {% endfor %}
+        </div>
+        {% if section.settings.button_label != blank %}
+            <div class="nw-visual-graphs-cover">
+                <a href="{{ section.settings.button_url }}" class="button">
+                    {{ section.settings.button_label }}
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M16.1716 10.9999L10.8076 5.63589L12.2218 4.22168L20 11.9999L12.2218 19.778L10.8076 18.3638L16.1716 12.9999H4V10.9999H16.1716Z"></path></svg>
+                </a>
+            </div>
+        {% endif %}
+    </div>
+</div>
+
+
+{% schema %}
+{
+  "name": "NW Visual Graphs",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "text",
+      "label": "Heading",
+      "id": "heading",
+      "default": "Based on your answers, you can expect…"
+    },
+    {
+      "type": "text",
+      "label": "Button Label",
+      "id": "button_label",
+      "default": "See the Recommended Kit"
+    },
+    {
+      "type": "url",
+      "label": "Button URL",
+      "id": "button_url"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "image",
+      "name": "Image",
+      "settings": [
+        {
+          "type": "image_picker",
+          "label": "Image",
+          "id": "image"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "NW Visual Graphs"
+    }
+  ]
+}
+{% endschema %}

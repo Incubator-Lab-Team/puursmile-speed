@@ -1,0 +1,48 @@
+{% if section.settings.logo != blank %}
+{% style %}
+    .NW-header__Logo {
+        display: flex;
+        justify-content: center;
+    }
+    .NW-header__Logo img {
+        width: 100%;
+        max-width: 224px;
+    }
+    div#shopify-section-header {
+        display: none;
+    }
+    .NW-header {
+        padding: 16px;
+        background: #fff;
+    }
+    @media screen and (max-width:767px){
+        .NW-header__Logo img {
+            max-width: 164px;
+        }
+    }
+{% endstyle %}
+<div class="NW-header">
+    <div class="NW-header__Logo">
+        <img fetchpriority="high" loading="eager" src="{{ section.settings.logo | image_url }}" alt="" width="" height="">
+    </div>
+</div>
+{% endif %}
+
+{% schema %}
+{
+  "name": "NW - Header",
+  "tag": "header",
+  "settings": [
+    {
+      "type": "image_picker",
+      "label": "Logo",
+      "id": "logo"
+    }
+  ],
+  "presets": [
+    {
+      "name": "NW - Header"
+    }
+  ]
+}
+{% endschema %}

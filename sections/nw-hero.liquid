@@ -1,0 +1,80 @@
+{{ 'nw-hero.css' | asset_url | stylesheet_tag }}
+
+<style>
+    {% comment %} {% if section.settings.image != blank %}
+        #section-{{ section.id }} {
+            background-image: gradient(linear,left top,left bottom,from(rgba(0,0,0,0.5)),to(rgba(0,0,0,0.5))), url({{ section.settings.image | image_url: auto }});
+            background-image: -webkit-gradient(linear, left top, left bottom, from(rgba(0, 0, 0, 0.5)), to(rgba(0, 0, 0, 0.5))), url({{ section.settings.image | image_url: auto }});
+            background-position: 0px 0px, 50% 50%;
+            background-size: auto, cover;
+            background-repeat: repeat, no-repeat;
+        }
+    {% endif %} {% endcomment %}
+</style>
+
+<div class="nw-hero-container" id="section-{{ section.id }}">
+    {% if section.settings.image != blank %}
+        <div class="nw-hero-image">
+            <img src="{{ section.settings.image | image_url }}" fetchpriority="high" loading="eager" width="" height="" alt="{{ section.settings.heading }}">
+        </div>
+    {% endif %}
+    <div class="nw-hero-content-wrapper">
+        <div class="nw-hero-content">
+            <div class="nw-hero-content-inner">
+                {% if section.settings.sub_heading != blank %}
+                    <div class="nw-hero-sub-heading">{{ section.settings.sub_heading }}</div>
+                {% endif %}
+                {% if section.settings.heading != blank %}
+                    <h2 class="nw-hero-heading">{{ section.settings.heading }}</h2>
+                {% endif %}
+                {% if section.settings.button_label != blank %}
+                    <a href="{{ section.settings.button_url }}" class="btn gf_button nw-hero-button">
+                        <span>{{ section.settings.button_label }}</span>
+                    </a>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+
+
+{% schema %}
+{
+    "name": "NW Hero",
+    "settings": [
+        {
+            "type": "image_picker",
+            "label": "Image",
+            "id": "image"
+        },
+        {
+            "type": "text",
+            "label": "Sub Heading",
+            "id": "sub_heading",
+            "default": "PuurSmile Water Flosser"
+        },
+        {
+            "type": "text",
+            "label": "Heading",
+            "id": "heading",
+            "default": "The 60-Second Solution That Stops Bad Breath, Bleeding Gums & Expensive Dental Bills"
+        },
+        {
+            "type": "text",
+            "label": "Button Label",
+            "id": "button_label",
+            "default": "YES! I WANT 68% OFF"
+        },
+        {
+            "type": "url",
+            "label": "Button URL",
+            "id": "button_url"
+        }
+    ],
+    "presets": [
+        {
+            "name": "NW Hero"
+        }
+    ]
+}
+{% endschema %}

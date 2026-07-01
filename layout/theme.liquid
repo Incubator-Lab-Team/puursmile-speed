@@ -1,0 +1,1037 @@
+<!doctype html>
+<html class="no-js" lang="{{ request.locale.iso_code }}" dir="{{ settings.text_direction }}">
+<head>
+<!-- Start of Shoplift scripts -->
+{% render 'shoplift' %}
+<!-- End of Shoplift scripts -->
+
+{% render 'replo-head' %}
+<script>
+    window.Shopify = window.Shopify || {theme: {id: {{ theme.id }}, role: '{{ theme.role }}' } };
+    window._template = {
+        directory: "{{ template.directory }}",
+        name: "{{ template.name }}",
+        suffix: "{{ template.suffix }}"
+    }
+  </script> 
+<link rel="preload" as="style" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"></noscript>
+<script>(()=>{try{var e=navigator,t=e.userAgent,r=0,a=(e,t,r)=>e.setAttribute(t,r),o=(e,t)=>e.removeAttribute(t),d="tagName",n="forEach",l="indexOf";(e.platform[l]("x86_64")>-1&&0>t[l]("CrOS")||t[l]("power")>-1||t[l]("rix")>-1)&&new MutationObserver((e=>{e[n]((({addedNodes:e})=>{e[n]((e=>{1===e.nodeType&&("IFRAME"===e[d]&&(a(e,"loading","lazy"),a(e,"data-src",e.src),o(e,"src")),"IMG"===e[d]&&r++>20&&a(e,"loading","lazy"),"SCRIPT"===e[d]&&(a(e,"data-src",e.src),o(e,"src"),e.type="text/lazyload"))}))}))})).observe(document.documentElement,{childList:!0,subtree:!0});var c=e=>document.querySelector(e),s=()=>Date.now(),i=s(),u=()=>{if(!(s()-i>500)){if(!c("body>meta"))return setTimeout(u,5);var e=c("head");document.querySelectorAll("meta,link:not([rel='stylesheet']),title")[n]((t=>e.append(t)))}};u()}catch(m){}})();</script>
+  
+                <script>
+    window.Shopify = window.Shopify || {theme: {id: {{ theme.id }}, role: '{{ theme.role }}' } };
+    window._template = {
+        directory: "{{ template.directory }}",
+        name: "{{ template.name }}",
+        suffix: "{{ template.suffix }}"
+    };
+  </script>
+  <script type="module" src="https://cdn.intelligems.io/esm/c5b82f6e1ce0/bundle.js" async></script>
+
+  <!-- Varify.io® code for PuurSmile-->
+<script>
+  window.varify = window.varify || {};
+  window.varify.iid = 3391;
+</script>
+<script src="https://app.varify.io/varify.js"></script>
+
+  
+  
+  <script>
+var head = document.head;
+var script = document.createElement('script');
+script.type = 'text/javascript';
+script.src = "https://t.puursmile.com/v1/lst/universal-script?ph=f0ba10a85b50718f46ed686b41778ef771d809b3561cb713dd5bb0c931496776&tag=!shopify-water-flosserstore&origin=SHOPIFY&ref_url=" + encodeURI(document.URL) ;
+head.appendChild(script);
+</script>
+ 
+
+ 
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="{{ settings.color_button }}">
+  <link rel="canonical" href="{{ canonical_url }}">
+  <link rel="preconnect" href="https://cdn.shopify.com" crossorigin>
+  <link rel="preconnect" href="https://fonts.shopifycdn.com" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Tenor+Sans&family=Outfit:wght@300;400;500;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript>
+  <link href="https://fonts.googleapis.com/css2?family=Tenor+Sans&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</noscript>
+ <meta name="google-site-verification" content="6X_G2swosRlNaZ78dI1zraACNgdY5hXjfER94GuOt_M" />
+<meta name="google-site-verification" content="zRY1_Mlaeqz1KNOegXL8zT8uGVpDI_IXX2bV9AmODA4" />
+  {%- if settings.favicon != blank -%}
+    <link rel="shortcut icon" href="{{ settings.favicon | img_url: '32x32' }}" type="image/png" />
+  {%- endif -%}
+
+  {% if product.url contains  'floss-drop-serum-4' %}
+    <style>
+      .product__quantity{
+        display: block !important;
+      }
+      
+    </style>
+  {% endif%}
+
+
+
+  {%- render 'seo-title' -%}
+
+  {%- if page_description -%}
+  <meta name="description" content="{{ page_description | escape }}">
+  {%- endif -%}
+
+  {%- render 'social-meta-tags' -%}
+
+    {% if template == 'product.Den-product' %}
+     {{ 'Den-style.css' | asset_url | stylesheet_tag }}
+  {% endif %}
+
+  {%- render 'font-face' -%}
+  {{ 'theme.css' | asset_url | stylesheet_tag: preload: true }}
+  {%- render 'css-variables' -%}
+        <script type="text/javascript" src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.1/jquery.min.js"></script>
+
+        
+     {% if template.name == 'product' and template.suffix == 'wf-with-dentalplan' %}
+  {{ 'custom.css' | asset_url | stylesheet_tag }}
+{% endif %}
+
+  <script type="text/javascript">
+
+
+
+    
+  const span = document.getElementById('countdown')
+  
+  const deadline = new Date
+  deadline.setHours(0)
+  deadline.setMinutes(0)
+  deadline.setSeconds(0)
+
+    function displayRemainingTime() {
+      if (deadline < new Date) deadline.setDate(deadline.getDate() + 1)
+      const remainingTime = deadline - new Date
+      const extract = (maximum, factor) => Math.floor((remainingTime % maximum) / factor)
+      const seconds = extract(   60000, 1000   ) 
+      const minutes = extract( 3600000, 60000  ) 
+      const hours   = extract(86400000, 3600000)
+const countdownEl = document.getElementById("countdown"); if (countdownEl) countdownEl.innerHTML = "00:"+minutes+":"+seconds;
+    }
+window.setInterval(displayRemainingTime, 1000)
+displayRemainingTime();
+
+</script>
+
+
+<!-- Google Optimize removed 2026-06-29: service shut down September 2023, dead code -->
+  <script>
+    document.documentElement.className = document.documentElement.className.replace('no-js', 'js');
+
+    window.theme = window.theme || {};
+    theme.routes = {
+      home: "{{ routes.root_url }}",
+      cart: "{{ routes.cart_url | append: '.js' }}",
+      cartPage: "{{ routes.cart_url }}",
+      cartAdd: "{{ routes.cart_add_url | append: '.js' }}",
+      cartChange: "{{ routes.cart_change_url | append: '.js' }}",
+      search: "{{ routes.search_url }}"
+    };
+    theme.strings = {
+      soldOut: {{ 'products.product.sold_out' | t | json }},
+      unavailable: {{ 'products.product.unavailable' | t | json }},
+      inStockLabel: {{ 'products.product.in_stock_label' | t | json }},
+      oneStockLabel: {{ 'products.product.stock_label.one' | t: count: '[count]' | json }},
+      otherStockLabel: {{ 'products.product.stock_label.other' | t: count: '[count]' | json }},
+      willNotShipUntil: {{ 'products.product.will_not_ship_until' | t: date: '[date]' | json }},
+      willBeInStockAfter: {{ 'products.product.will_be_in_stock_after' | t: date: '[date]' | json }},
+      waitingForStock: {{ 'products.product.waiting_for_stock' | t | json }},
+      savePrice: {{ 'products.general.save_html' | t: saved_amount: '[saved_amount]' | json }},
+      cartEmpty: {{ 'cart.general.empty' | t | json }},
+      cartTermsConfirmation: {{ 'cart.general.terms_confirm' | t | json }},
+      searchCollections: {{ 'general.search.collections' | t | json }},
+      searchPages: {{ 'general.search.pages' | t | json }},
+      searchArticles: {{ 'general.search.articles' | t | json }},
+      productFrom: {{ 'products.general.from_text_html' | t: price: '' | json }},
+    };
+    theme.settings = {
+      cartType: {{ settings.cart_type | json }},
+      isCustomerTemplate: {% if request.page_type contains 'customers/' %}true{% else %}false{% endif %},
+      moneyFormat: {{ shop.money_format | json }},
+      saveType: {{ settings.product_save_type | json }},
+      productImageSize: {{ settings.product_grid_image_size | json }},
+      productImageCover: {{ settings.product_grid_image_fill }},
+      predictiveSearch: {{ settings.predictive_search_enabled }},
+      predictiveSearchType: {{ settings.search_type | json }},
+      predictiveSearchVendor: {{ settings.predictive_search_show_vendor | json }},
+      predictiveSearchPrice: {{ settings.predictive_search_show_price | json }},
+      quickView: {{ settings.quick_shop_enable }},
+      themeName: 'Impulse',
+      themeVersion: "7.1.0"
+    };
+  </script>
+
+ {{ content_for_header }}  
+
+  <script src="{{ 'vendor-scripts-v11.js' | asset_url | split: '?' | first }}" defer="defer"></script>
+
+  {%- if shop.enabled_currencies.size > 1 -%}
+    <link rel="stylesheet" href="{{ 'country-flags.css' | asset_url | split: '?' | first }}">
+  {%- endif -%}
+
+  <script src="{{ 'theme.js' | asset_url }}" defer="defer"></script>
+
+  {%- if request.page_type contains 'customers/' -%}
+    <script src="{{ 'shopify_common.js' | shopify_asset_url }}" defer="defer"></script>
+  {%- endif -%}
+
+  {% if request.design_mode %}
+    <script src="https://api.archetypethemes.co/design-mode.js" defer="defer"></script>
+  {% endif %}
+<!--Gem_Page_Header_Script-->
+{% render 'gem-app-header-scripts' %}
+<!--End_Gem_Page_Header_Script-->
+
+<script data-src="https://areviewsapp.com/js_codes/areviews_main_jscodes.js" defer=""></script>
+<script data-src='https://areviewsapp.com/js_codes/collection_rating.js' defer></script>
+
+	{{ shop.metafields.loox["global_html_head"] }}
+
+    {% if template == 'product.Den-product' %}
+      
+   {{ 'slick.css' | asset_url | stylesheet_tag }}
+   {{ 'slick-theme.css' | asset_url | stylesheet_tag }}
+   {{ "slick.min.js" | asset_url | script_tag }}  
+  {% endif %}
+
+
+
+  {% render 'shogun-head' %}
+  <!-- {% if template == 'index' %}
+    <script type="text/javascript">
+    window.onload = function() {
+       
+            window.location = "https://puursmile.com/products/water-flosser-0";
+        
+    };
+</script>
+  <style>
+    body{
+      display: none;
+    }</style>
+    {% endif %} -->
+  
+  <script defer src="{{ 'increase-pagespeed-min.js' | asset_url }}"></script>
+
+
+<!-- Start VWO Async SmartCode -->
+<link rel="preconnect" href="https://dev.visualwebsiteoptimizer.com" />
+<script type='text/javascript' id='vwoCode'>
+window._vwo_code || (function() {
+var account_id=964619,
+version=2.1,
+settings_tolerance=2000,
+hide_element='body',
+hide_element_style = 'opacity:0 !important;filter:alpha(opacity=0) !important;background:none !important;transition:none !important;',
+/* DO NOT EDIT BELOW THIS LINE */
+f=false,w=window,d=document,v=d.querySelector('#vwoCode'),cK='vwo'+account_id+'settings',cc={};try{var c=JSON.parse(localStorage.getItem('_vwo'+account_id+'config'));cc=c&&typeof c==='object'?c:{}}catch(e){}var stT=cc.stT==='session'?w.sessionStorage:w.localStorage;code={nonce:v&&v.nonce,use_existing_jquery:function(){return typeof use_existing_jquery!=='undefined'?use_existing_jquery:undefined},library_tolerance:function(){return typeof library_tolerance!=='undefined'?library_tolerance:undefined},settings_tolerance:function(){return cc.sT||settings_tolerance},hide_element_style:function(){return'{'+(cc.hES||hide_element_style)+'}'},hide_element:function(){if(performance.getEntriesByName('first-contentful-paint')[0]){return''}return typeof cc.hE==='string'?cc.hE:hide_element},getVersion:function(){return version},finish:function(e){if(!f){f=true;var t=d.getElementById('_vis_opt_path_hides');if(t)t.parentNode.removeChild(t);if(e)(new Image).src='https://dev.visualwebsiteoptimizer.com/ee.gif?a='+account_id+e}},finished:function(){return f},addScript:function(e){var t=d.createElement('script');t.type='text/javascript';if(e.src){t.src=e.src}else{t.text=e.text}v&&t.setAttribute('nonce',v.nonce);d.getElementsByTagName('head')[0].appendChild(t)},load:function(e,t){var n=this.getSettings(),i=d.createElement('script'),r=this;t=t||{};if(n){i.textContent=n;d.getElementsByTagName('head')[0].appendChild(i);if(!w.VWO||VWO.caE){stT.removeItem(cK);r.load(e)}}else{var o=new XMLHttpRequest;o.open('GET',e,true);o.withCredentials=!t.dSC;o.responseType=t.responseType||'text';o.onload=function(){if(t.onloadCb){return t.onloadCb(o,e)}if(o.status===200||o.status===304){_vwo_code.addScript({text:o.responseText})}else{_vwo_code.finish('&e=loading_failure:'+e)}};o.onerror=function(){if(t.onerrorCb){return t.onerrorCb(e)}_vwo_code.finish('&e=loading_failure:'+e)};o.send()}},getSettings:function(){try{var e=stT.getItem(cK);if(!e){return}e=JSON.parse(e);if(Date.now()>e.e){stT.removeItem(cK);return}return e.s}catch(e){return}},init:function(){if(d.URL.indexOf('vwo_disable_')>-1)return;var e=this.settings_tolerance();w._vwo_settings_timer=setTimeout(function(){_vwo_code.finish();stT.removeItem(cK)},e);var t;if(this.hide_element()!=='body'){t=d.createElement('style');var n=this.hide_element(),i=n?n+this.hide_element_style():'',r=d.getElementsByTagName('head')[0];t.setAttribute('id','_vis_opt_path_hides');v&&t.setAttribute('nonce',v.nonce);t.setAttribute('type','text/css');if(t.styleSheet)t.styleSheet.cssText=i;else t.appendChild(d.createTextNode(i));r.appendChild(t)}else{t=d.getElementsByTagName('head')[0];var i=d.createElement('div');i.style.cssText='z-index: 2147483647 !important;position: fixed !important;left: 0 !important;top: 0 !important;width: 100% !important;height: 100% !important;background: white !important;';i.setAttribute('id','_vis_opt_path_hides');i.classList.add('_vis_hide_layer');t.parentNode.insertBefore(i,t.nextSibling)}var o=window._vis_opt_url||d.URL,s='https://dev.visualwebsiteoptimizer.com/j.php?a='+account_id+'&u='+encodeURIComponent(o)+'&vn='+version;if(w.location.search.indexOf('_vwo_xhr')!==-1){this.addScript({src:s})}else{this.load(s+'&x=true')}}};w._vwo_code=code;code.init();})();
+</script>
+<!-- End VWO Async SmartCode -->
+
+  
+    <meta name="facebook-domain-verification" content="cno5vr1e7iu9k50ian8qtn5jqg74mw" />
+<!-- Meta Pixel Code .. -->
+<script type="text/javascript">
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '281589666527172');
+fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=281589666527172&ev=PageView&noscript=1"
+/></noscript>
+<!-- End Meta Pixel Code -->
+
+  <!-- TikTok Pixel Code Start -->
+<script>
+!function (w, d, t) {
+  w.TiktokAnalyticsObject=t;var ttq=w[t]=w[t]||[];ttq.methods=["page","track","identify","instances","debug","on","off","once","ready","alias","group","enableCookie","disableCookie","holdConsent","revokeConsent","grantConsent"],ttq.setAndDefer=function(t,e){t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}};for(var i=0;i<ttq.methods.length;i++)ttq.setAndDefer(ttq,ttq.methods[i]);ttq.instance=function(t){for(
+var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n]);return e},ttq.load=function(e,n){var r="https://analytics.tiktok.com/i18n/pixel/events.js",o=n&&n.partner;ttq._i=ttq._i||{},ttq._i[e]=[],ttq._i[e]._u=r,ttq._t=ttq._t||{},ttq._t[e]=+new Date,ttq._o=ttq._o||{},ttq._o[e]=n||{};n=document.createElement("script")
+;n.type="text/javascript",n.async=!0,n.src=r+"?sdkid="+e+"&lib="+t;e=document.getElementsByTagName("script")[0];e.parentNode.insertBefore(n,e)};
+
+
+  ttq.load('CSMAOJ3C77U9A53MODR0');
+  ttq.page();
+}(window, document, 'ttq');
+</script>
+<!-- TikTok Pixel Code End -->
+  
+  
+  <!-- heatmap.com snippet .. -->
+<script>
+  (function() {      
+    var _heatmap_paq = window._heatmap_paq = window._heatmap_paq || [];
+    var heatUrl = window.heatUrl = "https://dashboard.heatmap.com/";
+    function hLoadInitialScript(url) {
+      var script = document.createElement("script"); script.type = "text/javascript"; 
+      script.src = url; script.defer = true; document.head.appendChild(script);
+    }
+    hLoadInitialScript(heatUrl+"preprocessor.min.js?sid=1519");
+    if(typeof _heatmap_paq !== "object" || _heatmap_paq.length == 0) {     
+      _heatmap_paq.push(["setTrackerUrl", heatUrl+"heatmap.php"]);
+      hLoadInitialScript(heatUrl+"heatmap-light.min.js?sid=1519");
+    }
+  })();
+</script>
+<!-- End heatmap.com snippet -->
+
+  
+
+
+<!-- Google Tag Manager "GTM-TFN6CVK" header .. -->
+  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+  })(window,document,'script','dataLayer','GTM-TFN6CVK');</script>
+<!-- End Google Tag Manager --> 
+
+<!-- Start VWO Async SmartCode .. -->
+  <link rel="preconnect" href="https://dev.visualwebsiteoptimizer.com" />
+  <script type='text/javascript' id='vwoCode'>
+  window._vwo_code || (function() {
+  var account_id=787525,
+  version=2.0,
+  settings_tolerance=2000,
+  hide_element='body',
+  hide_element_style = 'opacity:0 !important;filter:alpha(opacity=0) !important;background:none !important',
+  /* DO NOT EDIT BELOW THIS LINE */
+  f=false,w=window,d=document,v=d.querySelector('#vwoCode'),cK='_vwo_'+account_id+'_settings',cc={};try{var c=JSON.parse(localStorage.getItem('_vwo_'+account_id+'_config'));cc=c&&typeof c==='object'?c:{}}catch(e){}var stT=cc.stT==='session'?w.sessionStorage:w.localStorage;code={use_existing_jquery:function(){return typeof use_existing_jquery!=='undefined'?use_existing_jquery:undefined},library_tolerance:function(){return typeof library_tolerance!=='undefined'?library_tolerance:undefined},settings_tolerance:function(){return cc.sT||settings_tolerance},hide_element_style:function(){return'{'+(cc.hES||hide_element_style)+'}'},hide_element:function(){return typeof cc.hE==='string'?cc.hE:hide_element},getVersion:function(){return version},finish:function(){if(!f){f=true;var e=d.getElementById('_vis_opt_path_hides');if(e)e.parentNode.removeChild(e)}},finished:function(){return f},load:function(e){var t=this.getSettings(),n=d.createElement('script'),i=this;if(t){n.textContent=t;d.getElementsByTagName('head')[0].appendChild(n);if(!w.VWO||VWO.caE){stT.removeItem(cK);i.load(e)}}else{n.fetchPriority='high';n.src=e;n.type='text/javascript';n.onerror=function(){_vwo_code.finish()};d.getElementsByTagName('head')[0].appendChild(n)}},getSettings:function(){try{var e=stT.getItem(cK);if(!e){return}e=JSON.parse(e);if(Date.now()>e.e){stT.removeItem(cK);return}return e.s}catch(e){return}},init:function(){if(d.URL.indexOf('__vwo_disable__')>-1)return;var e=this.settings_tolerance();w._vwo_settings_timer=setTimeout(function(){_vwo_code.finish();stT.removeItem(cK)},e);var t=d.currentScript,n=d.createElement('style'),i=this.hide_element(),r=t&&!t.async&&i?i+this.hide_element_style():'',c=d.getElementsByTagName('head')[0];n.setAttribute('id','_vis_opt_path_hides');v&&n.setAttribute('nonce',v.nonce);n.setAttribute('type','text/css');if(n.styleSheet)n.styleSheet.cssText=r;else n.appendChild(d.createTextNode(r));c.appendChild(n);this.load('https://dev.visualwebsiteoptimizer.com/j.php?a='+account_id+'&u='+encodeURIComponent(d.URL)+'&vn='+version)}};w._vwo_code=code;code.init();})();
+  </script>
+<!-- End VWO Async SmartCode -->
+  <script>
+    window._template = {
+        directory: "{{ template.directory }}",
+        name: "{{ template.name }}",
+        suffix: "{{ template.suffix }}"
+    }
+    window.Shopify = window.Shopify || {theme: {id: {{ theme.id }}, role: '{{ theme.role }}' } };
+  </script> 
+     {%  if product.url contains  'puursmile-water-flosser-1' %}
+<!--  Hotjar Tracking Code .. -->
+  <script>
+      (function(h,o,t,j,a,r){
+          h.hj=h.hj||function(){(h.hj.q=h.hj.q||[]).push(arguments)};
+          h._hjSettings={hjid:3868008,hjsv:6};
+          a=o.getElementsByTagName('head')[0];
+          r=o.createElement('script');r.async=1;
+          r.src=t+h._hjSettings.hjid+j+h._hjSettings.hjsv;
+          a.appendChild(r);
+      })(window,document,'https://static.hotjar.com/c/hotjar-','.js?sv=');
+  </script>
+<!-- End Hotjar Tracking Code -->
+   {%  endif  %}
+   {% if product.id == 9363836240171 %}
+  <script>
+    window.location.href = "/";
+  </script>
+{% endif %}
+<script>
+(function () {
+  const TARGET_SLUG = 'oral-probiotic-lozenges-v3-85';
+  const NEW_TEXT = 'GET UP TO 70% OFF ON ADDITIONAL PRODUCTS! 🎁';
+
+  // --- GET UPCART SHADOW ROOT ---
+  function getUpcartRoot() {
+    const host = document.querySelector('#upCart');
+    return host?.shadowRoot || null;
+  }
+
+  // --- CHECK: Target product rendered inside shadow root ---
+  function isTargetProductRendered(root) {
+    const links = root.querySelectorAll('.upcart-product-title-link');
+    return Array.from(links).some((link) =>
+      link.getAttribute('href')?.includes(TARGET_SLUG)
+    );
+  }
+
+  // --- FORCE UPDATE inside shadow root ---
+  function forceUpdateTitle(root) {
+    const h2 = root.querySelector('.upcart-upsells-title');
+    if (!h2) return;
+
+    const strong = h2.querySelector('strong');
+    if (strong) {
+      if (strong.innerText.trim() !== NEW_TEXT) {
+        strong.innerText = NEW_TEXT;
+      }
+    } else {
+      if (h2.innerText.trim() !== NEW_TEXT) {
+        h2.innerHTML = NEW_TEXT;
+      }
+    }
+  }
+
+  // --- LOCK: prevent UpCart re-renders from reverting ---
+  function lockTitle(root) {
+    const h2 = root.querySelector('.upcart-upsells-title');
+    if (!h2 || h2._locked) return;
+    h2._locked = true;
+
+    new MutationObserver(() => {
+      if (isTargetProductRendered(root)) {
+        forceUpdateTitle(root);
+      }
+    }).observe(h2, { childList: true, subtree: true, characterData: true });
+  }
+
+  // --- WAIT FOR SHADOW ROOT TO EXIST ---
+  function waitForShadowRoot(callback) {
+    const interval = setInterval(() => {
+      const root = getUpcartRoot();
+      if (root) {
+        clearInterval(interval);
+        callback(root);
+      }
+    }, 100);
+
+    // Stop waiting after 30s
+    setTimeout(() => clearInterval(interval), 30000);
+  }
+
+  // --- MAIN ---
+  waitForShadowRoot((root) => {
+
+    // Observe mutations inside the shadow root directly
+    new MutationObserver(() => {
+      if (isTargetProductRendered(root)) {
+        forceUpdateTitle(root);
+        lockTitle(root);
+      }
+    }).observe(root, { childList: true, subtree: true });
+
+    // Init check in case drawer already open
+    if (isTargetProductRendered(root)) {
+      forceUpdateTitle(root);
+      lockTitle(root);
+    }
+
+  });
+
+})();
+</script>
+{% if product.id == 10112065896747 %}
+<script data-obct type = "text/javascript">
+  
+  /** DO NOT MODIFY THIS CODE**/
+  !function(_window, _document) {
+    var OB_ADV_ID = '0050e162a8de5962ddba8b6de724d4a4d2';
+    if (_window.obApi) {
+      var toArray = function(object) {
+        return Object.prototype.toString.call(object) === '[object Array]' ? object : [object];
+      };
+      _window.obApi.marketerId = toArray(_window.obApi.marketerId).concat(toArray(OB_ADV_ID));
+      return;
+    }
+    var api = _window.obApi = function() {
+      api.dispatch ? api.dispatch.apply(api, arguments) : api.queue.push(arguments);
+    };
+    api.version = '1.1';
+    api.loaded = true;
+    api.marketerId = OB_ADV_ID;
+    api.queue = [];
+    var tag = _document.createElement('script');
+    tag.async = true;
+    tag.src = '//amplify.outbrain.com/cp/obtp.js';
+    tag.type = 'text/javascript';
+    var script = _document.getElementsByTagName('script')[0];
+    script.parentNode.insertBefore(tag, script);
+  }(window, document);
+ obApi('track', 'pdp view');
+
+ document.addEventListener('click', function(e) {
+  if (e.target.matches('[name="add"]') || e.target.closest('[name="add"]')) {
+    obApi('track', 'add to cart');
+  }
+});
+document.addEventListener('click', function(e) {
+  
+  // Detect checkout button click on cart page
+  if (e.target.matches('form[action*="/checkout"] [type="submit"], [name="checkout"], .checkout-button, .upcart-checkout-button') || e.target.closest('[name="checkout"], .checkout-button, .upcart-checkout-button')) {
+  
+    obApi('track', 'checkout');
+  }
+});
+
+</script>
+{% endif %}
+
+<style>
+  {% comment %} div#stickybar {
+    display: none !important;
+} {% endcomment %}
+.custom-timer.fffffffff{
+ display: none !important;
+}
+  .template-index.gempage .announcement-bar{
+   
+    display: none;
+
+  }
+   .template-index.gempage .owl-stage-outer{
+   
+    display: none;
+
+  }
+  
+.scroll {
+    height: 100vh;
+    overflow-y: scroll !important;
+}
+body.upcartPopupShow {
+    position: fixed;
+    left: 0px;
+    top: 0px;
+    width: 100%;
+    overflow: hidden !important;
+}
+@media (max-width: 429px) {
+    .bf-title {
+        font-size: 10px !important;
+    }
+    .bf-banner {
+    font-size: 10px !important;
+}
+.bf-banner {
+    padding: 5px 5px 5px 20px;
+}
+}
+#az_reviews .image-wrapper .delete-icon i {
+    top: -5px !important;
+    right: -4px !important;
+}
+</style>
+<script>
+  document.addEventListener('DOMContentLoaded', function(){
+    $('.bf-title').text("INDEPENDENCE DAY SALE");
+  });
+</script>
+{% if template contains 'product' and product.featured_image %}
+  <link
+    rel="preload"
+    as="image"
+    href="{{ product.featured_image | image_url: width: 1200 }}"
+    imagesrcset="
+      {{ product.featured_image | image_url: width: 600 }} 600w,
+      {{ product.featured_image | image_url: width: 900 }} 900w,
+      {{ product.featured_image | image_url: width: 1200 }} 1200w,
+      {{ product.featured_image | image_url: width: 1600 }} 1600w
+    "
+    imagesizes="(min-width: 990px) 45vw, 100vw"
+  >
+{% endif %}
+
+{%- render 'page-overrides' -%}
+</head>
+
+
+  
+<style>
+  #shopify-section-header div[data-section-id="header"] .announcement-bar {
+    order: 3;
+    background:rgb(0, 0, 0) !important;
+}
+button.visually-hidden.slideshow__pause {
+    display: none;
+}
+  body .btn.btn--full.add-to-cart.fixed-btn{
+    background-color: transparent;
+    border: 1px solid #C20000;
+    color: #C20000;
+    box-shadow: none;
+    padding: 10px 0;
+    min-height: 44px;
+    height: 100%;
+    transition: 0.3s;
+    font-family: "Oswald", sans-serif;
+    font-weight: 400;
+    font-style: normal;
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: 0px;
+    line-height: 1.5;
+    border-radius: 3px;
+  }
+  body .az_reviews {
+    padding: 0px !important;
+}
+  body .pagination {
+    margin: 0;
+    padding: 40px !important;
+    text-align: center;
+}
+
+  @media (min-width: 1200px){
+      body #m-1698246026964 .gf_add-to-cart {
+    width: 70%!important;
+    border-radius: 25px!important;
+    font-size: 22px!important;
+}
+  }
+
+  @media (max-width: 767px){
+body #m-1698246026964 .gf_add-to-cart {
+    width: 100%!important;
+    border-radius: 25px!important;
+    font-size: 20px!important;
+}
+
+  }
+iframe#looxReviewsFrame {
+    display: none;
+}
+  .image-wrap.hide-image-custome {
+    display: none;
+}
+  #el_XiHGpgTbR4 > svg {
+  stroke: black !important;
+}
+</style>
+<body class="{% if product.id == '9975055122731' or template == 'product.black-friday' or template == 'product.black-friday-bundles' or template == 'product.black-friday-bundles-2' or template == 'product.black-friday-bundles-3' or template == 'product.black-friday-bundles-4' or template == 'product.black-friday-bundles-5' or template == 'product.black-friday-bundles-8'  or template == 'product.black-friday-bundles-9' or template == 'product.teeth-whitening-kit' or template == 'product.teeth-whitening-kit-offer' or template == 'product.ilan-bundles' or template == 'product.ilan-bundles-2' or template == 'product.ilan-bundles-3' or template == 'product.ilan-bundles-4' or template == 'product.ilan-bundles-5' or template == 'product.black-friday-bundles-10'
+  or template == 'product.ilan-bundles-6' or template == 'product.ilan-bundles-7' or template == 'product.ilan-bundles-8' or template == 'product.ilan-bundles-9' or template == 'product.ilan-bundles-10' or template == 'product.black-friday-bundles-12' or template == 'product.funnel-cro'
+    %} sub-upcart {% endif %}{% if template == 'product.Den-product' %} product-Den {% endif %} template-{{ template | replace: '.', ' ' | truncatewords: 1, '' | handle }}{% if request.path == '/challenge' %} template-challange{% endif %}" data-center-text="{{ settings.type_body_align_text }}" data-button_style="{{ settings.button_style }}" data-type_header_capitalize="{{ settings.type_header_capitalize }}" data-type_headers_align_text="{{ settings.type_headers_align_text }}" data-type_product_capitalize="{{ settings.type_product_capitalize }}" data-swatch_style="{{ settings.swatch_style }}" {% if settings.disable_animations %}data-disable-animations="true"{% endif %}>
+{% if product.id == 10275981623595 %}
+
+
+  <style>
+    #customOverlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.7);
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  
+}
+
+.overlay-hidden {
+  display: none !important;
+}
+
+.overlay-content {
+  background: white;
+  padding: 30px;
+  border-radius: 12px;
+  height: -webkit-fill-available;
+  width: 100%;
+}
+
+  </style>
+<script>
+document.documentElement.style.visibility = "hidden";
+
+document.addEventListener("DOMContentLoaded", async function () {
+
+  const overlay = document.getElementById("customOverlay");
+  const closeBtn = document.getElementById("overlayClose");
+  const loader = document.getElementById("overlayLoader");
+
+  if (!overlay) {
+    document.documentElement.style.visibility = "visible";
+    return;
+  }
+
+  const lastShown = localStorage.getItem("overlaySeen");
+  const now = Date.now();
+
+  if (!lastShown || (now - lastShown) > 3600000) {
+
+    overlay.classList.remove("overlay-hidden"); // show instantly
+
+    try {
+      const res = await fetch("/pages/scratch");
+      const html = await res.text();
+
+      const parser = new DOMParser();
+      const doc = parser.parseFromString(html, "text/html");
+
+      const content =
+        doc.querySelector("main") ||
+        doc.querySelector("#MainContent") ||
+        doc.body;
+
+      loader.innerHTML = content.innerHTML;
+
+      loader.querySelectorAll("script").forEach(oldScript => {
+        const newScript = document.createElement("script");
+
+        if (oldScript.src) {
+          newScript.src = oldScript.src;
+        } else {
+          newScript.textContent = oldScript.textContent;
+        }
+
+        document.body.appendChild(newScript);
+      });
+
+    } catch (e) {
+    }
+
+  } else {
+    overlay.classList.add("overlay-hidden");
+  }
+
+  document.documentElement.style.visibility = "visible";
+
+  if (closeBtn) {
+    closeBtn.addEventListener("click", function () {
+      localStorage.setItem("overlaySeen", Date.now());
+      overlay.classList.add("overlay-hidden");
+    });
+  }
+
+  document.addEventListener("click", function (e) {
+    const continueBtn = e.target.closest(".nw-scratch-card-button.continue-button");
+    if (!continueBtn) return;
+
+    localStorage.setItem("overlaySeen", Date.now());
+    overlay.classList.add("overlay-hidden");
+  });
+
+});
+</script>
+
+
+
+<div id="customOverlay" class="overlay-hidden">
+
+  <div class="overlay-content">
+    <div id="overlayLoader">Loading...</div>
+    {% comment %} <button id="overlayClose">Continue</button> {% endcomment %}
+  </div>
+
+</div>
+
+
+{% endif %}
+
+   <!-- Google Tag Manager (noscript) GTM-TFN6CVK body .. -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TFN6CVK"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+
+  
+<a class="in-page-link visually-hidden skip-link" href="#MainContent">{{ 'general.accessibility.skip_to_content' | t }}</a>
+
+  <div id="PageContainer" class="page-container">
+    <div class="transition-body">
+
+    {%- section 'header' -%}
+    <!-- {%- section 'phone-number' -%} -->
+    {%- section 'newsletter-popup' -%}
+    {%- section 'age-verification-popup' -%}
+
+      <main class="main-content" id="MainContent">
+        {{ content_for_layout }}
+      </main>
+
+      {%- section 'footer-promotions' -%}
+      <!-- {%- section 'footer' -%} -->
+      {%- section 'new-footer' -%}
+
+    </div>
+  </div>
+
+  {%- liquid
+    render 'video-modal'
+    render 'photoswipe-template'
+    render 'tool-tip'
+  -%}
+<!--Gem_Page_Footer_Script-->
+  {%- liquid
+    assign gpTemplateSuffix = template.suffix
+    assign arrSplitSuffix = gpTemplateSuffix | split: '-'
+    if gpTemplateSuffix contains 'gem-' and gpTemplateSuffix contains '-template' and arrSplitSuffix.size == 3
+      assign isV6GpTemplate = true
+    endif
+    assign gpShopMeta = shop.metafields.gempages
+    if gpShopMeta
+      if gpShopMeta['productV6-default'] == 'true' and request.page_type == 'product'
+        assign isProductDefault = true
+      endif
+      if gpShopMeta['collectionV6-default'] == 'true' and request.page_type == 'collection'
+        assign isCollectionDefault = true
+      endif
+      if gpShopMeta['indexV6-default'] == 'true' and request.page_type == 'index'
+        assign isIndexDefault = true
+      endif
+      if isProductDefault or isCollectionDefault or isIndexDefault or isPreviewV6
+        assign isV6GpTemplate = true
+      endif
+    endif
+  %}
+  {% if isV6GpTemplate %}
+    {% render 'gem-app-footer-scripts', GEM_FOOTER_SCRIPT: GEM_FOOTER_SCRIPT %}
+  {% endif %}
+<!--End_Gem_Page_Footer_Script-->
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<script async type='text/javascript' data-src='//satcb.azureedge.net/Scripts/satcb.min.js?shop=water-flosserstore.myshopify.com'></script>
+
+	{{ shop.metafields.loox["global_html_body"] | replace: ' src=', ' data-src=' }}
+<script>var script_loaded=!1;function loadAsync(){script_loaded||(script_loaded=!0,setTimeout(function(){document.dispatchEvent(new CustomEvent("StartAsyncLoading"))},900),document.dispatchEvent(new CustomEvent("startasyncloading")))}var Eventsactivity=["mousedown","mousemove","keydown","scroll","touchstart","click","onclick","keypress","touchmove","pointerdown", "wheel"];Eventsactivity.forEach(function(t){window.addEventListener(t,loadAsync,!1)}),window.addEventListener?window.addEventListener("load",function(){setTimeout(loadAsync,9e3)},!1):window.attachEvent?window.attachEvent("onload",function(){setTimeout(loadAsync,9e3)}):window.onload=loadAsync;
+ </script>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    $('.gf_add-to-cart').click(function (event) { 
+      
+      event.preventDefault();
+      setTimeout(function () { 
+        document.dispatchEvent(new CustomEvent('cart:build', { })); 
+        this.drawer = new theme.Drawers('CartDrawer', 'cart'); 
+        this.drawer.open(); 
+      }, 1500);
+      
+    });
+  });
+</script>
+{%- capture ocu_extend -%}{% render 'oneclickupsellapp-extend' %}{%- endcapture -%}{%- unless ocu_extend contains "Liquid error" -%}{{ ocu_extend }}{%- endunless -%}
+
+{% if product.tags contains 'free upsell gift' or request.path == "/collections/all" %}
+  <script>
+    window.location.href = '/';
+  </script>
+{% endif %}
+  <!-- Axon pixel code -->
+  <script>
+  window.ALBSS = {
+    event_key: '606fc67f-0961-4a41-9492-c3bfa96f3872'
+  };
+</script>
+<script src="https://c.albss.com/p/l/loader.iife.js" async></script>
+
+
+<!-- Added attribute on behalf of Rep team -->
+<script>
+if (window.location.pathname === "/pages/contact") {
+    if (!window.location.search.includes("roc=true")) {
+        let newURL = window.location.origin + window.location.pathname + "?roc=true";
+        history.pushState(null, '', newURL);
+    }
+}
+</script>
+
+<!-- For the removal of rep.ai pop-up -->
+{%  if product.url contains  'puursmile-listicle-3-pmax' %}
+
+  <style>
+    #repWebClientContainer{
+      display: none !important;
+    }
+  </style>
+  
+{%  endif  %}
+
+
+  <!-- For auto warranty turn on -->
+
+<!-- For auto warranty turn on -->
+  {% if template.name == 'product' and (product.id == 9993117958443 or product.id == 9991007502635 or product.id ==10002595807531) %}
+  <script>
+    document.addEventListener('DOMContentLoaded', function(){
+      $('#ak-timer-message').html('Sale Ending Soon! Order Now & Get 55% Off');
+      $('.are-imt').text('55% offer ends in:');
+      $('.pur-imp').attr('src','https://cdn.shopify.com/s/files/1/0735/4672/7723/files/image_57.png?v=1749404164');
+    });
+  </script>
+{% endif %}
+
+    {% if template.name == 'product' %}
+  <script>
+    
+    // Custom script for two specific products
+    {% comment %} $('#ak-timer-message').html('Sale Ending Soon! Order Now & Get 55% Off');
+    $('.are-imt').text('55% offer ends in:');
+    $('.pur-imp').attr('src','https://cdn.shopify.com/s/files/1/0735/4672/7723/files/image_57.png?v=1749404164'); {% endcomment %}
+    
+  </script>
+{% endif %}
+  {% if template.name == 'product' and product.id == '9991007502635') %}
+  <script>
+
+     setTimeout(function() {
+      // Your delayed script here
+      $('#ak-timer-message').html('Sale Ending Soon! Order Now & Get 55% Off')
+    }, 3000); 
+    // Custom script for two specific products
+
+
+
+
+
+
+  </script>
+{% endif %}
+
+<script>
+$(document).ready(function () {
+
+    function autodisable() {
+
+        setTimeout(function () {
+
+            $('.styles_ProductRow__product__').each(function () {
+
+                var $product = $(this);
+
+                var badgeText = $product
+                    .find('.DiscountCodeBadge_title__')
+                    .text()
+                    .trim();
+
+                if (badgeText === 'Free-Gifts') {
+
+                    var $qtyField = $product.find('.styles_QuantityField__');
+
+                    $qtyField.find('.upcart-product-quantity-plus')
+                        .prop('disabled', true);
+
+                    $qtyField.find('.upcart-product-quantity-minus')
+                        .prop('disabled', true);
+
+                    $qtyField.find('.upcart-product-quantity-input')
+                        .prop('readonly', true)
+                        .css('pointer-events', 'none');
+
+                    $qtyField.css('opacity', '0.3');
+
+                    /*
+                    =========================
+                    DELETE BUTTON
+                    =========================
+                    */
+
+                    var $deleteBtn = $product.find(
+                        '.styles_TrashButton__deleteButton__'
+                    );
+
+                    $deleteBtn.css({
+                        'pointer-events': 'none',
+                        'opacity': '0.3',
+                        'cursor': 'not-allowed'
+                    });
+
+                }
+
+            });
+
+        }, 2000);
+
+    }
+
+    autodisable();
+
+});
+</script>
+</body>
+</html>
+
+<script type="text/javascript">
+var _learnq = _learnq || [];
+  var classname = document.getElementsByClassName("btn btn--full add-to-cart btn--secondary");
+var addToCart = function() {
+_learnq.push(['track', 'Added to Cart', item]);
+}; for (var i = 0; i < classname.length; i++) {
+classname[i].addEventListener('click', addToCart, false);
+}
+
+$(document).ready(function(){
+  
+      let btnOffset = $('.add-to-cart').length ? $('.add-to-cart').offset().top + 40 : 0; 
+      $(window).scroll(function(){
+          var sticky = $('.add-to-cart'),
+              scroll = $(window).scrollTop();
+        
+
+      });
+
+jQuery('.announcement-bar .slideshow__pause').click(function(){
+    jQuery('.announcement-bar').hide();
+});
+});
+  document.addEventListener('DOMContentLoaded', function(){
+    $('.product-block .aos-animate .image-wrap img').click(function(){
+      $('html, body').animate({
+          scrollTop: $("#shopify-section-template--18283493163307__loox-product-reviews-app-section").offset().top
+      }, 1000);
+    });
+  });
+</script>
+<script type="text/javascript" async="" data-src="https://static.klaviyo.com/onsite/js/klaviyo.js?company_id=YqigwP"></script>

@@ -1,0 +1,28 @@
+<div class="nw-lander-main">
+    {{ section.settings.css_code }}
+    {{ section.settings.html_code }}
+</div>
+{% schema %}
+{
+  "name": "NW Lander",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "html",
+      "label": "HTML Code",
+      "id": "html_code"
+    },
+    {
+      "type": "html",
+      "label": "CSS Code",
+      "id": "css_code",
+      "info": "Add css code by adding <style>  </style> tag"
+    }
+  ],
+  "presets": [
+    {
+      "name": "NW Lander"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,75 @@
+{{ 'nw-image-with-text.css' | asset_url | stylesheet_tag }}
+
+<div class="nw-main-section nw-image-with-text-main {% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}" id="section-{{ section.id }}">
+    <div class="page-width">
+        <div class="nw-image-with-text-row">
+            <div class="nw-image-with-text-col">
+                {% if section.settings.heading != blank %}
+                    <h2 class="nw-image-with-text-heading">{{ section.settings.heading }}</h2>
+                {% endif %}
+                
+                {% if section.settings.text != blank %}
+                    <div class="nw-image-with-text-text-content">
+                        {{ section.settings.text }}
+                    </div>
+                {% endif %}
+                
+                {% if section.settings.button_label != blank %}
+                    <a href="{{ section.settings.button_url }}" class="button nw-image-with-text-text-button">
+                        {{ section.settings.button_label }}
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M16.1716 10.9999L10.8076 5.63589L12.2218 4.22168L20 11.9999L12.2218 19.778L10.8076 18.3638L16.1716 12.9999H4V10.9999H16.1716Z"></path></svg>
+                    </a>
+                {% endif %}
+            </div>
+            
+            <div class="nw-image-with-text-col nw-image-with-text-col-img">
+                {% if section.settings.image != blank %}
+                    <img fetchpriority="high" loading="eager" src="{{ section.settings.image | image_url: width: auto }}" width="" height="" alt="{{ section.settings.image.alt }}">
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+
+
+{% schema %}
+{
+  "name": "NW Image With Text",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "image_picker",
+      "label": "Image",
+      "id": "image"
+    },
+    {
+      "type": "text",
+      "label": "Heading",
+      "id": "heading",
+      "default": "See how Puursmile will improve your life"
+    },  
+    {
+      "type": "inline_richtext",
+      "label": "Text",
+      "id": "text",
+      "default": "📊 Based on your answers, here’s how [Brand] Water Flosser can transform your smile in the next 90 days."
+    },
+    {
+      "type": "text",
+      "label": "Button Label",
+      "id": "button_label",
+      "default": "See the Recommended Kit"
+    },
+    {
+      "type": "url",
+      "label": "Button URL",
+      "id": "button_url"
+    }
+  ],
+  "presets": [
+    {
+      "name": "NW Image With Text"
+    }
+  ]
+}
+{% endschema %}

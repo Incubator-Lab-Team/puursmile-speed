@@ -1,0 +1,118 @@
+{{ 'water-flossing-journey.css' | asset_url | stylesheet_tag }}
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css"/>
+<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+
+<div class="NW-water-flossing-journey">
+    <div class="page-width">
+        <div class="NW-water-flossing-journey__inner">
+            {% if section.settings.title != blank %}
+                <div class="NW-water-flossing-journey__heading">
+                    <h2 class="rich__text_title">{{ section.settings.title }}</h2>
+                    {% if section.settings.description != blank %}
+                        <div class="rich__text_body">
+                            {{ section.settings.description }}
+                        </div>
+                    {% endif %}
+                    <div class="swiper-button-prev swiper-arrow">
+                      {{ 'left-chevron.svg' | inline_asset_content }}
+                    </div>
+                    <div class="swiper-button-next swiper-arrow">
+                      {{ 'right-chevron.svg' | inline_asset_content }}
+                    </div>
+                </div>
+            {% endif %}
+            {% if section.blocks.size > 0 %}
+                <div class="NW-water-flossing-journey__content">
+                    <div class="NW-water-flossing-journey__slider NWJourneySlider">
+                        <div class="swiper-wrapper">
+                            {% for block in section.blocks %}
+                                {% if block.settings.title != blank %}
+                                    <div class="swiper-slide NW-water-flossing-journey__slider-item">
+                                        <div class="NW-water-flossing-journey__slider-item-inner">
+                                            {% if block.settings.tag != blank %}
+                                                <div class="NW-water-flossing-journey__slider-item-tag">
+                                                    {{- 'clock_icon.svg' | inline_asset_content -}}
+                                                    <span>{{ block.settings.tag }}</span>
+                                                </div>
+                                            {% endif %}
+                                            <h3 class="rich__text_title">{{ block.settings.title }}</h3>
+                                            {% if block.settings.description != blank %}
+                                                <div class="rich__text_body">
+                                                    {{ block.settings.description }}
+                                                </div>
+                                            {% endif %}
+                                        </div>
+                                    </div>
+                                {% endif %}
+                            {% endfor %}
+                        </div>
+                    </div>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+
+
+ <!-- Initialize Swiper -->
+<script>
+    var NWJourneySlider = new Swiper(".NWJourneySlider", {
+        slidesPerView: 2.3,
+        spaceBetween: 30,
+        speed: 500,
+        navigation: {
+            nextEl: ".swiper-button-next",
+            prevEl: ".swiper-button-prev",
+        },
+    });
+</script>
+
+
+{% schema %}
+{
+  "name": "Water Flossing Journey",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "text",
+      "label": "Title",
+      "id": "title",
+      "default": "Transform your oral health journey"
+    },
+    {
+      "type": "richtext",
+      "label": "Description",
+      "id": "description",
+      "default": "<p>Experience the progressive benefits of professional water floss</p>"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "item",
+      "name": "Item",
+      "settings": [
+        {
+          "type": "text",
+          "label": "Tag",
+          "id": "tag"
+        },
+        {
+          "type": "text",
+          "label": "Title",
+          "id": "title"
+        },
+        {
+          "type": "richtext",
+          "label": "Description",
+          "id": "description"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "NW - Water Flossing Journey"
+    }
+  ]
+}
+{% endschema %}

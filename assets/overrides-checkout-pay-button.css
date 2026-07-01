@@ -1,0 +1,17 @@
+/* ==========================================================================
+   Override per: Shopify checkout
+   Scope: checkout pay button cluster (loaded via snippets/checkout-overrides.liquid)
+   -------------------------------------------------------------------------- */
+
+/* The visible space above the Pay Now button is produced by wrapper gap. */
+section[aria-label="Payment"] div:has(> [data-testid="onepage-pay-button-cluster"]),
+section[aria-label="Payment"] div:has([data-testid="onepage-pay-button-cluster"]) {
+  gap: 0 !important;
+  row-gap: 0 !important;
+}
+
+/* Fallback for the current generated checkout class stack shown in the editor. */
+section[aria-label="Payment"] ._1fragem32._1fragemt6:has([data-testid="onepage-pay-button-cluster"]) {
+  gap: 0 !important;
+  row-gap: 0 !important;
+}

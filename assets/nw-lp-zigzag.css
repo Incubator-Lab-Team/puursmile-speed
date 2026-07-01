@@ -1,0 +1,128 @@
+.nw-lp-zigzag {
+    padding: 0px 50px;
+    position: relative;
+}
+.nw-lp-zigzag__inner {
+    width: 100%;
+    max-width: 1160px;
+    margin-left: auto;
+    margin-right: auto;
+    display: flex;
+    gap: 30px;
+    align-items: center;
+    padding: 68px 0px;
+    border-top: 1px solid #D0D1D0;
+}
+.nw-lp-zigzag__inner > * {
+    flex: 1;
+}
+.nw-lp-zigzag__image img {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 12px;
+}
+.nw-lp-zigzag.nw-lp-zigzag--no-border .nw-lp-zigzag__inner {
+    border: none;
+}
+h2.nw-lp-zigzag__title {
+    text-transform: unset;
+    color: #020202;
+    font-size: 32px;
+    font-weight: 700;
+    line-height: 1.1;
+    margin: 0px;
+}
+.nw-lp-zigzag__description p,
+.nw-lp-zigzag__description li {
+    margin: 0px 0px 12px;
+    font-size: 21px;
+    line-height: 32px;
+    color: #020202;
+    font-weight: 400;
+    letter-spacing: 0px;
+}
+.nw-lp-zigzag__description p:last-child {
+    margin: 0px;
+}
+.nw-lp-zigzag__description ul li {
+    margin: 0px;
+}
+.nw-lp-zigzag__description {
+    margin-top: 24px;
+}
+.nw-lp-zigzag__button {
+    display: flex;
+    margin-top: 36px;
+}
+.nw-lp-zigzag__btn {
+    background: linear-gradient(90deg, #379fff, #155dfc);
+    width: auto;
+    display: block;
+    text-align: center;
+    font-size: 24px;
+    letter-spacing: .4px;
+    font-weight: 700;
+    color: #fff;
+    line-height: 1.1;
+    border-radius: 10px;
+    box-shadow: 0 4px 4px #00000040;
+    padding: 17px 55px;
+    transition: all .3s;
+}
+.nw-lp-zigzag__btn:hover {
+    background: linear-gradient(90deg, #379fff, #155dfc);
+    color: #fff;
+    box-shadow: 0 0 #00000040;
+}
+.nw-lp-zigzag__image.nw-lp-zigzag__image--right {
+    order: 1;
+}
+html {
+    overflow-x: hidden;
+}
+
+@media screen and (max-width:1024px) {
+    h2.nw-lp-zigzag__title {
+        font-size: 26px;
+    }
+    .nw-lp-zigzag__description p {
+        font-size: 18px;
+        line-height: 26px;
+    }
+    .nw-lp-zigzag__button {
+        margin-top: 24px;
+    }
+}
+@media screen and (max-width:768px) {
+    .nw-lp-zigzag__inner {
+        flex-direction: column;
+        gap: 24px;
+    }
+    .nw-lp-zigzag {
+        padding: 0 16px;
+    }
+    .nw-lp-zigzag__image img {
+        border-radius: 8px;
+    }
+    h2.nw-lp-zigzag__title {
+        font-size: 32px;
+    }
+    .nw-lp-zigzag__description {
+        margin-top: 16px;
+    }
+    .nw-lp-zigzag__description p {
+        font-size: 21px;
+        line-height: 32px;
+    }
+    .nw-lp-zigzag__btn {
+        padding: 17px 15px;
+        width: 100%;
+    }
+    .nw-lp-zigzag__inner {
+        padding: 24px 0px;
+    }
+    .nw-lp-zigzag__image.nw-lp-zigzag__image--right {
+        order: -1;
+    }
+}

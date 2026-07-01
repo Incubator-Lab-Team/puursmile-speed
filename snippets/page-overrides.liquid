@@ -1,0 +1,38 @@
+{%- comment -%}
+  Per-page CSS overrides dispatcher.
+
+  Purpose
+  -----
+  Load a single specific CSS file only on the target page, without
+  cluttering theme.liquid with <style> blocks or multiple conditionals.
+{%- endcomment -%}
+
+{%- liquid
+  assign override_file = blank
+
+  if request.page_type == 'product'
+    case product.handle
+      when 'professional-level-water-flosser-with-unmatched-cleaning-power-4-fb-direct-pdp-new-67'
+        assign override_file = 'overrides-pdp-67.css'
+    endcase
+  endif
+
+  if request.page_type == 'collection'
+    case collection.handle
+    endcase
+  endif
+
+  if request.page_type == 'page'
+    case page.handle
+    endcase
+  endif
+
+  if request.page_type == 'article'
+    case article.handle
+    endcase
+  endif
+-%}
+
+{%- if override_file != blank -%}
+  {{ override_file | asset_url | stylesheet_tag }}
+{%- endif -%}

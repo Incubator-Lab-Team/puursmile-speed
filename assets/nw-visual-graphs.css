@@ -1,0 +1,116 @@
+.nw-visual-graphs-main {
+    padding: 50px 0;
+}
+.nw-visual-graphs-heading {
+    margin: 0;
+    font-weight: 700;
+    color: #000;
+    font-size: 40px;
+    line-height: 1.2;
+    margin-bottom: 40px;
+    width: 100%;
+    text-align: center;
+    text-transform: unset !important;
+}
+.nw-visual-graphs-blocks {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+.nw-visual-graphs-blocks img {
+    display: flex;
+    width: calc(50% - 8px);
+    box-shadow: 0 8px 40px rgba(0, 0, 0, .08);
+    border-radius: 16px;
+    background: #fff;
+}
+
+.nw-visual-graphs-cover .button {
+    display: inline-flex;
+    justify-content: space-between;
+    padding: 20px 30px;
+    background: linear-gradient(90deg,#049df7,#02e4ac);
+    color: #fff;
+    font-weight: 700;
+    font-size: 14px;
+    cursor: pointer;
+    text-align: center;
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    user-select: none;
+    align-items: center;
+    position: relative;
+    border: none;
+    border-radius: 40px;
+    letter-spacing: 0;
+    text-transform: uppercase;
+}
+.nw-visual-graphs-cover .button svg {
+    width: 20px;
+    height: auto;
+    animation-duration: .6s;
+    animation-fill-mode: forwards;
+    margin-left: 20px;
+    margin-right: 20px;
+    margin-bottom: -2px;
+    flex-shrink: 0;
+}
+.nw-visual-graphs-cover .button:hover svg {
+    animation-name: Button_slide;
+}
+
+@keyframes Button_slide {
+    0% {
+        transform: translateX(0)
+    }
+    50% {
+        transform: translateX(10px)
+    }
+    to {
+        transform: translateX(5px)
+    }
+}
+.nw-visual-graphs-cover {
+    margin-top: 50px;
+    text-align: center;
+}
+.nw-visual-graphs-main .page-width {
+    max-width: 1360px;
+}
+div#shopify-section-header,
+div#shopify-section-new-footer {
+    display: none !important;
+}
+
+
+@media screen and (max-width:1199px) {
+    .nw-visual-graphs-heading {
+        font-size: 34px;
+        margin-bottom: 35px;
+    }
+}
+
+@media screen and (max-width:1023px) { 
+    .nw-visual-graphs-cover {
+        margin-top: 30px;
+    }
+}
+
+@media screen and (max-width:749px) {
+    .nw-visual-graphs-blocks img {
+        width: 100%;
+    }
+    .nw-visual-graphs-cover .button { 
+        min-width: auto;
+        padding: 15px 25px;
+        font-size: 13px;
+        width: 100%;
+    }
+    .nw-visual-graphs-cover .button svg {
+        margin: 0;
+    }
+    .nw-visual-graphs-heading {
+        font-size: 28px;
+        margin-bottom: 30px;
+    }
+}

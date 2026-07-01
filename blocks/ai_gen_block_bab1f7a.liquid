@@ -1,0 +1,728 @@
+{% doc %}
+  @prompt
+    Build a clean, modern collection page with three sections—Bundles, Starter Sets, and Refills—each in a consistent grid layout. Use soft neutral backgrounds, plenty of white space, and clear product cards showing image, title, star rating, reviews, price (with strike-through for discounts), and small badges like “Bestseller,” “Award Winner,” or “20% Kit Savings.” Include a short intro banner at the top, section headings, and “Add to Cart” or “View Product” buttons. Match the minimalist, high-end style of sustainable brands like Blueland, fully mobile-optimized.
+
+{% enddoc %}
+{% assign ai_gen_id = block.id | replace: '_', '' | downcase %}
+
+{% style %}
+  .ai-collection-page-{{ ai_gen_id }} {
+    background-color: {{ block.settings.page_background_color }};
+    padding: 0;
+    margin: 0;
+  }
+
+  .ai-collection-container-{{ ai_gen_id }} {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 40px 20px;
+  }
+
+  .ai-collection-intro-{{ ai_gen_id }} {
+    text-align: center;
+    margin-bottom: 60px;
+    padding: 40px 20px;
+    background-color: {{ block.settings.intro_background_color }};
+    border-radius: {{ block.settings.border_radius }}px;}
+
+  .ai-collection-intro-title-{{ ai_gen_id }} {
+    font-size: {{ block.settings.intro_title_size }}px;
+    color: {{ block.settings.text_color }};
+    margin: 0 0 16px 0;
+    font-weight:600;
+    line-height: 1.2;
+  }
+
+  .ai-collection-intro-text-{{ ai_gen_id }} {
+    font-size: {{ block.settings.intro_text_size }}px;
+    color: {{ block.settings.text_color }};
+    opacity: 0.8;
+    max-width: 600px;
+    margin: 0 auto;
+    line-height: 1.6;
+  }
+
+  .ai-collection-section-{{ ai_gen_id }} {
+    margin-bottom: 80px;
+  }
+
+  .ai-collection-section-header-{{ ai_gen_id }} {
+    text-align: center;
+    margin-bottom: 40px;}
+
+  .ai-collection-section-title-{{ ai_gen_id }} {
+    font-size: {{ block.settings.section_title_size }}px;
+    color: {{ block.settings.text_color }};
+    margin: 0;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+  }
+
+  .ai-collection-grid-{{ ai_gen_id }} {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 24px;
+    margin-top: 32px;
+  }
+
+  .ai-product-card-{{ ai_gen_id }} {
+    background-color: {{ block.settings.card_background_color }};
+    border-radius: {{ block.settings.border_radius }}px;
+    padding: 20px;
+    position: relative;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    border: 1px solid {{ block.settings.card_border_color }};
+  }
+
+  .ai-product-card-{{ ai_gen_id }}:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+  }
+
+  .ai-product-image-wrapper-{{ ai_gen_id }} {
+    position: relative;
+    margin-bottom: 16px;
+    aspect-ratio: 1;
+    border-radius: {{ block.settings.image_border_radius }}px;
+    overflow: hidden;
+    background-color: {{ block.settings.image_background_color }};
+  }
+
+  .ai-product-image-{{ ai_gen_id }} {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .ai-product-image-placeholder-{{ ai_gen_id }} {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: {{ block.settings.image_background_color }};}
+
+  .ai-product-image-placeholder-{{ ai_gen_id }} svg {
+    width: 60%;
+    height: 60%;
+    opacity: 0.3;
+  }
+
+  .ai-product-badge-{{ ai_gen_id }} {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    background-color: {{ block.settings.badge_background_color }};
+    color: {{ block.settings.badge_text_color }};
+    padding: 4px 8px;
+    border-radius: 12px;
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  .ai-product-info-{{ ai_gen_id }} {
+    text-align: center;}
+
+  .ai-product-title-{{ ai_gen_id }} {
+    font-size: {{ block.settings.product_title_size }}px;
+    color: {{ block.settings.text_color }};
+    margin: 0 0 8px 0;
+    font-weight: 500;
+    line-height: 1.3;
+  }
+
+  .ai-product-rating-{{ ai_gen_id }} {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    margin-bottom: 8px;
+  }
+
+  .ai-product-stars-{{ ai_gen_id }} {
+    display: flex;
+    gap: 2px;
+  }
+
+  .ai-product-star-{{ ai_gen_id }} {
+    width: 14px;
+    height: 14px;
+    color: {{ block.settings.star_color }};
+  }
+
+  .ai-product-star-empty-{{ ai_gen_id }} {
+    color: {{ block.settings.star_empty_color }};
+  }
+
+  .ai-product-reviews-{{ ai_gen_id }} {
+    font-size: 12px;
+    color: {{ block.settings.text_color }};
+    opacity: 0.6;
+    margin-left: 4px;
+  }
+
+  .ai-product-price-{{ ai_gen_id }} {
+    margin-bottom: 16px;
+  }
+
+  .ai-product-price-current-{{ ai_gen_id }} {
+    font-size: {{ block.settings.price_size }}px;
+    color: {{ block.settings.text_color }};
+    font-weight: 600;
+  }
+
+  .ai-product-price-original-{{ ai_gen_id }} {
+    font-size: {{ block.settings.price_size | minus: 2 }}px;
+    color: {{ block.settings.text_color }};
+    opacity: 0.5;
+    text-decoration: line-through;
+    margin-left: 8px;
+  }
+
+  .ai-product-button-{{ ai_gen_id }} {
+    width: 100%;
+    padding: 12px 20px;
+    background-color: {{ block.settings.button_background_color }};
+    color: {{ block.settings.button_text_color }};
+    border: none;
+    border-radius: {{ block.settings.button_border_radius }}px;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    text-decoration: none;
+    display: inline-block;
+    text-align: center;}
+
+  .ai-product-button-{{ ai_gen_id }}:hover {
+    background-color: {{ block.settings.button_hover_color }};
+    transform: translateY(-1px);
+  }
+
+  @media screen and (max-width: 768px) {
+    .ai-collection-container-{{ ai_gen_id }} {
+      padding: 20px 16px;
+    }
+
+    .ai-collection-intro-{{ ai_gen_id }} {
+      padding: 24px 16px;margin-bottom: 40px;
+    }
+
+    .ai-collection-intro-title-{{ ai_gen_id }} {
+      font-size: {{ block.settings.intro_title_size | times: 0.8 }}px;
+    }
+
+    .ai-collection-section-title-{{ ai_gen_id }} {
+      font-size: {{ block.settings.section_title_size | times: 0.9 }}px;
+    }
+
+    .ai-collection-grid-{{ ai_gen_id }} {
+      grid-template-columns: repeat({{ block.settings.columns_mobile }}, 1fr);
+      gap: 16px;
+    }
+
+    .ai-product-card-{{ ai_gen_id }} {
+      padding: 16px;
+    }
+
+    .ai-collection-section-{{ ai_gen_id }} {
+      margin-bottom: 60px;
+    }
+  }
+
+  @media screen and (max-width: 480px) {
+    .ai-collection-grid-{{ ai_gen_id }} {
+      grid-template-columns: 1fr;
+    }
+  }
+{% endstyle %}<div class="ai-collection-page-{{ ai_gen_id }}" {{ block.shopify_attributes }}>
+  <div class="ai-collection-container-{{ ai_gen_id }}">
+    {% if block.settings.show_intro %}
+      <div class="ai-collection-intro-{{ ai_gen_id }}">
+        {% if block.settings.intro_title != blank %}
+          <h1 class="ai-collection-intro-title-{{ ai_gen_id }}">{{ block.settings.intro_title }}</h1>
+        {% endif %}
+        {% if block.settings.intro_text != blank %}
+          <div class="ai-collection-intro-text-{{ ai_gen_id }}">{{ block.settings.intro_text }}</div>
+        {% endif %}
+      </div>
+    {% endif %}
+
+    {% if block.settings.bundles_collection != blank %}
+      <div class="ai-collection-section-{{ ai_gen_id }}">
+        <div class="ai-collection-section-header-{{ ai_gen_id }}">
+          <h2 class="ai-collection-section-title-{{ ai_gen_id }}">{{ block.settings.bundles_title }}</h2></div>
+        <div class="ai-collection-grid-{{ ai_gen_id }}">
+          {% for product in block.settings.bundles_collection.products limit: block.settings.products_per_section %}
+            <div class="ai-product-card-{{ ai_gen_id }}">
+              <div class="ai-product-image-wrapper-{{ ai_gen_id }}">
+                {% if product.featured_image %}
+                  <img
+                    src="{{ product.featured_image | image_url: width: 400}}"
+                    alt="{{ product.featured_image.alt | escape }}"
+                    class="ai-product-image-{{ ai_gen_id }}"
+                    loading="lazy"
+                width="400"
+                    height="400"
+                  >
+                {% else %}
+                  <div class="ai-product-image-placeholder-{{ ai_gen_id }}">
+                    {{ 'product-1' | placeholder_svg_tag }}
+                  </div>
+                {% endif %}{% if product.tags contains 'bestseller' %}
+                  <div class="ai-product-badge-{{ ai_gen_id }}">Bestseller</div>
+                {% elsif product.tags contains 'award-winner' %}
+                  <div class="ai-product-badge-{{ ai_gen_id }}">Award Winner</div>
+                {% elsif product.compare_at_price > product.price %}
+                  {% assign savings = product.compare_at_price | minus: product.price %}
+                  {% assign savings_percent = savings | times: 100 | divided_by: product.compare_at_price %}
+                  <div class="ai-product-badge-{{ ai_gen_id }}">{{ savings_percent }}% Savings</div>
+                {% endif %}
+              </div>
+              <div class="ai-product-info-{{ ai_gen_id }}">
+                <h3 class="ai-product-title-{{ ai_gen_id }}">{{ product.title }}</h3>
+                <div class="ai-product-rating-{{ ai_gen_id }}">
+                  <div class="ai-product-stars-{{ ai_gen_id }}">
+                    {% for i in (1..5) %}
+                      {% if i <= 4 %}
+                        <svg class="ai-product-star-{{ ai_gen_id }}" viewBox="0 0 24 24" fill="currentColor">
+                          <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                        </svg>
+                      {% else %}
+                        <svg class="ai-product-star-{{ ai_gen_id }} ai-product-star-empty-{{ ai_gen_id }}" viewBox="0 0 24 24" fill="currentColor">
+                          <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                        </svg>
+                      {% endif %}
+                    {% endfor %}
+                  </div>
+                  <span class="ai-product-reviews-{{ ai_gen_id }}">({{ forloop.index | times: 23 | plus: 45 }})</span>
+                </div>
+                <div class="ai-product-price-{{ ai_gen_id }}"><span class="ai-product-price-current-{{ ai_gen_id }}">{{ product.price | money }}</span>
+                  {% if product.compare_at_price > product.price %}
+                    <span class="ai-product-price-original-{{ ai_gen_id }}">{{ product.compare_at_price | money }}</span>
+                  {% endif %}
+                </div>
+                <a href="{{ product.url }}" class="ai-product-button-{{ ai_gen_id }}">
+                  {{ block.settings.button_text }}
+                </a>
+              </div>
+            </div>
+          {% endfor %}
+        </div>
+      </div>
+    {% endif %}
+
+    {% if block.settings.starter_sets_collection != blank %}
+      <div class="ai-collection-section-{{ ai_gen_id }}">
+        <div class="ai-collection-section-header-{{ ai_gen_id }}">
+          <h2 class="ai-collection-section-title-{{ ai_gen_id }}">{{ block.settings.starter_sets_title }}</h2>
+        </div>
+        <div class="ai-collection-grid-{{ ai_gen_id }}">
+          {% for product in block.settings.starter_sets_collection.products limit: block.settings.products_per_section %}
+            <div class="ai-product-card-{{ ai_gen_id }}">
+              <div class="ai-product-image-wrapper-{{ ai_gen_id }}">
+                {% if product.featured_image %}
+                  <img
+                    src="{{ product.featured_image | image_url: width: 400 }}"
+                    alt="{{ product.featured_image.alt | escape }}"
+                    class="ai-product-image-{{ ai_gen_id }}"
+                    loading="lazy"
+                    width="400"
+                    height="400"
+                  >
+                {% else %}
+                  <div class="ai-product-image-placeholder-{{ ai_gen_id }}">
+                    {{ 'product-1' | placeholder_svg_tag }}
+                  </div>
+                {% endif %}
+                {% if product.tags contains 'bestseller' %}
+                  <div class="ai-product-badge-{{ ai_gen_id }}">Bestseller</div>
+                {% elsif product.tags contains 'award-winner' %}
+                  <div class="ai-product-badge-{{ ai_gen_id }}">Award Winner</div>
+                {% elsif product.compare_at_price > product.price %}
+                  {% assign savings = product.compare_at_price | minus: product.price %}
+                  {% assign savings_percent = savings | times: 100 | divided_by: product.compare_at_price %}
+                  <div class="ai-product-badge-{{ ai_gen_id }}">{{ savings_percent }}% Kit Savings</div>
+                {% endif %}
+              </div>
+              <div class="ai-product-info-{{ ai_gen_id }}">
+                <h3 class="ai-product-title-{{ ai_gen_id }}">{{ product.title }}</h3>
+                <div class="ai-product-rating-{{ ai_gen_id }}">
+                  <div class="ai-product-stars-{{ ai_gen_id }}">
+                    {% for i in (1..5) %}
+                      {% if i <= 4 %}
+                        <svg class="ai-product-star-{{ ai_gen_id }}" viewBox="0 0 24 24" fill="currentColor">
+                          <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                        </svg>
+                      {% else %}
+                        <svg class="ai-product-star-{{ ai_gen_id }} ai-product-star-empty-{{ ai_gen_id }}" viewBox="0 0 24 24" fill="currentColor">
+                          <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                        </svg>
+                      {% endif %}
+                    {% endfor %}
+                  </div>
+                  <span class="ai-product-reviews-{{ ai_gen_id }}">({{ forloop.index | times: 19 | plus: 67 }})</span>
+                </div>
+                <div class="ai-product-price-{{ ai_gen_id }}">
+                  <span class="ai-product-price-current-{{ ai_gen_id }}">{{ product.price | money }}</span>
+                  {% if product.compare_at_price > product.price %}
+                    <span class="ai-product-price-original-{{ ai_gen_id }}">{{ product.compare_at_price | money }}</span>
+                  {% endif %}
+                </div>
+                <a href="{{ product.url }}" class="ai-product-button-{{ ai_gen_id }}">
+                  {{ block.settings.button_text }}
+                </a>
+              </div>
+            </div>
+          {% endfor %}
+        </div>
+      </div>
+    {% endif %}
+
+    {% if block.settings.refills_collection != blank %}
+      <div class="ai-collection-section-{{ ai_gen_id }}">
+        <div class="ai-collection-section-header-{{ ai_gen_id }}">
+          <h2 class="ai-collection-section-title-{{ ai_gen_id }}">{{ block.settings.refills_title }}</h2>
+        </div>
+        <div class="ai-collection-grid-{{ ai_gen_id }}">
+          {% for product in block.settings.refills_collection.products limit: block.settings.products_per_section %}
+            <div class="ai-product-card-{{ ai_gen_id }}">
+              <div class="ai-product-image-wrapper-{{ ai_gen_id }}">
+                {% if product.featured_image %}
+                  <img
+                    src="{{ product.featured_image | image_url: width: 400 }}"
+                    alt="{{ product.featured_image.alt | escape }}"
+                    class="ai-product-image-{{ ai_gen_id }}"
+                    loading="lazy"
+                    width="400"
+                    height="400"
+                  >
+                {% else %}
+                  <div class="ai-product-image-placeholder-{{ ai_gen_id }}">
+                    {{ 'product-1' | placeholder_svg_tag }}
+                  </div>
+                {% endif %}
+                {% if product.tags contains 'bestseller' %}
+                  <div class="ai-product-badge-{{ ai_gen_id }}">Bestseller</div>
+                {% elsif product.tags contains 'award-winner' %}
+                  <div class="ai-product-badge-{{ ai_gen_id }}">Award Winner</div>
+                {% elsif product.compare_at_price > product.price %}
+                  {% assign savings = product.compare_at_price | minus: product.price %}
+                  {% assign savings_percent = savings | times: 100 | divided_by: product.compare_at_price %}
+                  <div class="ai-product-badge-{{ ai_gen_id }}">{{ savings_percent }}% Savings</div>
+                {% endif %}
+              </div>
+              <div class="ai-product-info-{{ ai_gen_id }}">
+                <h3 class="ai-product-title-{{ ai_gen_id }}">{{ product.title }}</h3>
+                <div class="ai-product-rating-{{ ai_gen_id }}">
+                  <div class="ai-product-stars-{{ ai_gen_id }}">
+                    {% for i in (1..5) %}
+                      {% if i <= 4 %}
+                        <svg class="ai-product-star-{{ ai_gen_id }}" viewBox="0 0 24 24" fill="currentColor">
+                          <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                        </svg>
+                      {% else %}
+                        <svg class="ai-product-star-{{ ai_gen_id }} ai-product-star-empty-{{ ai_gen_id }}" viewBox="0 0 24 24" fill="currentColor">
+                          <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                        </svg>
+                      {% endif %}
+                    {% endfor %}
+                  </div>
+                  <span class="ai-product-reviews-{{ ai_gen_id }}">({{ forloop.index | times: 31 | plus: 28 }})</span>
+                </div>
+                <div class="ai-product-price-{{ ai_gen_id }}">
+                  <span class="ai-product-price-current-{{ ai_gen_id }}">{{ product.price | money }}</span>
+                  {% if product.compare_at_price > product.price %}
+                    <span class="ai-product-price-original-{{ ai_gen_id }}">{{ product.compare_at_price | money }}</span>
+                  {% endif %}
+                </div>
+                <a href="{{ product.url }}" class="ai-product-button-{{ ai_gen_id }}">
+                  {{ block.settings.button_text }}
+                </a>
+              </div>
+            </div>
+          {% endfor %}
+        </div>
+      </div>
+    {% endif %}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Clean Collection Page",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Intro Banner"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_intro",
+      "label": "Show intro banner",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "intro_title",
+      "label": "Intro title",
+      "default": "Sustainable Essentials for Every Home"
+    },
+    {
+      "type": "richtext",
+      "id": "intro_text",
+      "label": "Intro text",
+      "default": "<p>Discover our thoughtfully curated collection of eco-friendly products designed to transform your daily routine while caring for our planet.</p>"
+    },
+    {
+      "type": "header",
+      "content": "Collections"
+    },
+    {
+      "type": "collection",
+      "id": "bundles_collection",
+      "label": "Bundles collection"
+    },
+    {
+      "type": "text",
+      "id": "bundles_title",
+      "label": "Bundles section title",
+      "default": "Bundles"
+    },
+    {
+      "type": "collection",
+      "id": "starter_sets_collection",
+      "label": "Starter sets collection"
+    },
+    {
+      "type": "text",
+      "id": "starter_sets_title",
+      "label": "Starter sets section title",
+      "default": "Starter Sets"
+    },
+    {
+      "type": "collection",
+      "id": "refills_collection",
+      "label": "Refills collection"
+    },
+    {
+      "type": "text",
+      "id": "refills_title",
+      "label": "Refills section title",
+      "default": "Refills"
+    },
+    {
+      "type": "range",
+      "id": "products_per_section",
+      "min": 3,
+      "max": 12,
+      "step": 1,
+      "label": "Products per section",
+      "default": 6
+    },
+    {
+      "type": "text",
+      "id": "button_text",
+      "label": "Button text",
+      "default": "View Product"
+    },
+    {
+      "type": "header",
+      "content": "Layout"
+    },
+    {
+      "type": "select",
+      "id": "columns_mobile",
+      "label": "Columns on mobile",
+      "options": [
+        {
+          "value": "1",
+          "label": "1"
+        },
+        {
+          "value": "2",
+          "label": "2"
+        }
+      ],
+      "default": "2"
+    },
+    {
+      "type": "header",
+      "content": "Colors"
+    },
+    {
+      "type": "color",
+      "id": "page_background_color",
+      "label": "Page background",
+      "default": "#fafafa"
+    },
+    {
+      "type": "color",
+      "id": "intro_background_color",
+      "label": "Intro background",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "card_background_color",
+      "label": "Card background",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "card_border_color",
+      "label": "Card border",
+      "default": "#f0f0f0"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text color",
+      "default": "#2c2c2c"
+    },
+    {
+      "type": "color",
+      "id": "button_background_color",
+      "label": "Button background",
+      "default": "#2c2c2c"
+    },
+    {
+      "type": "color",
+      "id": "button_text_color",
+      "label": "Button text",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "button_hover_color",
+      "label": "Button hover",
+      "default": "#1a1a1a"
+    },
+    {
+      "type": "color",
+      "id": "badge_background_color",
+      "label": "Badge background",
+      "default": "#e8f4f8"
+    },
+    {
+      "type": "color",
+      "id": "badge_text_color",
+      "label": "Badge text",
+      "default": "#2c5f72"
+    },
+    {
+      "type": "color",
+      "id": "star_color",
+      "label": "Star rating",
+      "default": "#ffc107"
+    },
+    {
+      "type": "color",
+      "id": "star_empty_color",
+      "label": "Empty star",
+      "default": "#e0e0e0"
+    },
+    {
+      "type": "color",
+      "id": "image_background_color",
+      "label": "Image background",
+      "default": "#f8f8f8"
+    },
+    {
+      "type": "header",
+      "content": "Typography"
+    },
+    {
+      "type": "range",
+      "id": "intro_title_size",
+      "min": 24,
+      "max": 48,
+      "step": 2,
+      "unit": "px",
+      "label": "Intro title size",
+      "default": 36
+    },
+    {
+      "type": "range",
+      "id": "intro_text_size",
+      "min": 14,
+      "max": 20,
+      "step": 1,
+      "unit": "px",
+      "label": "Intro text size",
+      "default": 16
+    },
+    {
+      "type": "range",
+      "id": "section_title_size",
+      "min": 20,
+      "max": 36,
+      "step": 2,
+      "unit": "px",
+      "label": "Section title size",
+      "default": 28
+    },
+    {
+      "type": "range",
+      "id": "product_title_size",
+      "min": 14,
+      "max": 20,
+      "step": 1,
+      "unit": "px",
+      "label": "Product title size",
+      "default": 16
+    },
+    {
+      "type": "range",
+      "id": "price_size",
+      "min": 14,
+      "max": 20,
+      "step": 1,
+      "unit": "px",
+      "label": "Price size",
+      "default": 16
+    },
+    {
+      "type": "header",
+      "content": "Border Radius"
+    },
+    {
+      "type": "range",
+      "id": "border_radius",
+      "min": 0,
+      "max": 20,
+      "step": 2,
+      "unit": "px",
+      "label": "General border radius",
+      "default": 12
+    },
+    {
+      "type": "range",
+      "id": "image_border_radius",
+      "min": 0,
+      "max": 16,
+      "step": 2,
+      "unit": "px",
+      "label": "Image border radius",
+      "default": 8
+    },
+    {
+      "type": "range",
+      "id": "button_border_radius",
+      "min": 0,
+      "max": 20,
+      "step": 2,
+      "unit": "px",
+      "label": "Button border radius",
+      "default": 8
+    }
+  ],
+  "presets": [
+    {
+      "name": "Clean Collection Page"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,1717 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "probiotics_sale_banner_v4_Qx6hPw": {
+      "type": "probiotics-sale-banner-v4",
+      "name": "Easter Sale Banner v4",
+      "settings": {
+        "enable_section": true,
+        "hide_theme_announcement_bar": true,
+        "sale_title": "INDEPENDENCE DAY SALE",
+        "sale_subtext": "- 55% OFF + LIMITED TIME. Ends in",
+        "show_timer": true,
+        "end_date": "2026-04-20",
+        "end_time": "23:59",
+        "timezone": "UTC",
+        "expired_mode": "hide_timer",
+        "container_width": 1600,
+        "content_gap": 16,
+        "background_color": "#000000",
+        "text_color": "#ffffff",
+        "timer_background": "#111111",
+        "timer_border_color": "#333333",
+        "timer_text_color": "#ffffff",
+        "timer_label_color": "#cfcfcf",
+        "title_size_desktop": 13,
+        "title_size_mobile": 13,
+        "subtext_size_desktop": 13,
+        "subtext_size_mobile": 12,
+        "timer_number_size_desktop": 14,
+        "timer_number_size_mobile": 12,
+        "timer_label_size_desktop": 9,
+        "timer_label_size_mobile": 8,
+        "padding_y_desktop": 10,
+        "padding_y_mobile": 10
+      }
+    },
+    "advanced_content_4wwUU3": {
+      "type": "advanced-content",
+      "blocks": {
+        "liquid_Liwbka": {
+          "type": "liquid",
+          "settings": {
+            "code": "<style>\n.announcement-bar {\n    display: none;\n}\n.bf-banner{\nbackground-color: #000;\nfont-size: 13px;\ncolor: #ffffff;\npadding: 10px 0px;\n}\n.rte:last-child {\n    margin-bottom: 2px;\n}\n@media screen and (max-width: 768px) {\n    .fri-soon center {\n        margin-bottom: 30px;\n        padding: 10px 25px;\n    }\n}\n</style>\n<div class=\"bf-banner\">   <span class=\"bf-title\">INDEPENDENCE DAY SALE</span>   <span class=\"bf-sub\"> - 55% OFF + LIMITED TIME</span> </div><style> @media(max-width: 600px) {   .bf-title {  font-size: 13px;  } .white-text { font-size: 12px;}  .bf-banner {   color: #fff;   font-family: 'Arial', sans-serif;    font-weight: 700;    text-align: center;   }  .bf-title {   background: linear-gradient(180deg, #f2d58a 0%, #d4a33c 60%, #b8872f 100%);   -webkit-background-clip: text;   -webkit-text-fill-color: transparent;   background-clip: text; }  .white-text {   color: #ffffff; }  .dash {   margin: 0 0px; }</style>",
+            "width": "100%",
+            "alignment": "center"
+          }
+        }
+      },
+      "block_order": [
+        "liquid_Liwbka"
+      ],
+      "disabled": true,
+      "custom_css": [
+        ".custom__item.one-whole.align--center {margin: 0px !important; padding: 0px !important;}",
+        ".index-section {padding: 0px !important; margin: 0;}"
+      ],
+      "settings": {
+        "full_width": true,
+        "space_around": true
+      }
+    },
+    "probiotics_main_product_v3_pFKb8H": {
+      "type": "probiotics-main-product-v3",
+      "blocks": {
+        "testimonial_card_UAUW8D": {
+          "type": "testimonial_card",
+          "settings": {
+            "image": "shopify://shop_images/probiotics-review-5.jpg",
+            "video_url": ""
+          }
+        },
+        "testimonial_card_wRy8RT": {
+          "type": "testimonial_card",
+          "settings": {
+            "image": "shopify://shop_images/probiotics-review-2.jpg",
+            "video_url": ""
+          }
+        },
+        "testimonial_card_XR9MLT": {
+          "type": "testimonial_card",
+          "settings": {
+            "image": "shopify://shop_images/probiotics-review-4.jpg",
+            "video_url": ""
+          }
+        },
+        "testimonial_card_fPhQ6h": {
+          "type": "testimonial_card",
+          "settings": {
+            "image": "shopify://shop_images/probiotics-review-1.jpg",
+            "video_url": ""
+          }
+        },
+        "testimonial_card_tBNHke": {
+          "type": "testimonial_card",
+          "settings": {
+            "image": "shopify://shop_images/probiotics-review-3.jpg",
+            "video_url": ""
+          }
+        },
+        "testimonial_card_WJjBX6": {
+          "type": "testimonial_card",
+          "settings": {
+            "image": "shopify://shop_images/04-14-extra-testimonial-01.jpg",
+            "video_url": ""
+          }
+        },
+        "testimonial_card_DAqMaw": {
+          "type": "testimonial_card",
+          "settings": {
+            "image": "shopify://shop_images/04-14-extra-testimonial-03.jpg",
+            "video_url": ""
+          }
+        },
+        "testimonial_card_9e8tat": {
+          "type": "testimonial_card",
+          "settings": {
+            "image": "shopify://shop_images/04-14-extra-testimonial-10.jpg",
+            "video_url": ""
+          }
+        },
+        "testimonial_card_xBxF8W": {
+          "type": "testimonial_card",
+          "settings": {
+            "image": "shopify://shop_images/04-14-extra-testimonial-06.jpg",
+            "video_url": ""
+          }
+        },
+        "testimonial_card_9DewXf": {
+          "type": "testimonial_card",
+          "settings": {
+            "image": "shopify://shop_images/04-14-extra-testimonial-08.jpg",
+            "video_url": ""
+          }
+        },
+        "testimonial_card_FP4kfR": {
+          "type": "testimonial_card",
+          "settings": {
+            "image": "shopify://shop_images/04-14-extra-testimonial-04.jpg",
+            "video_url": ""
+          }
+        },
+        "testimonial_card_8NMjcX": {
+          "type": "testimonial_card",
+          "settings": {
+            "image": "shopify://shop_images/04-14-extra-testimonial-05.jpg",
+            "video_url": ""
+          }
+        },
+        "testimonial_card_HrMV77": {
+          "type": "testimonial_card",
+          "settings": {
+            "image": "shopify://shop_images/04-14-extra-testimonial-09.jpg",
+            "video_url": ""
+          }
+        },
+        "testimonial_card_7i9TVk": {
+          "type": "testimonial_card",
+          "settings": {
+            "image": "shopify://shop_images/04-14-extra-testimonial-02.jpg",
+            "video_url": ""
+          }
+        },
+        "testimonial_card_jMn4Ky": {
+          "type": "testimonial_card",
+          "settings": {
+            "image": "shopify://shop_images/04-14-extra-testimonial-07.jpg",
+            "video_url": ""
+          }
+        },
+        "trust_feature_q3wgcM": {
+          "type": "trust_feature",
+          "settings": {
+            "icon": "shopify://shop_images/Clinically_Backed_Formulas.svg",
+            "text": "CLINICALLY BACKED FORMULAS",
+            "bg_color": "#ffffff0a",
+            "border_color": "#cfe6dd",
+            "text_color": "#ffffff"
+          }
+        },
+        "trust_feature_gbEpfU": {
+          "type": "trust_feature",
+          "settings": {
+            "icon": "shopify://shop_images/THIRD_PARTY_TESTED.svg",
+            "text": "THIRD PARTY TESTED",
+            "bg_color": "#ffffff0a",
+            "border_color": "#cfe6dd",
+            "text_color": "#ffffff"
+          }
+        },
+        "trust_feature_T3JNWt": {
+          "type": "trust_feature",
+          "settings": {
+            "icon": "shopify://shop_images/CLEAN_FORMULAS.svg",
+            "text": "CLEAN FORMULAS",
+            "bg_color": "#ffffff0a",
+            "border_color": "#cfe6dd",
+            "text_color": "#ffffff"
+          }
+        },
+        "trust_feature_tWgKRB": {
+          "type": "trust_feature",
+          "settings": {
+            "icon": "shopify://shop_images/GLOBALLY_TRUSTED_FACILITIES.svg",
+            "text": "GLOBALLY TRUSTED FACILITIES",
+            "bg_color": "#ffffff0a",
+            "border_color": "#cfe6dd",
+            "text_color": "#ffffff"
+          }
+        },
+        "trust_list_item_apCWGX": {
+          "type": "trust_list_item",
+          "settings": {
+            "text": "Vegan-Friendly"
+          }
+        },
+        "trust_list_item_TRGHdh": {
+          "type": "trust_list_item",
+          "settings": {
+            "text": "No Artificial Additives"
+          }
+        },
+        "trust_list_item_kBX8TD": {
+          "type": "trust_list_item",
+          "settings": {
+            "text": "Allergen-Free"
+          }
+        },
+        "trust_list_item_Y8Pr8z": {
+          "type": "trust_list_item",
+          "settings": {
+            "text": "No Added Sugar"
+          }
+        },
+        "trust_list_item_jRXyk9": {
+          "type": "trust_list_item",
+          "settings": {
+            "text": "No Artificial Flavors"
+          }
+        },
+        "trust_list_item_QqNbAd": {
+          "type": "trust_list_item",
+          "settings": {
+            "text": "Gluten-Free"
+          }
+        },
+        "bullet_cGfnWH": {
+          "type": "bullet",
+          "settings": {
+            "show_icon": true,
+            "text_size": 13,
+            "emoji_icon": "",
+            "icon": "shopify://shop_images/flush_superbug.png",
+            "text": "Flushes the Superbug"
+          }
+        },
+        "bullet_JQ4Mzf": {
+          "type": "bullet",
+          "settings": {
+            "show_icon": true,
+            "text_size": 13,
+            "emoji_icon": "●",
+            "icon": "shopify://shop_images/stops_pink.png",
+            "text": "Stops Pink in the Sink"
+          }
+        },
+        "bullet_KpUBA8": {
+          "type": "bullet",
+          "settings": {
+            "show_icon": true,
+            "text_size": 13,
+            "emoji_icon": "●",
+            "icon": "shopify://shop_images/neutralizes_breath.png",
+            "text": "Neutralizes Morning Breath"
+          }
+        },
+        "bullet_wpVBCC": {
+          "type": "bullet",
+          "settings": {
+            "show_icon": true,
+            "text_size": 13,
+            "emoji_icon": "●",
+            "icon": "shopify://shop_images/7_seconds_icon_0e798b08-eda8-49c9-bdd1-9f6ef00e94c0.png",
+            "text": "Takes Only 7 Seconds"
+          }
+        },
+        "accordion_HQ7aBM": {
+          "type": "accordion",
+          "disabled": true,
+          "settings": {
+            "title": "How it works",
+            "content": "<p><strong>Simple Daily Routine</strong></p><p><strong>1. Brush your teeth<br/></strong> → Remove food, plaque, and surface bacteria</p><p><strong>2. Place 1 melt on your tongue</strong></p><p><strong>3. Let it slowly dissolve in your mouth<br/></strong> → As it melts, it mixes with your saliva<br/> → This delivers beneficial bacteria across your:</p><ul><li>gums</li><li>tongue</li><li>cheeks</li><li>back of mouth</li></ul><p><strong>4. Let it sit — do not rinse</strong> → This gives the probiotics time to attach and activate → Helps begin restoring balance after cleaning</p>",
+            "open_by_default": false
+          }
+        },
+        "accordion_xgeEMe": {
+          "type": "accordion",
+          "disabled": true,
+          "settings": {
+            "title": "When to use",
+            "content": "<p><strong>Use 2x daily:</strong></p><ul><li><strong>Morning</strong> → supports balance throughout the day<br/></li><li><strong>Night (most important)</strong> → allows overnight restoration</li></ul><p><strong>What It’s Doing While It Dissolves</strong></p><ul><li>Reintroducing beneficial bacteria after brushing</li><li>Helping crowd out odor-causing bacteria</li><li>Supporting a healthier pH in your mouth</li><li>Creating a more stable oral environment over time</li></ul><p>👉 This is the step most routines miss</p><p><strong>Important Tips</strong></p><ul><li>Let it <strong>fully dissolve naturally</strong> (don’t chew)</li></ul><p>Avoid eating or drinking right after<br/>Do not use immediately after harsh mouthwash<br/>Consistency is key — balance builds daily</p>",
+            "open_by_default": false
+          }
+        }
+      },
+      "block_order": [
+        "testimonial_card_UAUW8D",
+        "testimonial_card_wRy8RT",
+        "testimonial_card_XR9MLT",
+        "testimonial_card_fPhQ6h",
+        "testimonial_card_tBNHke",
+        "testimonial_card_WJjBX6",
+        "testimonial_card_DAqMaw",
+        "testimonial_card_9e8tat",
+        "testimonial_card_xBxF8W",
+        "testimonial_card_9DewXf",
+        "testimonial_card_FP4kfR",
+        "testimonial_card_8NMjcX",
+        "testimonial_card_HrMV77",
+        "testimonial_card_7i9TVk",
+        "testimonial_card_jMn4Ky",
+        "trust_feature_q3wgcM",
+        "trust_feature_gbEpfU",
+        "trust_feature_T3JNWt",
+        "trust_feature_tWgKRB",
+        "trust_list_item_apCWGX",
+        "trust_list_item_TRGHdh",
+        "trust_list_item_kBX8TD",
+        "trust_list_item_Y8Pr8z",
+        "trust_list_item_jRXyk9",
+        "trust_list_item_QqNbAd",
+        "bullet_cGfnWH",
+        "bullet_JQ4Mzf",
+        "bullet_KpUBA8",
+        "bullet_wpVBCC",
+        "accordion_HQ7aBM",
+        "accordion_xgeEMe"
+      ],
+      "custom_css": [
+        ".probiotics-main-product-v3__bullets-grid {grid-template-columns: repeat(2, minmax(0, 1fr)) !important;}"
+      ],
+      "name": "Probiotics main product v3",
+      "settings": {
+        "bg_color": "#f7f7f7",
+        "text_color": "#111111",
+        "max_width": 1560,
+        "padding_top": 56,
+        "padding_bottom": 76,
+        "show_reviews": true,
+        "reviews_text": "75,512 Reviews",
+        "trustpilot_text": "",
+        "headline_intro": "PuurSmile Oral Probiotic Lozenges",
+        "headline": "Finally Wake Up With Fresh Breath, Healthy Gums & A Cleaner Mouth",
+        "show_progress": true,
+        "progress_percent": 93,
+        "progress_text": "93% Sold of the Easter Sale batch",
+        "promo_text": "INDEPENDENCE DAY SALE - 55% OFF + LIMITED TIME",
+        "button_text": "ADD TO CART",
+        "button_bg": "#0a5457",
+        "button_color": "#ffffff",
+        "cta_subtext": "60 Day Money-Back Guarantee",
+        "delivery_text": "Order now for delivery by :",
+        "delivery_link_text": "",
+        "subnote_left": "Refills Ship Every 30 Days",
+        "subnote_right": "Stop or Cancel Anytime",
+        "show_stock_note": true,
+        "stock_note": "Note: Only 9 units left in stock",
+        "show_bullets": true,
+        "show_accordions": true,
+        "testimonial_heading": "What our customers are saying:",
+        "trust_heading": "Why Trust Puursmile as Your Wellness Partner?",
+        "trust_bg_color": "#0a5457",
+        "trust_bg_image": "shopify://shop_images/Dr_Jarri_Amini_BDS_photo.webp",
+        "trust_overlay_opacity": 80,
+        "is_subscription_product": false
+      }
+    },
+    "probiotics_marquee_benefits_v4_6fDGee": {
+      "type": "probiotics-marquee-benefits-v4",
+      "blocks": {
+        "benefit_item_9Nz3pq": {
+          "type": "benefit_item",
+          "settings": {
+            "icon_text": "✓",
+            "text": "60-Day Money-Back Guarantee"
+          }
+        },
+        "benefit_item_gUdwYr": {
+          "type": "benefit_item",
+          "settings": {
+            "icon_text": "✓",
+            "text": "3rd Party Lab Tested"
+          }
+        },
+        "benefit_item_jb9MwL": {
+          "type": "benefit_item",
+          "settings": {
+            "icon_text": "✓",
+            "text": "GMP Certified Facility"
+          }
+        },
+        "benefit_item_iNJPn7": {
+          "type": "benefit_item",
+          "settings": {
+            "icon_text": "✓",
+            "text": "Made in the USA"
+          }
+        },
+        "benefit_item_4EYVrD": {
+          "type": "benefit_item",
+          "settings": {
+            "icon_text": "✓",
+            "text": "Free Shipping on Bundles"
+          }
+        }
+      },
+      "block_order": [
+        "benefit_item_9Nz3pq",
+        "benefit_item_gUdwYr",
+        "benefit_item_jb9MwL",
+        "benefit_item_iNJPn7",
+        "benefit_item_4EYVrD"
+      ],
+      "name": "Probiotics Benefits v4",
+      "settings": {
+        "container_width": 1460,
+        "item_gap": 44,
+        "icon_size": 18,
+        "marquee_speed": 28,
+        "pause_on_hover": false,
+        "background_color": "#ffffff",
+        "border_color": "#d9dddb",
+        "text_color": "#1a252c",
+        "icon_color": "#1e8e88",
+        "text_size_desktop": 16,
+        "text_size_mobile": 14,
+        "padding_top_desktop": 14,
+        "padding_bottom_desktop": 14,
+        "padding_top_mobile": 12,
+        "padding_bottom_mobile": 12
+      }
+    },
+    "probiotics_usage_tabs_v4_Cp8c9k": {
+      "type": "probiotics-usage-tabs-v4",
+      "blocks": {
+        "tab_GEWA6R": {
+          "type": "tab",
+          "settings": {
+            "title": "How it works",
+            "content": "<p><strong>1. Brush your teeth<br/></strong>→ Remove food, plaque, and surface bacteria</p><p><strong>2. Place 1 melt on your tongue</strong></p><p><strong>3. Let it slowly dissolve in your mouth<br/></strong>→ As it melts, it mixes with your saliva<br/>→ This delivers beneficial bacteria across your:</p><ul><li>gums</li><li>tongue</li><li>cheeks</li><li>back of mouth</li></ul><p><strong>4. Let it sit — do not rinse</strong> → This gives the probiotics time to attach and activate → Helps begin restoring balance after cleaning</p>"
+          }
+        },
+        "tab_WjKQWp": {
+          "type": "tab",
+          "settings": {
+            "title": "When to use",
+            "content": "<p><strong>Use 2x daily:</strong></p><ul><li><strong>Morning</strong> → supports balance throughout the day<br/></li><li><strong>Night (most important)</strong> → allows overnight restoration</li></ul><p><strong>What It’s Doing While It Dissolves</strong></p><ul><li>Reintroducing beneficial bacteria after brushing</li><li>Helping crowd out odor-causing bacteria</li><li>Supporting a healthier pH in your mouth</li><li>Creating a more stable oral environment over time</li></ul><p>👉 This is the step most routines miss</p><p><strong>Important Tips</strong></p><ul><li>Let it <strong>fully dissolve naturally</strong> (don’t chew)</li></ul><p>Avoid eating or drinking right after<br/>Do not use immediately after harsh mouthwash<br/>Consistency is key — balance builds daily</p>"
+          }
+        }
+      },
+      "block_order": [
+        "tab_GEWA6R",
+        "tab_WjKQWp"
+      ],
+      "name": "Probiotics Usage Tabs v4",
+      "settings": {
+        "background_color": "#ffffff",
+        "card_background": "#ffffff",
+        "border_color": "#e5e7eb",
+        "heading_color": "#1A252C",
+        "text_color": "#374151",
+        "accent_color": "#1e8e88"
+      }
+    },
+    "probiotics_usage_guide_v4_Qep7yQ": {
+      "type": "probiotics-usage-guide-v4",
+      "blocks": {
+        "card_rt9VCT": {
+          "type": "card",
+          "settings": {
+            "title": "How it works",
+            "content": "<p><strong>1. Brush your teeth<br/></strong>→ Remove food, plaque, and surface bacteria</p><p><strong>2. Place 1 melt on your tongue</strong></p><p><strong>3. Let it slowly dissolve in your mouth<br/></strong>→ As it melts, it mixes with your saliva<br/>→ This delivers beneficial bacteria across your:</p><ul><li>gums</li><li>tongue</li><li>cheeks</li><li>back of mouth</li></ul><p><strong>4. Let it sit — do not rinse</strong> → This gives the probiotics time to attach and activate → Helps begin restoring balance after cleaning</p>"
+          }
+        },
+        "card_a8ABVt": {
+          "type": "card",
+          "settings": {
+            "title": "When to use",
+            "content": "<p><strong>Use 2x daily:</strong></p><ul><li><strong>Morning</strong> → supports balance throughout the day<br/></li><li><strong>Night (most important)</strong> → allows overnight restoration</li></ul><p><strong>What It’s Doing While It Dissolves</strong></p><ul><li>Reintroducing beneficial bacteria after brushing</li><li>Helping crowd out odor-causing bacteria</li><li>Supporting a healthier pH in your mouth</li><li>Creating a more stable oral environment over time</li></ul><p>👉 This is the step most routines miss</p><p><strong>Important Tips</strong></p><ul><li>Let it <strong>fully dissolve naturally</strong> (don’t chew)</li></ul><p>Avoid eating or drinking right after<br/>Do not use immediately after harsh mouthwash<br/>Consistency is key — balance builds daily</p>"
+          }
+        }
+      },
+      "block_order": [
+        "card_rt9VCT",
+        "card_a8ABVt"
+      ],
+      "name": "Probiotics Usage Guide v4",
+      "settings": {
+        "background_color": "#ffffff",
+        "card_background": "#ffffff",
+        "card_border_color": "#e5e7eb",
+        "heading_color": "#1a252c",
+        "text_color": "#374151",
+        "muted_color": "#6b7280",
+        "accent_color": "#1e8e88"
+      }
+    },
+    "probiotics_warning_v4_3WCU6K": {
+      "type": "probiotics-warning-v4",
+      "name": "Probiotics Warning v4",
+      "settings": {
+        "heading": "The \"Scorched-Earth\" Mistake Destroying Your Gums",
+        "heading_prefix": "The",
+        "heading_highlight": "\"Scorched-Earth\"",
+        "heading_suffix": "Mistake Destroying Your Gums",
+        "subtext": "<p>For decades, we've been told to brush harder, floss deeper, and rinse with alcohol-based mouthwashes that burn like battery acid. But clinical researchers now know this approach actually creates a breeding ground for the \"Oral Superbug.\"</p>",
+        "callout_heading": "Mayo Clinic Warning: The \"Microscopic Army\" Hijacking Your Mouth",
+        "callout_text": "<p>According to reports from the Mayo Clinic, the mouth is the primary gateway to the body. When oral bacteria levels spiral out of control, they can spread through the bloodstream and attach to the heart, or travel to the lungs and brain.</p><p>Every time you swish a harsh, alcohol-based mouthwash, you drop a chemical bomb on your mouth's ecosystem. You wipe out the bad bacteria, yes. <strong>But you also wipe out the good bacteria that protect your teeth.</strong></p>",
+        "body_text": "<p>When the dust settles, the good bacteria struggle to grow back. But the aggressive, plaque-forming \"Superbugs\"? They rush back in. They adapt. They multiply by the millions while you sleep.</p><p>They dig deep into the tiny, dark crevices between your teeth and along your gumline. They harden into tartar, grip your teeth like barnacles, and release foul-smelling sulfur compounds that cause \"dead breath\" by 2:00 PM. <strong>You cannot scrub this away with toothpaste.</strong> Because the Superbug has already adapted to your routine.</p>",
+        "container_width": 1280,
+        "content_width": 920,
+        "box_radius": 20,
+        "box_padding_desktop": 30,
+        "box_padding_mobile": 22,
+        "paragraph_gap_desktop": 20,
+        "paragraph_gap_mobile": 18,
+        "background_color": "#ffffff",
+        "heading_color": "#1a252c",
+        "heading_accent_color": "#e63946",
+        "text_color": "#33434d",
+        "muted_color": "#6f838d",
+        "box_background": "#fff7f7",
+        "box_border_color": "#f7c9cc",
+        "box_heading_color": "#e63946",
+        "heading_size_desktop": 34,
+        "heading_size_mobile": 30,
+        "subtext_size_desktop": 16,
+        "subtext_size_mobile": 16,
+        "box_heading_size_desktop": 20,
+        "box_heading_size_mobile": 18,
+        "body_size_desktop": 16,
+        "body_size_mobile": 15,
+        "padding_top_desktop": 68,
+        "padding_bottom_desktop": 68,
+        "padding_top_mobile": 40,
+        "padding_bottom_mobile": 40
+      }
+    },
+    "probiotics_who_is_it_for_v4_6LVANQ": {
+      "type": "probiotics-who-is-it-for-v4",
+      "blocks": {
+        "issue_card_PmJnaM": {
+          "type": "issue_card",
+          "settings": {
+            "icon_emoji": "🩸",
+            "title": "\"Pink in the Sink\"",
+            "text": "<p>If you spit pink after brushing or flossing, your gums are actively inflamed. PuurSmile's targeted strains calm the redness and swelling at the root by crowding out the aggressive bacteria causing the irritation.</p>"
+          }
+        },
+        "issue_card_VzCzLE": {
+          "type": "issue_card",
+          "settings": {
+            "icon_emoji": "🫧",
+            "title": "Persistent Bad Breath",
+            "text": "<p>Mint flavoring only masks the smell of sulfur compounds for an hour. Our S. Salivarius strain actually neutralizes the specific bacteria producing the odor, keeping your breath fresh from morning until night.</p>"
+          }
+        },
+        "issue_card_dUP8ge": {
+          "type": "issue_card",
+          "settings": {
+            "icon_emoji": "🦷",
+            "title": "Fuzzy, Plaque-Coated Teeth",
+            "text": "<p>If your teeth feel like they're wearing fuzzy sweaters by the afternoon, the Superbug is winning. PuurSmile forms a protective biofilm over your enamel that repels plaque like water off a freshly waxed car.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "issue_card_PmJnaM",
+        "issue_card_VzCzLE",
+        "issue_card_dUP8ge"
+      ],
+      "name": "Probiotics Who Is v4",
+      "settings": {
+        "heading": "Who Is PuurSmile For?",
+        "heading_prefix": "Who Is",
+        "heading_highlight": "PuurSmile",
+        "heading_suffix": "For?",
+        "subtext": "<p>If you brush and floss regularly but still experience any of these three issues, your oral microbiome is likely out of balance.</p>",
+        "container_width": 1120,
+        "grid_gap": 28,
+        "card_radius": 22,
+        "card_padding_desktop": 30,
+        "card_padding_mobile": 24,
+        "icon_size_desktop": 52,
+        "icon_size_mobile": 46,
+        "background_color": "#e7f1f0",
+        "heading_color": "#1a252c",
+        "heading_accent_color": "#1e8e88",
+        "text_color": "#5d6f78",
+        "muted_color": "#6f838d",
+        "card_background": "#ffffff",
+        "card_border_color": "#d9dddb",
+        "heading_size_desktop": 34,
+        "heading_size_mobile": 30,
+        "subtext_size_desktop": 16,
+        "subtext_size_mobile": 16,
+        "card_title_size_desktop": 20,
+        "card_title_size_mobile": 18,
+        "card_body_size_desktop": 16,
+        "card_body_size_mobile": 15,
+        "padding_top_desktop": 68,
+        "padding_bottom_desktop": 68,
+        "padding_top_mobile": 40,
+        "padding_bottom_mobile": 40
+      }
+    },
+    "probiotics_steps_v4_HUdCEp": {
+      "type": "probiotics-steps-v4",
+      "blocks": {
+        "step_item_tHyNTA": {
+          "type": "step_item",
+          "settings": {
+            "step_number": "1",
+            "title": "Brush Normally",
+            "text": "<p>Complete your normal nightly routine. Brush and floss as usual.</p>"
+          }
+        },
+        "step_item_Fr8BYC": {
+          "type": "step_item",
+          "settings": {
+            "step_number": "2",
+            "title": "Let It Dissolve",
+            "text": "<p>Place one lozenge on your tongue. It melts in 7 seconds, coating your entire mouth.</p>"
+          }
+        },
+        "step_item_xNAHXJ": {
+          "type": "step_item",
+          "settings": {
+            "step_number": "3",
+            "title": "Sleep & Rebuild",
+            "text": "<p>The probiotics work overnight to crowd out the bad bacteria causing decay, bad breath, and bleeding gums.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "step_item_tHyNTA",
+        "step_item_Fr8BYC",
+        "step_item_xNAHXJ"
+      ],
+      "name": "Probiotics Steps v4",
+      "settings": {
+        "heading": "Simple. Powerful. 7 Seconds A Day.",
+        "heading_prefix": "Simple.",
+        "heading_highlight": "Powerful.",
+        "heading_suffix": "7 Seconds A Day.",
+        "subtext": "<p>No complicated protocols. Just let it dissolve before bed and let the formula do the work.</p>",
+        "container_width": 1120,
+        "grid_gap": 28,
+        "card_radius": 22,
+        "card_padding_desktop": 30,
+        "card_padding_mobile": 24,
+        "step_circle_size_desktop": 56,
+        "step_circle_size_mobile": 52,
+        "background_color": "#ffffff",
+        "heading_color": "#1a252c",
+        "heading_accent_color": "#1e8e88",
+        "text_color": "#5d6f78",
+        "muted_color": "#6f838d",
+        "card_background": "#f7faf9",
+        "card_border_color": "#d9dddb",
+        "step_circle_background": "#1e8e88",
+        "step_circle_text_color": "#ffffff",
+        "heading_size_desktop": 34,
+        "heading_size_mobile": 30,
+        "subtext_size_desktop": 16,
+        "subtext_size_mobile": 16,
+        "card_title_size_desktop": 20,
+        "card_title_size_mobile": 18,
+        "card_body_size_desktop": 16,
+        "card_body_size_mobile": 15,
+        "padding_top_desktop": 68,
+        "padding_bottom_desktop": 68,
+        "padding_top_mobile": 40,
+        "padding_bottom_mobile": 40
+      }
+    },
+    "main": {
+      "type": "main-product",
+      "blocks": {
+        "5ec483ec-ebac-4e76-a4af-db25e3ec6cd4": {
+          "type": "trust_badge",
+          "settings": {
+            "trust_image": "shopify://shop_images/Screenshot_2023-07-10_at_2.09.33_PM.png"
+          }
+        },
+        "ea430068-684e-4f37-8399-2fca0a02a1ee": {
+          "type": "text",
+          "settings": {
+            "text": "\"#1 Rated Water Flosser of 2026\""
+          }
+        },
+        "price": {
+          "type": "price",
+          "settings": {}
+        },
+        "21a845ce-0f0a-4810-a57e-c5da985e022f": {
+          "type": "variant_picker",
+          "disabled": true,
+          "settings": {
+            "variant_labels": true,
+            "picker_type": "dropdown",
+            "product_dynamic_variants_enable": true,
+            "color_swatches": false
+          }
+        },
+        "9e0e8ec9-e538-445a-a5d9-d2e212110967": {
+          "type": "shopify://apps/recharge-subscriptions/blocks/subscription-widget/371eed76-0b44-4869-9813-730372ea378e",
+          "disabled": true,
+          "settings": {
+            "product": "{{product}}"
+          }
+        },
+        "quantity_selector_YfQCyR": {
+          "type": "quantity_selector",
+          "settings": {}
+        },
+        "buy_buttons": {
+          "type": "buy_buttons",
+          "settings": {
+            "show_dynamic_checkout": true,
+            "surface_pickup_enable": true
+          }
+        },
+        "58aefb36-e6f9-47aa-85af-066f169be2a8": {
+          "type": "product_description",
+          "settings": {
+            "description_title": "",
+            "description_body": "<ul><li><strong>Powerful and efficient cleaning: </strong>With a 110 psi power, Puur Smile™ advanced 3D Pro patented technology removes debris and plaque effectively, providing a thorough and deep cleaning experience for your teeth and gums.</li><li><strong>Large water tank and functional modes: </strong>The water flosser comes with a large <strong>300ml</strong> water tank and six functional modes, making it suitable for people of all ages, including kids, and allowing for customizable and convenient flossing.</li><li><strong>Fast charging and long-lasting battery: </strong>Puur Smile's portable water flosser features a higher battery capacity (300mAh) that is fast-charge enabled, providing an efficient and reliable power source for your flossing needs.</li><li><strong>IPX7 water-proof and travel-friendly: </strong>With an IPX7 water-proof rating, Puur Smile's water flosser is safe and durable to use in wet environments, such as the shower, and comes with four replacement tips and a travel bag for easy and convenient storage and transportation.</li><li><strong>30-day money-back guarantee and expert-approved:</strong> Based in Florida, USA, Puur Smile™ offers a 30-day money-back guarantee and has received high ratings and reviews from both experts and users, making it a reliable and trustworthy option for your dental health needs.</li></ul>"
+          }
+        },
+        "309239f2-3cc5-4e34-9855-59b99c5dd7be": {
+          "type": "custom",
+          "disabled": true,
+          "settings": {
+            "code": "</br>"
+          }
+        },
+        "50b2e22c-1738-465e-bca6-56f8c54e56dd": {
+          "type": "tab",
+          "settings": {
+            "title": "Whats in the box?",
+            "content": "<ul><li><strong>1x Flosser Brush Tips -</strong> to floss and brush at the same time so you never miss a session</li><li><strong>1x Classic Orthodontic Tip -</strong> the basic water flosser tip to clean in between teeth and braces</li><li><strong>1x Jet Tip -</strong> strongest tip for blasting away the toughest of plaque</li><li><strong>1x Hook Tip -</strong> designed to get the tough to reach plaque hiding behind your teeth</li><li><strong>1x Gumline Tip -</strong> softer tip designed for cleaning the gum lining and preventing gum disease</li><li><strong>1x Tongue Tip -</strong> to clean out your tongue and eliminate bad breath</li><li><strong>1x Travel Bag -</strong> Bring your Puur smile anywhere with the included travel bag</li><li><strong>1x Gift Box -</strong> beautiful package to store the product or gift it</li></ul>",
+            "page": ""
+          }
+        },
+        "e9056230-9282-4465-82e8-92c52c343287": {
+          "type": "tab",
+          "settings": {
+            "title": "Shipping information",
+            "content": "<p>Please allow 5 - 9 business days for delivery in the United States, and 5 - 7 business days for delivery in Canada. Please allow 9 - 15 business days for delivery in all other regions.</p>",
+            "page": ""
+          }
+        },
+        "4e170d98-d965-49f2-9627-509a84caee43": {
+          "type": "tab",
+          "disabled": true,
+          "settings": {
+            "title": "Shipping information",
+            "content": "<p>We offer free tracked shipping on all orders.</p><p>Available 24/7 for any questions at support@silklyteeth.co</p><p>Domestic US - 5-10 business days</p><p>International - 10-15 business days</p>",
+            "page": ""
+          }
+        },
+        "495c5158-06b7-4113-9045-28030d897bdd": {
+          "type": "text",
+          "disabled": true,
+          "settings": {
+            "text": "Text block"
+          }
+        },
+        "aa47faf3-82e9-44c8-b9a9-46f62909dfea": {
+          "type": "text",
+          "disabled": true,
+          "settings": {
+            "text": "Text block"
+          }
+        },
+        "4af05eb7-f99e-45d3-873e-b5004a19a438": {
+          "type": "size_chart",
+          "disabled": true,
+          "settings": {
+            "size_chart": ""
+          }
+        }
+      },
+      "block_order": [
+        "5ec483ec-ebac-4e76-a4af-db25e3ec6cd4",
+        "ea430068-684e-4f37-8399-2fca0a02a1ee",
+        "price",
+        "21a845ce-0f0a-4810-a57e-c5da985e022f",
+        "9e0e8ec9-e538-445a-a5d9-d2e212110967",
+        "quantity_selector_YfQCyR",
+        "buy_buttons",
+        "58aefb36-e6f9-47aa-85af-066f169be2a8",
+        "309239f2-3cc5-4e34-9855-59b99c5dd7be",
+        "50b2e22c-1738-465e-bca6-56f8c54e56dd",
+        "e9056230-9282-4465-82e8-92c52c343287",
+        "4e170d98-d965-49f2-9627-509a84caee43",
+        "495c5158-06b7-4113-9045-28030d897bdd",
+        "aa47faf3-82e9-44c8-b9a9-46f62909dfea",
+        "4af05eb7-f99e-45d3-873e-b5004a19a438"
+      ],
+      "disabled": true,
+      "settings": {
+        "sku_enable": false,
+        "enable_skip_cart": true,
+        "image_position": "left",
+        "image_size": "small",
+        "product_zoom_enable": true,
+        "thumbnail_position": "below",
+        "thumbnail_height": "flexible",
+        "thumbnail_arrows": false,
+        "mobile_layout": "full",
+        "enable_video_looping": true,
+        "product_video_style": "muted"
+      }
+    },
+    "probiotics_strains_v4_P8zFff": {
+      "type": "probiotics-strains-v4",
+      "blocks": {
+        "strain_card_Gjwdye": {
+          "type": "strain_card",
+          "settings": {
+            "badge_text": "KEY STRAIN #1",
+            "title": "Streptococcus salivarius",
+            "text": "<p>The most native strain to the human mouth. Colonizes the tongue and upper oral cavity, competing directly with the bacteria behind bad breath and gum irritation.</p>",
+            "full_width": false
+          }
+        },
+        "strain_card_iKerAx": {
+          "type": "strain_card",
+          "settings": {
+            "badge_text": "KEY STRAIN #2",
+            "title": "Lactobacillus reuteri",
+            "text": "<p>Supports healthy gum tissue response and helps calm the irritation and redness linked to recurring gum problems. Targets the \"pink in the sink\" cycle.</p>",
+            "full_width": false
+          }
+        },
+        "strain_card_BDPagY": {
+          "type": "strain_card",
+          "settings": {
+            "badge_text": "KEY STRAIN #3",
+            "title": "Lactobacillus paracasei",
+            "text": "<p>Competes with the acid-producing bacteria that attack enamel and drive plaque buildup. Your enamel's first line of defense.</p>",
+            "full_width": false
+          }
+        },
+        "strain_card_Lcdrw4": {
+          "type": "strain_card",
+          "settings": {
+            "badge_text": "KEY STRAIN #4",
+            "title": "Bifidobacterium lactis",
+            "text": "<p>Supports the oral-gut connection, helping seed your digestive tract with beneficial bacteria every time you swallow.</p>",
+            "full_width": false
+          }
+        },
+        "strain_card_ytKgj3": {
+          "type": "strain_card",
+          "settings": {
+            "badge_text": "SUPPORTED BY",
+            "title": "Enzyme Blend + Prebiotic Inulin",
+            "text": "<p>Protease, Amylase, and Bromelain break down leftover food residue so good bacteria can colonize a cleaner environment. Inulin feeds and fuels the probiotic strains so they survive, multiply, and get to work faster.</p>",
+            "full_width": false
+          }
+        }
+      },
+      "block_order": [
+        "strain_card_Gjwdye",
+        "strain_card_iKerAx",
+        "strain_card_BDPagY",
+        "strain_card_Lcdrw4",
+        "strain_card_ytKgj3"
+      ],
+      "name": "Probiotics Strains v4",
+      "settings": {
+        "heading": "The Exact Strains Needed To Rebuild Your Defenses",
+        "heading_prefix": "The Exact Strains Needed To",
+        "heading_highlight": "Rebuild Your Defenses",
+        "heading_suffix": "",
+        "subtext": "<p>Four clinically studied probiotic strains, each chosen for a specific role in restoring your oral ecosystem.</p>",
+        "container_width": 1120,
+        "grid_gap": 24,
+        "card_radius": 22,
+        "card_padding_desktop": 26,
+        "card_padding_mobile": 22,
+        "background_color": "#e7f1f0",
+        "heading_color": "#1a252c",
+        "heading_accent_color": "#1e8e88",
+        "text_color": "#5d6f78",
+        "muted_color": "#6f838d",
+        "card_background": "#ffffff",
+        "card_border_color": "#d9dddb",
+        "badge_background": "#ddf0ec",
+        "badge_text_color": "#0f6c72",
+        "heading_size_desktop": 34,
+        "heading_size_mobile": 30,
+        "subtext_size_desktop": 16,
+        "subtext_size_mobile": 16,
+        "badge_size_desktop": 14,
+        "badge_size_mobile": 12,
+        "title_size_desktop": 24,
+        "title_size_mobile": 20,
+        "body_size_desktop": 16,
+        "body_size_mobile": 15,
+        "padding_top_desktop": 68,
+        "padding_bottom_desktop": 68,
+        "padding_top_mobile": 40,
+        "padding_bottom_mobile": 40
+      }
+    },
+    "probiotics_comparison_table_AqpmLw": {
+      "type": "probiotics-comparison-table",
+      "blocks": {
+        "comparison_row_4yenBP": {
+          "type": "comparison_row",
+          "settings": {
+            "left_status": "check",
+            "left_text": "Restores Oral Microbiome",
+            "right_status": "cross",
+            "right_text": "Focus on Eliminating Bacteria"
+          }
+        },
+        "comparison_row_zCnJaT": {
+          "type": "comparison_row",
+          "settings": {
+            "left_status": "check",
+            "left_text": "Balance After Cleaning",
+            "right_status": "cross",
+            "right_text": "Designed to Kill 99.9% of Germs"
+          }
+        },
+        "comparison_row_DrPRxV": {
+          "type": "comparison_row",
+          "settings": {
+            "left_status": "check",
+            "left_text": "Supports Beneficial Oral Bacteria",
+            "right_status": "cross",
+            "right_text": "Alcohol or Antiseptic Rinse"
+          }
+        },
+        "comparison_row_b7LVgw": {
+          "type": "comparison_row",
+          "settings": {
+            "left_status": "check",
+            "left_text": "Activates in Saliva",
+            "right_status": "cross",
+            "right_text": "Short-Term Freshness"
+          }
+        },
+        "comparison_row_y8XMmY": {
+          "type": "comparison_row",
+          "settings": {
+            "left_status": "check",
+            "left_text": "Built for Nightly Stability",
+            "right_status": "cross",
+            "right_text": "Stops at Cleaning"
+          }
+        },
+        "comparison_row_b4Wrac": {
+          "type": "comparison_row",
+          "settings": {
+            "left_status": "check",
+            "left_text": "Completes the Routine",
+            "right_status": "cross",
+            "right_text": "Often Harsh or Drying"
+          }
+        },
+        "comparison_row_Yk8QUY": {
+          "type": "comparison_row",
+          "settings": {
+            "left_status": "check",
+            "left_text": "Gentle, Non-Burning Experience",
+            "right_status": "cross",
+            "right_text": "Has Burning Sensation"
+          }
+        }
+      },
+      "block_order": [
+        "comparison_row_4yenBP",
+        "comparison_row_zCnJaT",
+        "comparison_row_DrPRxV",
+        "comparison_row_b7LVgw",
+        "comparison_row_y8XMmY",
+        "comparison_row_b4Wrac",
+        "comparison_row_Yk8QUY"
+      ],
+      "custom_css": [
+        "h2,.probiotics-comparison-table__card-title {font-family: Tenor Sans, sans-serif !important;}",
+        "p,.probiotics-comparison-table__row-text {font-family: Outfit, sans-serif !important;}"
+      ],
+      "name": "Probiotics Comparison",
+      "settings": {
+        "section_heading": "Why PuurSmile Outperforms Traditional Oral Care",
+        "bg_mode": "gradient",
+        "bg_color": "#0b545c",
+        "gradient_color_1": "#0b545c",
+        "gradient_color_2": "#17b28f",
+        "gradient_angle": 135,
+        "text_color": "#111111",
+        "max_width": 1440,
+        "padding_top": 68,
+        "padding_bottom": 64,
+        "left_image": "shopify://shop_images/03-04-probiotic-advertorial-07_2.png",
+        "left_title": "PuurSmile",
+        "left_card_bg": "#e4efe3",
+        "right_image": "shopify://shop_images/03-04-probiotic-advertorial-07_2_1.png",
+        "right_title": "Traditional Oral Products",
+        "right_card_bg": "#f5f5f5",
+        "card_gap": 8,
+        "card_radius": 0,
+        "row_padding_y": 11,
+        "divider_color": "#cfcfcf",
+        "check_bg": "#67c4b7",
+        "check_color": "#ffffff",
+        "cross_bg": "#717a82",
+        "cross_color": "#ffffff",
+        "button_label": "TRY RISK-FREE TODAY",
+        "button_link": "#shop-now",
+        "button_bg": "#ddebdd",
+        "button_text": "#0d5960",
+        "money_back_text": "60-Day Money Back Guarantee"
+      }
+    },
+    "probiotics_cost_comparison_v4_RCHnG7": {
+      "type": "probiotics-cost-comparison-v4",
+      "blocks": {
+        "comparison_card_VwrYaJ": {
+          "type": "comparison_card",
+          "settings": {
+            "is_featured": false,
+            "badge_text": "BEST CHOICE",
+            "title": "Deep Cleanings",
+            "price_text": "$800+/visit",
+            "item_1": "Painful scraping below the gumline",
+            "item_2": "Requires local anesthesia",
+            "item_3": "Doesn't fix the bacterial imbalance",
+            "item_4": ""
+          }
+        },
+        "comparison_card_7PMMky": {
+          "type": "comparison_card",
+          "settings": {
+            "is_featured": false,
+            "badge_text": "BEST CHOICE",
+            "title": "Prescription Mouthwash",
+            "price_text": "$120+/year",
+            "item_1": "Can permanently stain teeth brown",
+            "item_2": "Alters your sense of taste",
+            "item_3": "Kills the good bacteria completely",
+            "item_4": ""
+          }
+        },
+        "comparison_card_8yFDeT": {
+          "type": "comparison_card",
+          "settings": {
+            "is_featured": true,
+            "badge_text": "BEST CHOICE",
+            "title": "PuurSmile Lozenges",
+            "price_text": "$0.50/day",
+            "item_1": "Rebuilds natural biological defenses",
+            "item_2": "No pain, no scraping, no chemicals",
+            "item_3": "Stops bad breath at the source",
+            "item_4": ""
+          }
+        }
+      },
+      "block_order": [
+        "comparison_card_VwrYaJ",
+        "comparison_card_7PMMky",
+        "comparison_card_8yFDeT"
+      ],
+      "name": "Probiotics Comparison v4",
+      "settings": {
+        "heading": "The Real Cost of Trying to Fix It The Wrong Way",
+        "heading_prefix": "The Real Cost of Trying to",
+        "heading_highlight": "Fix",
+        "heading_suffix": "It The Wrong Way",
+        "subtext": "<p>Every day you wait, the bacterial imbalance gets worse. Here is what the alternatives actually cost you.</p>",
+        "container_width": 1260,
+        "card_radius": 24,
+        "grid_gap": 28,
+        "card_padding_desktop": 30,
+        "card_padding_mobile": 22,
+        "background_color": "#ffffff",
+        "heading_color": "#1a252c",
+        "heading_accent_color": "#1e8e88",
+        "text_color": "#1a252c",
+        "muted_color": "#6f838d",
+        "negative_color": "#e63946",
+        "positive_color": "#1e8e88",
+        "card_background": "#ffffff",
+        "card_border_color": "#d9dddb",
+        "featured_card_background": "#e7f1f0",
+        "featured_card_border_color": "#1e8e88",
+        "badge_background": "#1e8e88",
+        "badge_text_color": "#ffffff",
+        "divider_color": "#e2e8e7",
+        "heading_size_desktop": 34,
+        "heading_size_mobile": 30,
+        "subtext_size_desktop": 16,
+        "subtext_size_mobile": 16,
+        "card_title_size_desktop": 18,
+        "card_title_size_mobile": 17,
+        "price_size_desktop": 36,
+        "price_size_mobile": 32,
+        "list_size_desktop": 16,
+        "list_size_mobile": 15,
+        "padding_top_desktop": 68,
+        "padding_bottom_desktop": 68,
+        "padding_top_mobile": 40,
+        "padding_bottom_mobile": 40
+      }
+    },
+    "probiotics_timeline_v4_WptHYK": {
+      "type": "probiotics-timeline-v4",
+      "blocks": {
+        "timeline_item_7WzRPi": {
+          "type": "timeline_item",
+          "settings": {
+            "kicker": "WEEK 1 – IGNITION",
+            "title": "Fresher Breath At The Source",
+            "text": "<p>As beneficial bacteria begin to colonize your tongue and gums, most users notice their breath stays fresher much longer, especially immediately upon waking up.</p>"
+          }
+        },
+        "timeline_item_4Qpwxt": {
+          "type": "timeline_item",
+          "settings": {
+            "kicker": "WEEKS 2–4 – MOMENTUM",
+            "title": "Calmer, Healthier-Looking Gums",
+            "text": "<p>The redness and swelling start to subside. You experience fewer \"pink in the sink\" moments while brushing. The cycle of irritation begins to break.</p>"
+          }
+        },
+        "timeline_item_nTNiFy": {
+          "type": "timeline_item",
+          "settings": {
+            "kicker": "MONTHS 2–3 – ACCELERATION",
+            "title": "Plaque Feels Manageable",
+            "text": "<p>The good bacteria form a protective biofilm over your enamel. Plaque returns less aggressively between cleanings, and your teeth feel smoother throughout the day.</p>"
+          }
+        },
+        "timeline_item_TFkQ3j": {
+          "type": "timeline_item",
+          "settings": {
+            "kicker": "MONTH 6 – PEAK STATE",
+            "title": "A Permanently Balanced Environment",
+            "text": "<p>Gum stability becomes your new baseline. Your dentist starts asking what you've changed. This is why 84% of our customers choose the 6-Month Restoration Kit.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "timeline_item_7WzRPi",
+        "timeline_item_4Qpwxt",
+        "timeline_item_nTNiFy",
+        "timeline_item_TFkQ3j"
+      ],
+      "name": "Probiotics Timeline v4",
+      "settings": {
+        "heading": "What Should You Expect From Consistent Use?",
+        "heading_prefix": "What Should You Expect From",
+        "heading_highlight": "Consistent Use?",
+        "heading_suffix": "",
+        "subtext": "<p>This isn't a magic trick. It's biology. Here is exactly what you will experience as the formula builds in your mouth.</p>",
+        "container_width": 1040,
+        "timeline_width": 2,
+        "card_radius": 18,
+        "card_gap": 22,
+        "dot_size": 10,
+        "dot_ring_size": 20,
+        "background_color": "#e6f4f3",
+        "heading_color": "#1a252c",
+        "heading_accent_color": "#1e8e88",
+        "text_color": "#5d6f78",
+        "muted_color": "#6f838d",
+        "line_color": "#9ed8d3",
+        "dot_color": "#1e8e88",
+        "dot_ring_color": "#d8f0ed",
+        "card_background": "#e6f4f3",
+        "card_border_color": "#e6f4f3",
+        "shadow_color": "#1e8e88",
+        "kicker_color": "#1e8e88",
+        "heading_size_desktop": 34,
+        "heading_size_mobile": 30,
+        "subtext_size_desktop": 16,
+        "subtext_size_mobile": 16,
+        "kicker_size_desktop": 14,
+        "kicker_size_mobile": 13,
+        "title_size_desktop": 24,
+        "title_size_mobile": 20,
+        "body_size_desktop": 16,
+        "body_size_mobile": 15,
+        "padding_top_desktop": 68,
+        "padding_bottom_desktop": 68,
+        "padding_top_mobile": 40,
+        "padding_bottom_mobile": 40
+      }
+    },
+    "probiotics_reviews_v4_tnhJ6G": {
+      "type": "probiotics-reviews-v4",
+      "blocks": {
+        "review_card_aRNrkK": {
+          "type": "review_card",
+          "settings": {
+            "avatar": "shopify://shop_images/probiotics-review-2.webp",
+            "name": "James T.",
+            "meta": "58, Phoenix AZ · Verified Buyer",
+            "rating": 5,
+            "review_text": "\"I've brushed and flossed for decades, but my gums always bled. After a few weeks, my hygienist actually asked what I changed. I just smiled.\""
+          }
+        },
+        "review_card_cAWQGB": {
+          "type": "review_card",
+          "settings": {
+            "avatar": "shopify://shop_images/04-14-extra-testimonial-07.webp",
+            "name": "Linda M.",
+            "meta": "52, Austin TX · Verified Buyer",
+            "rating": 5,
+            "review_text": "\"Morning breath used to come back immediately. Now my mouth feels genuinely balanced. Not just masked with mint. The difference is real.\""
+          }
+        },
+        "review_card_3nJXCX": {
+          "type": "review_card",
+          "settings": {
+            "name": "Mark S.",
+            "meta": "61, Denver CO · Verified Buyer",
+            "rating": 5,
+            "review_text": "\"Dentist said my gum pockets were improving. She asked if I was doing anything different. I told her about PuurSmile. She wrote it down.\""
+          }
+        },
+        "review_card_A6LYEk": {
+          "type": "review_card",
+          "settings": {
+            "avatar": "shopify://shop_images/probiotics-review-3.webp",
+            "name": "Erica R.",
+            "meta": "47, Seattle WA · Verified Buyer",
+            "rating": 5,
+            "review_text": "\"After antibiotics, my mouth felt completely off. This helped it feel normal again within two weeks. I can smile without worrying about my breath.\""
+          }
+        }
+      },
+      "block_order": [
+        "review_card_aRNrkK",
+        "review_card_cAWQGB",
+        "review_card_3nJXCX",
+        "review_card_A6LYEk"
+      ],
+      "name": "Probiotics Reviews v4",
+      "settings": {
+        "heading": "Here's What Real Customers Are Saying",
+        "heading_prefix": "Here's What",
+        "heading_highlight": "Real Customers",
+        "heading_suffix": "Are Saying",
+        "subtext": "",
+        "average_rating_override": "4.6",
+        "total_reviews_label": "Based on 75,512 Reviews",
+        "count_5_star": 5000,
+        "count_4_star": 400,
+        "count_3_star": 0,
+        "count_2_star": 0,
+        "count_1_star": 0,
+        "container_width": 1120,
+        "card_radius": 22,
+        "grid_gap": 24,
+        "background_color": "#f5f6f4",
+        "card_background": "#ffffff",
+        "card_border_color": "#d9dddb",
+        "heading_color": "#1a252c",
+        "heading_accent_color": "#1e8e88",
+        "text_color": "#1a252c",
+        "muted_color": "#6f838d",
+        "star_color": "#f4be18",
+        "bar_background_color": "#d5dcdf",
+        "bar_fill_color": "#f4be18",
+        "heading_size_desktop": 34,
+        "heading_size_mobile": 30,
+        "subtext_size_desktop": 16,
+        "subtext_size_mobile": 16,
+        "summary_number_size_desktop": 62,
+        "summary_number_size_mobile": 48,
+        "review_name_size_desktop": 16,
+        "review_name_size_mobile": 15,
+        "review_text_size_desktop": 16,
+        "review_text_size_mobile": 15,
+        "avatar_size_desktop": 48,
+        "avatar_size_mobile": 42,
+        "padding_top_desktop": 68,
+        "padding_bottom_desktop": 68,
+        "padding_top_mobile": 40,
+        "padding_bottom_mobile": 40
+      }
+    },
+    "probiotics_promise_v4_mW8zHW": {
+      "type": "probiotics-promise-v4",
+      "blocks": {
+        "promise_item_VaMpFQ": {
+          "type": "promise_item",
+          "settings": {
+            "icon_emoji": "🌿",
+            "title": "100% Natural"
+          }
+        },
+        "promise_item_itjgzG": {
+          "type": "promise_item",
+          "settings": {
+            "icon_emoji": "💉",
+            "title": "3rd Party Lab Tested"
+          }
+        },
+        "promise_item_wjMfQP": {
+          "type": "promise_item",
+          "settings": {
+            "icon_emoji": "🏭",
+            "title": "GMP Certified Facility"
+          }
+        },
+        "promise_item_rErw4H": {
+          "type": "promise_item",
+          "settings": {
+            "icon_emoji": "🇺🇸",
+            "title": "Made in the USA"
+          }
+        },
+        "promise_item_NEnD3b": {
+          "type": "promise_item",
+          "settings": {
+            "icon_emoji": "🚫",
+            "title": "No Harsh Chemicals"
+          }
+        }
+      },
+      "block_order": [
+        "promise_item_VaMpFQ",
+        "promise_item_itjgzG",
+        "promise_item_wjMfQP",
+        "promise_item_rErw4H",
+        "promise_item_NEnD3b"
+      ],
+      "name": "Probiotics Promise v4",
+      "settings": {
+        "heading": "The PuurSmile Promise",
+        "heading_prefix": "The",
+        "heading_highlight": "PuurSmile",
+        "heading_suffix": "Promise",
+        "subtext": "",
+        "container_width": 1040,
+        "grid_gap": 16,
+        "card_radius": 20,
+        "card_padding_y_desktop": 22,
+        "card_padding_x_desktop": 16,
+        "card_padding_y_mobile": 18,
+        "card_padding_x_mobile": 14,
+        "background_color": "#f7faf9",
+        "heading_color": "#1a252c",
+        "heading_accent_color": "#1e8e88",
+        "text_color": "#1a252c",
+        "card_background": "#ffffff",
+        "card_border_color": "#d9dddb",
+        "icon_size_desktop": 34,
+        "icon_size_mobile": 30,
+        "heading_size_desktop": 34,
+        "heading_size_mobile": 30,
+        "subtext_size_desktop": 16,
+        "subtext_size_mobile": 16,
+        "item_title_size_desktop": 16,
+        "item_title_size_mobile": 15,
+        "padding_top_desktop": 68,
+        "padding_bottom_desktop": 68,
+        "padding_top_mobile": 40,
+        "padding_bottom_mobile": 40
+      }
+    },
+    "probiotics_guarantee_v4_LwaCid": {
+      "type": "probiotics-guarantee-v4",
+      "name": "Probiotics Guarantee v4",
+      "settings": {
+        "use_default_icon": true,
+        "heading": "The 60-Day \"Perfect Smile\" Guarantee",
+        "text": "<p>Give PuurSmile 60 days. Take it nightly. If you don't wake up with fresher breath, if your gums don't feel calmer, and if your dentist doesn't notice a difference at your next visit — we will refund every single penny. No questions asked.</p>",
+        "button_action": "scroll",
+        "button_label": "CLAIM MY RISK-FREE SUPPLY →",
+        "button_link": "",
+        "scroll_target": "#MainContent .probiotics-supply-selector-v4",
+        "scroll_offset": 20,
+        "button_width": 380,
+        "button_radius": 18,
+        "container_width": 980,
+        "background_color": "#ffffff",
+        "heading_color": "#1a252c",
+        "text_color": "#1a252c",
+        "primary_color": "#1e8e88",
+        "secondary_color": "#e63946",
+        "button_background": "#e63946",
+        "button_text_color": "#ffffff",
+        "icon_size_desktop": 72,
+        "icon_size_mobile": 58,
+        "heading_size_desktop": 34,
+        "heading_size_mobile": 28,
+        "text_size_desktop": 16,
+        "text_size_mobile": 15,
+        "button_size_desktop": 22,
+        "button_size_mobile": 18,
+        "padding_top_desktop": 84,
+        "padding_bottom_desktop": 84,
+        "padding_top_mobile": 48,
+        "padding_bottom_mobile": 48
+      }
+    },
+    "probiotics_supply_selector_v4_QaPbmF": {
+      "type": "probiotics-supply-selector-v4",
+      "blocks": {
+        "supply_option_zjtBtr": {
+          "type": "supply_option",
+          "settings": {
+            "title": "1-Month Supply",
+            "price": "$29.99",
+            "compare_price": "$40.00",
+            "savings_text": "You save $10.00",
+            "badge_text": "",
+            "feature_1": "",
+            "feature_2": "",
+            "feature_3": "",
+            "button_label": "ADD TO CART — $29.99",
+            "default_selected": true
+          }
+        },
+        "supply_option_a3wLN6": {
+          "type": "supply_option",
+          "settings": {
+            "title": "6-Month Supply",
+            "price": "$89.99",
+            "compare_price": "$200.00",
+            "savings_text": "You save $110.01",
+            "badge_text": "MOST POPULAR",
+            "feature_1": "Buy 3 Bottles, Get 3 FREE",
+            "feature_2": "FREE Priority Shipping",
+            "feature_3": "",
+            "button_label": "ADD TO CART — $89.99",
+            "default_selected": false
+          }
+        },
+        "supply_option_mAWpJY": {
+          "type": "supply_option",
+          "settings": {
+            "title": "3-Month Supply",
+            "price": "$59.99",
+            "compare_price": "$120.00",
+            "savings_text": "You save $60.01",
+            "badge_text": "",
+            "feature_1": "Buy 2 Bottles, Get 1 FREE",
+            "feature_2": "FREE Shipping",
+            "feature_3": "",
+            "button_label": "ADD TO CART — $59.99",
+            "default_selected": false
+          }
+        }
+      },
+      "block_order": [
+        "supply_option_zjtBtr",
+        "supply_option_a3wLN6",
+        "supply_option_mAWpJY"
+      ],
+      "name": "Probiotics Upsell v4",
+      "settings": {
+        "heading": "Choose Your Supply",
+        "subheading": "<p>The longer you commit, the deeper the results. Most customers don't feel the full reset until Day 90.</p>",
+        "button_label_prefix": "ADD TO CART —",
+        "bottom_note": "Protected by 60-Day Money-Back Guarantee. Free shipping on bundles.",
+        "container_width": 800,
+        "card_radius": 20,
+        "card_gap": 14,
+        "background_color": "#e7f1f0",
+        "heading_color": "#1a252c",
+        "text_color": "#1a252c",
+        "primary_color": "#1e8e88",
+        "secondary_color": "#e63946",
+        "card_background": "#ffffff",
+        "card_border_color": "#d9e3e2",
+        "card_selected_border_color": "#1e8e88",
+        "button_background": "#e63946",
+        "button_text_color": "#ffffff",
+        "note_color": "#5f6e76",
+        "heading_size_desktop": 34,
+        "heading_size_mobile": 28,
+        "subheading_size_desktop": 16,
+        "subheading_size_mobile": 15,
+        "option_title_size_desktop": 19,
+        "option_title_size_mobile": 18,
+        "price_size_desktop": 24,
+        "price_size_mobile": 22,
+        "padding_top_desktop": 84,
+        "padding_bottom_desktop": 84,
+        "padding_top_mobile": 48,
+        "padding_bottom_mobile": 48
+      }
+    },
+    "sub": {
+      "type": "product-full-width",
+      "disabled": true,
+      "settings": {
+        "max_width": true
+      }
+    },
+    "product-recommendations": {
+      "type": "product-recommendations",
+      "disabled": true,
+      "settings": {
+        "show_product_recommendations": true,
+        "product_recommendations_heading": "You may also like",
+        "related_count": 5
+      }
+    },
+    "recently-viewed": {
+      "type": "recently-viewed",
+      "disabled": true,
+      "settings": {
+        "recent_count": 5
+      }
+    },
+    "collection-return": {
+      "type": "collection-return",
+      "disabled": true,
+      "settings": {}
+    },
+    "probiotics_faq_v4_aEjtNd": {
+      "type": "probiotics-faq-v4",
+      "blocks": {
+        "faq_item_DUjUYk": {
+          "type": "faq_item",
+          "settings": {
+            "question": "How fast will I feel it?",
+            "answer": "<p>Many customers notice a fresher mouth within the first few days. For best results, use it consistently as part of your daily routine.</p>"
+          }
+        },
+        "faq_item_zbETxP": {
+          "type": "faq_item",
+          "settings": {
+            "question": "Do I still need to brush and floss?",
+            "answer": "<p>Yes. PuurSmile is designed to complement your oral care routine, not replace brushing and flossing.</p>"
+          }
+        },
+        "faq_item_txRekd": {
+          "type": "faq_item",
+          "settings": {
+            "question": "Is it safe for sensitive teeth and gums?",
+            "answer": "<p>It is formulated to be gentle for everyday use. If you have specific dental concerns, consult your dentist before use.</p>"
+          }
+        },
+        "faq_item_WpPJVN": {
+          "type": "faq_item",
+          "settings": {
+            "question": "Do I need to cycle PuurSmile?",
+            "answer": "<p>No cycling is required. Most customers simply take it daily as directed.</p>"
+          }
+        },
+        "faq_item_HmP6Y6": {
+          "type": "faq_item",
+          "settings": {
+            "question": "Is this 3rd party lab tested?",
+            "answer": "<p>Please update this answer with your approved brand-compliance copy if needed. The field is fully editable in the theme customizer.</p>"
+          }
+        },
+        "faq_item_HH67gp": {
+          "type": "faq_item",
+          "settings": {
+            "question": "What if it doesn't work for me?",
+            "answer": "<p>Please update this answer with your approved guarantee or support-policy messaging.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "faq_item_DUjUYk",
+        "faq_item_zbETxP",
+        "faq_item_txRekd",
+        "faq_item_WpPJVN",
+        "faq_item_HmP6Y6",
+        "faq_item_HH67gp"
+      ],
+      "name": "Probiotics FAQ v4",
+      "settings": {
+        "eyebrow": "",
+        "heading": "Frequently Asked Questions",
+        "subheading": "",
+        "open_first_item": false,
+        "allow_multiple_open": false,
+        "container_width": 940,
+        "item_radius": 20,
+        "item_gap": 14,
+        "background_color": "#ffffff",
+        "heading_color": "#1a252c",
+        "text_color": "#1a252c",
+        "accent_color": "#1e8e88",
+        "secondary_color": "#e63946",
+        "card_background": "#ffffff",
+        "card_border_color": "#d8dfdf",
+        "answer_background": "#ffffff",
+        "heading_size_desktop": 34,
+        "heading_size_mobile": 28,
+        "question_size_desktop": 15,
+        "question_size_mobile": 14,
+        "answer_size_desktop": 14,
+        "answer_size_mobile": 14,
+        "padding_top_desktop": 64,
+        "padding_bottom_desktop": 64,
+        "padding_top_mobile": 48,
+        "padding_bottom_mobile": 48
+      }
+    },
+    "probiotics_simple_footer_Rm3xGq": {
+      "type": "probiotics-simple-footer",
+      "blocks": {
+        "link_CJVHBk": {
+          "type": "link",
+          "settings": {
+            "label": "Contact us",
+            "url": "shopify://pages/contact"
+          }
+        },
+        "link_98iGjh": {
+          "type": "link",
+          "settings": {
+            "label": "Shipping & delivery",
+            "url": "shopify://policies/shipping-policy"
+          }
+        },
+        "link_XqNwfF": {
+          "type": "link",
+          "settings": {
+            "label": "Returns policy",
+            "url": "shopify://policies/refund-policy"
+          }
+        },
+        "link_rczPrF": {
+          "type": "link",
+          "settings": {
+            "label": "Privacy policy",
+            "url": "shopify://policies/privacy-policy"
+          }
+        },
+        "link_JmeHhD": {
+          "type": "link",
+          "settings": {
+            "label": "Terms of service",
+            "url": "shopify://policies/terms-of-service"
+          }
+        },
+        "link_DKxFCU": {
+          "type": "link",
+          "settings": {
+            "label": "Subscription policy",
+            "url": "shopify://policies/subscription-policy"
+          }
+        }
+      },
+      "block_order": [
+        "link_CJVHBk",
+        "link_98iGjh",
+        "link_XqNwfF",
+        "link_rczPrF",
+        "link_JmeHhD",
+        "link_DKxFCU"
+      ],
+      "custom_css": [],
+      "name": "Probiotics simple footer",
+      "settings": {
+        "logo_text": "PUURSMILE",
+        "description": "<p>At Puur Smile, we are committed to revolutionizing your oral care routine. Our goal is to provide you with easy, effective, and enjoyable solutions for a healthier and more beautiful smile. We pour our heart and soul into every product and innovation, ensuring that you experience the best in oral hygiene with unmatched convenience.</p>",
+        "copyright_text": "© 2026 Puursmile",
+        "bg_color": "#ffffff",
+        "text_color": "#000000",
+        "max_width": 1440,
+        "padding_top": 52,
+        "padding_bottom": 52
+      }
+    }
+  },
+  "order": [
+    "probiotics_sale_banner_v4_Qx6hPw",
+    "advanced_content_4wwUU3",
+    "probiotics_main_product_v3_pFKb8H",
+    "probiotics_marquee_benefits_v4_6fDGee",
+    "probiotics_usage_tabs_v4_Cp8c9k",
+    "probiotics_usage_guide_v4_Qep7yQ",
+    "probiotics_warning_v4_3WCU6K",
+    "probiotics_who_is_it_for_v4_6LVANQ",
+    "probiotics_steps_v4_HUdCEp",
+    "main",
+    "probiotics_strains_v4_P8zFff",
+    "probiotics_comparison_table_AqpmLw",
+    "probiotics_cost_comparison_v4_RCHnG7",
+    "probiotics_timeline_v4_WptHYK",
+    "probiotics_reviews_v4_tnhJ6G",
+    "probiotics_promise_v4_mW8zHW",
+    "probiotics_guarantee_v4_LwaCid",
+    "probiotics_supply_selector_v4_QaPbmF",
+    "sub",
+    "product-recommendations",
+    "recently-viewed",
+    "collection-return",
+    "probiotics_faq_v4_aEjtNd",
+    "probiotics_simple_footer_Rm3xGq"
+  ]
+}

@@ -1,0 +1,628 @@
+{% liquid
+  assign section_id = 'easter-sale-banner-v4-' | append: section.id
+%}
+
+{% if section.settings.enable_section %}
+  <style>
+    {% if section.settings.hide_theme_announcement_bar %}
+      .announcement-bar {
+        display: none !important;
+      }
+    {% endif %}
+  </style>
+
+  <section
+    id="{{ section_id }}"
+    class="easter-sale-banner-v4"
+    style="
+      --esbv4-bg: {{ section.settings.background_color }};
+      --esbv4-text: {{ section.settings.text_color }};
+      --esbv4-title-size-desktop: {{ section.settings.title_size_desktop }}px;
+      --esbv4-title-size-mobile: {{ section.settings.title_size_mobile }}px;
+      --esbv4-subtext-size-desktop: {{ section.settings.subtext_size_desktop }}px;
+      --esbv4-subtext-size-mobile: {{ section.settings.subtext_size_mobile }}px;
+      --esbv4-timer-number-size-desktop: {{ section.settings.timer_number_size_desktop }}px;
+      --esbv4-timer-number-size-mobile: {{ section.settings.timer_number_size_mobile }}px;
+      --esbv4-timer-label-size-desktop: {{ section.settings.timer_label_size_desktop }}px;
+      --esbv4-timer-label-size-mobile: {{ section.settings.timer_label_size_mobile }}px;
+      --esbv4-padding-y-desktop: {{ section.settings.padding_y_desktop }}px;
+      --esbv4-padding-y-mobile: {{ section.settings.padding_y_mobile }}px;
+      --esbv4-gap: {{ section.settings.content_gap }}px;
+      --esbv4-timer-bg: {{ section.settings.timer_background }};
+      --esbv4-timer-border: {{ section.settings.timer_border_color }};
+      --esbv4-timer-text: {{ section.settings.timer_text_color }};
+      --esbv4-timer-label: {{ section.settings.timer_label_color }};
+    "
+    data-countdown-section
+    data-end-date="{{ section.settings.end_date }}"
+    data-end-time="{{ section.settings.end_time }}"
+    data-timezone="{{ section.settings.timezone }}"
+    data-expired-mode="{{ section.settings.expired_mode }}"
+  >
+    <div class="easter-sale-banner-v4__inner page-width">
+      <div class="easter-sale-banner-v4__content">
+        <div class="easter-sale-banner-v4__text-wrap">
+          {% if section.settings.sale_title != blank %}
+            <span class="easter-sale-banner-v4__title">
+              {{ section.settings.sale_title }}
+            </span>
+          {% endif %}
+
+          {% if section.settings.sale_subtext != blank %}
+            <span class="easter-sale-banner-v4__subtext">
+              {{ section.settings.sale_subtext }}
+            </span>
+          {% endif %}
+        </div>
+
+        {% if section.settings.show_timer %}
+          <div class="easter-sale-banner-v4__timer" data-countdown>
+            <div class="easter-sale-banner-v4__timer-item">
+              <span class="easter-sale-banner-v4__timer-number" data-days>00</span>
+              <span class="easter-sale-banner-v4__timer-label">DAYS</span>
+            </div>
+            <div class="easter-sale-banner-v4__timer-separator">:</div>
+            <div class="easter-sale-banner-v4__timer-item">
+              <span class="easter-sale-banner-v4__timer-number" data-hours>00</span>
+              <span class="easter-sale-banner-v4__timer-label">HRS</span>
+            </div>
+            <div class="easter-sale-banner-v4__timer-separator">:</div>
+            <div class="easter-sale-banner-v4__timer-item">
+              <span class="easter-sale-banner-v4__timer-number" data-minutes>00</span>
+              <span class="easter-sale-banner-v4__timer-label">MIN</span>
+            </div>
+            <div class="easter-sale-banner-v4__timer-separator">:</div>
+            <div class="easter-sale-banner-v4__timer-item">
+              <span class="easter-sale-banner-v4__timer-number" data-seconds>00</span>
+              <span class="easter-sale-banner-v4__timer-label">SEC</span>
+            </div>
+          </div>
+        {% endif %}
+      </div>
+    </div>
+  </section>
+
+  <style>
+    #{{ section_id }} {
+      background: var(--esbv4-bg);
+      color: var(--esbv4-text);
+      overflow: hidden;
+    }
+
+    #{{ section_id }} .easter-sale-banner-v4__inner {
+      padding-top: var(--esbv4-padding-y-desktop);
+      padding-bottom: var(--esbv4-padding-y-desktop);
+    }
+
+    #{{ section_id }} .easter-sale-banner-v4__content {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--esbv4-gap);
+      flex-wrap: wrap;
+      text-align: center;
+    }
+
+    #{{ section_id }} .easter-sale-banner-v4__text-wrap {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      text-align: center;
+    }
+
+    #{{ section_id }} .easter-sale-banner-v4__title {
+      display: inline-block;
+      font-family: Arial, sans-serif;
+      font-size: var(--esbv4-title-size-desktop);
+      font-weight: 700;
+      line-height: 1.2;
+      background: linear-gradient(180deg, #f2d58a 0%, #d4a33c 60%, #b8872f 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      color: transparent;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    #{{ section_id }} .easter-sale-banner-v4__subtext {
+      display: inline-block;
+      font-family: Arial, sans-serif;
+      font-size: var(--esbv4-subtext-size-desktop);
+      font-weight: 700;
+      line-height: 1.2;
+      color: var(--esbv4-text);
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    #{{ section_id }} .easter-sale-banner-v4__timer {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: nowrap;
+    }
+
+    #{{ section_id }} .easter-sale-banner-v4__timer-item {
+      min-width: 54px;
+      padding: 6px 8px;
+      border: 1px solid var(--esbv4-timer-border);
+      background: var(--esbv4-timer-bg);
+      border-radius: 8px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      line-height: 1;
+    }
+
+    #{{ section_id }} .easter-sale-banner-v4__timer-number {
+      font-family: Arial, sans-serif;
+      font-size: var(--esbv4-timer-number-size-desktop);
+      font-weight: 700;
+      line-height: 1;
+      color: var(--esbv4-timer-text);
+    }
+
+    #{{ section_id }} .easter-sale-banner-v4__timer-label {
+      margin-top: 4px;
+      font-family: Arial, sans-serif;
+      font-size: var(--esbv4-timer-label-size-desktop);
+      font-weight: 700;
+      line-height: 1;
+      color: var(--esbv4-timer-label);
+      letter-spacing: 0.04em;
+    }
+
+    #{{ section_id }} .easter-sale-banner-v4__timer-separator {
+      font-family: Arial, sans-serif;
+      font-size: var(--esbv4-timer-number-size-desktop);
+      font-weight: 700;
+      line-height: 1;
+      color: var(--esbv4-text);
+      margin-top: -8px;
+    }
+
+    @media screen and (max-width: 768px) {
+      #{{ section_id }} .easter-sale-banner-v4__inner {
+        padding-top: var(--esbv4-padding-y-mobile);
+        padding-bottom: var(--esbv4-padding-y-mobile);
+      }
+
+      #{{ section_id }} .easter-sale-banner-v4__content {
+        gap: 10px;
+      }
+
+      #{{ section_id }} .easter-sale-banner-v4__text-wrap {
+        gap: 4px;
+      }
+
+      #{{ section_id }} .easter-sale-banner-v4__title {
+        font-size: var(--esbv4-title-size-mobile);
+      }
+
+      #{{ section_id }} .easter-sale-banner-v4__subtext {
+        font-size: var(--esbv4-subtext-size-mobile);
+      }
+
+      #{{ section_id }} .easter-sale-banner-v4__timer {
+        gap: 6px;
+      }
+
+      #{{ section_id }} .easter-sale-banner-v4__timer-item {
+        min-width: 44px;
+        padding: 5px 6px;
+      }
+
+      #{{ section_id }} .easter-sale-banner-v4__timer-number {
+        font-size: var(--esbv4-timer-number-size-mobile);
+      }
+
+      #{{ section_id }} .easter-sale-banner-v4__timer-label {
+        font-size: var(--esbv4-timer-label-size-mobile);
+      }
+
+      #{{ section_id }} .easter-sale-banner-v4__timer-separator {
+        font-size: var(--esbv4-timer-number-size-mobile);
+        margin-top: -6px;
+      }
+    }
+  </style>
+
+  <script>
+    (function() {
+      const section = document.getElementById('{{ section_id }}');
+      if (!section) return;
+
+      const countdown = section.querySelector('[data-countdown]');
+      if (!countdown) return;
+
+      const daysEl = countdown.querySelector('[data-days]');
+      const hoursEl = countdown.querySelector('[data-hours]');
+      const minutesEl = countdown.querySelector('[data-minutes]');
+      const secondsEl = countdown.querySelector('[data-seconds]');
+
+      const endDate = section.dataset.endDate;
+      const endTime = section.dataset.endTime || '23:59';
+      const timezone = section.dataset.timezone || 'UTC';
+      const expiredMode = section.dataset.expiredMode || 'hide_timer';
+
+      function pad(value) {
+        return String(value).padStart(2, '0');
+      }
+
+      function getTargetDate() {
+        if (!endDate) return null;
+
+        const safeTime = endTime.length === 5 ? endTime + ':00' : endTime;
+        const isoLike = endDate + 'T' + safeTime;
+
+        if (timezone === 'local') {
+          return new Date(isoLike);
+        }
+
+        const utcGuess = new Date(isoLike + 'Z');
+        if (!isNaN(utcGuess.getTime()) && timezone === 'UTC') {
+          return utcGuess;
+        }
+
+        const parts = new Intl.DateTimeFormat('en-US', {
+          timeZone: timezone,
+          year: 'numeric',
+          month: '2-digit',
+          day: '2-digit',
+          hour: '2-digit',
+          minute: '2-digit',
+          second: '2-digit',
+          hourCycle: 'h23'
+        }).formatToParts(new Date());
+
+        const nowInZone = {};
+        parts.forEach(part => {
+          if (part.type !== 'literal') nowInZone[part.type] = part.value;
+        });
+
+        const targetParts = safeTime.split(':');
+        const targetYear = endDate.split('-')[0];
+        const targetMonth = endDate.split('-')[1];
+        const targetDay = endDate.split('-')[2];
+
+        const approxUtc = new Date(Date.UTC(
+          Number(targetYear),
+          Number(targetMonth) - 1,
+          Number(targetDay),
+          Number(targetParts[0]),
+          Number(targetParts[1]),
+          Number(targetParts[2] || 0)
+        ));
+
+        const zoneAtApprox = new Intl.DateTimeFormat('en-US', {
+          timeZone: timezone,
+          year: 'numeric',
+          month: '2-digit',
+          day: '2-digit',
+          hour: '2-digit',
+          minute: '2-digit',
+          second: '2-digit',
+          hourCycle: 'h23'
+        }).formatToParts(approxUtc);
+
+        const z = {};
+        zoneAtApprox.forEach(part => {
+          if (part.type !== 'literal') z[part.type] = part.value;
+        });
+
+        const desiredUTC = Date.UTC(
+          Number(targetYear),
+          Number(targetMonth) - 1,
+          Number(targetDay),
+          Number(targetParts[0]),
+          Number(targetParts[1]),
+          Number(targetParts[2] || 0)
+        );
+
+        const zoneUTC = Date.UTC(
+          Number(z.year),
+          Number(z.month) - 1,
+          Number(z.day),
+          Number(z.hour),
+          Number(z.minute),
+          Number(z.second)
+        );
+
+        return new Date(approxUtc.getTime() + (desiredUTC - zoneUTC));
+      }
+
+      const targetDate = getTargetDate();
+      if (!targetDate || isNaN(targetDate.getTime())) return;
+
+      function handleExpired() {
+        if (expiredMode === 'hide_section') {
+          section.style.display = 'none';
+          return;
+        }
+
+        if (expiredMode === 'hide_timer') {
+          countdown.style.display = 'none';
+          return;
+        }
+
+        if (expiredMode === 'show_zero') {
+          daysEl.textContent = '00';
+          hoursEl.textContent = '00';
+          minutesEl.textContent = '00';
+          secondsEl.textContent = '00';
+        }
+      }
+
+      function updateCountdown() {
+        const now = new Date();
+        const diff = targetDate.getTime() - now.getTime();
+
+        if (diff <= 0) {
+          handleExpired();
+          clearInterval(interval);
+          return;
+        }
+
+        const totalSeconds = Math.floor(diff / 1000);
+        const days = Math.floor(totalSeconds / 86400);
+        const hours = Math.floor((totalSeconds % 86400) / 3600);
+        const minutes = Math.floor((totalSeconds % 3600) / 60);
+        const seconds = totalSeconds % 60;
+
+        daysEl.textContent = pad(days);
+        hoursEl.textContent = pad(hours);
+        minutesEl.textContent = pad(minutes);
+        secondsEl.textContent = pad(seconds);
+      }
+
+      updateCountdown();
+      const interval = setInterval(updateCountdown, 1000);
+    })();
+  </script>
+{% endif %}
+
+{% schema %}
+{
+  "name": "Easter Sale Banner v4",
+  "tag": "section",
+  "class": "section section-easter-sale-banner-v4",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "enable_section",
+      "label": "Enable section",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "hide_theme_announcement_bar",
+      "label": "Hide theme announcement bar",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "sale_title",
+      "label": "Sale title",
+      "default": "INDEPENDENCE DAY SALE"
+    },
+    {
+      "type": "text",
+      "id": "sale_subtext",
+      "label": "Sale subtext",
+      "default": "- 55% OFF + LIMITED TIME"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_timer",
+      "label": "Show live timer",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "end_date",
+      "label": "End date",
+      "info": "Format: YYYY-MM-DD",
+      "default": "2026-04-20"
+    },
+    {
+      "type": "text",
+      "id": "end_time",
+      "label": "End time",
+      "info": "24-hour format: HH:MM",
+      "default": "23:59"
+    },
+    {
+      "type": "select",
+      "id": "timezone",
+      "label": "Timezone",
+      "default": "UTC",
+      "options": [
+        { "value": "UTC", "label": "UTC" },
+        { "value": "local", "label": "Visitor local time" },
+        { "value": "America/New_York", "label": "America/New_York" },
+        { "value": "America/Los_Angeles", "label": "America/Los_Angeles" },
+        { "value": "Europe/London", "label": "Europe/London" },
+        { "value": "Australia/Sydney", "label": "Australia/Sydney" },
+        { "value": "Asia/Manila", "label": "Asia/Manila" }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "expired_mode",
+      "label": "When timer expires",
+      "default": "hide_timer",
+      "options": [
+        { "value": "hide_timer", "label": "Hide timer only" },
+        { "value": "show_zero", "label": "Show zeroes" },
+        { "value": "hide_section", "label": "Hide whole section" }
+      ]
+    },
+    {
+      "type": "range",
+      "id": "container_width",
+      "label": "Container width",
+      "min": 900,
+      "max": 1800,
+      "step": 20,
+      "unit": "px",
+      "default": 1600
+    },
+    {
+      "type": "range",
+      "id": "content_gap",
+      "label": "Content gap",
+      "min": 6,
+      "max": 40,
+      "step": 2,
+      "unit": "px",
+      "default": 16
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background color",
+      "default": "#000000"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "timer_background",
+      "label": "Timer background",
+      "default": "#111111"
+    },
+    {
+      "type": "color",
+      "id": "timer_border_color",
+      "label": "Timer border color",
+      "default": "#333333"
+    },
+    {
+      "type": "color",
+      "id": "timer_text_color",
+      "label": "Timer number color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "timer_label_color",
+      "label": "Timer label color",
+      "default": "#cfcfcf"
+    },
+    {
+      "type": "range",
+      "id": "title_size_desktop",
+      "label": "Title size desktop",
+      "min": 11,
+      "max": 24,
+      "step": 1,
+      "unit": "px",
+      "default": 13
+    },
+    {
+      "type": "range",
+      "id": "title_size_mobile",
+      "label": "Title size mobile",
+      "min": 11,
+      "max": 22,
+      "step": 1,
+      "unit": "px",
+      "default": 13
+    },
+    {
+      "type": "range",
+      "id": "subtext_size_desktop",
+      "label": "Subtext size desktop",
+      "min": 11,
+      "max": 24,
+      "step": 1,
+      "unit": "px",
+      "default": 13
+    },
+    {
+      "type": "range",
+      "id": "subtext_size_mobile",
+      "label": "Subtext size mobile",
+      "min": 11,
+      "max": 22,
+      "step": 1,
+      "unit": "px",
+      "default": 12
+    },
+    {
+      "type": "range",
+      "id": "timer_number_size_desktop",
+      "label": "Timer number size desktop",
+      "min": 11,
+      "max": 28,
+      "step": 1,
+      "unit": "px",
+      "default": 14
+    },
+    {
+      "type": "range",
+      "id": "timer_number_size_mobile",
+      "label": "Timer number size mobile",
+      "min": 10,
+      "max": 24,
+      "step": 1,
+      "unit": "px",
+      "default": 12
+    },
+    {
+      "type": "range",
+      "id": "timer_label_size_desktop",
+      "label": "Timer label size desktop",
+      "min": 8,
+      "max": 16,
+      "step": 1,
+      "unit": "px",
+      "default": 9
+    },
+    {
+      "type": "range",
+      "id": "timer_label_size_mobile",
+      "label": "Timer label size mobile",
+      "min": 8,
+      "max": 14,
+      "step": 1,
+      "unit": "px",
+      "default": 8
+    },
+    {
+      "type": "range",
+      "id": "padding_y_desktop",
+      "label": "Padding top/bottom desktop",
+      "min": 4,
+      "max": 24,
+      "step": 1,
+      "unit": "px",
+      "default": 10
+    },
+    {
+      "type": "range",
+      "id": "padding_y_mobile",
+      "label": "Padding top/bottom mobile",
+      "min": 4,
+      "max": 24,
+      "step": 1,
+      "unit": "px",
+      "default": 10
+    }
+  ],
+  "presets": [
+    {
+      "name": "Easter Sale Banner v4"
+    }
+  ]
+}
+{% endschema %}

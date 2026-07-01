@@ -1,0 +1,253 @@
+<div class="Product-page-logos">
+{% if section.settings.section-heading != blank %} <h2>{{ section.settings.section-heading }}</h2>   {% endif %}
+  <div class="logos">
+    <ul>
+      {% for block in section.blocks %}
+     {% if block.settings.image != blank %} 
+      <li><img src="{{ block.settings.image  | img_url: 'master' }}"></li>
+      {% endif %}
+      {% endfor %}
+    </ul>
+  </div>
+</div>
+
+<!-- 
+
+
+<link href="https://fonts.googleapis.com/css2?family=Lato&family=Montserrat:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+@media (max-width: 767px) {
+    .Product-page-logos .logos ul li img {
+        max-width: 120px;
+        margin: 0 auto;
+    }
+
+    .Product-page-logos .logos ul {
+        margin-bottom: 0;
+    }
+}
+  @media screen and (min-width:767px) {
+*{
+	margin:0;
+	padding;
+	box-sizing:border-box;
+	font-family: 'Montserrat', sans-serif;
+}
+.slide-content .caption {
+    max-width: 500px;
+}
+img{
+	max-width:100%;
+}
+a{
+	text-decoration:none;
+}
+
+section.logo-images {
+    background: #FFEDFB;
+    padding: 2rem 0;
+    text-align: center;
+	display:flex;
+	flex-wrap:wrap;
+	gap:4rem;
+	justify-content:center;
+}
+
+section.logo-images .client-img {
+    max-width: 120px;
+}
+.marquee {
+    display: none;
+}
+}
+
+@media screen and (max-width:767px) {
+section.logo-images.nomorquee_desk {
+    display: none;
+}
+section.logo-images {
+    background: #FFEDFB;
+   
+}
+
+ /*---slider---*/
+.marquee__content .list-inline img {
+    max-width: 130px;
+}
+.marquee__content {
+            width: 300% !important;
+            display: flex;
+            line-height: 30px;
+            -webkit-animation: marquee 10s linear infinite;
+            animation: marquee 10s linear infinite ;
+        }
+
+        .list-inline {
+            display: flex;
+            justify-content: space-around;
+            width: 100%;
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .marquee {
+          margin: 0 auto;
+          width: 100%;
+          height: 100%;
+          white-space: nowrap;
+          overflow: hidden;
+          box-sizing: border-box;
+          position: relative;
+          padding-top: 2rem;
+          padding-bottom: 0.5rem;
+          background: #FFEDFB;
+      }
+
+        ul.list-inline li {
+            padding: 0px 20px;
+        }
+
+        @-webkit-keyframes marquee {
+            0% {
+                transform: translateX(0);
+            }
+
+            100% {
+                transform: translateX(-66.6%);
+            }
+        }
+
+        @keyframes marquee {
+            0% {
+                transform: translateX(0);
+            }
+
+            100% {
+                transform: translateX(-66.6%);
+            }
+        }
+}
+</style>
+
+<section class="logo-images nomorquee_desk">
+<img src="https://cdn.shopify.com/s/files/1/0677/5393/5164/files/img1.png?v=1691154757" alt="img1" class="client-img" />
+<img src="https://cdn.shopify.com/s/files/1/0677/5393/5164/files/img2.png?v=1691154764" alt="img2" class="client-img" />
+<img src="https://cdn.shopify.com/s/files/1/0677/5393/5164/files/img3.png?v=1691154764" alt="img3" class="client-img" />
+</section>
+
+<div class="marquee">
+    <div class="marquee__content">
+        <ul class="list-inline">
+            <li> <img src="https://jorp6wtl5cfby1mv-73546727723.shopifypreview.com/cdn/shop/files/Vector.svg?v=1685423984" alt="img1"
+                    class="client-img" /></li>
+            <li> <img src="https://cdn.shopify.com/s/files/1/0677/5393/5164/files/img2.png?v=1691154764" alt="img2"
+                    class="client-img" /></li>
+            <li> <img src="https://cdn.shopify.com/s/files/1/0677/5393/5164/files/img3.png?v=1691154764" alt="img3"
+                    class="client-img" /></li>
+        </ul>
+
+        <ul class="list-inline">
+            <li> <img src="https://jorp6wtl5cfby1mv-73546727723.shopifypreview.com/cdn/shop/files/Vector.svg?v=1685423984" alt="img1"
+                    class="client-img" /></li>
+            <li> <img src="https://cdn.shopify.com/s/files/1/0677/5393/5164/files/img2.png?v=1691154764" alt="img2"
+                    class="client-img" /></li>
+            <li> <img src="https://cdn.shopify.com/s/files/1/0677/5393/5164/files/img3.png?v=1691154764" alt="img3"
+                    class="client-img" /></li>
+        </ul>
+
+      <ul class="list-inline">
+            <li> <img src="https://jorp6wtl5cfby1mv-73546727723.shopifypreview.com/cdn/shop/files/Vector.svg?v=1685423984" alt="img1"
+                    class="client-img" /></li>
+            <li> <img src="https://cdn.shopify.com/s/files/1/0677/5393/5164/files/img2.png?v=1691154764" alt="img2"
+                    class="client-img" /></li>
+            <li> <img src="https://cdn.shopify.com/s/files/1/0677/5393/5164/files/img3.png?v=1691154764" alt="img3"
+                    class="client-img" /></li>
+        </ul>
+
+    </div>
+</div>
+
+ -->
+ <style>
+   @media (max-width: 767px) {
+    .Product-page-logos .logos ul li img {
+        max-width: 120px;
+        margin: 0 auto;
+    }
+
+    .Product-page-logos .logos ul {
+        margin-bottom: 0;
+    }
+}
+ </style>
+<script>
+  mobileOnlySlider(".Product-page-logos .logos ul", false, false, 767);
+
+function mobileOnlySlider($slidername, $dots, $arrows, $breakpoint) {
+	var slider = $($slidername);
+	var settings = {
+		mobileFirst: true,
+      speed: 500,
+      slidesToShow: 2,
+      infinite: true,
+      autoplay: true,
+    autoplaySpeed: 5000,
+      dots: $dots,
+		arrows: $arrows,
+		responsive: [
+			{
+				breakpoint: $breakpoint,
+				settings: "unslick",
+              
+			}
+		]
+	};
+
+	slider.slick(settings);
+
+	$(window).on("resize", function () {
+		if ($(window).width() > $breakpoint) {
+			return;
+		}
+		if (!slider.hasClass("slick-initialized")) {
+			return slider.slick(settings);
+		}
+	});
+} 
+
+  
+</script>
+
+
+{% schema %}
+{
+"name": "Product page logos",
+    "settings": [ 
+      {
+        "type": "text",
+        "id": "section-heading",
+        "label": "Header",
+		"default": "Current product listing"
+      }
+],
+"name": "Product page logos",
+"blocks": [
+          {
+              "type": "image",
+              "name": "Logos",
+              "settings": [
+                  {
+                      "type": "image_picker",
+                      "id": "image",
+                      "label": "Logo Image"
+                  }
+              ]
+          }
+		]
+  
+		
+	}
+
+{% endschema %}

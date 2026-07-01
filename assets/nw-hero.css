@@ -1,0 +1,204 @@
+.nw-hero-container {
+    display: block;
+    height: auto;
+    max-height: none;
+    min-height: auto;
+    -webkit-box-orient: horizontal;
+    -webkit-box-direction: normal;
+    -webkit-flex-direction: row;
+    -ms-flex-direction: row;
+    flex-direction: row;
+    -webkit-box-pack: start;
+    -webkit-justify-content: flex-start;
+    -ms-flex-pack: start;
+    justify-content: flex-start;
+    -webkit-box-align: center;
+    -webkit-align-items: center;
+    -ms-flex-align: center;
+    align-items: center;
+    position: relative;
+}
+
+.nw-hero-content-wrapper {
+    display: -webkit-box;
+    display: -webkit-flex;
+    display: -ms-flexbox;
+    display: flex;
+    -webkit-box-pack: center;
+    -webkit-justify-content: center;
+    -ms-flex-pack: center;
+    justify-content: center;
+    -webkit-box-align: center;
+    -webkit-align-items: center;
+    -ms-flex-align: center;
+    align-items: center;
+    max-width: 1140px;
+    margin-right: auto;
+    margin-left: auto;
+}
+
+.nw-hero-content {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    margin-right: 10px;
+    margin-left: 10px;
+    -webkit-box-orient: vertical;
+    -webkit-box-direction: normal;
+    -webkit-flex-direction: column;
+    -ms-flex-direction: column;
+    flex-direction: column;
+    -webkit-box-pack: center;
+    -webkit-justify-content: center;
+    -ms-flex-pack: center;
+    justify-content: center;
+    -webkit-box-align: start;
+    -webkit-align-items: flex-start;
+    -ms-flex-align: start;
+    align-items: flex-start;
+}
+.nw-hero-content-inner {
+    display: -webkit-box;
+    display: -webkit-flex;
+    display: -ms-flexbox;
+    display: flex;
+    min-height: 500px;
+    -webkit-box-orient: vertical;
+    -webkit-box-direction: normal;
+    -webkit-flex-direction: column;
+    -ms-flex-direction: column;
+    flex-direction: column;
+    -webkit-box-pack: center;
+    -webkit-justify-content: center;
+    -ms-flex-pack: center;
+    justify-content: center;
+    -webkit-box-align: start;
+    -webkit-align-items: flex-start;
+    -ms-flex-align: start;
+    align-items: flex-start;
+}
+.nw-hero-sub-heading {
+    font-size: 32px;
+    line-height: 36px;
+    margin-top: 20px;
+    color: #fff;
+    font-weight: bold;
+    margin-bottom: 10px;
+    margin-top: 0px;
+}
+.nw-hero-heading {
+    max-width: 660px;
+    line-height: 1.4;
+    margin-bottom: 30px;
+    margin-top: 0px;
+    color: #fff;
+    font-size: 42px;
+    font-weight: bold;
+    text-transform: capitalize !important;
+}
+.nw-hero-button {
+    font-size: 18px;
+    text-transform: none;
+    font-weight: 500;
+    color: #fff;
+    /* font-family: Roboto Flex; */
+    border-radius: 30px;
+    width: 320px;
+    padding-left: 30px;
+    padding-bottom: 10px;
+    padding-top: 10px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0;
+    background: linear-gradient(90deg, #049df7, #02e4ac) !important;
+    position: relative;
+    overflow: hidden;
+    transition: background .2s ease 0s;
+
+}
+.nw-hero-button::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 150%;
+    width: 200%;
+    height: 100%;
+    transform: skew(-20deg);
+    background-image: linear-gradient(90deg, transparent, hsla(0, 0%, 100%, .25), transparent);
+}
+.nw-hero-button:hover::after {
+    transform: skew(0deg);
+    animation: shine .75s  cubic-bezier(.01, .56, 1, 1);
+}
+.nw-hero-button span {
+    color: inherit;
+    text-transform: inherit;
+}
+
+.nw-hero-image img {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: 70vh;
+    min-height: 375px;
+    object-fit: cover;
+}
+.nw-hero-content-wrapper {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0px;
+    max-width: 100%;
+    padding: 20px;
+    background-color: rgba(0, 0, 0, 0.4);
+}
+.nw-hero-content {
+    max-width: 1140px;
+}
+
+
+@media screen and (max-width:1199px) {
+
+}
+
+@media screen and (max-width:1023px) { 
+    
+}
+
+@media screen and (max-width:749px) {
+
+    .nw-hero-content {
+        margin-right: 0px;
+        margin-left: 0px;
+        padding-right: 10px;
+        padding-left: 10px;
+        text-align: center;
+    }
+    .nw-hero-content-inner {
+        min-height: auto;
+        padding-top: 20px;
+        padding-bottom: 30px;
+        text-align: center;
+    }
+    .nw-hero-heading {
+        font-size: 26px;
+    }
+    .nw-hero-button {
+        width: 100%;
+    }
+    .nw-hero-sub-heading {
+        font-size: 24px;
+        text-align: center;
+        width: 100%;
+    }
+    .nw-hero-image img {
+        max-height: unset;
+    }
+    
+
+}
+
+
+

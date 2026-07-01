@@ -1,0 +1,519 @@
+{{ 'nw-scratch-card.css' | asset_url | stylesheet_tag }}
+
+<style>
+  #section-{{ section.id }} {
+    padding-top: {{ section.settings.padding_top_desktop }}px;
+    padding-bottom: {{ section.settings.padding_bottom_desktop }}px;
+  }
+  
+  @media screen and (max-width: 749px) {
+    #section-{{ section.id }} {
+      padding-top: {{ section.settings.padding_top_mobile }}px;
+      padding-bottom: {{ section.settings.padding_bottom_mobile }}px;
+    }
+  }
+</style>
+
+<div class="nw-scratch-card-section" id="section-{{ section.id }}">
+  <div class="nw-scratch-card-container">
+    {% if section.settings.logo != blank %}
+      <div class="nw-scratch-card-logo">
+        <img src="{{ section.settings.logo | image_url: width: auto }}" alt="{{ section.settings.logo.alt | default: 'Logo' }}" width="" height="" fetchpriority="high" loading="eager">
+      </div>
+    {% endif %}
+    
+    {% if section.settings.heading != blank %}
+      <h1 class="nw-scratch-card-heading">{{ section.settings.heading }}</h1>
+    {% endif %}
+    
+    {% if section.settings.subheading != blank %}
+      <div class="nw-scratch-card-subheading">{{ section.settings.subheading }}</div>
+    {% endif %}
+    
+    {% if section.settings.instruction != blank %}
+      <div class="nw-scratch-card-instruction" id="instruction-{{ section.id }}">{{ section.settings.instruction }}</div>
+    {% endif %}
+    
+    {% if section.settings.congratulations_message != blank %}
+      {% assign congrats_color = section.settings.congratulations_color | default: '#FFD700' %}
+      <div class="nw-scratch-card-congratulations" id="congratulations-{{ section.id }}" style="display: none; color: {{ congrats_color }};">
+        {{ section.settings.congratulations_message }}
+      </div>
+    {% endif %}
+    
+    <div class="nw-scratch-card-grid" id="card-grid-{{ section.id }}">
+      {% for i in (1..9) %}
+        <div class="nw-scratch-card" data-card-index="{{ i }}">
+          <div class="nw-scratch-card-inner">
+            <div class="nw-scratch-card-front">
+              {% if section.settings.card_back_image != blank %}
+                <img src="{{ section.settings.card_back_image | image_url: width: auto }}" alt="Card back" width="" height="" fetchpriority="high" loading="eager">
+              {% else %}
+                <div class="nw-scratch-card-back-placeholder"></div>
+              {% endif %}
+            </div>
+            <div class="nw-scratch-card-back">
+              <div class="nw-scratch-card-content">
+                <div class="nw-scratch-card-image-wrapper"></div>
+                <div class="nw-scratch-card-text"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+    
+    <div class="nw-scratch-card-button-wrapper" id="button-wrapper-{{ section.id }}" style="display: none;">
+      <button type="button" class="nw-scratch-card-button" id="scratch-card-button-{{ section.id }}">
+        Flip 5 More Cards
+      </button>
+    </div>
+    
+    <div class="nw-scratch-card-progress" id="progress-wrapper-{{ section.id }}" style="display: none;">
+      <span class="nw-scratch-card-progress-text">You won <strong id="progress-count-{{ section.id }}">0</strong> / <strong id="progress-total-{{ section.id }}">5</strong> gifts</span>
+    </div>
+  </div>
+  
+  <canvas id="confetti-canvas-{{ section.id }}" class="nw-scratch-card-confetti"></canvas>
+</div>
+
+<script>
+  document.addEventListener("DOMContentLoaded", async function () {
+ document.addEventListener("click", function (e) {
+  const btn = e.target.closest(".nw-scratch-card-button.continue-button");
+  if (!btn) return;
+
+  localStorage.setItem("overlaySeen", Date.now());
+
+  const overlay = document.querySelector(".overlay"); // apni overlay class daalo
+  if (overlay) overlay.classList.add("overlay-hidden");
+});
+
+});
+(function() {
+  const sectionId = '{{ section.id }}';
+  const cardGrid = document.getElementById('card-grid-{{ section.id }}');
+  const progressCount = document.getElementById('progress-count-{{ section.id }}');
+  const progressTotal = document.getElementById('progress-total-{{ section.id }}');
+  const buttonWrapper = document.getElementById('button-wrapper-{{ section.id }}');
+  const progressWrapper = document.getElementById('progress-wrapper-{{ section.id }}');
+  const button = document.getElementById('scratch-card-button-{{ section.id }}');
+  const confettiCanvas = document.getElementById('confetti-canvas-{{ section.id }}');
+  const buttonUrl = {% if section.settings.button_url != blank %}'{{ section.settings.button_url }}'{% else %}null{% endif %};
+  const giftIcon = {% if section.settings.gift_icon != blank %}'{{ section.settings.gift_icon | image_url: width: auto }}'{% else %}null{% endif %};
+  const arrowIcon = {% if section.settings.arrow_icon != blank %}'{{ section.settings.arrow_icon | image_url: width: auto }}'{% else %}null{% endif %};
+  
+  // Store card data from blocks in array
+  const cardData = [
+    {% for block in section.blocks limit: 5 %}
+      {
+        image: {% if block.settings.image != blank %}'{{ block.settings.image | image_url: width: 300 }}'{% else %}null{% endif %},
+        text: {{ block.settings.text | json }},
+        index: {{ forloop.index }}
+      }{% unless forloop.last %},{% endunless %}
+    {% endfor %}
+  ];
+  
+  const totalCards = 9;
+  const maxFlips = cardData.length;
+  let currentFlipIndex = 0;
+  let isFirstClick = true;
+  
+  // Initialize flip counter
+  cardGrid.setAttribute('data-current-flip', '0');
+  
+  // Function to create Continue button content
+  function createContinueButtonContent() {
+    const giftEmoji = giftIcon ? `<img fetchpriority="high" loading="eager" src="${giftIcon}" alt="gift" width="" height="">` : '🎁';
+    const arrowImg = arrowIcon ? `<img fetchpriority="high" loading="eager" src="${arrowIcon}" alt="arrow" width="" height="">` : '';
+    return `
+      <span class="button-gift-icon">${giftEmoji}</span>
+      <span class="button-text">Continue</span>
+      ${arrowIcon ? `<span class="button-arrow-icon">${arrowImg}</span>` : ''}
+    `;
+  }
+  
+  // Function to update button text
+  function updateButtonText() {
+    const remaining = maxFlips - currentFlipIndex;
+    if (button) {
+      if (remaining > 0) {
+        button.innerHTML = remaining === 1 ? 'Flip 1 More Card' : `Flip ${remaining} More Cards`;
+        button.classList.add('disabled');
+        button.classList.remove('continue-button');
+        button.disabled = true;
+      } else {
+        button.innerHTML = createContinueButtonContent();
+        button.classList.remove('disabled');
+        button.classList.add('continue-button');
+        button.disabled = false;
+      }
+    }
+  }
+  
+  // Function to launch confetti
+  function launchConfetti() {
+    if (!confettiCanvas) return;
+    
+    const ctx = confettiCanvas.getContext('2d');
+    const pieces = Array.from({length: 100}, () => ({
+      x: Math.random() * window.innerWidth,
+      y: -20,
+      r: Math.random() * 6 + 4,
+      d: Math.random() * 4 + 1,
+      color: `hsl(${Math.random() * 360}, 100%, 50%)`,
+      tilt: Math.random() * 10 - 10,
+      stop: false
+    }));
+    
+    confettiCanvas.width = window.innerWidth;
+    confettiCanvas.height = window.innerHeight;
+    confettiCanvas.style.position = 'fixed';
+    confettiCanvas.style.top = '0';
+    confettiCanvas.style.left = '0';
+    confettiCanvas.style.pointerEvents = 'none';
+    confettiCanvas.style.zIndex = '9999';
+    
+    const draw = () => {
+      ctx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+      for (const p of pieces) {
+        ctx.beginPath();
+        ctx.fillStyle = p.color;
+        ctx.ellipse(p.x, p.y, p.r, p.r / 2, p.tilt, 0, 2 * Math.PI);
+        ctx.fill();
+      }
+      for (const p of pieces) {
+        if (!p.stop) {
+          p.y += p.d;
+          p.tilt += 0.1;
+          if (p.y > window.innerHeight) p.stop = true;
+        }
+      }
+    };
+    
+    const animate = () => {
+      draw();
+      const hasActive = pieces.some(p => !p.stop);
+      if (hasActive) {
+        requestAnimationFrame(animate);
+      }
+    };
+    
+    animate();
+    setTimeout(() => {
+      ctx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+    }, 6000);
+  }
+  
+  // Function to show button and progress
+  function showButtonAndProgress() {
+    if (buttonWrapper) {
+      buttonWrapper.style.display = 'block';
+    }
+    if (progressWrapper) {
+      progressWrapper.style.display = 'block';
+    }
+  }
+  
+  // Add click handler to grid - flip the clicked card with prize in order
+  cardGrid.addEventListener('click', function(e) {
+    const clickedCard = e.target.closest('.nw-scratch-card');
+    if (!clickedCard || clickedCard.classList.contains('flipped') || clickedCard.classList.contains('disabled')) {
+      return;
+    }
+    
+    // Show button and progress on first click
+    if (isFirstClick) {
+      showButtonAndProgress();
+      isFirstClick = false;
+    }
+    
+    // Get current flip index
+    currentFlipIndex = parseInt(cardGrid.getAttribute('data-current-flip'));
+    
+    // Check if max flips reached
+    if (currentFlipIndex >= maxFlips) {
+      return;
+    }
+    
+    // Get the prize data for current flip (1st click = 1st block, 2nd click = 2nd block, etc.)
+    const prizeData = cardData[currentFlipIndex];
+    
+    if (prizeData) {
+      // Flip the clicked card with the current prize data
+      flipCard(clickedCard, prizeData);
+      
+      // Update state
+      currentFlipIndex++;
+      cardGrid.setAttribute('data-current-flip', currentFlipIndex.toString());
+      
+      // Update progress
+      progressCount.textContent = currentFlipIndex;
+      
+      // Update button text
+      updateButtonText();
+      
+      // Finish game when all cards are flipped
+      if (currentFlipIndex >= maxFlips) {
+        finishGame();
+      }
+    }
+  });
+  
+  // Function to finish the game
+  function finishGame() {
+    // Disable all remaining cards
+    const allCards = cardGrid.querySelectorAll('.nw-scratch-card');
+    allCards.forEach(c => {
+      if (!c.classList.contains('flipped')) {
+        c.classList.add('disabled');
+      }
+    });
+    
+    // Hide instruction text
+    const instructionEl = document.getElementById('instruction-{{ section.id }}');
+    if (instructionEl) {
+      instructionEl.style.display = 'none';
+    }
+    
+    // Show congratulations message
+    const congratulationsMsg = document.getElementById('congratulations-{{ section.id }}');
+    if (congratulationsMsg) {
+      congratulationsMsg.style.display = 'block';
+    }
+    
+    // Update button to Continue style
+    updateButtonText();
+    
+    // Launch confetti
+    launchConfetti();
+    
+    // Add continue phase class
+    const section = document.getElementById('section-{{ section.id }}');
+    if (section) {
+      section.classList.add('continue-phase');
+    }
+  }
+  
+  // Handle button click
+  if (button) {
+    button.addEventListener('click', function(e) {
+      if (button.classList.contains('disabled') || button.disabled) {
+        e.preventDefault();
+        return false;
+      }
+      
+      // If all cards are flipped and URL exists, redirect
+      if (currentFlipIndex >= maxFlips && buttonUrl) {
+        window.location.href = buttonUrl;
+      } else {
+        e.preventDefault();
+        return false;
+      }
+    });
+  }
+  
+  function flipCard(card, data) {
+    card.classList.add('flipped');
+    
+    const imageWrapper = card.querySelector('.nw-scratch-card-image-wrapper');
+    const textElement = card.querySelector('.nw-scratch-card-text');
+    
+    if (data && data.image) {
+      imageWrapper.innerHTML = `<img fetchpriority="high" loading="eager" src="${data.image}" alt="${data.text || 'Prize'}" width="" height="">`;
+    }
+    
+    if (data && data.text) {
+      textElement.textContent = data.text;
+    }
+  }
+  
+  // Function to start card pulse animation
+  function startCardPulse() {
+    const animate = () => {
+      // Only animate if no cards have been flipped yet
+      if (currentFlipIndex > 0) return;
+      
+      const allCards = cardGrid.querySelectorAll('.nw-scratch-card');
+      const available = Array.from(allCards).filter(c => 
+        !c.classList.contains('flipped') && 
+        !c.classList.contains('disabled') &&
+        !c.classList.contains('card-pulse')
+      );
+      
+      if (!available.length) return;
+      
+      const card = available[Math.floor(Math.random() * available.length)];
+      card.classList.add('card-pulse');
+      setTimeout(() => card.classList.remove('card-pulse'), 800);
+      setTimeout(animate, 1800);
+    };
+    animate();
+  }
+  
+  // Start card pulse animation after 2 seconds
+  setTimeout(() => startCardPulse(), 2000);
+  
+  // Initialize button state
+  updateButtonText();
+  
+  // Update total
+  progressTotal.textContent = maxFlips;
+})();
+</script>
+
+{% schema %}
+{
+  "name": "NW Scratch Card",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "logo",
+      "label": "Logo"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "PICK A CARD"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "subheading",
+      "label": "Subheading",
+      "default": "for Free Gifts and Discounts"
+    },
+    {
+      "type": "text",
+      "id": "instruction",
+      "label": "Instruction Text",
+      "default": "(tap a card)"
+    },
+    {
+      "type": "text",
+      "id": "congratulations_message",
+      "label": "Congratulations Message",
+      "default": "CONGRATULATIONS!",
+      "info": "Message shown after all cards are flipped"
+    },
+    {
+      "type": "color",
+      "id": "congratulations_color",
+      "label": "Congratulations Message Color",
+      "default": "#FFCA0A",
+      "info": "Color for the congratulations message"
+    },
+    {
+      "type": "image_picker",
+      "id": "card_back_image",
+      "label": "Card Back Image",
+      "info": "Image shown on the back of unrevealed cards"
+    },
+    {
+      "type": "url",
+      "id": "button_url",
+      "label": "Button URL",
+      "info": "URL to redirect when button is clicked after all cards are flipped"
+    },
+    {
+      "type": "image_picker",
+      "id": "gift_icon",
+      "label": "Gift Icon",
+      "info": "Optional: Icon shown on the left of Continue button. If not set, emoji will be used."
+    },
+    {
+      "type": "image_picker",
+      "id": "arrow_icon",
+      "label": "Arrow Icon",
+      "info": "Arrow icon image shown on the right of Continue button. Please upload an arrow icon image."
+    },
+    {
+      "type": "header",
+      "content": "Section Padding"
+    },
+    {
+      "type": "range",
+      "id": "padding_top_desktop",
+      "label": "Padding Top (Desktop)",
+      "min": 0,
+      "max": 200,
+      "step": 5,
+      "unit": "px",
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_desktop",
+      "label": "Padding Bottom (Desktop)",
+      "min": 0,
+      "max": 200,
+      "step": 5,
+      "unit": "px",
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "padding_top_mobile",
+      "label": "Padding Top (Mobile)",
+      "min": 0,
+      "max": 200,
+      "step": 5,
+      "unit": "px",
+      "default": 20
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_mobile",
+      "label": "Padding Bottom (Mobile)",
+      "min": 0,
+      "max": 200,
+      "step": 5,
+      "unit": "px",
+      "default": 20
+    }
+  ],
+  "blocks": [
+    {
+      "type": "card",
+      "name": "Card",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Card Image"
+        },
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Card Text",
+          "default": "Prize"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 5,
+  "presets": [
+    {
+      "name": "NW Scratch Card",
+      "blocks": [
+        {
+          "type": "card"
+        },
+        {
+          "type": "card"
+        },
+        {
+          "type": "card"
+        },
+        {
+          "type": "card"
+        },
+        {
+          "type": "card"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}
+

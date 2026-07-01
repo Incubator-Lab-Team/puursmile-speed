@@ -1,0 +1,96 @@
+<style>
+  .ilan-seen-bg{
+    background: #E7E6EC;
+    padding: 30px 0px;
+  }
+  .ilan-seen{
+    display: flex;
+    align-items: center;
+    justify-content: space-between; 
+    /* margin-bottom: 30px; */
+  }
+  .seen-badge{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 82%;
+  }
+  .seen-badge img{
+    width: 150px;
+  }
+  .as-seen{
+    margin: 0px;
+    font-size: 22px; 
+    font-weight: 600;
+    color: #ffffff;
+  }
+   @media only screen and (max-width: 768px){
+     .ilan-seen{
+       flex-direction: column;
+       
+     }
+     .seen-badge{
+       width: 100%;
+     }
+     .seen-badge img{
+      width: 75px;
+    }
+     .my-img{
+       width: 85px !important ;
+     }
+     .as-seen {
+        margin-bottom: 10px;
+        font-size: 20px;
+    }
+   }
+</style>
+<div class="ilan-seen-bg">
+<div class="page-width custom__page-width">
+  <div class="ilan-seen">
+    <p class="as-seen">{{ section.settings.para1 }}</p>
+    <div class="seen-badge">
+      <img class="" src = {{ section.settings.Img1 | img_url: 'master' }}>
+      <img class="my-img" src = {{ section.settings.Img2 | img_url: 'master' }}>
+      <img class="" src = {{ section.settings.Img3 | img_url: 'master' }}>
+      <img class="" src = {{ section.settings.Img4 | img_url: 'master' }}>
+    </div>
+  </div>
+</div>
+</div>
+{% schema %}
+  {
+    "name": "ilan badge",
+    "settings": [
+      {
+        "type": "text",
+        "id": "para1",
+        "label": "Headline",
+      },
+      {
+        "type": "image_picker",
+        "id": "Img1",
+        "label": "Select Image"
+      },
+      {
+        "type": "image_picker",
+        "id": "Img2",
+        "label": "Select Image"
+      },
+      {
+        "type": "image_picker",
+        "id": "Img3",
+        "label": "Select Image"
+      },
+      {
+        "type": "image_picker",
+        "id": "Img4",
+        "label": "Select Image"
+      },
+    ],
+  "presets": [
+    {
+      "name": "ilan badge"
+    }
+  ]
+  }
+{% endschema %}

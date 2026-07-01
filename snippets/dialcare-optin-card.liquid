@@ -1,0 +1,176 @@
+<div class="dialcare-card" data-dialcare-card>
+
+  <div class="dialcare-badge">
+    Free for 1 year
+  </div>
+
+  <div class="dialcare-title">
+    Add Puur Smile Dental — free for 1 year with your order
+  </div>
+
+  <ul class="dialcare-benefits">
+    <li>20–60% savings at 100,000+ dentists nationwide</li>
+    <li>Unlimited teledentistry consultations</li>
+    <li>No waiting periods or claim forms</li>
+    <li>Cancel anytime — no commitment</li>
+  </ul>
+
+  <div class="dialcare-divider"></div>
+
+  <label class="dialcare-checkbox" for="dialcare_optin">
+
+    <input
+      type="checkbox"
+      id="dialcare_optin"
+      name="properties[dialcare_optin]"
+      value="yes"
+      form="{{ form_id }}"
+      data-dialcare-optin>
+
+    <span>
+      Yes, add my free 1-year Puur Smile Dental membership. After your first year, renews at $145/year — cancel anytime before renewal.
+    </span>
+
+  </label>
+
+  <input
+    type="hidden"
+    name="properties[dialcare_group_code]"
+    value="{{ group_code }}"
+    form="{{ form_id }}"
+    data-dialcare-group-code
+    disabled>
+
+  <div class="dialcare-disclaimer">
+    By checking this box you agree to Puur Smile Dental membership terms. Cancel at puursmile.com or call (844) 424-4723.
+  </div>
+
+</div>
+
+<style>
+
+  .dialcare-card {
+    position: relative;
+    background: #f3fbf7;
+    border: 1px solid #4fb989;
+    border-radius: 12px;
+    padding: 16px;
+    margin: 20px 0;
+    font-family: inherit;
+  }
+
+  .dialcare-badge {
+    position: absolute;
+    top: -1px;
+    right: -1px;
+    background: #2da36b;
+    color: #fff;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 6px 10px;
+    border-radius: 0 12px 0 12px;
+    line-height: 1;
+  }
+
+  .dialcare-title {
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.3;
+    color: #1f4d3b;
+    margin-bottom: 12px;
+  }
+
+  .dialcare-benefits {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 12px;
+  }
+
+  .dialcare-benefits li {
+    position: relative;
+    padding-left: 20px;
+    margin-bottom: 6px;
+    color: #2f5f4d;
+    font-size: 12px;
+    line-height: 1.5;
+  }
+
+  .dialcare-benefits li:before {
+    content: "✓";
+    position: absolute;
+    left: 0;
+    top: 0;
+    color: #1f9d67;
+    font-weight: 700;
+  }
+
+  .dialcare-divider {
+    border-top: 1px solid #cfe8dc;
+    margin: 14px 0;
+  }
+
+  .dialcare-checkbox {
+    display: flex;
+    align-items: flex-start;
+    gap: 0;
+    cursor: pointer;
+    margin-bottom: 10px;
+  }
+
+  .dialcare-checkbox input {
+    width: 16px;
+    height: 16px;
+    margin-top: 2px;
+    accent-color: #1f9d67;
+  }
+
+  .dialcare-checkbox span {
+    font-size: 12px;
+    line-height: 1.5;
+    color: #2f5f4d;
+    letter-spacing: 0;
+  }
+
+  .dialcare-disclaimer {
+    font-size: 11px;
+    line-height: 1.5;
+    color: #4f6e62;
+  }
+
+  @media (max-width: 767px) {
+
+    .dialcare-card {
+      padding: 14px;
+    }
+
+    .dialcare-benefits li {
+      font-size: 12px;
+    }
+
+    .dialcare-checkbox span {
+      font-size: 12px;
+    }
+
+  }
+
+</style>
+
+<script>
+  (function () {
+    var cards = document.querySelectorAll('[data-dialcare-card]');
+    if (!cards.length) return;
+
+    cards.forEach(function (card) {
+      var optin = card.querySelector('[data-dialcare-optin]');
+      var groupCode = card.querySelector('[data-dialcare-group-code]');
+      if (!optin || !groupCode) return;
+
+      function syncGroupCode() {
+        groupCode.disabled = !optin.checked;
+      }
+
+      syncGroupCode();
+      optin.addEventListener('change', syncGroupCode);
+    });
+  })();
+</script>

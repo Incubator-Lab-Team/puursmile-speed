@@ -1,0 +1,79 @@
+<script defer>
+      
+      function injectCompareAtPrice(event) {
+        var line_items = [
+          {% for line in checkout.line_items %}
+            {% if line.variant.compare_at_price > 0 %}
+              {
+                'variant_id':'{{ line.variant_id }}',
+                'compare_at_price':'{{ line.variant.compare_at_price }}',
+                'quantity': {{ line.quantity }},
+              },
+            {% endif %}
+          {% endfor %}
+        ]
+        setTimeout(()=>{
+          line_items.forEach(function(item) {
+            try {
+              var el = document.querySelector(`[data-variant-id='${item.variant_id}'] .product__price`);
+              var el2 = document.querySelector(`.order-summary-toggle__total-recap dd`);
+              if (!el) {
+                return;
+              }
+              var el3 = document.querySelectorAll("del.order-summary__small-text");
+              var content = el.innerHTML;
+              console.log("EL3: ", el3.length);
+              var amount = (parseFloat(item.quantity)*parseFloat(item.compare_at_price)/100).toFixed(2);
+              if(el3.length == 0){
+                document.querySelector(".order-summary__emphasis.skeleton-while-loading").remove();
+                el.innerHTML = `<del class='order-summary__small-text'>$${amount}</del><br>${content}`;
+                el2.innerHTML = `<del class='order-summary__small-text'>$${amount}</del><br>${content}`;
+              }
+              else{
+                if(el3.length > 0) {
+                  console.log("EL3 inside if: ", el3.length);
+                }
+                el.innerHTML = `<del class='order-summary__small-text'>$${amount}</del><br>${content}`;
+                el2.innerHTML = `<del class='order-summary__small-text'>$${amount}</del><br>${content}`;
+                document.querySelector("del.order-summary__small-text.skeleton-while-loading--sm").remove();
+                document.querySelector("span.order-summary__emphasis.skeleton-while-loading").remove();
+                document.querySelector("dl.order-summary-toggle__total-recap.total-recap br").remove();
+                document.querySelector("tr.product del.order-summary__small-text.skeleton-while-loading--sm").remove();
+                document.querySelector(".order-summary__emphasis.skeleton-while-loading").remove();
+                document.querySelector("tr.product .product__price br").remove();
+              }
+            } catch (ex) {
+              console.error('Error rendering compare_at_price', ex);
+            }
+          })
+        }, 1000)
+          
+      }
+      
+  
+      document.addEventListener('page:load', injectCompareAtPrice);
+      document.addEventListener('page:change', injectCompareAtPrice);
+      document.addEventListener('rebuy.refresh', injectCompareAtPrice);
+      document.addEventListener('rebuy.change', injectCompareAtPrice);
+  
+      function injectPayment() {
+        var el4 = document.querySelectorAll("del.order-summary__small-text");
+        console.log("EL4: ",el4.length);
+        if(el4.length > 0){
+          let brEl = document.querySelectorAll("tr.product .product__price br");
+          for(let i=0; i< brEl.length; i++){
+            brEl[i].remove();
+          }
+          if(el4[0]){
+            el4[0].remove();
+          }
+          if(el4[2]){
+            el4[2].remove();
+          }
+        }
+      }
+      document.addEventListener('page:load', injectPayment);
+      document.addEventListener('page:change', injectPayment);
+      document.addEventListener('rebuy.refresh', injectPayment);
+      document.addEventListener('rebuy.change', injectPayment);
+</script>

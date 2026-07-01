@@ -1,0 +1,267 @@
+{{ 'nw-timer.css' | asset_url | stylesheet_tag }}
+
+<div class="nwtimer-main" id="section-{{ section.id }}">
+    <div class="nwtimer-container">
+        {% if section.settings.heading != blank %}
+            <div class="nwtimer-heading">{{ section.settings.heading }}</div>
+        {% endif %}
+        
+        {% if section.settings.countdown_date != blank %}
+            <div class="nwtimer-countdown" id="countdown-{{ section.id }}">
+                <div class="nwtimer-time-unit">
+                    <div class="nwtimer-number" id="days-{{ section.id }}">00</div>
+                    <div class="nwtimer-label">{{ section.settings.days_label }}</div>
+                </div>
+                <div class="nwtimer-time-unit">
+                    <div class="nwtimer-number" id="hours-{{ section.id }}">00</div>
+                    <div class="nwtimer-label">{{ section.settings.hours_label }}</div>
+                </div>
+                <div class="nwtimer-time-unit">
+                    <div class="nwtimer-number" id="minutes-{{ section.id }}">00</div>
+                    <div class="nwtimer-label">{{ section.settings.minutes_label }}</div>
+                </div>
+                <div class="nwtimer-time-unit">
+                    <div class="nwtimer-number" id="seconds-{{ section.id }}">00</div>
+                    <div class="nwtimer-label">{{ section.settings.seconds_label }}</div>
+                </div>
+            </div>
+        {% endif %}
+    </div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const countdownElement = document.getElementById('countdown-{{ section.id }}');
+    if (!countdownElement) return;
+const cookieName = "user_future_time";
+
+    // Get cookie manually
+    const cookies = document.cookie.split(';').map(c => c.trim());
+    const existingCookie = cookies.find(c => c.startsWith(cookieName + "="));
+
+    if (!existingCookie) {
+      // Your original time logic
+      const now = new Date();
+      now.setHours(now.getHours() + 1);
+      const year = now.getFullYear();
+      const month = String(now.getMonth() + 1).padStart(2, '0');
+      const day = String(now.getDate()).padStart(2, '0');
+      const hours = String(now.getHours()).padStart(2, '0');
+      const minutes = String(now.getMinutes()).padStart(2, '0');
+      const seconds = String(now.getSeconds()).padStart(2, '0');
+
+       formattedDateTime = `${year}-${month}-${day} ${hours}:${minutes}:${seconds}`;
+
+      // Set cookie with 50 minutes expiry
+      const expiryDate = new Date();
+      expiryDate.setTime(expiryDate.getTime() + (50 * 60 * 1000)); // 50 minutes in ms
+      document.cookie = `${cookieName}=${formattedDateTime}; expires=${expiryDate.toUTCString()}; path=/`;
+
+      console.log("Cookie set:", formattedDateTime);
+    } else {
+      // If already exists, log or use existing value
+       formattedDateTime = existingCookie.split('=')[1];
+      
+      console.log("Existing cookie:", formattedDateTime);
+    }
+
+
+    {% comment %} //const targetDateString = '{{ section.settings.countdown_date }}'; {% endcomment %}
+    const targetDateString = formattedDateTime;
+    if (!targetDateString) {
+        console.warn('NW Timer: No countdown date specified');
+        return;
+    }
+    
+    const targetDate = new Date(targetDateString).getTime();
+    if (isNaN(targetDate)) {
+        console.error('NW Timer: Invalid date format. Please use YYYY-MM-DD HH:MM:SS format');
+        countdownElement.innerHTML = '<div style="color: #ff6b6b; padding: 20px; background: rgba(255,107,107,0.1); border-radius: 8px; margin: 20px 0;">⚠️ Invalid date format. Please check your countdown date setting.</div>';
+        return;
+    }
+    
+    const daysElement = document.getElementById('days-{{ section.id }}');
+    const hoursElement = document.getElementById('hours-{{ section.id }}');
+    const minutesElement = document.getElementById('minutes-{{ section.id }}');
+    const secondsElement = document.getElementById('seconds-{{ section.id }}');
+    
+    // Store previous values for animation
+    let prevDays = -1;
+    let prevHours = -1;
+    let prevMinutes = -1;
+    let prevSeconds = -1;
+    
+    function addChangeAnimation(element) {
+        element.classList.add('changing');
+        setTimeout(() => {
+            element.classList.remove('changing');
+        }, 300);
+    }
+    
+    function updateCountdown() {
+        const now = new Date().getTime();
+        const distance = targetDate - now;
+        
+        if (distance < 0) {
+            // Timer expired - hide all time units
+            const timeUnits = countdownElement.querySelectorAll('.nwtimer-time-unit');
+            timeUnits.forEach(unit => {
+                unit.style.display = 'none';
+            });
+            
+            // Show expired message
+            const expiredMessage = document.createElement('div');
+            expiredMessage.style.cssText = 'color: #ff6b6b; font-weight: bold; padding: 20px; background: rgba(255,107,107,0.1); border-radius: 8px; text-align: center; font-size: 18px;';
+            expiredMessage.textContent = '⏰ This offer has expired';
+            
+            if (!countdownElement.querySelector('.expired-message')) {
+                expiredMessage.className = 'expired-message';
+                countdownElement.appendChild(expiredMessage);
+            }
+            
+            return;
+        }
+        
+        const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+        const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+        const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+        
+        // Update days with animation
+        if (days !== prevDays) {
+            daysElement.textContent = days.toString().padStart(2, '0');
+            addChangeAnimation(daysElement);
+            prevDays = days;
+        }
+        
+        // Update hours with animation
+        if (hours !== prevHours) {
+            hoursElement.textContent = hours.toString().padStart(2, '0');
+            addChangeAnimation(hoursElement);
+            prevHours = hours;
+        }
+        
+        // Update minutes with animation
+        if (minutes !== prevMinutes) {
+            minutesElement.textContent = minutes.toString().padStart(2, '0');
+            addChangeAnimation(minutesElement);
+            prevMinutes = minutes;
+        }
+        
+        // Update seconds with animation
+        if (seconds !== prevSeconds) {
+            secondsElement.textContent = seconds.toString().padStart(2, '0');
+            addChangeAnimation(secondsElement);
+            prevSeconds = seconds;
+        }
+        
+        // Hide days when less than 24 hours remaining
+        if (distance < 86400000) { // Less than 24 hours
+            daysElement.parentElement.style.display = 'none';
+        } else {
+            daysElement.parentElement.style.display = 'flex';
+        }
+    }
+    
+    // Add loading state
+    countdownElement.classList.add('loading');
+    
+    // Update immediately
+    updateCountdown();
+    
+    // Remove loading state after first update
+    setTimeout(() => {
+        countdownElement.classList.remove('loading');
+    }, 1000);
+    
+    // Update every second
+    const countdownInterval = setInterval(updateCountdown, 1000);
+    
+    // Clean up interval when section is removed
+    const observer = new MutationObserver(function(mutations) {
+        mutations.forEach(function(mutation) {
+            if (mutation.type === 'childList') {
+                mutation.removedNodes.forEach(function(node) {
+                    if (node.id === 'section-{{ section.id }}') {
+                        clearInterval(countdownInterval);
+                        observer.disconnect();
+                    }
+                });
+            }
+        });
+    });
+    
+    observer.observe(document.body, { childList: true, subtree: true });
+    
+    // Handle page visibility changes to pause/resume timer
+    document.addEventListener('visibilitychange', function() {
+        if (document.hidden) {
+            // Page is hidden, we could pause updates here if needed
+        } else {
+            // Page is visible again, update immediately
+            updateCountdown();
+        }
+    });
+});
+</script>
+
+{% schema %}
+{
+    "name": "NW Timer",
+    "settings": [
+        {
+            "type": "inline_richtext",
+            "label": "Heading",
+            "id": "heading",
+            "default": "Don't miss our FIRE SALE. Inventory is Limited."
+        },
+        {
+            "type": "text",
+            "label": "Countdown Date & Time",
+            "id": "countdown_date",
+            "info": "Enter the target date and time in format: YYYY-MM-DD HH:MM:SS (e.g., 2024-12-31 23:59:59). This will be the end date for your countdown timer."
+        },
+        {
+            "type": "text",
+            "label": "Days Label",
+            "id": "days_label",
+            "default": "DAYS",
+            "info": "Text to display below the days counter"
+        },
+        {
+            "type": "text",
+            "label": "Hours Label",
+            "id": "hours_label",
+            "default": "HOURS",
+            "info": "Text to display below the hours counter"
+        },
+        {
+            "type": "text",
+            "label": "Minutes Label",
+            "id": "minutes_label",
+            "default": "MINUTES",
+            "info": "Text to display below the minutes counter"
+        },
+        {
+            "type": "text",
+            "label": "Seconds Label",
+            "id": "seconds_label",
+            "default": "SECONDS",
+            "info": "Text to display below the seconds counter"
+        }
+    ],
+    "presets": [
+        {
+            "name": "NW Timer",
+            "settings": {
+                "heading": "Don't miss our FIRE SALE. Inventory is Limited.",
+                "countdown_date": "2024-12-31 23:59:59",
+                "days_label": "DAYS",
+                "hours_label": "HOURS",
+                "minutes_label": "MINUTES",
+                "seconds_label": "SECONDS"
+            }
+        }
+    ]
+}
+{% endschema %}

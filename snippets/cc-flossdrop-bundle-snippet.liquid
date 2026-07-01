@@ -1,0 +1,2148 @@
+{%- liquid
+  assign current_variant = product.selected_or_first_available_variant
+
+  unless thumbnail_position
+    assign thumbnail_position = 'beside'
+  endunless
+
+  assign product_zoom_size = '1800x1800'
+  assign product_image_size = '620x'
+
+  case image_container_width
+    when 'small'
+      assign product_image_width = 'medium-up--two-fifths'
+      assign product_description_width = 'medium-up--three-fifths'
+      assign product_image_size = '480x'
+    when 'medium'
+      assign product_image_width = 'medium-up--one-half'
+      assign product_description_width = 'medium-up--one-half'
+      assign product_image_size = '620x'
+    when 'large'
+      assign product_image_width = 'medium-up--three-fifths'
+      assign product_description_width = 'medium-up--two-fifths'
+      assign product_image_size = '740x'
+  endcase
+
+  assign product_img_structure = product.featured_media | img_url: '1x1' | replace: '_1x1.', '_{width}x.'
+-%}
+
+{%- liquid
+  assign connect_to_sizechart = false
+
+  for block in section.blocks
+    if block.type == 'size_chart'
+      assign sizechart_index = forloop.index0
+      assign next_block_index = sizechart_index | plus: 1
+      assign variant_block = section.blocks[next_block_index]
+
+      if variant_block.type == 'variant_picker' and variant_block.settings.picker_type == 'button' and product.has_only_default_variant == false
+        for option in product.options_with_values
+          assign size_trigger = 'products.general.size_trigger' | t | downcase
+          assign downcased_option = option.name | downcase
+
+          if downcased_option contains size_trigger
+            assign connect_to_sizechart = true
+          endif
+        endfor
+      endif
+    endif
+  endfor
+-%}
+<style>
+div#ten-countdown {
+    color: red;
+}
+.site-nav__icons {
+    display: none;
+}
+.stickyProductCon {
+    width: 100%;
+    min-height: 5rem;
+    display: flex;
+    background: #333333;
+    font-family: Cabin, sans-serif;
+    visibility: visible;
+    -webkit-box-align: center;
+    align-items: center;
+    -webkit-box-pack: justify;
+    justify-content: space-between;
+    padding: 1.2rem;
+    box-sizing: border-box;
+    font-size: 1.6rem;
+    line-height: 1.9rem;
+    position: fixed;
+    left: 0;
+    bottom: 0;
+    z-index: 9999;
+    flex-flow: row wrap;
+}
+
+.stickyProductCon .stickyProductImage {
+    width: 70px;
+    height: 70px;
+    background-image: url({{ product.featured_image | img_url: '600x600' }});
+    border-radius: 0.5rem;
+    border: 0.1rem solid rgb(249, 249, 249);
+    margin-right: 1rem;
+    background-position: center center;
+    background-size: cover;
+    min-width: 4.6rem;
+}
+
+.stickyProductCon .stickyProductDisc {
+    width: calc(100% - 100px);
+}
+
+.stickyProductDisc h2 {
+    font-size: 16px;
+    line-height: 1.9rem;
+    color: #fff;
+    margin: 0;
+}
+
+.stickyProductDisc .sProductCompare {
+    display: inline-block;
+    width: auto;
+    font-size: 16px;
+    text-decoration: line-through;
+    margin-right: 0px;
+    color: #fff;
+    opacity: 0.7;
+    line-height: normal;
+}
+
+.stickyProductDisc .sProductCompareOrg {
+    display: inline-block;
+    width: auto;
+    font-size: 16px;
+    color: #fff;
+    line-height: normal;
+}
+
+.stickyProductCon  .sProductBuy {
+    display: flex;
+    margin: auto;
+    height: 46px;
+    /* background: #F50000; */
+    border-radius: 0.5rem;
+    font-family: Cabin, sans-serif;
+    /* padding: 1.1rem 1.5rem; */
+    -webkit-box-align: center;
+    align-items: center;
+    color: rgb(255, 255, 255);
+    font-size: 20px;
+    line-height: 1.6rem;
+    cursor: pointer;
+    border: none;
+    text-align: center;
+    -webkit-box-pack: center;
+    justify-content: center;
+  max-width: 15% !important;
+    min-width: 12rem;
+    width: 100%;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    user-select: none;
+    top: 50%;
+}
+.stickyProductCon  .sProductBuy-1 {
+    display: flex;
+    margin: auto;
+    height: 46px;
+    /* background: #F50000; */
+    border-radius: 0.5rem;
+    font-family: Cabin, sans-serif;
+    /* padding: 1.1rem 1.5rem; */
+    -webkit-box-align: center;
+    align-items: center;
+    color: rgb(255, 255, 255);
+    font-size: 20px;
+    line-height: 1.3rem;
+    cursor: pointer;
+    border: none;
+    text-align: center;
+    -webkit-box-pack: center;
+    justify-content: center;
+  max-width: 15% !important;
+    min-width: 12rem;
+    width: 100%;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    user-select: none;
+    top: 50%;
+}
+
+ .stickyUrgencyBar {
+    display: flex;
+    justify-content: center;
+    padding: 0px 4px;
+    min-width: 100vw;
+    background: #379FFF;
+    height: 30px;
+    color: rgb(255, 255, 255);
+    font-family: Montserrat;
+    font-size: 12px;
+    line-height: 30px;
+    margin-left: -20px;
+    margin-top: -20px;
+    margin-bottom: 20px;
+}
+
+.stickyUrgencyBar .stickyUrgencyBarText {
+    margin-right: 0px;
+    text-overflow: ellipsis;
+    overflow: hidden;
+    white-space: nowrap;
+}
+
+.stickyUrgencyBar .stickyUrgencyBarTimer {
+    font-weight: bold;
+    margin-left: 0px;
+} 
+@media(min-width: 768px){
+    .stickyProductCon .sProductBuy {
+        max-width: 100px;
+        font-size: 16px;
+        position: absolute;
+        right: 50px;
+    }
+    .stickyProductCon .sProductBuy-1 {
+        max-width: 100px;
+        font-size: 16px;
+        position: absolute;
+        right: 50px;
+    }
+}
+
+
+
+  
+#SiteHeader .site-header__logo,
+#SiteHeader .site-nav__icons {
+    pointer-events: none;
+}
+  body .btn.btn--full.add-to-cart.fixed-btn {
+    background: #A7D129;
+    border: #A7D129;
+    max-width: 100%;
+    left: 0;
+    bottom: 0;
+    padding: 22px;
+    font-size: 18px;
+}
+.custom-timer 
+ .Autoketing-Spu__countdown-timer-module__wrapTimer {
+    display: -webkit-box;
+    display: -ms-flexbox;
+    display: flex;
+}
+
+.custom-timer .Autoketing-Spu__countdown-timer-module__wrapTimer svg {
+    width: 20px;
+    height: 20px;
+    margin-right: 5px;
+    display: inline-block;
+}
+
+.custom-timer .Autoketing-Spu__mini-clock-module__wrapCountdownValue {
+    width: 100%;
+    display: -webkit-box;
+    display: -ms-flexbox;
+    display: flex;
+    -ms-flex-wrap: wrap;
+        flex-wrap: wrap;
+}
+
+.custom-timer .Autoketing-Spu__mini-clock-module__wrapCountdownValue .Autoketing-Spu__mini-clock-module__wrapTimerItem {
+    display: -webkit-box;
+    display: -ms-flexbox;
+    display: flex;
+    -webkit-box-align: center;
+        -ms-flex-align: center;
+            align-items: center;
+}
+  @media (max-width:767px){
+.product__photos.product__photos--beside > .product__thumbs {
+  display: block !important;
+}
+
+}
+.Autoketing-Spu__mini-clock-module__wrapCountdownValue{margin-left:2px;display:flex}.Autoketing-Spu__mini-clock-module__wrapCountdownValue .Autoketing-Spu__mini-clock-module__wrapTimerItem{display:flex;align-items:center}.Autoketing-Spu__mini-clock-module__wrapCountdownValue .Autoketing-Spu__mini-clock-module__wrapTimerValue{font-size:20px;font-weight:700}}
+</style>
+{% comment %} {{ product.id }}
+8327132610791 {% endcomment %}
+{%- if product.id == 8327132610791 -%}
+  <style>
+.custom-timer.Autoketing-Spu__countdown-timer-module__containerWrapTimer {
+    display: none !important;
+}
+    </style>
+  {%- endif -%}
+<style>
+@media (max-width: 767px) {
+   .btn.btn--full.add-to-cart.fixed-btn {
+      background: #000;
+      color: #fff;
+      position: fixed;
+      bottom: 15px;
+      height: auto;
+      left: 15px;
+      max-width: calc(100% - 30px);
+      z-index: 999;
+      border-color: #000;
+  }
+}
+  .loox-float-toggler {
+    display: none;
+}
+.stickyProductCon.stickyProductConFixed {
+    display: flex !important;
+}
+
+/* floserdrop bundle css */
+  
+  .main-drop{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border: solid 1px #bbbbbb;
+    padding: 0px 15px;
+  }
+  .puur-img img {
+    width: 85px;
+  }
+  p.puur-text {
+    font-size: 15px;
+    margin-bottom: 0px;
+  }
+  .puur-quantity label {
+    display: none !important;
+  }
+  .puur-quantity .js-qty__wrapper {
+    max-width: 100px;
+  }
+  .puur-quantity .js-qty__num{
+    border-radius: 8px;
+    height: 40px;
+  }
+  .puur-price p{
+    margin-bottom: 0px;
+  }
+  .puur-price .price-color-1 {
+    font-size: 20px;
+    color: #3d52d5;
+  }
+  .puur-price span{
+    font-size: 13px;
+    color: black;
+    text-decoration: line-through;
+  }
+  .puur-price .puur-save{
+    font-size: 14px;
+    border: solid 1px #bbbbbb;
+    padding: 5px 10px;
+    text-align: center;
+  }
+
+  .main-floser img {
+    width: 85px;
+    margin-left: -30px;
+  }
+  label.checkbox-label.op1 {
+    margin-bottom: 0px;
+  }
+  p.floser-each {
+    margin-bottom: 0px;
+  }
+  .floser-each strong {
+    font-size: 18px;
+  }
+  .floser-each span{
+    font-size: 13px;
+  }
+  .btn-form{
+	margin-bottom: 0px !important;
+}
+  .floser-margin{
+        margin-bottom: 30px;
+  }
+.btn-style{
+	border: 1px solid #00d3cc;
+	border-radius: 3px;
+	color: #ffffff !important;
+	padding: 13px 30px;
+	background: linear-gradient(273.93deg, #00F736 -21.23%, #00A6FF 112.32%) !important;
+	display: block;
+	text-align: center !important;
+	font-weight: bold !important;
+	cursor: pointer;
+	max-width: 100% !important;
+	width: 100% !important;
+	font-family: 'Inter' !important;
+	margin: 0 auto !important;
+}
+  p.add-btn.add_cart_sub6x {
+    display: none;
+}
+p.add-btn.add_cart_sub2 {
+    display: none;
+}
+p.add-btn.add_cart_sub3x {
+    display: none;
+}
+.active-class{
+    display:block !important;
+}
+.add_cart_sub1.hide-class{
+     display:none !important;
+}
+.checkbox-label {
+  display: inline-block;
+  position: relative;
+  cursor: pointer;
+}
+
+
+
+@media only screen and (max-width: 767px){
+.btn-style{
+width: 100% !important;
+}
+}
+  @media screen and (max-width: 768px){
+    p.puur-text {
+      font-size: 13px;
+    }
+    .puur-price .price-color-1 {
+       font-size: 14px;
+    }
+    .puur-price span {
+      font-size: 11px;
+    }
+    .puur-price .puur-save {
+      font-size: 13px;
+      padding: 5px 2px;
+    }
+    .puur-img img {
+      width: 75px;
+    }
+     .main-floser img {
+      width: 60px;
+      margin-left: -10px;
+    }
+    .floser-x {
+      width: 30%;
+    }
+    .puur-quantity .js-qty__wrapper {
+      max-width: 80px;
+    }
+    .puur-quantity .js-qty__num {
+      height: 37px;
+    }
+    .main-drop .smile-text {
+      margin-right: -40px;
+    }
+    .floser-each strong {
+      font-size: 13px;
+    }
+    .main-drop {
+      padding: 0px 5px;
+    }
+    .puur-tabs .tabs-1 li a {
+      padding: 10px 5px !important;
+    }
+    .bundle-1 {
+      margin-top: 7px;
+      width: 100%;
+    }
+    .bundle-2 {
+      margin-top: 7px;
+      width: 100%;
+    }
+    .stickyProductCon .sProductBuy-1 {
+      height: 50px;
+      max-width: 100% !important;
+      margin-top: 10px !important;
+    }
+    .puur-tabs .tabs-1 li .gp-navs-tab{
+      padding: 10px 3px !important;
+    }
+  }
+  @media screen and (max-width: 768px){
+    .puur-tabs .tabs-1 li .gp-navs-tab{
+      font-size: 13px !important;
+    }
+  }
+/* floserdrop bundle css */
+  
+  .sticky-cart{
+    font-size: 16px;
+    position: absolute;
+    right: 50px;
+    top: 50px;
+    width: 15% !important;
+    background: #F50000 !important;
+    border: none;
+  }
+  @media screen and (max-width: 768px){
+     .sticky-cart{
+    position: relative;
+    right: 0px;
+    top: 10px;
+    width: 100% !important;
+    }
+  }
+
+  .puur-tabs { 
+    margin-top: 15px;
+  }
+  .puur-tabs .tabs-1 {
+    display: flex;
+    align-items: center;
+    margin-left: 0px !important;
+  }
+  .puur-tabs .tabs-1 li {
+    display: block;
+    width: 100%;
+  }
+  .puur-tabs .tabs-1 li .gp-navs-tab {
+    display: block;
+    font-size: 14px;
+    font-weight: 700;
+    text-decoration: none; 
+    text-transform: none; 
+    border: 1px solid #bbbbbb;
+    padding: 10px 10px;
+    width: 100%;
+  }
+  .puur-tabs .tabs-1 li .gp-navs-tab:hover{
+    color: black; 
+  }
+  .puur-tabs .tabs-1 li .gp-navs-tab.active {
+    background: none repeat scroll 0 0 #C9FFFF;
+    color: #000000;
+    font-weight: 700; 
+  }
+  .puur-tabs .tabs-1:before, ul.tabs-1:after {
+    content: " ";
+    display: block;
+    height: 0;
+    overflow: hidden;
+    visibility: hidden;
+    width: 0;
+  }
+  .puur-tabs .tabs-1:after {
+    clear: both;
+  }
+ .month-text{
+   font-size: 12px !important;
+ }
+  p.add-btn.add_cart_sub6x {
+    display: none;
+}
+p.add-btn.add_cart_sub2 {
+    display: none;
+}
+p.add-btn.add_cart_sub3x {
+    display: none;
+}
+  .active-class{
+    display:block !important;
+}
+.active-class{
+    display:block !important;
+}
+.active-class{
+    display:block !important;
+}
+.hide-class{
+     display:none !important;
+}
+  div#tab-2 {
+    display: none;
+}
+  .bundle-2{
+    display: none;
+  }
+  .non-6{
+    display: none;
+  }
+  .non-3{
+    display: none;
+  }
+  .non-1{
+    display: none;
+  }
+</style>
+
+
+
+
+
+
+<div
+  id="ProductSection-{{ section_id }}-{{ product.id }}"
+  class="product-section"
+  data-section-id="{{ section_id }}"
+  data-product-id="{{ product.id }}"
+  data-section-type="product"
+  data-product-handle="{{ product.handle }}"
+  data-product-title="{{ product.title | escape }}"
+  data-product-url="{{ product.url | within: collection }}"
+  data-aspect-ratio="{{ 100 | divided_by: product.featured_media.aspect_ratio }}"
+  data-img-url="{{ product_img_structure }}"
+  {% unless isModal %}
+    data-history="true"
+  {% endunless %}
+  data-modal="{{ isModal }}"
+>
+  {%- render 'product-template-variables', product: product, current_variant: current_variant -%}
+
+  <div class="page-content page-content--product">
+    <div class="custom__page-width">
+      <div class="grid product__details_with_image{% unless image_position == 'left' %} grid--product-images-right{% endunless %}{% if mobile_layout == 'partial' %} grid--product-images--partial{% endif %}">
+        {%- if image_position == 'left' -%}
+          <div class="grid__item product__media {{ product_image_width }} product-single__sticky">
+            {%- render 'product-images',
+              section_id: section_id,
+              product: product,
+              isModal: isModal,
+              image_position: image_position,
+              product_zoom_enable: product_zoom_enable,
+              product_zoom_size: product_zoom_size,
+              product_image_size: product_image_size,
+              thumbnail_arrows: thumbnail_arrows,
+              thumbnail_height: thumbnail_height,
+              thumbnail_position: thumbnail_position,
+              video_looping: video_looping,
+              video_style: video_style
+            -%}
+          </div>
+        {%- endif -%}
+
+        <div class="grid__item product__details {{ product_description_width }}">
+          <div class="product-single__meta">
+            <div class="product-block product-block--header">
+              {%- if settings.show_breadcrumbs and isModal != true -%}
+                {%- render 'breadcrumbs' -%}
+              {%- endif -%}
+
+              {%- if settings.vendor_enable -%}
+                <div class="product-single__vendor">
+                  {%- assign vendor_handle = product.vendor | handleize -%}
+                  {%- if collections[vendor_handle] != empty -%}
+                    <a href="{{ routes.collections_url }}/{{ collections[vendor_handle].handle }}">
+                      {{ collections[vendor_handle].title }}
+                    </a>
+                  {%- else -%}
+                    {{ product.vendor | link_to_vendor }}
+                  {%- endif -%}
+                </div>
+              {%- endif -%}
+
+              {%- if isModal -%}
+                <p class="h2 product-single__title">
+                  {{ product.title }}
+                </p>
+              {%- else -%}
+                <h1 class="h2 product-single__title">
+                  {%- unless product.empty? -%}
+                    {{ product.title }}
+                  {%- else -%}
+                    {{ 'home_page.onboarding.product_title' | t }}
+                  {%- endunless -%}
+                </h1>
+                <!-- Start Areviews product title Rating Code -->
+                <div class="areviews_header_stars "></div>
+                <!-- End Areviews product title Rating Code -->
+                <hr>
+              {%- endif -%}
+
+              {%- if sku_enable -%}
+                <p data-sku class="product-single__sku">
+                  {%- if current_variant.sku -%}
+                    {{ current_variant.sku }}
+                  {%- endif -%}
+                </p>
+              {%- endif -%}
+            </div>
+            <script>
+
+              
+const span = document.getElementById('countdown')
+
+const deadline = new Date
+deadline.setHours(0)
+deadline.setMinutes(0)
+deadline.setSeconds(0)
+
+function displayRemainingTime() {
+  if (deadline < new Date) deadline.setDate(deadline.getDate() + 1)
+  const remainingTime = deadline - new Date
+  const extract = (maximum, factor) => Math.floor((remainingTime % maximum) / factor)
+  var seconds = extract(   60000, 1000   ) 
+  var minutes = extract( 3600000, 180000 ) 
+  const hours   = extract(86400000, 36000000)
+    if(minutes<10){
+    var minutes = '0'+minutes;
+  }
+  if(seconds<10){
+    var seconds = '0'+seconds;
+  }
+  document.getElementById("custom-code").innerHTML = '<div class="Autoketing-Spu__mini-clock-module__wrapTimerItem"><div data-timer-value="1" class="Autoketing-Spu__mini-clock-module__wrapTimerValue" style="color: #C20000; font-size: 16px;">0&nbsp;</div> <div data-timer-label="1" style="color: #C20000; font-size: 11px;">days&nbsp;</div></div> <div class="Autoketing-Spu__mini-clock-module__wrapTimerItem"><div data-timer-value="1" class="Autoketing-Spu__mini-clock-module__wrapTimerValue" style="color: #C20000; font-size: 16px;">0&nbsp;</div> <div data-timer-label="1" style="color: #C20000; font-size: 11px;">hrs&nbsp;</div></div> <div class="Autoketing-Spu__mini-clock-module__wrapTimerItem"><div data-timer-value="1" class="Autoketing-Spu__mini-clock-module__wrapTimerValue" style="color: #C20000; font-size: 16px;">'+minutes+'&nbsp;</div> <div data-timer-label="1" style="color: #C20000; font-size: 11px;">mins&nbsp;</div></div> <div class="Autoketing-Spu__mini-clock-module__wrapTimerItem"><div data-timer-value="1" class="Autoketing-Spu__mini-clock-module__wrapTimerValue" style="color: #C20000; font-size: 16px;">'+seconds+'&nbsp;</div> <div data-timer-label="1" style="color: #C20000; font-size: 11px;">secs&nbsp;</div></div>';
+  console.log(hours);
+}
+window.setInterval(displayRemainingTime, 1000)
+displayRemainingTime();
+
+</script>
+            <div id="" class="custom-timer Autoketing-Spu__countdown-timer-module__containerWrapTimer" style="display: flex; justify-content: flex-start;">
+<div>
+<div class="Autoketing-Spu__countdown-timer-module__wrapTimer" style="justify-content: flex-start;">
+<div id="ak-timer-clock-icon" class="Autoketing-Spu__countdown-timer-module__wrapClock" style="fill: #C20000;"><svg version="1.1" xmlns="http://www.w3.org/2000/svg" viewbox="0 0 129 129" enable-background="new 0 0 129 129"><g><g><path d="m12.3,70.2c0,28.8 23.4,52.2 52.2,52.2s52.2-23.4 52.2-52.2c0-14.3-5.8-27.4-15.2-36.8l4.1-4.1 1.9,1.9c0.8,0.8 1.8,1.2 2.9,1.2s2.1-0.4 2.9-1.2c1.6-1.6 1.6-4.2 0-5.8l-9.5-9.5c-1.6-1.6-4.2-1.6-5.8,0-1.6,1.6-1.6,4.2 0,5.8l1.9,1.9-4.5,4.5c-7.6-5.6-16.7-9.1-26.7-9.9v-3.5h9.1c2.3,0 4.1-1.8 4.1-4.1s-1.8-4.1-4.1-4.1h-27c-2.3,0-4.1,1.8-4.1,4.1s1.8,4.1 4.1,4.1h9.7v3.5c-27,2.1-48.2,24.6-48.2,52zm52.2-44c24.3-3.55271e-15 44.1,19.8 44.1,44.1 0,24.3-19.8,44.1-44.1,44.1-24.3,0-44.1-19.8-44.1-44.1 0-24.4 19.8-44.1 44.1-44.1z"></path> <path d="m64.5,73.6h17.5c2.3,0 4.1-1.8 4.1-4.1 0-2.3-1.8-4.1-4.1-4.1h-13.4v-21.1c0-2.3-1.8-4.1-4.1-4.1-2.3,0-4.1,1.8-4.1,4.1v25.3c0,2.2 1.8,4 4.1,4z"></path></g></g></svg></div>
+<div id="ak-timer-message" class="Autoketing-Spu__countdown-timer-module__wrapMessage" style="color: #C20000; font-size: 14px;">Sale Ending Soon! Order Now & Get 50% Off</div>
+</div>
+<div id="ak-timer-wrap-value" class="Autoketing-Spu__countdown-timer-module__wrapTimer" style="justify-content: flex-start;">
+<div id ="ten-countdown" class="Autoketing-Spu__mini-clock-module__wrapCountdownValue" style="justify-content: flex-start;">
+
+</div>
+</div>
+</div>
+</div>
+
+    <div data-product-blocks>
+     <div class="stickyProductCon" style="display:none">
+       <div class="stickyUrgencyBar">
+        <span class="stickyUrgencyBarText">HURRY! THIS SALE EXPIRES SOON! &nbsp;</span>
+        <span id ="ten-countdown2" class="stickyUrgencyBarTimer" >00:00</span>
+      </div>
+      <div class="stickyProductImage">
+        
+      </div>
+      <div class="stickyProductDisc">
+        <h2 class='title'>{{ product.title | escape }}</h2> 
+        <div class="sProductCompare">{{ current_variant.compare_at_price | money }}</div>
+        <div class="sProductCompareOrg">{{ current_variant.price | money }}</div>
+      </div> 
+       <!-- <button type="button" class="sProductBuy">Buy Now</button> -->
+       
+      
+        <p class="sProductBuy-1 btn-style    ">ADD TO BAG →</p>
+      
+      
+       
+     </div>
+           <script>
+
+             
+             function countdown( elementName, minutes, seconds )
+{
+    var element, endTime, hours, mins, msLeft, time;
+
+    function twoDigits( n )
+    {
+        return (n <= 9 ? "0" + n : n);
+    }
+
+    function updateTimer()
+    {
+        msLeft = endTime - (+new Date);
+        if ( msLeft < 1000 ) {
+            element.innerHTML = "";
+        } else {
+            time = new Date( msLeft );
+            hours = time.getUTCHours();
+            mins = time.getUTCMinutes();
+            element.innerHTML = (hours ? hours + ':' + twoDigits( mins ) : mins) + ':' + twoDigits( time.getUTCSeconds() );
+            setTimeout( updateTimer, time.getUTCMilliseconds() + 500 );
+        }
+    }
+
+    element = document.getElementById( elementName );
+    endTime = (+new Date) + 1000 * (60*minutes + seconds) + 500;
+    updateTimer();
+}
+
+countdown( "ten-countdown", 7, 0 );
+             countdown( "ten-countdown2", 7, 0 );
+
+             jQuery('.sProductBuy').click(function() {
+   jQuery('.product-block form').submit();
+});
+
+                const queryString = window.location.search;
+const urlParams = new URLSearchParams(queryString);
+const variant = urlParams.get('variant');
+             const myTimeout = setTimeout(myGreeting, 1000);
+
+function myGreeting() {
+jQuery('#ProductSection-template--18283493163307__main-8567314415915 .ccccc').text('#1 Rated Water Flosser of 2023');
+               if(variant==45129667838251){
+               jQuery('#id45129667838251').click();
+             }
+              if(variant==45129668002091){
+               jQuery('#id45129668002091').click();
+             }
+              if(variant==45129668133163){
+               jQuery('#id45129668133163').click();
+             }
+             jQuery('#id45129667838251').click(function() {
+
+   var price = jQuery('#id45129667838251 .value-right .price-new-form .first-price-WB').text();
+    var crossprice = jQuery('#id45129667838251 .value-right .price-new-form .second-price-WB .crossed-price-WB').text();
+    jQuery('.stickyProductCon .sProductCompare').text(crossprice);
+    jQuery('.stickyProductCon .sProductCompareOrg').text(price);
+    
+    
+});
+                          jQuery('#id45129668002091').click(function() {
+
+   var price = jQuery('#id45129668002091 .value-right .price-new-form .first-price-WB').text();
+    var crossprice = jQuery('#id45129668002091 .value-right .price-new-form .second-price-WB .crossed-price-WB').text();
+    jQuery('.stickyProductCon .sProductCompare').text(crossprice);
+    jQuery('.stickyProductCon .sProductCompareOrg').text(price);
+    
+    
+});
+                          jQuery('#id45129668133163').click(function() {
+
+   var price = jQuery('#id45129668133163 .value-right .price-new-form .first-price-WB').text();
+    var crossprice = jQuery('#id45129668133163 .value-right .price-new-form .second-price-WB .crossed-price-WB').text();
+    jQuery('.stickyProductCon .sProductCompare').text(crossprice);
+    jQuery('.stickyProductCon .sProductCompareOrg').text(price);
+    
+    
+});
+}
+
+             
+             
+
+             setTimeout(replaceTimer, 1000);
+function replaceTimer(){
+      jQuery("#shopify-block-loox-rating").html('<a href="#looxReviews"><div class="loox-rating" data-id="8181300724030" data-rating="4.8" data-raters="1141" title="4.8 rating (8 votes)" aria-label="4.8 rating (8 votes)" data-rating-upgraded="1"><div class="loox-rating-content"><svg class="loox-icon" viewBox="0 0 24 24" data-lx-fill="full"><title>4.8 rating (8 votes)</title><use href="#looxicons-rating-icon"></use></svg><svg class="loox-icon" viewBox="0 0 24 24" data-lx-fill="full" aria-hidden="true"><use href="#looxicons-rating-icon"></use></svg><svg class="loox-icon" viewBox="0 0 24 24" data-lx-fill="full" aria-hidden="true"><use href="#looxicons-rating-icon"></use></svg><svg class="loox-icon" viewBox="0 0 24 24" data-lx-fill="full" aria-hidden="true"><use href="#looxicons-rating-icon"></use></svg><svg class="loox-icon" viewBox="0 0 24 24" data-lx-fill="full" aria-hidden="true"><use href="#looxicons-rating-icon"></use></svg><span class="loox-rating-label"> 4.8 (8)</span></div></div></a>');
+             
+}
+         $(document).ready(function(){
+
+  if($('body').hasClass('template-product')){
+      let stickyOffset = $('.stickyProductCon').offset().top + 700; 
+
+      $(window).scroll(function(){
+
+          var sticky = $('.stickyProductCon'),
+
+              scroll = $(window).scrollTop();
+
+        
+
+          if (scroll >= stickyOffset) sticky.addClass('stickyProductConFixed');
+
+          else sticky.removeClass('stickyProductConFixed');
+
+      });
+}
+
+});
+             
+           </script>
+           
+              {%- capture form_id -%}AddToCartForm-{{ section_id }}-{{ product.id }}{%- endcapture -%}
+              {%- for block in blocks -%}
+                {%- case block.type -%}
+                  {%- when '@app' -%}
+                    {% render block %}
+                  {%- when 'separator' -%}
+                  
+                    <div class="product-block " {{ block.shopify_attributes }}><hr></div>
+                  {%- when 'text' -%}
+                    <div class="product-block ccccc zz" {{ block.shopify_attributes }}>
+                      {{ block.settings.text }}
+                    </div>
+                  {%- when 'tab' -%}
+                    {% assign tab_id = block.id | append: product.id %}
+                    {% capture tab_content %}
+                      {{ block.settings.content }}
+                      {{ block.settings.page.content }}
+                    {% endcapture %}
+                    {% unless tab_content == blank and block.settings.title == blank %}
+                      <div class="product-block product-block--tab" {{ block.shopify_attributes }}>
+                        {%- render 'tab', id: tab_id, title: block.settings.title, content: tab_content -%}
+                      </div>
+                    {% endunless %}
+                  {%- when 'contact' -%}
+                    <div class="product-block product-block--tab" {{ block.shopify_attributes }}>
+                      {% assign tab_id = block.id | append: product.id %}
+                      {%- render 'tab-contact', id: tab_id, block: block -%}
+                    </div>
+                  {%- when 'description' -%}
+                    <div
+                      class="product-block{% if block.settings.is_tab %} product-block--tab{% endif %}"
+                      {{ block.shopify_attributes }}
+                    >
+                      {%- assign id = block.id | append: product.id -%}
+                      {%- render 'product-description', id: id, product: product, is_tab: block.settings.is_tab -%}
+                    </div>
+                  {%- when 'price' -%}
+                    <div class="aaa product-block product-block--price" {{ block.shopify_attributes }}>
+                      {%- assign hide_sale_price = true -%}
+
+                      {%- if product.compare_at_price_max > product.price -%}
+                        {%- if current_variant.compare_at_price > current_variant.price -%}
+                          {%- assign hide_sale_price = false -%}
+                        {%- endif -%}
+
+                        <span
+                          data-product-price
+                          class="product__price{% if current_variant.compare_at_price > current_variant.price %} on-sale{% endif %}"
+                        >
+                          {%- unless product.empty? -%}
+                            {{ current_variant.price | money }}
+                          {%- else -%}
+                            {{ 1999 | money }}
+                          {%- endunless -%}
+                        </span>
+                      {%- endif -%}
+
+                      <span data-product-price-wrap class="{% if hide_sale_price %} hide{% endif %}">
+                        <span data-compare-price class="product__price product__price--compare">
+                          {%- if current_variant.compare_at_price > current_variant.price -%}
+                            {{ current_variant.compare_at_price | money }}
+                          {%- endif -%}
+                        </span>
+                      </span>
+
+                      {%- if settings.product_save_amount -%}
+                        {%- if settings.product_save_type == 'dollar' -%}
+                          {%- capture saved_amount -%}{{ current_variant.compare_at_price | minus: current_variant.price | money }}{%- endcapture -%}
+                        {%- else -%}
+                          {%- capture saved_amount -%}{{ current_variant.compare_at_price | minus: current_variant.price | times: 100.0 | divided_by: current_variant.compare_at_price | round }}%{%- endcapture -%}
+                        {%- endif -%}
+                        <span data-save-price class="product__price-savings{% if hide_sale_price %} hide{% endif %}">
+                          {%- unless hide_sale_price -%}
+                            {{ 'products.general.save_html' | t: saved_amount: saved_amount }}
+                          {%- endunless -%}
+                        </span>
+                      {%- endif -%}
+                    </div>
+                  {%- when 'quantity_selector' -%}
+                    <div class="product-block" {{ block.shopify_attributes }}>
+                      <div class="product__quantity">
+                        {% assign qty_id = section_id | append: product.id %}
+                        <label for="Quantity-{{ qty_id }}">{{ 'products.product.quantity' | t }}</label>
+                        {%- render 'quantity-input', form_id: form_id, id: qty_id, qty: 1, min: 1 -%}
+                      </div>
+                    </div>
+                  {%- when 'size_chart' -%}
+                    {% if connect_to_sizechart == false %}
+                      {%- capture size_chart_title -%}
+                        {{ 'products.general.size_chart' | t }}<svg aria-hidden="true" focusable="false" role="presentation" class="icon icon-size-chart" viewBox="0 0 64 64"><defs><style>.a{fill:none;stroke:#000;stroke-width:2px}</style></defs><path class="a" d="M22.39 33.53c-7.46 0-13.5-3.9-13.5-8.72s6-8.72 13.5-8.72 13.5 3.9 13.5 8.72a12 12 0 0 1-.22 1.73"/><ellipse cx="22.39" cy="24.81" rx="3.28" ry="2.12"/><path class="a" d="M8.89 24.81V38.5c0 7.9 6.4 9.41 14.3 9.41h31.92V33.53H22.39M46.78 33.53v7.44M38.65 33.53v7.44M30.52 33.53v7.44M22.39 33.53v7.44"/></svg>
+                      {%- endcapture -%}
+
+                      <div class="size-chart__standalone" {{ block.shopify_attributes }}>
+                        {%- render 'tool-tip-trigger',
+                          title: size_chart_title,
+                          content: block.settings.size_chart.content,
+                          context: 'size-chart'
+                        -%}
+                        {% style %}
+                          tool-tip-trigger {
+                            text-transform: uppercase;
+                          }
+                        {% endstyle %}
+                      </div>
+                    {% endif %}
+                  {%- when 'variant_picker' -%}
+                    <div
+                      class="product-block"
+                      {% if block.settings.product_dynamic_variants_enable %}
+                        data-dynamic-variants-enabled
+                      {% endif %}
+                      {{ block.shopify_attributes }}
+                    >
+                      {%- unless product.has_only_default_variant -%}
+                        {%- for option in product.options_with_values -%}
+                          {%- liquid
+                            if block.settings.color_swatches
+                              assign is_color = false
+                              assign color_option_index = 0
+                              assign swatch_trigger = 'products.general.color_swatch_trigger' | t | downcase
+                              assign color_option_index = forloop.index0
+                              assign downcased_option = option.name | downcase
+                              if downcased_option contains swatch_trigger
+                                assign is_color = true
+                              elsif swatch_trigger == 'color' and downcased_option contains 'colour'
+                                assign is_color = true
+                              endif
+                            endif
+                          -%}
+
+                          {%- if block.settings.picker_type == 'button' -%}
+                            {%- render 'variant-button',
+                              block: block,
+                              product: product,
+                              form_id: form_id,
+                              section_id: section_id,
+                              option: option,
+                              forloop: forloop,
+                              variant_labels: block.settings.variant_labels,
+                              is_color: is_color,
+                              color_option_index: color_option_index,
+                              connect_to_sizechart: connect_to_sizechart,
+                              sizechart_index: sizechart_index
+                            -%}
+                          {%- else -%}
+                            {%- render 'variant-dropdown',
+                              product: product,
+                              form_id: form_id,
+                              section_id: section_id,
+                              option: option,
+                              forloop: forloop,
+                              variant_labels: block.settings.variant_labels
+                            -%}
+                          {%- endif -%}
+                        {%- endfor -%}
+                      {%- endunless -%}
+                    </div>
+
+
+                          
+ {% when 'bundle' %}
+<!-- <p>{{ product.first_available_variant.id }}</p> -->
+
+    <div class="main-drop">
+    <div class="puur-img">
+      <img src="https://cdn.shopify.com/s/files/1/0735/4672/7723/files/PuurSmilewithBox.png?v=1713997973" >
+      <p class="puur-text smile-text"><strong>PuurSmile Water-Flosser</strong></p>
+    </div>
+    <div class="puur-quantity">
+      <div class="product-block" {{ block.shopify_attributes }}>
+        <div class="product__quantity">
+          {% assign qty_id = section_id | append: product.id %}
+          <label for="Quantity-{{ qty_id }}">{{ 'products.product.quantity' | t }}</label>
+          {%- render 'quantity-input', form_id: form_id, id: qty_id, qty: 1, min: 1 -%}
+        </div>
+      </div>
+    </div>
+    <div class="puur-price">
+      <p class="price-color-1"><strong>$99.95</strong> <span class='puur-realprice'>$200</span></p>
+      <p class="puur-save"><strong>Save 50%</strong></p>
+    </div>
+  </div> 
+                          
+  <div class="puur-tabs">
+    <ul class="tabs-1">
+      <li><button href="#tab-1" class="gp-navs-tab tab-head-1">One Time Purchase</button></li>
+      <li><button href="#tab-2" class="gp-navs-tab tab-head-2">Subscribe & Save 15%</button></li>
+    </ul>
+    
+    <div id="tab-1" class="vid-tab">
+      <div class="main-drop main-floser">
+        <label class="checkbox-label op1"><input type="checkbox" class="exclusive-checkbox"></label>
+        <img src="https://cdn.shopify.com/s/files/1/0735/4672/7723/files/gempages_492227510432433274-3e16f56d-3a56-49cc-9405-1fdb58d811f2.png?v=1713980793" >
+        <div class="floser-x">
+          <p class="puur-text"><strong>6x Floss Drops</strong></p>
+          <p class="puur-text month-text">6 months supply</p>
+        </div>
+        <div class="puur-price">
+          <p class="price-color-1"><strong>$90</strong> <span class='puur-realprice'>$300</span></p>
+          <p class="puur-save"><strong>Save 70%</strong></p>
+        </div>
+        <p class="floser-each"><strong>$14.95/</strong><span>each</span></p>
+      </div>
+                          
+      <div class="main-drop main-floser">
+        <label class="checkbox-label op2"><input type="checkbox" class="exclusive-checkbox"></label>
+        <img src="https://cdn.shopify.com/s/files/1/0735/4672/7723/files/gempages_492227510432433274-0591f592-6219-43d6-b1cb-df4421442452.png?v=1713980684" >
+        <div class="floser-x">
+          <p class="puur-text"><strong>3x Floss Drops</strong></p>
+          <p class="puur-text month-text">3 months supply</p>
+        </div>
+        <div class="puur-price">
+          <p class="price-color-1"><strong>$60</strong> <span class='puur-realprice'>$150</span></p>
+          <p class="puur-save"><strong>Save 60%</strong></p>
+        </div>
+        <p class="floser-each"><strong>$19.95/</strong><span>each</span></p>
+      </div>
+                          
+      <div class="main-drop main-floser floser-margin">
+        <label class="checkbox-label op3"><input type="checkbox" class="exclusive-checkbox"></label>
+        <img src="https://cdn.shopify.com/s/files/1/0735/4672/7723/files/gempages_492227510432433274-a22fde87-2572-43f8-acf2-11ac5e868e97.png?v=1713980699" >
+        <div class="floser-x">
+          <p class="puur-text"><strong>1x Floss Drop</strong></p>
+          <p class="puur-text month-text">1 month supply</p>
+        </div>
+        <div class="puur-price">
+          <p class="price-color-1"><strong>$29.95</strong> <span class='puur-realprice'>$50</span></p>
+          <p class="puur-save"><strong>Save 40%</strong></p>
+        </div>
+        <p class="floser-each"><strong>$29.95/</strong><span>each</span></p>
+      </div>
+      <div class="bundle-1">
+        <p class="btn-style add-btn add_cart_new2 add_cart_sub1 active-class defualt-btn">ADD TO BAG →</p>
+        <p class="btn-style add-btn add_cart_sub6x">ADD TO BAG →</p>    
+        <p class="btn-style add-btn add_cart_sub3x">ADD TO BAG →</p>
+        <p class="btn-style add-btn add_cart_sub2">ADD TO BAG →</p>
+      </div>
+    </div>
+    
+    <div id="tab-2" class="vid-tab">
+      <div class="main-drop main-floser">
+        <label class="checkbox-label op11"><input type="checkbox" class="exclusive-checkbox"></label>
+        <img src="https://cdn.shopify.com/s/files/1/0735/4672/7723/files/gempages_492227510432433274-3e16f56d-3a56-49cc-9405-1fdb58d811f2.png?v=1713980793" >
+        <div class="floser-x">
+          <p class="puur-text"><strong>6x Floss Drops</strong></p>
+          <p class="puur-text month-text">6 months supply<br>Delivers every 6 months</p>
+        </div>
+        <div class="puur-price">
+          <p class="price-color-1"><strong>$78</strong> <span class='puur-realprice'>$300</span></p>
+          <p class="puur-save"><strong>Save 80%</strong></p>
+        </div>
+        <p class="floser-each"><strong>$12.95/</strong><span>each</span></p>
+      </div>
+                          
+      <div class="main-drop main-floser">
+        <label class="checkbox-label op21"><input type="checkbox" class="exclusive-checkbox"></label>
+        <img src="https://cdn.shopify.com/s/files/1/0735/4672/7723/files/gempages_492227510432433274-0591f592-6219-43d6-b1cb-df4421442452.png?v=1713980684" >
+        <div class="floser-x">
+          <p class="puur-text"><strong>3x Floss Drops</strong></p>
+          <p class="puur-text month-text">3 months supply<br>Delivers every 3 months</p>
+        </div>
+        <div class="puur-price">
+          <p class="price-color-1"><strong>$50</strong> <span class='puur-realprice'>$150</span></p>
+          <p class="puur-save"><strong>Save 70%</strong></p>
+        </div>
+        <p class="floser-each"><strong>$16.95/</strong><span>each</span></p>
+      </div>
+                          
+      <div class="main-drop main-floser floser-margin">
+        <label class="checkbox-label op31"><input type="checkbox" class="exclusive-checkbox"></label>
+        <img src="https://cdn.shopify.com/s/files/1/0735/4672/7723/files/gempages_492227510432433274-a22fde87-2572-43f8-acf2-11ac5e868e97.png?v=1713980699" >
+        <div class="floser-x">
+          <p class="puur-text"><strong>1x Floss Drop</strong></p>
+          <p class="puur-text month-text">1 month supply<br>Delivers every month</p>
+        </div>
+        <div class="puur-price">
+          <p class="price-color-1"><strong>$24.95</strong> <span class='puur-realprice'>$50</span></p>
+          <p class="puur-save"><strong>Save 50%</strong></p>
+        </div>
+        <p class="floser-each"><strong>$24.95/</strong><span>each</span></p>
+      </div>
+      <div class="bundle-2">
+        <p class="btn-style add-btn1 add_cart_new21 add_cart_sub11 defualt-btn active-class">ADD TO BAG →</p>
+        <p class="btn-style add-btn1 add_cart_sub6x1 non-6">ADD TO BAG →</p>    
+        <p class="btn-style add-btn1 add_cart_sub3x1 non-3">ADD TO BAG →</p>
+        <p class="btn-style add-btn1 add_cart_sub21 non-1">ADD TO BAG →</p>
+      </div>
+    </div>
+       
+  </div>
+                          
+                          
+
+
+ 
+
+
+   <script>
+var checkboxes = document.getElementsByClassName("exclusive-checkbox");
+
+function uncheckOthersAndToggleClass(current) {
+  for (var i = 0; i < checkboxes.length; i++) {
+    if (checkboxes[i] !== current) {
+      checkboxes[i].checked = false;
+      checkboxes[i].parentNode.classList.remove("active-label");
+    }
+  }
+  if (current.checked) {
+    current.parentNode.classList.add("active-label");
+  } else {
+    current.parentNode.classList.remove("active-label");
+  }
+}
+
+for (var i = 0; i < checkboxes.length; i++) {
+  checkboxes[i].addEventListener('change', function() {
+    uncheckOthersAndToggleClass(this);
+  });
+}
+</script>
+ 
+
+<!-- one time button select script -->
+                  
+<script>
+$(document).ready(function() {
+    // Set up click event for elements with class .trigger
+    $('.op1').click(function() {
+        // Target a different element, say with class .target-element, and check its class
+        if ($('.add_cart_sub6x').hasClass('active-class')) {
+             $('.add-btn').addClass('hide-class');
+             $(".add-btn").removeClass('active-class');
+            $('.add_cart_sub1').addClass('active-class');
+            $('.add_cart_sub1').removeClass('hide-class');
+           
+        } else {
+             $('.add-btn').addClass('hide-class');
+             $(".add-btn").removeClass('active-class');
+            $('.add_cart_sub6x').addClass('active-class');
+             $('.add_cart_sub6x').removeClass('hide-class');
+        }
+    });
+    
+      $('.op2').click(function() {
+        // Target a different element, say with class .target-element, and check its class
+        if ($('.add_cart_sub3x').hasClass('active-class')) {
+             $('.add-btn').addClass('hide-class');
+             $(".add-btn").removeClass('active-class');
+            $('.add_cart_sub1').addClass('active-class');
+            $('.add_cart_sub1').removeClass('hide-class');
+           
+        } else {
+             $('.add-btn').addClass('hide-class');
+             $(".add-btn").removeClass('active-class');
+            $('.add_cart_sub3x').addClass('active-class');
+             $('.add_cart_sub3x').removeClass('hide-class');
+        }
+    });
+    
+       $('.op3').click(function() {
+        // Target a different element, say with class .target-element, and check its class
+        if ($('.add_cart_sub2').hasClass('active-class')) {
+             $('.add-btn').addClass('hide-class');
+             $(".add-btn").removeClass('active-class');
+            $('.add_cart_sub1').addClass('active-class');
+            $('.add_cart_sub1').removeClass('hide-class');
+           
+        } else {
+             $('.add-btn').addClass('hide-class');
+             $(".add-btn").removeClass('active-class');
+            $('.add_cart_sub2').addClass('active-class');
+             $('.add_cart_sub2').removeClass('hide-class');
+        }
+    });
+});
+
+
+</script>
+                  
+<!-- end button select script -->
+
+
+                  
+<!-- subscription button select script -->
+<script>
+$(document).ready(function() {
+    // Set up click event for elements with class .trigger
+    $('.op11').click(function() {
+        // alert("The paragraph was clicked.");
+        // Target a different element, say with class .target-element, and check its class
+        if ($('.add_cart_sub6x1').hasClass('active-class')) {
+             $('.add-btn1').addClass('hide-class');
+             $(".add-btn1").removeClass('active-class');
+            $('.add_cart_sub11').addClass('active-class');
+            $('.add_cart_sub11').removeClass('hide-class');
+           
+        } else {
+             $('.add-btn1').addClass('hide-class');
+             $(".add-btn1").removeClass('active-class');
+            $('.add_cart_sub6x1').addClass('active-class');
+             $('.add_cart_sub6x1').removeClass('hide-class');
+        }
+    });
+    
+      $('.op21').click(function() {
+        // Target a different element, say with class .target-element, and check its class
+        if ($('.add_cart_sub3x1').hasClass('active-class')) {
+             $('.add-btn1').addClass('hide-class');
+             $(".add-btn1").removeClass('active-class');
+            $('.add_cart_sub11').addClass('active-class');
+            $('.add_cart_sub11').removeClass('hide-class');
+           
+        } else {
+             $('.add-btn1').addClass('hide-class');
+             $(".add-btn1").removeClass('active-class');
+            $('.add_cart_sub3x1').addClass('active-class');
+             $('.add_cart_sub3x1').removeClass('hide-class');
+        }
+    });
+    
+       $('.op31').click(function() {
+        // Target a different element, say with class .target-element, and check its class
+        if ($('.add_cart_sub21').hasClass('active-class')) {
+             $('.add-btn1').addClass('hide-class');
+             $(".add-btn1").removeClass('active-class');
+            $('.add_cart_sub11').addClass('active-class');
+            $('.add_cart_sub11').removeClass('hide-class');
+           
+        } else {
+             $('.add-btn1').addClass('hide-class');
+             $(".add-btn1").removeClass('active-class');
+            $('.add_cart_sub21').addClass('active-class');
+             $('.add_cart_sub21').removeClass('hide-class');
+        }
+    });
+    // for tabs script
+           $('.gp-navs-tab').click(function() {
+        // Target a different element, say with class .target-element, and check its class
+        
+            // alert("The paragraph was clicked.");
+            $('.active-class').removeClass('active-class');
+                 $('.defualt-btn').removeClass('hide-class');
+                 $('.exclusive-checkbox').prop('checked', false);
+                 $('.active-label').removeClass('active-label');
+             $('.defualt-btn').addClass('active-class');
+            
+    });
+});
+
+
+</script>
+<!-- end subscription button select script -->
+                  
+<!-- none button -->
+<script>
+  $(window).on('load', function() {
+    $('.non-6').css('display', 'none');
+    $('.non-3').css('display', 'none');
+    $('.non-1').css('display', 'none');
+});
+</script>
+<script>
+    $(document).ready(function(){
+        $(".tab-head-1").trigger("click");
+        $(".sProductBuy-1").click(function(){
+          $(".active-class").trigger("click");
+        });
+        $(".tab-head-1").click(function(){
+            $(".bundle-1").show();
+            $(".bundle-2").hide();
+        });
+        
+        $(".tab-head-2").click(function(){
+            $(".bundle-1").hide();
+            $(".bundle-2").show();
+        });
+    });
+</script>
+
+<script>
+   $(window).on('load', function() {
+    $('.bundle-2').css('display', 'none');
+});
+</script>
+  <!-- end none button -->               
+                  
+
+
+<!-- cart btn 1-time script -->
+<p style="display:none;" id="numberDisplay">1</p>
+<script>
+$(document).ready(function() {
+    $('.js-qty__adjust--plus').click(function() {
+        var value = parseInt($('#numberDisplay').text());
+        $('#numberDisplay').text(value + 1);
+    });
+
+    $('.js-qty__adjust--minus').click(function() {
+        var value = parseInt($('#numberDisplay').text());
+        if (value > 1) {  // Only decrease if value is greater than 1
+            $('#numberDisplay').text(value - 1);
+        }
+    });
+
+    $('.add_cart_sub1').on('click', function() {
+        var quantity = parseInt($('#numberDisplay').text());  // Read the current value from numberDisplay
+        $.ajax({
+            type: 'POST',
+            url: '/cart/add.js',
+            data: {
+                items: [{
+                    quantity: quantity,  // Use the current value as the quantity
+                    id: 48913193173291
+                }]
+            },
+            dataType: 'json', 
+            success: function(data) { 
+                $('#CartCount span:first').text(data.quantity);
+                console.log(data.quantity);
+            },
+            error: function(jqXHR, textStatus, errorThrown) {
+                console.log("AJAX request failed: ", textStatus, errorThrown);
+            }
+        });
+    });
+});
+</script>
+<!-- end cart btn 1-time script -->
+
+
+
+<!-- cart btn 1-time 6x script -->
+                  
+<p style="display:none;" id="numberDisplay6x">1</p>
+<script>
+$(document).ready(function() {
+    $('.js-qty__adjust--plus').click(function() {
+        var value = parseInt($('#numberDisplay6x').text());
+        $('#numberDisplay6x').text(value + 1);
+    });
+
+    $('.js-qty__adjust--minus').click(function() {
+        var value = parseInt($('#numberDisplay6x').text());
+        if (value > 1) {  // Only decrease if value is greater than 1
+            $('#numberDisplay6x').text(value - 1);
+        }
+    });
+
+    $('.add_cart_sub6x').on('click', function() {
+        var quantity = parseInt($('#numberDisplay6x').text());  // Read the current value from numberDisplay
+        $.ajax({
+            type: 'POST',
+            url: '/cart/add.js',
+            data: {
+                items: [{
+                    quantity: quantity,  // Use the current value as the quantity
+                    id: 48913193173291
+                },
+                {
+            id: 48904753381675, // Second variant ID
+            quantity: 1
+          }
+                ]
+            },
+            dataType: 'json', 
+            success: function(data) { 
+                $('#CartCount span:first').text(data.quantity);
+                console.log(data.quantity);
+            },
+            error: function(jqXHR, textStatus, errorThrown) {
+                console.log("AJAX request failed: ", textStatus, errorThrown);
+            }
+        });
+    });
+});
+</script>
+<!-- end cart btn 1-time 6x -->
+
+
+
+<!-- cart btn 1-time 3x script -->
+<p style="display:none;" id="numberDisplay3x">1</p>
+<script>
+$(document).ready(function() {
+    $('.js-qty__adjust--plus').click(function() {
+        var value = parseInt($('#numberDisplay3x').text());
+        $('#numberDisplay3x').text(value + 1);
+    });
+
+    $('.js-qty__adjust--minus').click(function() {
+        var value = parseInt($('#numberDisplay3x').text());
+        if (value > 1) {  // Only decrease if value is greater than 1
+            $('#numberDisplay3x').text(value - 1);
+        }
+    });
+
+    $('.add_cart_sub3x').on('click', function() {
+        var quantity = parseInt($('#numberDisplay3x').text());  // Read the current value from numberDisplay
+        $.ajax({
+            type: 'POST',
+            url: '/cart/add.js',
+            data: {
+                items: [{
+                    quantity: quantity,  // Use the current value as the quantity
+                    id: 48913193173291
+                },
+                {
+            id: 48904753348907, // Second variant ID
+            quantity: 1
+          }
+                ]
+            },
+            dataType: 'json', 
+            success: function(data) { 
+                $('#CartCount span:first').text(data.quantity);
+                console.log(data.quantity);
+            },
+            error: function(jqXHR, textStatus, errorThrown) {
+                console.log("AJAX request failed: ", textStatus, errorThrown);
+            }
+        });
+    });
+});
+</script>
+<!-- end cart btn 1-time 3x script -->
+
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+
+
+<!-- cart btn 1-time 1x script -->
+<p style="display:none;" id="numberDisplay1x">1</p>
+<script>
+$(document).ready(function() {
+    $('.js-qty__adjust--plus').click(function() {
+        var value = parseInt($('#numberDisplay1x').text());
+        $('#numberDisplay1x').text(value + 1);
+    });
+
+    $('.js-qty__adjust--minus').click(function() {
+        var value = parseInt($('#numberDisplay1x').text());
+        if (value > 1) {  // Only decrease if value is greater than 1
+            $('#numberDisplay1x').text(value - 1);
+        }
+    });
+
+    $('.add_cart_sub2').on('click', function() {
+        var quantity = parseInt($('#numberDisplay1x').text());  // Read the current value from numberDisplay
+        $.ajax({
+            type: 'POST',
+            url: '/cart/add.js',
+            data: {
+                items: [{
+                    quantity: quantity,  // Use the current value as the quantity
+                    id: 48913193173291
+                },
+                {
+            id: 48904753316139, // Second variant ID
+            quantity: 1
+          }
+                ]
+            },
+            dataType: 'json', 
+            success: function(data) { 
+                $('#CartCount span:first').text(data.quantity);
+                console.log(data.quantity);
+            },
+            error: function(jqXHR, textStatus, errorThrown) {
+                console.log("AJAX request failed: ", textStatus, errorThrown);
+            }
+        });
+    });
+});
+</script>
+<!-- end cart btn 1-time 1x script -->
+
+<!-- cart subsription btn -->
+<p style="display:none;" id="numberDisplay">1</p>
+<script>
+$(document).ready(function() {
+    $('.gp-plus').click(function() {
+        var value = parseInt($('#numberDisplay').text());
+        $('#numberDisplay').text(value + 1);
+    });
+
+    $('.gp-minus').click(function() {
+        var value = parseInt($('#numberDisplay').text());
+        if (value > 1) {  // Only decrease if value is greater than 1
+            $('#numberDisplay').text(value - 1);
+        }
+    });
+
+    $('.add_cart_sub11').on('click', function() {
+        var quantity = parseInt($('#numberDisplay').text());  // Read the current value from numberDisplay
+        $.ajax({
+            type: 'POST',
+            url: '/cart/add.js',
+            data: {
+                items: [{
+                    quantity: quantity,  // Use the current value as the quantity
+                    id: 48913193173291
+                }
+                ]
+            },
+            dataType: 'json', 
+            success: function(data) { 
+                $('#CartCount span:first').text(data.quantity);
+                console.log(data.quantity);
+                
+            },
+            error: function(jqXHR, textStatus, errorThrown) {
+                console.log("AJAX request failed: ", textStatus, errorThrown);
+            }
+        });
+    });
+});
+</script>
+<!-- end cart subsription btn -->  
+
+<!--  cart 6x subsription btn --> 
+    <p style="display:none;" id="numberDisplay6x">1</p>
+<script>
+$(document).ready(function() {
+    $('.gp-plus').click(function() {
+        var value = parseInt($('#numberDisplay6x').text());
+        $('#numberDisplay6x').text(value + 1);
+    });
+
+    $('.gp-minus').click(function() {
+        var value = parseInt($('#numberDisplay6x').text());
+        if (value > 1) {  // Only decrease if value is greater than 1
+            $('#numberDisplay6x').text(value - 1);
+        }
+    });
+
+    $('.add_cart_sub6x1').on('click', function() {
+        var quantity = parseInt($('#numberDisplay6x').text());  // Read the current value from numberDisplay
+        $.ajax({
+            type: 'POST',
+            url: '/cart/add.js',
+            data: {
+                items: [{
+                    quantity: quantity,  // Use the current value as the quantity
+                    id: 48913193173291
+                },
+                {
+                    id: 48904753479979, // Second variant ID
+                    selling_plan: 114296848683,
+                    quantity: 1
+                }
+                ]
+            },
+            dataType: 'json', 
+            success: function(data) { 
+                $('#CartCount span:first').text(data.quantity);
+                console.log(data.quantity);
+                
+            },
+            error: function(jqXHR, textStatus, errorThrown) {
+                console.log("AJAX request failed: ", textStatus, errorThrown);
+            }
+        });
+    });
+});
+</script>    
+<!-- end cart 6x subsription btn -->
+
+<!-- cart 3x subsription btn -->
+<p style="display:none;" id="numberDisplay3x">1</p>
+<script>
+$(document).ready(function() {
+    $('.gp-plus').click(function() {
+        var value = parseInt($('#numberDisplay3x').text());
+        $('#numberDisplay3x').text(value + 1);
+    });
+
+    $('.gp-minus').click(function() {
+        var value = parseInt($('#numberDisplay3x').text());
+        if (value > 1) {  // Only decrease if value is greater than 1
+            $('#numberDisplay3x').text(value - 1);
+        }
+    });
+
+    $('.add_cart_sub3x1').on('click', function() {
+        var quantity = parseInt($('#numberDisplay3x').text());  // Read the current value from numberDisplay
+        $.ajax({
+            type: 'POST',
+            url: '/cart/add.js',
+            data: {
+                items: [{
+                    quantity: quantity,  // Use the current value as the quantity
+                    id: 48913193173291
+                },
+                {
+                    id: 48904753447211, // Second variant ID
+                    selling_plan: 114296815915,
+                    quantity: 1
+                }
+                ]
+            },
+            dataType: 'json', 
+            success: function(data) { 
+                $('#CartCount span:first').text(data.quantity);
+                console.log(data.quantity);
+                
+            },
+            error: function(jqXHR, textStatus, errorThrown) {
+                console.log("AJAX request failed: ", textStatus, errorThrown);
+            }
+        });
+    });
+});
+</script>
+<!-- end cart 3x subsription btn -->
+
+<!-- cart 1x subsription btn -->
+<p style="display:none;" id="numberDisplay1x">1</p>
+<script>
+$(document).ready(function() {
+    $('.gp-plus').click(function() {
+        var value = parseInt($('#numberDisplay1x').text());
+        $('#numberDisplay1x').text(value + 1);
+    });
+
+    $('.gp-minus').click(function() {
+        var value = parseInt($('#numberDisplay1x').text());
+        if (value > 1) {  // Only decrease if value is greater than 1
+            $('#numberDisplay1x').text(value - 1);
+        }
+    });
+
+    $('.add_cart_sub21').on('click', function() {
+        var quantity = parseInt($('#numberDisplay1x').text());  // Read the current value from numberDisplay
+        $.ajax({
+            type: 'POST',
+            url: '/cart/add.js',
+            data: {
+                items: [{
+                    quantity: quantity,  // Use the current value as the quantity
+                    id: 48913193173291
+                },
+                {
+                    id: 48904753414443, // Second variant ID
+                    selling_plan: 114296783147,
+                    quantity: 1
+                }
+                ]
+            },
+            dataType: 'json', 
+            success: function(data) { 
+                $('#CartCount span:first').text(data.quantity);
+                console.log(data.quantity);
+                
+            },
+            error: function(jqXHR, textStatus, errorThrown) {
+                console.log("AJAX request failed: ", textStatus, errorThrown);
+            }
+        });
+    });
+});
+</script>
+<!-- end cart 1x subsription btn -->
+                  
+<!-- tabs script -->
+<script>
+   $(document).ready(function() {
+    $('ul.tabs-1').each(function(){
+      var active, content, links = $(this).find('button');
+      active = links.first().addClass('active');
+      content = $(active.attr('href'));
+      links.not(':first').each(function () {
+        $($(this).attr('href')).hide();
+      });
+      $(this).find('button').click(function(e){
+        active.removeClass('active');
+        content.hide();
+        active = $(this);
+        content = $($(this).attr('href'));
+        active.addClass('active');
+        content.show();
+        return false;
+      });
+    });
+  });
+</script>
+<!--end tabs script -->
+
+
+  
+                          
+                  {%- when 'buy_buttons' -%}
+                    <div class="product-block" {{ block.shopify_attributes }}>
+                      {%- unless product.empty? -%}
+                        <div class="product-block">
+                          {%- render 'flosserdrop-form',
+                            form_id: form_id,
+                            product: product,
+                            show_dynamic_checkout: block.settings.show_dynamic_checkout,
+                            current_variant: current_variant
+                          -%}
+                        </div>
+                      {%- endunless -%}
+
+                      {% if section.settings.show_timer %}
+                        {% render 'custom-timer' %}
+                      {% endif %}
+
+                      {%- if block.settings.surface_pickup_enable -%}
+                        <div
+                          data-store-availability-holder
+                          data-product-name="{{ product.title | escape }}"
+                          data-base-url="{{ shop.url }}{{ routes.root_url }}"
+                        ></div>
+                      {%- endif -%}
+                    </div>
+                  {%- when 'sales_point' -%}
+                    {%- unless block.settings.text == blank -%}
+                      <div class="product-block product-block--sales-point" {{ block.shopify_attributes }}>
+                        <ul class="sales-points">
+                          <li class="sales-point">
+                            <span class="icon-and-text">
+                              {% case block.settings.icon %}
+                                {% when 'checkmark' %}
+                                  <svg
+                                    aria-hidden="true"
+                                    focusable="false"
+                                    role="presentation"
+                                    class="icon icon-circle-checkmark"
+                                    viewBox="0 0 64 64"
+                                  >
+                                    <defs><style>.a{fill:none;stroke:#000;stroke-width:2px}</style></defs><path class="a" d="M52.68 24.48A22 22 0 1 1 47 15.93M21 32l8.5 8.5L57 13"/>
+                                  </svg>
+                                {% when 'gift' %}
+                                  <svg
+                                    aria-hidden="true"
+                                    focusable="false"
+                                    role="presentation"
+                                    class="icon icon-gift"
+                                    viewBox="0 0 64 64"
+                                  >
+                                    <defs><style>.a{fill:none;stroke:#000;stroke-width:2px}</style></defs><path class="a" d="M9 20.23h46v8.68H9zM13.34 28.91h36.89v24.3H13.34zM27.82 20.66v32.98M35.91 20.88v32.98M20.52 11.43a3.73 3.73 0 0 0-.74 2.87 4.57 4.57 0 0 0 .8 2.27C22 18.09 25.15 20 32 20.23a12 12 0 0 0-2.43-7 7.52 7.52 0 0 0-5.66-3.12 4 4 0 0 0-3.39 1.32z"/><path class="a" d="M43.37 11.43a3.73 3.73 0 0 1 .74 2.87 4.48 4.48 0 0 1-.8 2.27c-1.42 1.52-4.57 3.41-11.42 3.66a12.08 12.08 0 0 1 2.43-7A7.56 7.56 0 0 1 40 10.14a4 4 0 0 1 3.37 1.29z"/>
+                                  </svg>
+                                {% when 'globe' %}
+                                  <svg
+                                    aria-hidden="true"
+                                    focusable="false"
+                                    role="presentation"
+                                    class="icon icon-globe"
+                                    viewBox="0 0 64 64"
+                                  >
+                                    <defs><style>.a{fill:none;stroke:#000;stroke-width:2px}</style></defs><circle class="a" cx="32" cy="32" r="22"/><path class="a" d="M13 21h38M10 32h44M13 43h38M32 10c-12 8-12 37 0 44M32 10c12 8 12 37 0 44"/>
+                                  </svg>
+                                {% when 'heart' %}
+                                  <svg
+                                    aria-hidden="true"
+                                    focusable="false"
+                                    role="presentation"
+                                    class="icon icon-heart"
+                                    viewBox="0 0 64 64"
+                                  >
+                                    <defs><style>.a{fill:none;stroke:#000;stroke-width:2px}</style></defs><path class="a" d="M51.27 15.05a13 13 0 0 0-18.44 0l-.83.83-.83-.83a13 13 0 0 0-18.44 18.44l.83.83L32 52.77l18.44-18.45.83-.83a13 13 0 0 0 0-18.44z"/>
+                                  </svg>
+                                {% when 'leaf' %}
+                                  <svg
+                                    aria-hidden="true"
+                                    focusable="false"
+                                    role="presentation"
+                                    class="icon icon-leaf"
+                                    viewBox="0 0 64 64"
+                                  >
+                                    <defs><style>.a{fill:none;stroke:#000;stroke-miterlimit:10;stroke-width:2px}</style></defs><path class="a" d="M52 11L13 50M35 13v15h16"/><path class="a" d="M52 11c6 24-16.72 47.29-33 32C7 22 29 10 52 11z"/>
+                                  </svg>
+                                {% when 'lock' %}
+                                  <svg
+                                    aria-hidden="true"
+                                    focusable="false"
+                                    role="presentation"
+                                    class="icon icon-lock"
+                                    viewBox="0 0 64 64"
+                                  >
+                                    <defs><style>.a{fill:none;stroke:#000;stroke-width:2px}</style></defs><path class="a" d="M19.45 23.6v-3.2c0-7 5.89-11.75 12.55-11.75 7.21 0 12.55 5.49 12.55 11.75v3.2M10 23.6h44v31.75H10zM32 37.47v7.47"/><circle class="a" cx="32" cy="35.87" r="1.6"/>
+                                  </svg>
+                                {% when 'package' %}
+                                  <svg
+                                    aria-hidden="true"
+                                    focusable="false"
+                                    role="presentation"
+                                    class="icon icon-package"
+                                    viewBox="0 0 64 64"
+                                  >
+                                    <defs><style>.a{fill:none;stroke:#000;stroke-width:2px}</style></defs><path class="a" d="M32 54.52L10 41.95v-19.9L32 9.48l22 12.57v19.9L32 54.52z"/><path class="a" d="M32 54.52v-19.9l22-12.57M32 34.62L10 22.05M41.7 15.02L21 28.33v8.38"/>
+                                  </svg>
+                                {% when 'phone' %}
+                                  <svg
+                                    aria-hidden="true"
+                                    focusable="false"
+                                    role="presentation"
+                                    class="icon icon-phone"
+                                    viewBox="0 0 64 64"
+                                  >
+                                    <defs><style>.a{fill:none;stroke:#000;stroke-width:2px}</style></defs><path class="a" d="M18.4 9.65l10.2 10.2-6.32 6.32c2.1 7 6.89 12.46 15.55 15.55l6.32-6.32 10.2 10.2-8.75 8.75C25.71 50.3 13.83 38.21 9.65 18.4z"/>
+                                  </svg>
+                                {% when 'ribbon' %}
+                                  <svg
+                                    aria-hidden="true"
+                                    focusable="false"
+                                    role="presentation"
+                                    class="icon icon-ribbon"
+                                    viewBox="0 0 64 64"
+                                  >
+                                    <defs><style>.a{fill:none;stroke:#000;stroke-width:2px}</style></defs><path class="a" d="M28.57 42.31l-8.36 13.07-2.6-7.17-7.61.65 8.35-13.07a17.05 17.05 0 0 0 8.12 5.94 17.3 17.3 0 0 0 1.74.5zM54 48.86l-7.61-.65-2.61 7.17-8.36-13.07.37-.08a16.4 16.4 0 0 0 1.73-.5 17 17 0 0 0 8.12-5.93z"/><path class="a" d="M49 25.64a16.79 16.79 0 0 1-3.14 9.85 3.55 3.55 0 0 1-.23.31 17 17 0 0 1-8.12 5.93 16.4 16.4 0 0 1-1.73.5l-.37.08a16.74 16.74 0 0 1-3.42.35 16.91 16.91 0 0 1-3.43-.35l-.36-.08a17.3 17.3 0 0 1-1.74-.5 17.05 17.05 0 0 1-8.12-5.94c-.07-.09-.15-.19-.22-.3A16.86 16.86 0 0 1 15 25.64a17 17 0 0 1 34 0z"/><path class="a" d="M36.09 27.78l.96 5.63L32 30.75l-5.05 2.66.96-5.63-4.09-3.98 5.65-.82L32 17.86l2.53 5.12 5.64.82-4.08 3.98z"/>
+                                  </svg>
+                                {% when 'shield' %}
+                                  <svg
+                                    aria-hidden="true"
+                                    focusable="false"
+                                    role="presentation"
+                                    class="icon icon-shield"
+                                    viewBox="0 0 64 64"
+                                  >
+                                    <defs><style>.a{fill:none;stroke:#000;stroke-width:2px}</style></defs><path class="a" d="M21.18 31.69L28.54 39l15.91-15.88"/><path class="a" d="M53 12.54v15.24a31.41 31.41 0 0 1-3.7 14.95A25.46 25.46 0 0 1 32 56a25.46 25.46 0 0 1-17.3-13.27A31.41 31.41 0 0 1 11 27.78V12.54C24.88 13.67 32 8 32 8s7.12 5.67 21 4.54z"/>
+                                  </svg>
+                                {% when 'tag' %}
+                                  <svg
+                                    aria-hidden="true"
+                                    focusable="false"
+                                    role="presentation"
+                                    class="icon icon-tag"
+                                    viewBox="0 0 64 64"
+                                  >
+                                    <defs><style>.a{fill:none;stroke:#000;stroke-width:2px}</style></defs><path class="a" d="M46.69 10.34l-10.55.07-25.8 25.8 17.45 17.45 25.8-25.8.07-10.55-6.97-6.97z"/><circle class="a" cx="43.95" cy="20.05" r="3.53"/><path class="a" d="M14.4 32.15L31.85 49.6"/>
+                                  </svg>
+                                {% when 'truck' %}
+                                  <svg
+                                    aria-hidden="true"
+                                    focusable="false"
+                                    role="presentation"
+                                    class="icon icon-truck"
+                                    viewBox="0 0 64 64"
+                                  >
+                                    <defs><style>.a{fill:none;stroke:#000;stroke-miterlimit:10;stroke-width:2px}</style></defs><path class="a" d="M16.5 43.22H6.88V16.5h33.14v26.72H23.94M45.42 43.22h-5.4V30.4h17.1v12.82h-4.23M57.12 30.4l-6.41-8.56H40.02"/><circle class="a" cx="20.24" cy="43.76" r="3.74"/><path class="a" d="M45.42 43.23a3.82 3.82 0 1 1 0 .37v-.37"/>
+                                  </svg>
+                              {% endcase %}
+                              <span>{{ block.settings.text }}</span>
+                            </span>
+                          </li>
+                        </ul>
+                      </div>
+                    {%- endunless -%}
+                  {%- when 'product_description' -%}
+                    <div class="product__meta_desc">
+                      <h2 class="product__meta_title">{%- if product.id !='8567314415915' -%}{{ block.settings.description_title }}{%- else -%} ABOUT {{ product.title }}{%- endif -%} </h2>
+                      <div class="product__meta_body">{%- if product.description=='' -%}{{ block.settings.description_body }}{%- else -%}{{ product.description }}{%- endif -%}</div>
+                    </div>
+                  
+                  </div>
+                  {%- when 'inventory_status' -%}
+                    {%- render 'product-inventory', product: product, current_variant: current_variant, block: block -%}
+                  {%- when 'share' -%}
+                    <div class="product-block" {{ block.shopify_attributes }}>
+                      {%- render 'social-sharing',
+                        share_title: product.title,
+                        share_permalink: product.url,
+                        share_image: product
+                      -%}
+                    </div>
+                  {%- when 'trust_badge' -%}
+                    <div class="product-block" {{ block.shopify_attributes }}>
+                      <div
+                        class="aos-animate"
+                        style="max-width: {{ block.settings.trust_image.width }}px; margin: 0 auto;"
+                      >
+                        <div
+                          class="image-wrap hide-image-custome "
+                          style="height: 0; padding-bottom: {{ 100 | divided_by: block.settings.trust_image.aspect_ratio }}%;"
+                        >
+                          {%- assign img_url = block.settings.trust_image
+                            | img_url: '1x1'
+                            | replace: '_1x1.', '_{width}x.'
+                          -%}
+                          <img
+                            class="lazyload"
+                            data-src="{{ img_url }}"
+                            data-widths="[360, 540, 700, 1024]"
+                            data-aspectratio="{{ block.settings.trust_image.aspect_ratio }}"
+                            data-sizes="auto"
+                            alt="{{ block.settings.trust_image.alt }}"
+                          >
+                          <noscript>
+                            <img
+                              class="lazyloaded"
+                              src="{{ block.settings.trust_image | img_url: '540x' }}"
+                              alt="{{ block.settings.trust_image.alt }}"
+                            >
+                          </noscript>
+                        </div>
+                      </div>
+                    </div>
+                  {%- when 'custom' -%}
+                    <div class="product-block" {{ block.shopify_attributes }}>
+                      {{ block.settings.code }}
+                    </div>
+                {%- endcase -%}
+              {%- else -%}
+                <div
+                  data-blocks-holder
+                  data-url="{{ product.url | within: collection }}"
+                  data-template="{{ product.template_suffix }}"
+                >
+                  <div class="placeholder-content" style="min-height: 86px;"></div>
+                </div>
+              {%- endfor -%}
+            </div>
+
+            {%- unless product.empty? -%}
+              <textarea class="hide" aria-hidden="true" aria-label="Product JSON" data-variant-json>
+                {{ product.variants | json }}
+              </textarea>
+              {%- if product.options.size > 1 -%}
+                <textarea class="hide" aria-hidden="true" aria-label="Variant JSON" data-current-variant-json>
+                  {{ current_variant | json }}
+                </textarea>
+              {%- endif -%}
+            {%- endunless -%}
+          </div>
+        </div>
+
+        {%- unless image_position == 'left' -%}
+          <div class="grid__item {{ product_image_width }} product-single__sticky">
+            {%- render 'product-images',
+              section_id: section_id,
+              product: product,
+              isModal: isModal,
+              image_position: image_position,
+              product_zoom_enable: product_zoom_enable,
+              product_zoom_size: product_zoom_size,
+              product_image_size: product_image_size,
+              thumbnail_arrows: thumbnail_arrows,
+              thumbnail_position: thumbnail_position,
+              video_looping: video_looping,
+              video_style: video_style
+            -%}
+          </div>
+        {%- endunless -%}
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+  @import url("https://fonts.googleapis.com/css2?family=Oswald:wght@300;400&family=Roboto:wght@400;700&display=swap");
+
+  .product-single__title {
+    font-family: "Oswald", sans-serif;
+    font-style: normal;
+    font-size: 24px;
+    text-transform: uppercase;
+    line-height: 1.5;
+    color: #000;
+    display: block;
+    letter-spacing: 2px;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    margin: 0 auto 15px;
+    clear: both;
+    font-weight: 300;
+    padding-top: 4px;
+  }
+
+  .product-block hr {
+    margin: 0;
+    border-color: #aaa !important;
+  }
+  .btn.btn--full.add-to-cart {
+    background-color: transparent;
+    border: 1px solid #C20000;
+    color: #C20000;
+    box-shadow: none;
+    padding: 10px 0;
+    min-height: 44px;
+    height: 100%;
+    transition: 0.3s;
+    font-family: "Oswald", sans-serif;
+    font-weight: 400;
+    font-style: normal;
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: 0px;
+    line-height: 1.5;
+    border-radius: 3px;
+  }
+  .btn.btn--full.add-to-cart:hover {
+    background-color: #C20000 !important;
+    color: #fff !important;
+    transition: 0.3s;
+  }
+  .shopify-payment-button__more-options {
+    display: none !important;
+  }
+  .grid.product__details_with_image {
+    display: grid;
+    grid-template-columns: 60% 40%;
+  }
+  .grid.product__details_with_image .product__media {
+    width: 100% !important;
+    margin: 0 10px;
+    padding: 0 20px !important;
+  }
+  .grid.product__details_with_image .product__details {
+    width: 100% !important;
+    margin: 0px;
+    padding: 0 0px 0px 20px !important;
+  }
+  .custom__page-width {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px !important;
+  }
+
+  .product__meta_desc {
+    margin-top: 40px;
+  }
+  .product__meta_desc .product__meta_title {
+    font-family: "Oswald", sans-serif;
+    font-weight: 300;
+    font-style: normal;
+    font-size: 21px;
+    text-transform: uppercase;
+    line-height: 1.5;
+    color: #000;
+    letter-spacing: 2px;
+    text-rendering: optimizeLegibility;
+  }
+  .product__meta_desc .product__meta_body {
+    font-family: "Roboto", sans-serif;
+    font-weight: 400;
+    font-style: normal;
+    font-size: 14px;
+    text-transform: none;
+    color: #333;
+    line-height: 1.6em;
+    overflow-wrap: anywhere;
+  }
+  .product__meta_desc .product__meta_body ul {
+    margin-top: 15px;
+  }
+  .product__meta_desc .product__meta_body li {
+    margin-bottom: 1.5em;
+  }
+  .index-section {
+    margin: 0px !important;
+    padding: 0px 10px !important;
+  }
+  #shopify-section-template--16665187254503__1668114585e3847325 .page-width {
+    padding: 0 0px !important;
+  }
+  .theme-block {
+    margin-bottom: 15px !important;
+  }
+  .rich__text_title {
+    font-family: "Oswald", sans-serif;
+    font-weight: 300;
+    font-style: normal;
+    font-size: 21px;
+    text-transform: uppercase;
+    line-height: 1.5;
+    color: #000;
+    display: block;
+    letter-spacing: 2px;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    margin-bottom: 0.75em;
+  }
+  .rich__text_body {
+    font-size: 18px;
+    line-height: 1.6;
+    letter-spacing: 0.6px;
+  }
+  @media (max-width: 767px) {
+    .grid.product__details_with_image {
+      grid-template-columns: 100%;
+    }
+    .product-single__title {
+      font-size: 15.4px !important;
+    }
+    .product__meta_desc .product__meta_title {
+      font-size: 15.4px;
+    }
+    .rich__text_title {
+      font-size: 16px;
+    }
+    .rich__text_body {
+      font-size: 14px;
+    }
+  }
+</style>

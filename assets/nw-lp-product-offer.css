@@ -1,0 +1,193 @@
+.nw-lp-product-offer {
+    background: #EBF4FF;
+    padding: 64px 50px;
+}
+.nw-lp-product-offer__inner {
+    width: 100%;
+    max-width: 1160px;
+    margin-left: auto;
+    margin-right: auto;
+}
+h2.nw-lp-product-offer__section-title {
+    text-align: center;
+    text-transform: unset;
+    color: #020202;
+    font-size: 36px;
+    font-weight: 700;
+    line-height: 1.1;
+    margin: 0px;
+}
+.nw-lp-product-offer__section-description {
+    text-align: center;
+    margin-top: 16px;
+    color: #020202;
+    font-size: 21px;
+    line-height: 32px;
+    letter-spacing: 0px;
+}
+.nw-lp-product-offer__section-description p {
+    margin: 0px;
+}
+.nw-lp-product-offer__card {
+    margin-top: 24px;
+}
+.nw-lp-product-offer__card {
+    margin-top: 24px;
+    background: #fff;
+    border: 1px solid #DADADA;
+    border-radius: 10px;
+    overflow: hidden;
+}
+.nw-lp-product-offer__sale-text {
+    text-align: center;
+    background: #3788FF;
+    color: #fff;
+    text-transform: uppercase;
+    font-size: 24px;
+    line-height: 27px;
+    font-weight: 700;
+    padding: 8px 0px;
+}
+.nw-lp-product-offer__card-item {
+    display: flex;
+    gap: 50px;
+    padding: 24px 36px;
+    align-items: center;
+}
+.nw-lp-product-offer__card-item > * {
+    flex: 1;
+}
+.nw-lp-product-offer__image img {
+    width: 100%;
+    display: block;
+    height: auto;
+}
+.nw-lp-product-offer__pre-title {
+    text-align: center;
+    font-size: 16px;
+    line-height: 27px;
+    color: #020202;
+    font-weight: 700;
+}
+h3.nw-lp-product-offer__title {
+    margin: 12px 0px 0px;
+    text-align: center;
+    color: #020202;
+    font-size: 30px;
+    line-height: 36px;
+    font-weight: 900;
+}
+h3.nw-lp-product-offer__title em {
+    font-style: normal;
+    color: #D00A0A;
+}
+.nw-lp-product-offer__tag {
+    display: flex;
+    justify-content: center;
+    margin-top: 24px;
+}
+.nw-lp-product-offer__tag span {
+    border: 1px solid #F3C621;
+    border-radius: 4px;
+    background: #FFF2D2;
+    color: #C78000;
+    font-size: 16px;
+    line-height: 25px;
+    letter-spacing: 0px;
+    font-weight: 700;
+    padding: 8px 10px;
+    width: 100%;
+    max-width: 420px;
+    text-align: center;
+}
+.nw-lp-product-offer__text {
+    display: flex;
+    justify-content: center;
+    margin-top: 24px;
+}
+.nw-lp-product-offer__text ul {
+    margin: 0px;
+    padding: 0px;
+    list-style-type: none;
+    width: 100%;
+    max-width: 420px;
+}
+.nw-lp-product-offer__text ul li {
+    padding-left: 28px;
+    position: relative;
+    color: #020202;
+    font-size: 18px;
+    line-height: 27px;
+    letter-spacing: 0px;
+}
+.nw-lp-product-offer__text ul li::before {
+    content: '';
+    position: absolute;
+    background-image: url(https://cdn.shopify.com/s/files/1/0735/4672/7723/files/Vector_89514b91-8b19-44c8-9dcb-f134fb8dfce9.svg?v=1772974306);
+    width: 20px;
+    height: 16px;
+    background-repeat: no-repeat;
+    background-size: contain;
+    left: 0px;
+    top: 50%;
+    transform: translateY(-50%);
+}
+.nw-lp-product-offer__text ul li em {
+    font-style: normal;
+    font-weight: 700;
+    color: #D00A0A;
+}
+.nw-lp-product-offer__text ul li:not(:first-child) {
+    margin-top: 12px;
+}
+.nw-lp-product-offer__button {
+    display: flex;
+    margin-top: 24px;
+}
+.nw-lp-product-offer__btn {
+    background: linear-gradient(90deg, #379fff, #155dfc);
+    width: 100%;
+    display: block;
+    text-align: center;
+    font-size: 24px;
+    letter-spacing: .4px;
+    font-weight: 700;
+    color: #fff;
+    line-height: 1.1;
+    border-radius: 10px;
+    box-shadow: 0 4px 4px #00000040;
+    padding: 17px 15px;
+    transition: all .3s;
+}
+.nw-lp-product-offer__btn:hover {
+    background: linear-gradient(90deg, #379fff, #155dfc);
+    color: #fff;
+    box-shadow: 0 0 #00000040;
+}
+.nw-lp-product-offer__button-below-text {
+    text-align: center;
+    margin-top: 16px;
+    color: #020202;
+    font-size: 16px;
+    line-height: 25px;
+    font-weight: 400;
+    letter-spacing: 0px;
+}
+
+@media screen and (max-width:768px) {
+    .nw-lp-product-offer {
+        padding: 24px 16px;
+    }
+    .nw-lp-product-offer__card-item {
+        flex-direction: column;
+        gap: 24px;
+        padding: 24px 16px;
+    }
+    .nw-lp-product-offer__text ul li {
+        font-size: 16px;
+        line-height: 25px;
+    }
+    .nw-lp-product-offer__text ul li:not(:first-child) {
+        margin-top: 8px;
+    }
+}

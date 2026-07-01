@@ -1,0 +1,168 @@
+<style>
+  .mon-gr{
+    background: #E9E9E9;
+    padding: 50px 0px;
+    margin-bottom: 40px;
+  }
+  .bac-ran{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 40px;
+  }
+  .tyr-it{
+    width: 50%;
+  }
+  .tyr-it-img{
+    width: 50%;
+  }
+  .grun-img-mobile{
+    display: none;
+  }
+  .or-day {
+    font-size: 24px;
+    font-weight: 600;
+    color: #379FFF;
+    text-transform: uppercase;
+  }
+  h1.wil-lov {
+    text-transform: capitalize;
+}
+  .wil-lov{
+    margin: 20px 0px;
+    line-height: normal;
+  }
+  .wil-lov span{
+    color: #379FFF;
+  }
+  span.new-back {
+    font-size: 18px;
+    display: block;
+    width: 80%;
+  }
+  .money-btn{
+    display: block;
+    width: 100%;
+    font-size: 20px;
+    text-align: center;
+    text-transform: uppercase;
+    background: #000000;
+    color: #ffffff;
+    border: 1px solid #000000;
+    border-radius: 25px;
+    padding: 12px 10px;
+    margin-top: 25px;
+  }
+  .money-btn:hover{
+    color: #ffffff;
+  }
+  .tee-day{
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    justify-content: center;
+    margin-top: 15px;
+  }
+  .verified-img{
+    width: 20px;
+  }
+  @media only screen and (max-width: 768px){
+    .mon-gr{
+      padding: 30px 0px;
+      margin-bottom: 30px;
+    }
+    .bac-ran{
+      flex-direction: column-reverse;
+      gap: 15px;
+    }
+    .tyr-it{
+      width: 100%;
+      text-align: center;
+    }
+    .tyr-it-img{
+      width: 100%;
+    }
+    span.new-back{
+      width: 100%;
+    }
+    .wil-lov {
+      margin: 15px 0px;
+    }
+    .grun-img-desktop{
+      display: none;
+    }
+    .grun-img-mobile{
+      display: block;
+      margin-top: 20px;
+    }
+  }
+</style>
+
+<div class="mon-gr">
+  <div class="page-width custom__page-width">
+    <div class="bac-ran">
+      <div class="tyr-it">
+        <span class="or-day">{{ section.settings.or-text }}</span>
+        <h1 class="wil-lov">{{ section.settings.head }}</h1>
+        <span class="new-back">{{ section.settings.or-text1 }}</span>
+        <img class="grun-img-mobile" src = {{ section.settings.my-image3 | img_url: 'master' }}>
+        <a class='money-btn sub-btn_1' href='{{ section.settings.link_url_1 }}'>{{ section.settings.link_text_1 }}</a>
+        <div class="tee-day">
+          <img class="verified-img" src ="https://cdn.shopify.com/s/files/1/0735/4672/7723/files/blue_tick.png?v=1741297983">
+          <span>{{ section.settings.ver-text }}</span>
+        </div>
+      </div>
+      <div class="tyr-it-img">
+        <img class="grun-img-desktop" src = {{ section.settings.my-image3 | img_url: 'master' }}>
+      </div>
+    </div>
+  </div>
+</div>
+
+{% schema %}
+  {
+    "name": "Money Back Guarantee",
+    "settings": [
+      {
+        "type": "image_picker",
+        "id": "my-image3",
+        "label": "Image"
+      },
+      {
+        "type": "text",
+        "id": "or-text",
+        "label": "Headline"
+      },
+      {
+        "type": "html",
+        "id": "head",
+        "label": "Heading"
+      },
+      {
+        "type": "text",
+        "id": "or-text1",
+        "label": "SubHeading"
+      },
+      {
+        "type": "text",
+        "id": "link_text_1",
+        "label": "Button Lable"
+      },
+      {
+        "type": "url",
+        "id": "link_url_1",
+        "label": "Button link"
+      },
+      {
+        "type": "text",
+        "id": "ver-text",
+        "label": "SubHeadline"
+      }
+    ],
+    "presets": [
+      {
+        "name": "Money Back Guarantee"
+      }
+    ]
+  }
+{% endschema %}

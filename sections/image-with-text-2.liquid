@@ -1,0 +1,95 @@
+<style>
+  .main-listicle{
+    display: flex;
+    align-items: center;
+    
+    column-gap: 40px;
+    margin: 2% 0%;
+  }
+  .listicle-img{
+    width: 50%
+  }
+  .main-listicle img{
+    border-radius: 8px;
+  }
+  .listicle-content{
+    margin: 0px;
+    width: 50%
+  }
+  .listicle-head{
+    font-size: 30px;
+    margin-bottom: 12px;
+    text-rendering: optimizeLegibility;
+    color: #212529;
+    font-family: Century Gothic, sans-serif;
+    font-weight: 700;
+    font-style: normal;
+    text-transform: initial;
+    letter-spacing: 0px;
+    line-height: 1.2;
+  }
+  .listicle-para{
+    font-size: 16px;
+    color: #444444;
+    font-family: Century Gothic, sans-serif;
+  }
+  @media only screen and (max-width: 768px){
+    .listicle-img{
+      width: 100%
+    }
+    .main-listicle{
+      flex-direction: column;
+    }
+    .listicle-content {
+      margin-top: 10px;
+      width: 100%
+    }
+  }
+  @media only screen and (min-width: 1100px){
+    .main-listicle{
+      margin: 2% 6%;
+    }
+  }
+</style>
+<section class="sec-image_with_text">
+<div class="page-width">
+  <div class="feature-row">
+    <div class="main-listicle">
+      <div class="listicle-img">
+        <img src = {{ section.settings.Img1 | img_url: 'master' }}>
+      </div>
+      <div class="listicle-content">
+        <p class="listicle-head">{{ section.settings.list-head }}</p>
+        <p class="listicle-para">{{ section.settings.list-para }}</p>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+{% schema %}
+  {
+  "name": "Image With Text 2",
+  "settings": [
+    {
+      "type": "image_picker",
+      "label": "Image",
+      "id": "Img1"
+    },
+    {
+      "type": "text",
+      "label": "Heading",
+      "id": "list-head"
+    },
+    {
+      "type": "richtext",
+      "label": "Content",
+      "id": "list-para"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Image With Text 2"
+    }
+  ]
+}  
+{% endschema %}

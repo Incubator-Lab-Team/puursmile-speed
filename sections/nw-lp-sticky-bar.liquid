@@ -1,0 +1,77 @@
+{{ 'nw-lp-sticky-bar.css' | asset_url | stylesheet_tag }}
+
+<div id="nw-sticky-button" class="nw-lp-sticky-bar">
+  <div class="nw-lp-sticky-bar__inner">
+
+    {% if section.settings.title != blank %}
+      <div class="nw-lp-sticky-bar__title">
+        {{ section.settings.title }}
+      </div>
+    {% endif %}
+
+    {% if section.settings.button_label != blank and section.settings.button_url != blank %}
+      <a href="{{ section.settings.button_url }}" class="nw-lp-sticky-bar__btn">
+        {{ section.settings.button_label }}
+      </a>
+    {% endif %}
+
+  </div>
+</div>
+
+<script>
+(function(){
+
+  const floatingButton = document.getElementById("nw-sticky-button");
+  if(!floatingButton) return;
+
+  function updateBodyMargin(){
+    const height = floatingButton.offsetHeight;
+    document.body.style.marginBottom = height + "px";
+  }
+
+  window.addEventListener("load", updateBodyMargin);
+  window.addEventListener("resize", updateBodyMargin);
+
+  window.addEventListener("scroll", () => {
+      const scrollTop = window.scrollY;
+      const windowHeight = window.innerHeight;
+      const fullHeight = document.body.scrollHeight - windowHeight;
+      const scrollPercent = (scrollTop / fullHeight) * 100;
+
+      if (scrollPercent > 50) {
+          floatingButton.classList.add("visible");
+      } else {
+          floatingButton.classList.remove("visible");
+      }
+  });
+
+})();
+</script>
+
+{% schema %}
+{
+  "name": "NW LP Sticky Bar",
+  "settings": [
+    {
+      "type": "inline_richtext",
+      "id": "title",
+      "label": "Title"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button Label"
+    },
+    {
+      "type": "url",
+      "id": "button_url",
+      "label": "Button URL"
+    }
+  ],
+  "presets": [
+    {
+      "name": "NW LP Sticky Bar"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,74 @@
+
+  
+    <div
+      
+      style="--bs:solid;--bw:0px 0px 0px 0px;--bc:#EFEFEF;--shadow:none;--d:none;--d-mobile:block;--d-tablet:none;--op:100%;--bblr:16px;--bbrr:16px;--btlr:16px;--btrr:16px;--mt-mobile:var(--g-s-l);--bgc:transparent;--bgc-mobile:#ffffff;--bgi:url();--bgi-mobile:url();--bgp:50% 50%;--bgp-mobile:50% 50%;--bgs:cover;--bgs-mobile:cover;--bgr:no-repeat;--bgr-mobile:no-repeat;--bga:scroll;--bga-mobile:scroll;--ta:left;--ta-mobile:left"
+      data-keep-class="true"
+      class="gJL_4_Q5me "
+    ><div><div class="product-description-3">
+   <span class="tab-data-mobile-1">
+      <img id="tab-img-mobile-1" src="https://cdn.shopify.com/s/files/1/0735/4672/7723/files/Frame_1214135611_8.png?v=1708726229" alt="">
+      <p><span class="bold-mobile-1">Orthodontic Tip</span></br>Clean around braces with ease!</br></p>
+    </span></br>
+    <img id="myImg-mobile" src="https://cdn.shopify.com/s/files/1/0735/4672/7723/files/Scene-3-ezgif.com-video-to-gif-converter.gif?v=1709674284" alt="">
+</div>
+<button onclick="bytoggleDescription()" id="bytoggleDescriptionBtn">See Image</button></div></div>
+  
+      <style id="custom-css-gJL_4_Q5me">
+        .gJL_4_Q5me{
+    width: 90%;
+    position: relative;
+    left: 4.5%;
+}
+.product-description-3 {
+    max-height: 90px;
+    overflow: hidden;
+    transition: max-height 0.5s ease;
+  }
+.product-description-3 p{
+    font-size: 16px;
+    font-family: 'Inter';
+    /*font-weight: 600;*/
+    color: #171A21;
+    /*padding: 20px;*/
+}
+#bytoggleDescriptionBtn{
+    font-size: 16px;
+    color: #0CB1A9;
+    font-weight: 600;
+    text-decoration: underline;
+    padding: 10px 20px 20px 95px;
+}
+ .tab-data-mobile-1{
+    display: flex;
+    column-gap: 20px;
+    padding: 20px 20px 10px 20px;
+  }
+ .tab-data-mobile-1 img{
+    width: 56px;
+    height: 56px;
+}
+span.bold-mobile-1 {
+    font-size: 18px;
+    font-weight: 700;
+    font-family: 'Inter';
+}
+      </style>
+    
+      <script id="custom-js-gJL_4_Q5me">
+        try {
+          function bytoggleDescription() {
+    var description = document.querySelector('.product-description-3');
+    var btn = document.getElementById('bytoggleDescriptionBtn');
+    
+    if (description.style.maxHeight) {
+      description.style.maxHeight = null;
+      btn.textContent = 'See Image';
+    } else {
+      description.style.maxHeight = description.scrollHeight + 'px';
+      btn.textContent = 'Close Image';
+    }
+}
+        } catch(err){}
+      </script>
+    

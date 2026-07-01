@@ -1,0 +1,231 @@
+{% liquid
+  assign section_id = 'probiotics-usage-guide-v4-' | append: section.id
+%}
+
+<section
+  id="{{ section_id }}"
+  class="probiotics-usage-guide-v4"
+  style="
+    --bg: {{ section.settings.background_color }};
+    --card-bg: {{ section.settings.card_background }};
+    --border: {{ section.settings.card_border_color }};
+    --heading: {{ section.settings.heading_color }};
+    --text: {{ section.settings.text_color }};
+    --muted: {{ section.settings.muted_color }};
+    --accent: {{ section.settings.accent_color }};
+  "
+>
+  <div class="page-width">
+    <div class="pugv4__grid">
+      {% for block in section.blocks %}
+        <div class="pugv4__card" {{ block.shopify_attributes }}>
+          
+          <div class="pugv4__header">
+            <div class="pugv4__accent-bar"></div>
+            <h3 class="pugv4__title">{{ block.settings.title }}</h3>
+          </div>
+
+          <div class="pugv4__content rte">
+            {{ block.settings.content }}
+          </div>
+
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<style>
+#{{ section_id }} {
+  background: var(--bg);
+  padding: 40px 0;
+}
+
+/* GRID */
+#{{ section_id }} .pugv4__grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+/* CARD */
+#{{ section_id }} .pugv4__card {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 22px;
+  transition: all 0.25s ease;
+}
+
+#{{ section_id }} .pugv4__card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 30px rgba(0,0,0,0.05);
+}
+
+/* HEADER */
+#{{ section_id }} .pugv4__header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+#{{ section_id }} .pugv4__accent-bar {
+  width: 4px;
+  height: 20px;
+  background: var(--accent);
+  border-radius: 4px;
+}
+
+#{{ section_id }} .pugv4__title {
+  margin: 0;
+  font-family: "Barlow Condensed", sans-serif;
+  font-size: 22px;
+  font-weight: 800;
+  color: var(--heading);
+}
+
+/* CONTENT */
+#{{ section_id }} .pugv4__content {
+  font-family: "Barlow", sans-serif;
+  font-size: 15px;
+  line-height: 1.7;
+  color: var(--text);
+}
+
+#{{ section_id }} .pugv4__content strong {
+  color: var(--heading);
+  font-weight: 700;
+}
+
+/* LIST STYLING */
+#{{ section_id }} .pugv4__content ul {
+  margin: 8px 0 14px 0;
+  padding-left: 0;
+  list-style: none;
+}
+
+#{{ section_id }} .pugv4__content li {
+  position: relative;
+  padding-left: 20px;
+  margin: 6px 0;
+}
+
+#{{ section_id }} .pugv4__content li:before {
+  content: "✓";
+  position: absolute;
+  left: 0;
+  top: 0;
+  color: var(--accent);
+  font-weight: 700;
+  font-size: 14px;
+}
+
+/* SUB SECTIONS */
+#{{ section_id }} .pugv4__content p {
+  margin: 0 0 10px;
+}
+
+#{{ section_id }} .pugv4__content p:last-child {
+  margin-bottom: 0;
+}
+
+/* MOBILE */
+@media (max-width: 768px) {
+  #{{ section_id }} {
+    padding: 28px 0;
+    display: none !important;
+  }
+
+  #{{ section_id }} .pugv4__grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  #{{ section_id }} .pugv4__card {
+    padding: 18px;
+  }
+
+  #{{ section_id }} .pugv4__title {
+    font-size: 20px;
+  }
+
+  #{{ section_id }} .pugv4__content {
+    font-size: 14px;
+  }
+}
+</style>
+
+{% schema %}
+{
+  "name": "Probiotics Usage Guide v4",
+  "settings": [
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "card_background",
+      "label": "Card background",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "card_border_color",
+      "label": "Border",
+      "default": "#e5e7eb"
+    },
+    {
+      "type": "color",
+      "id": "heading_color",
+      "label": "Heading",
+      "default": "#1A252C"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text",
+      "default": "#374151"
+    },
+    {
+      "type": "color",
+      "id": "muted_color",
+      "label": "Muted",
+      "default": "#6b7280"
+    },
+    {
+      "type": "color",
+      "id": "accent_color",
+      "label": "Accent",
+      "default": "#1e8e88"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "card",
+      "name": "Guide Card",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "How it works"
+        },
+        {
+          "type": "richtext",
+          "id": "content",
+          "label": "Content"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Probiotics Usage Guide v4"
+    }
+  ]
+}
+{% endschema %}

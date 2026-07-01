@@ -1,0 +1,1608 @@
+{% liquid
+  assign current_product = product
+  assign selected_variant = current_product.selected_or_first_available_variant
+
+  assign selected_variant = current_product.selected_or_first_available_variant
+  assign featured_media = blank
+
+  for media in current_product.media
+    assign media_alt = media.alt | downcase | strip
+    unless media_alt == 'variant-image'
+      assign featured_media = media
+      break
+    endunless
+  endfor
+
+  if featured_media == blank
+    assign featured_media = current_product.featured_media
+  endif
+
+  assign bg_color = section.settings.bg_color
+  assign text_color = section.settings.text_color
+  assign max_width = section.settings.max_width
+  assign padding_top = section.settings.padding_top
+  assign padding_bottom = section.settings.padding_bottom
+
+  assign review_text = section.settings.review_text
+  assign review_link = section.settings.review_link
+
+  assign short_description = current_product.metafields.custom.short_description
+  assign button_text = section.settings.button_text
+  assign button_bg = section.settings.button_bg
+  assign button_color = section.settings.button_color
+
+  assign guarantee_text = section.settings.guarantee_text
+  assign payment_icons = section.settings.payment_icons
+  assign guarantee_box_icon = section.settings.guarantee_box_icon
+  assign guarantee_box_heading = section.settings.guarantee_box_heading
+  assign guarantee_box_text = section.settings.guarantee_box_text
+%}
+
+<section
+  id="ProbioticsMainProduct-{{ section.id }}"
+  class="probiotics-main-product"
+  style="
+    --bg-color: {{ bg_color }};
+    --text-color: {{ text_color }};
+    --max-width: {{ max_width }}px;
+    --pt: {{ padding_top }}px;
+    --pb: {{ padding_bottom }}px;
+    --button-bg: {{ button_bg }};
+    --button-color: {{ button_color }};
+  "
+>
+  <div class="probiotics-main-product__inner">
+    {% if current_product != blank %}
+      <div
+        class="probiotics-main-product__grid"
+        data-product-section
+        data-section-id="{{ section.id }}"
+      >
+        <div class="probiotics-main-product__media-column">
+          <div class="probiotics-main-product__main-media-wrap">
+            <div
+              class="probiotics-main-product__main-media"
+              data-main-media
+              {% if featured_media %}data-media-id="{{ featured_media.id }}"{% endif %}
+            >
+              {% if featured_media != blank %}
+                {% render 'probiotics-product-media', media: featured_media, class: 'probiotics-main-product__main-media-item' %}
+              {% endif %}
+            </div>
+          </div>
+
+          {% if current_product.media.size > 1 %}
+  <div class="probiotics-main-product__thumbs-wrap">
+    <button type="button" class="probiotics-main-product__thumb-nav probiotics-main-product__thumb-nav--prev" data-thumb-prev aria-label="Previous thumbnails">
+      <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M12.5 4.5L7 10L12.5 15.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+
+    <div class="probiotics-main-product__thumbs" data-thumbs-track>
+      {% for media in current_product.media %}
+        {% assign media_alt = media.alt | downcase | strip %}
+        {% unless media_alt == 'variant-image' %}
+          <button
+            type="button"
+            class="probiotics-main-product__thumb{% if featured_media and media.id == featured_media.id %} is-active{% endif %}"
+            data-media-thumb
+            data-media-id="{{ media.id }}"
+            aria-label="Show media {{ forloop.index }}"
+          >
+            {% if media.preview_image != blank %}
+              {{
+                media.preview_image
+                | image_url: width: 220
+                | image_tag:
+                  loading: 'lazy',
+                  widths: '80, 120, 160, 220',
+                  sizes: '88px',
+                  class: 'probiotics-main-product__thumb-image'
+              }}
+            {% endif %}
+          </button>
+        {% endunless %}
+      {% endfor %}
+    </div>
+
+    <button type="button" class="probiotics-main-product__thumb-nav probiotics-main-product__thumb-nav--next" data-thumb-next aria-label="Next thumbnails">
+      <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M7.5 4.5L13 10L7.5 15.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+  </div>
+{% endif %}
+        </div>
+
+        <div class="probiotics-main-product__content-column">
+          {% if review_text != blank %}
+            <div class="probiotics-main-product__review-row">
+              <div class="probiotics-main-product__stars" aria-hidden="true">★★★★★</div>
+              {% if review_link != blank %}
+                <a href="{{ review_link }}" class="probiotics-main-product__review-text">{{ review_text }}</a>
+              {% else %}
+                <div class="probiotics-main-product__review-text">{{ review_text }}</div>
+              {% endif %}
+            </div>
+          {% endif %}
+
+          <h1 class="probiotics-main-product__title">{{ current_product.title }}</h1>
+
+          <div class="probiotics-main-product__divider"></div>
+
+          {% if short_description != blank %}
+            <div class="probiotics-main-product__description rte">
+              {{ short_description | metafield_tag }}
+            </div>
+          {% elsif current_product.description != blank %}
+            <div class="probiotics-main-product__description rte">
+              {{ current_product.description }}
+            </div>
+          {% endif %}
+          <div id="shop-now-here"></div>
+
+          {% if section.blocks.size > 0 %}
+            <div class="probiotics-main-product__bullets">
+              {% for block in section.blocks %}
+                {% if block.type == 'bullet' %}
+                  <div class="probiotics-main-product__bullet" {{ block.shopify_attributes }}>
+                    <span class="probiotics-main-product__bullet-icon">✓</span>
+                    <span class="probiotics-main-product__bullet-text">{{ block.settings.text }}</span>
+                  </div>
+                {% endif %}
+              {% endfor %}
+            </div>
+          {% endif %}
+          {% form 'product', current_product, class: 'probiotics-main-product__form', novalidate: 'novalidate', data-product-form: '' %}
+            <input type="hidden" name="id" value="{{ selected_variant.id }}" data-variant-id-input>
+            <div class="probiotics-main-product__app-blocks">
+              {% for block in section.blocks %}
+                {% if block.type == '@app' %}
+                  {% render block %}
+                {% endif %}
+              {% endfor %}
+            </div>
+            {% if current_product.variants.size > 1 %}
+              <div class="probiotics-main-product__variant-list">
+                {% for variant in current_product.variants %}
+                  {% liquid
+                    assign variant_compare = variant.compare_at_price
+                    assign variant_price = variant.price
+                    assign savings_percent = 0
+
+                    if variant_compare > variant_price and variant_compare != blank
+                      assign savings_amount = variant_compare | minus: variant_price
+                      assign savings_percent = savings_amount | times: 100 | divided_by: variant_compare
+                    endif
+
+                    assign static_badge = ''
+                    if forloop.index == 2
+                      assign static_badge = 'MOST POPULAR'
+                    elsif forloop.index == 3
+                      assign static_badge = 'BEST VALUE'
+                    endif
+                  %}
+
+                  <label class="probiotics-main-product__variant-card{% if variant.id == selected_variant.id %} is-selected{% endif %}{% unless variant.available %} is-disabled{% endunless %}">
+                    <input
+                      type="radio"
+                      name="variant_select"
+                      value="{{ variant.id }}"
+                      class="probiotics-main-product__variant-radio"
+                      {% if variant.id == selected_variant.id %}checked{% endif %}
+                      {% unless variant.available %}disabled{% endunless %}
+                      data-variant-radio
+                      data-variant-id="{{ variant.id }}"
+                      data-variant-available="{{ variant.available }}"
+                      data-variant-image-id="{% if variant.featured_media %}{{ variant.featured_media.id }}{% endif %}"
+                    >
+
+                    <span class="probiotics-main-product__variant-radio-ui"></span>
+
+                    <span class="probiotics-main-product__variant-image-wrap">
+                      {% assign variant_media = variant.featured_media | default: current_product.featured_media %}
+                      {% if variant_media.preview_image != blank %}
+                        {{
+                          variant_media.preview_image
+                          | image_url: width: 180
+                          | image_tag:
+                            loading: 'lazy',
+                            widths: '60, 90, 120, 180',
+                            sizes: '64px',
+                            class: 'probiotics-main-product__variant-image'
+                        }}
+                      {% endif %}
+                    </span>
+
+                    <span class="probiotics-main-product__variant-info">
+                      {% assign variant_display_title = variant.title %}
+
+                    {% if forloop.index == 1 %}
+                      {% assign variant_display_title = 'Buy 1' %}
+                    {% elsif forloop.index == 2 %}
+                      {% assign variant_display_title = 'Buy 2 Get 1 Free' %}
+                    {% elsif forloop.index == 3 %}
+                      {% assign variant_display_title = 'Buy 3 Get 2 Free' %}
+                    {% endif %}
+
+                    <span class="probiotics-main-product__variant-title">{{ variant_display_title }}</span>
+
+                      {% assign static_savings_text = '' %}
+                        {% if forloop.index == 1 %}
+                        {% assign static_savings_text = 'You save 25%' %}
+                        {% elsif forloop.index == 2 %}
+                        {% assign static_savings_text = 'You save 50%' %}
+                        {% elsif forloop.index == 3 %}
+                        {% assign static_savings_text = 'You save 55%' %}
+                        {% endif %}
+
+                        {% if static_savings_text != blank %}
+                        <span class="probiotics-main-product__variant-subtitle">{{ static_savings_text }}</span>
+                        {% endif %}
+                    </span>
+
+                    <span class="probiotics-main-product__variant-pricing">
+                      <span class="probiotics-main-product__variant-price">{{ variant.price | money }}</span>
+                      {% if variant.compare_at_price > variant.price %}
+                        <span class="probiotics-main-product__variant-compare">{{ variant.compare_at_price | money }}</span>
+                      {% endif %}
+                    </span>
+
+                    {% if static_badge != blank %}
+                      <span class="probiotics-main-product__variant-badge{% if static_badge == 'BEST VALUE' %} probiotics-main-product__variant-badge--value{% endif %}">
+                        {{ static_badge }}
+                      </span>
+                    {% endif %}
+                  </label>
+                {% endfor %}
+              </div>
+            {% endif %}
+
+            <button
+              type="submit"
+              name="add"
+              class="probiotics-main-product__submit"
+              {% unless selected_variant.available %}disabled{% endunless %}
+              data-add-to-cart
+            >
+              <span data-add-to-cart-text>
+                {% if selected_variant.available %}
+                  {{ button_text }}
+                {% else %}
+                  Sold out
+                {% endif %}
+              </span>
+            </button>
+          {% endform %}
+
+          {% if guarantee_text != blank %}
+            <div class="probiotics-main-product__guarantee-inline">
+              <svg class="probiotics-main-product__guarantee-inline-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <path d="M10 1.5L16.5 4V9.2C16.5 13.2 13.95 16.75 10 18.5C6.05 16.75 3.5 13.2 3.5 9.2V4L10 1.5Z" fill="currentColor"></path>
+                <path d="M8.7 11.9L6.7 9.95L5.7 10.95L8.7 13.95L14.3 8.35L13.3 7.35L8.7 11.9Z" fill="white"></path>
+              </svg>
+              <span>{{ guarantee_text }}</span>
+            </div>
+          {% endif %}
+
+          {% if payment_icons != blank %}
+            <div class="probiotics-main-product__payment-icons">
+              {{
+                payment_icons
+                | image_url: width: 900
+                | image_tag:
+                  loading: 'lazy',
+                  widths: '320, 480, 640, 900',
+                  sizes: '480px',
+                  class: 'probiotics-main-product__payment-image'
+              }}
+            </div>
+          {% endif %}
+
+          {% if guarantee_box_heading != blank or guarantee_box_text != blank %}
+            <div class="probiotics-main-product__guarantee-box">
+              {% if guarantee_box_icon != blank %}
+                <div class="probiotics-main-product__guarantee-box-icon">
+                  {{
+                    guarantee_box_icon
+                    | image_url: width: 160
+                    | image_tag:
+                      loading: 'lazy',
+                      widths: '60, 100, 160',
+                      sizes: '72px',
+                      class: 'probiotics-main-product__guarantee-box-image'
+                  }}
+                </div>
+              {% endif %}
+
+              <div class="probiotics-main-product__guarantee-box-content">
+                {% if guarantee_box_heading != blank %}
+                  <div class="probiotics-main-product__guarantee-box-heading">{{ guarantee_box_heading }}</div>
+                {% endif %}
+
+                {% if guarantee_box_text != blank %}
+                  <div class="probiotics-main-product__guarantee-box-text rte">{{ guarantee_box_text }}</div>
+                {% endif %}
+              </div>
+            </div>
+          {% endif %}
+
+          {% assign accordion_count = 0 %}
+            {% for block in section.blocks %}
+              {% if block.type == 'accordion' %}
+                {% assign accordion_count = accordion_count | plus: 1 %}
+              {% endif %}
+            {% endfor %}
+
+            {% if accordion_count > 0 %}
+              <div class="probiotics-main-product__accordions">
+                {% for block in section.blocks %}
+                  {% if block.type == 'accordion' %}
+                    {% assign accordion_open = false %}
+                    {% if block.settings.open_by_default %}
+                      {% assign accordion_open = true %}
+                    {% endif %}
+
+                    <div class="probiotics-main-product__accordion-item{% if accordion_open %} is-open{% endif %}" {{ block.shopify_attributes }}>
+                      <button
+                        type="button"
+                        class="probiotics-main-product__accordion-trigger"
+                        aria-expanded="{% if accordion_open %}true{% else %}false{% endif %}"
+                      >
+                        <span class="probiotics-main-product__accordion-title">
+                          {{ block.settings.title }}
+                        </span>
+                        <span class="probiotics-main-product__accordion-icon" aria-hidden="true"></span>
+                      </button>
+
+                      <div class="probiotics-main-product__accordion-panel"{% unless accordion_open %} hidden{% endunless %}>
+                        <div class="probiotics-main-product__accordion-content rte">
+                          {{ block.settings.content }}
+                        </div>
+                      </div>
+                    </div>
+                  {% endif %}
+                {% endfor %}
+              </div>
+            {% endif %}
+        </div>
+      </div>
+
+      <script type="application/json" data-product-json>
+        {{ current_product | json }}
+      </script>
+    {% else %}
+      <div class="probiotics-main-product__empty">No product found.</div>
+    {% endif %}
+  </div>
+</section>
+
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Oswald:wght@600&display=swap');
+
+  #ProbioticsMainProduct-{{ section.id }} {
+    background: var(--bg-color);
+    color: var(--text-color);
+    padding-top: var(--pt);
+    padding-bottom: var(--pb);
+  }
+
+  #ProbioticsMainProduct-{{ section.id }} .probiotics-main-product__inner {
+    max-width: var(--max-width);
+    margin: 0 auto;
+    padding-left: 24px;
+    padding-right: 24px;
+  }
+
+  #ProbioticsMainProduct-{{ section.id }} .probiotics-main-product__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, .92fr);
+    gap: 30px;
+    align-items: start;
+  }
+
+  #ProbioticsMainProduct-{{ section.id }} .probiotics-main-product__main-media-wrap {
+    background: transparent;
+    border-radius: 4px;
+    overflow: hidden;
+    height: 640px;
+  }
+
+  #ProbioticsMainProduct-{{ section.id }} .probiotics-main-product__main-media {
+    width: 100%;
+    height: 100%;
+    min-height: 640px;
+    max-height: 640px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: transparent;
+  }
+
+  #ProbioticsMainProduct-{{ section.id }} .probiotics-main-product__main-media-item,
+  #ProbioticsMainProduct-{{ section.id }} .probiotics-main-product__main-media img,
+  #ProbioticsMainProduct-{{ section.id }} .probiotics-main-product__main-media video,
+  #ProbioticsMainProduct-{{ section.id }} .probiotics-main-product__main-media iframe,
+  #ProbioticsMainProduct-{{ section.id }} .probiotics-main-product__main-media model-viewer {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: contain;
+    object-position: center;
+    background: transparent;
+  }
+
+  #ProbioticsMainProduct-{{ section.id }} .probiotics-main-product__thumbs-wrap {
+    margin-top: 12px;
+    display: grid;
+    grid-template-columns: 36px minmax(0, 1fr) 36px;
+    gap: 8px;
+    align-items: center;
+  }
+
+  #ProbioticsMainProduct-{{ section.id }} .probiotics-main-product__thumbs {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    scroll-behavior: smooth;
+    scrollbar-width: none;
+  }
+
+  #ProbioticsMainProduct-{{ section.id }} .probiotics-main-product__thumbs::-webkit-scrollbar {
+    display: none;
+  }
+
+  #ProbioticsMainProduct-{{ section.id }} .probiotics-main-product__thumb-nav {
+    width: 36px;
+    height: 36px;
+    border: 1px solid #d2d2d2;
+    background: #fff;
+    border-radius: 999px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    color: #222;
+  }
+
+  #ProbioticsMainProduct-{{ section.id }} .probiotics-main-product__thumb-nav svg {
+    width: 16px;
+    height: 16px;
+  }
+
+  #ProbioticsMainProduct-{{ section.id }} .probiotics-main-product__thumb {
+    flex: 0 0 88px;
+    width: 88px;
+    height: 88px;
+    border: 1px solid #d1d1d1;
+    background: #fff;
+    padding: 0;
+    border-radius: 4px;
+    overflow: hidden;
+    cursor: pointer;
+  }
+
+  #ProbioticsMainProduct-{{ section.id }} .probiotics-main-product__thumb.is-active {
+    border-color: #60c2b4;
+    box-shadow: inset 0 0 0 1px #60c2b4;
+  }
+
+  #ProbioticsMainProduct-{{ section.id }} .probiotics-main-product__thumb-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  #ProbioticsMainProduct-{{ section.id }} .probiotics-main-product__review-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 14px;
+    font-family: Roboto, sans-serif;
+  }
+
+  #ProbioticsMainProduct-{{ section.id }} .probiotics-main-product__stars {
+    color: #f2b01e;
+    letter-spacing: 2px;
+    font-size: 20px;
+    line-height: 1;
+  }
+
+  #ProbioticsMainProduct-{{ section.id }} .probiotics-main-product__review-text {
+    color: #222;
+    font-size: 16px;
+    line-height: 1.3;
+    text-decoration: none;
+  }
+
+  #ProbioticsMainProduct-{{ section.id }} .probiotics-main-product__title {
+    margin: 0 0 20px;
+    font-family: "Oswald", sans-serif;
+    font-size: 36px;
+    line-height: 1.12;
+    font-weight: 600;
+    text-transform: none;
+    color: #111;
+    letter-spacing: 0;
+  }
+
+  #ProbioticsMainProduct-{{ section.id }} .probiotics-main-product__divider {
+    height: 1px;
+    background: #dedede;
+    margin: 0 0 20px;
+  }
+
+  #ProbioticsMainProduct-{{ section.id }} .probiotics-main-product__description,
+  #ProbioticsMainProduct-{{ section.id }} .probiotics-main-product__description p,
+  #ProbioticsMainProduct-{{ section.id }} .probiotics-main-product__description li {
+    font-family: Roboto, sans-serif;
+    font-size: 18px;
+    line-height: 1.6;
+    color: #222;
+    text-transform: none;
+  }
+
+  #ProbioticsMainProduct-{{ section.id }} .probiotics-main-product__description p {
+    margin: 0 0 18px;
+  }
+
+  #ProbioticsMainProduct-{{ section.id }} .probiotics-main-product__bullets {
+    margin-top: 18px;
+    margin-bottom: 22px;
+    display: grid;
+    gap: 12px;
+  }
+
+  #ProbioticsMainProduct-{{ section.id }} .probiotics-main-product__bullet {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+  }
+
+  #ProbioticsMainProduct-{{ section.id }} .probiotics-main-product__bullet-icon {
+    color: #60c2b4;
+    font-size: 16px;
+    line-height: 1.4;
+    font-weight: 700;
+    flex: 0 0 auto;
+  }
+
+  #ProbioticsMainProduct-{{ section.id }} .probiotics-main-product__bullet-text {
+    font-family: Roboto, sans-serif;
+    font-size: 16px;
+    line-height: 1.45;
+    color: #222;
+    text-transform: none;
+  }
+
+  #ProbioticsMainProduct-{{ section.id }} .probiotics-main-product__variant-list {
+    display: grid;
+    gap: 14px;
+    margin-bottom: 22px;
+  }
+
+  #ProbioticsMainProduct-{{ section.id }} .probiotics-main-product__variant-card {
+    position: relative;
+    display: grid;
+    grid-template-columns: 24px 70px minmax(0, 1fr) auto;
+    gap: 16px;
+    align-items: center;
+    border: 1px solid #d7d7d7;
+    border-radius: 4px;
+    background: #fff;
+    padding: 20px 20px 16px;
+    cursor: pointer;
+  }
+
+  #ProbioticsMainProduct-{{ section.id }} .probiotics-main-product__variant-card.is-selected {
+    border-color: #0d5960;
+    background: #edf6ef;
+    box-shadow: inset 0 0 0 1px #0d5960;
+  }
+
+  #ProbioticsMainProduct-{{ section.id }} .probiotics-main-product__variant-card.is-disabled {
+    opacity: .55;
+    cursor: not-allowed;
+  }
+
+  #ProbioticsMainProduct-{{ section.id }} .probiotics-main-product__variant-radio {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  #ProbioticsMainProduct-{{ section.id }} .probiotics-main-product__variant-radio-ui {
+    width: 22px;
+    height: 22px;
+    border: 1px solid #b8b8b8;
+    border-radius: 999px;
+    position: relative;
+  }
+
+  #ProbioticsMainProduct-{{ section.id }} .probiotics-main-product__variant-card.is-selected .probiotics-main-product__variant-radio-ui {
+    border-color: #0d5960;
+  }
+
+  #ProbioticsMainProduct-{{ section.id }} .probiotics-main-product__variant-card.is-selected .probiotics-main-product__variant-radio-ui::after {
+    content: "";
+    position: absolute;
+    inset: 4px;
+    border-radius: 999px;
+    background: #0d5960;
+  }
+
+  #ProbioticsMainProduct-{{ section.id }} .probiotics-main-product__variant-image {
+    width: 64px;
+    height: 64px;
+    object-fit: contain;
+    display: block;
+  }
+
+  #ProbioticsMainProduct-{{ section.id }} .probiotics-main-product__variant-info {
+    display: grid;
+    gap: 2px;
+  }
+
+  #ProbioticsMainProduct-{{ section.id }} .probiotics-main-product__variant-title {
+    font-family: Roboto, sans-serif;
+    font-size: 16px;
+    line-height: 1.3;
+    font-weight: 700;
+    color: #111;
+    text-transform: uppercase;
+    letter-spacing: 0;
+  }
+
+  #ProbioticsMainProduct-{{ section.id }} .probiotics-main-product__variant-subtitle {
+    font-family: Roboto, sans-serif;
+    font-size: 14px;
+    line-height: 1.3;
+    color: #444;
+    text-transform: none;
+    letter-spacing: 0;
+  }
+
+  #ProbioticsMainProduct-{{ section.id }} .probiotics-main-product__variant-pricing {
+    display: grid;
+    justify-items: end;
+    text-align: right;
+    gap: 3px;
+    letter-spacing: 0;
+  }
+
+  #ProbioticsMainProduct-{{ section.id }} .probiotics-main-product__variant-price {
+    font-family: Roboto, sans-serif;
+    font-size: 18px;
+    line-height: 1.1;
+    font-weight: 700;
+    color: #111;
+    letter-spacing: 0;
+  }
+
+  #ProbioticsMainProduct-{{ section.id }} .probiotics-main-product__variant-compare {
+    font-family: Roboto, sans-serif;
+    font-size: 14px;
+    line-height: 1.2;
+    color: #7a7a7a;
+    text-decoration: line-through;
+  }
+
+  #ProbioticsMainProduct-{{ section.id }} .probiotics-main-product__variant-badge {
+    position: absolute;
+    top: -12px;
+    right: 14px;
+    min-width: 120px;
+    height: 22px;
+    padding: 0 12px;
+    border-radius: 5px;
+    background: #0d5960;
+    color: #ffffff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-family: Roboto, sans-serif;
+    font-size: 11px;
+    line-height: 1;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+  }
+
+  #ProbioticsMainProduct-{{ section.id }} .probiotics-main-product__variant-badge--value {
+    background: #60c2b4;
+  }
+
+  #ProbioticsMainProduct-{{ section.id }} .probiotics-main-product__submit {
+    width: 100%;
+    min-height: 56px;
+    border: 0;
+    border-radius: 999px;
+    background: var(--button-bg);
+    color: var(--button-color);
+    font-family: Roboto, sans-serif;
+    font-size: 18px;
+    line-height: 1;
+    font-weight: 700;
+    text-transform: none;
+    cursor: pointer;
+    box-shadow: 0 4px 8px rgba(0,0,0,.14);
+  }
+
+  #ProbioticsMainProduct-{{ section.id }} .probiotics-main-product__submit[disabled] {
+    opacity: .55;
+    cursor: not-allowed;
+  }
+
+  #ProbioticsMainProduct-{{ section.id }} .probiotics-main-product__guarantee-inline {
+    margin-top: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    font-family: Roboto, sans-serif;
+    font-size: 16px;
+    line-height: 1.4;
+    color: #222;
+  }
+
+  #ProbioticsMainProduct-{{ section.id }} .probiotics-main-product__guarantee-inline-icon {
+    width: 18px;
+    height: 18px;
+    color: #0d5960;
+    flex: 0 0 18px;
+  }
+
+  #ProbioticsMainProduct-{{ section.id }} .probiotics-main-product__payment-icons {
+    margin-top: 18px;
+    text-align: center;
+  }
+
+  #ProbioticsMainProduct-{{ section.id }} .probiotics-main-product__payment-image {
+    max-width: 100%;
+    height: auto;
+  }
+
+  #ProbioticsMainProduct-{{ section.id }} .probiotics-main-product__guarantee-box {
+    margin-top: 20px;
+    border: 1px solid #0d5960;
+    border-radius: 8px;
+    background: #edf6ef;
+    padding: 18px;
+    display: grid;
+    grid-template-columns: 86px minmax(0, 1fr);
+    gap: 18px;
+    align-items: center;
+  }
+
+  #ProbioticsMainProduct-{{ section.id }} .probiotics-main-product__guarantee-box-image {
+    width: 72px;
+    height: 72px;
+    object-fit: contain;
+    display: block;
+  }
+
+  #ProbioticsMainProduct-{{ section.id }} .probiotics-main-product__guarantee-box-heading {
+    margin-bottom: 8px;
+    font-family: Roboto, sans-serif;
+    font-size: 18px;
+    line-height: 1.2;
+    font-weight: 700;
+    color: #0d5960;
+    text-transform: none;
+  }
+
+  #ProbioticsMainProduct-{{ section.id }} .probiotics-main-product__guarantee-box-text,
+  #ProbioticsMainProduct-{{ section.id }} .probiotics-main-product__guarantee-box-text p {
+    font-family: Roboto, sans-serif;
+    font-size: 16px;
+    line-height: 1.55;
+    color: #222;
+    text-transform: none;
+  }
+
+  #ProbioticsMainProduct-{{ section.id }} .probiotics-main-product__empty {
+    text-align: center;
+    font-family: Roboto, sans-serif;
+    font-size: 18px;
+  }
+
+  @media screen and (max-width: 1200px) {
+    #ProbioticsMainProduct-{{ section.id }} .probiotics-main-product__grid {
+      grid-template-columns: 1fr;
+    }
+
+    #ProbioticsMainProduct-{{ section.id }} .probiotics-main-product__main-media-wrap {
+      height: 560px;
+    }
+
+    #ProbioticsMainProduct-{{ section.id }} .probiotics-main-product__main-media {
+      min-height: 560px;
+      max-height: 560px;
+    }
+  }
+
+@media screen and (max-width: 749px) {
+  #ProbioticsMainProduct-{{ section.id }} .probiotics-main-product__inner {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  #ProbioticsMainProduct-{{ section.id }} .probiotics-main-product__main-media-wrap {
+    height: 100%;
+  }
+
+  #ProbioticsMainProduct-{{ section.id }} .probiotics-main-product__main-media {
+    min-height: 380px;
+    max-height: 100%;
+  }
+
+  #ProbioticsMainProduct-{{ section.id }} .probiotics-main-product__thumb-nav {
+    display: none;
+  }
+
+  #ProbioticsMainProduct-{{ section.id }} .probiotics-main-product__thumbs-wrap {
+    grid-template-columns: 1fr;
+  }
+
+  #ProbioticsMainProduct-{{ section.id }} .probiotics-main-product__title {
+    font-size: 28px;
+    line-height: 1.4;
+    letter-spacing: 1px;
+  }
+
+  #ProbioticsMainProduct-{{ section.id }} .probiotics-main-product__description,
+  #ProbioticsMainProduct-{{ section.id }} .probiotics-main-product__description p,
+  #ProbioticsMainProduct-{{ section.id }} .probiotics-main-product__description li {
+    font-size: 16px;
+  }
+
+  #ProbioticsMainProduct-{{ section.id }} .probiotics-main-product__variant-list {
+    gap: 12px;
+  }
+
+  #ProbioticsMainProduct-{{ section.id }} .probiotics-main-product__variant-card {
+    grid-template-columns: 22px 52px minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 10px;
+    padding: 16px 12px 12px;
+  }
+
+  #ProbioticsMainProduct-{{ section.id }} .probiotics-main-product__variant-radio-ui {
+    width: 20px;
+    height: 20px;
+  }
+
+  #ProbioticsMainProduct-{{ section.id }} .probiotics-main-product__variant-card.is-selected .probiotics-main-product__variant-radio-ui::after {
+    inset: 3px;
+  }
+
+  #ProbioticsMainProduct-{{ section.id }} .probiotics-main-product__variant-image {
+    width: 46px;
+    height: 46px;
+  }
+
+  #ProbioticsMainProduct-{{ section.id }} .probiotics-main-product__variant-info {
+    min-width: 0;
+    gap: 2px;
+  }
+
+  #ProbioticsMainProduct-{{ section.id }} .probiotics-main-product__variant-title {
+    font-size: 16px;
+    line-height: 1.2;
+  }
+
+  #ProbioticsMainProduct-{{ section.id }} .probiotics-main-product__variant-subtitle {
+    font-size: 12px;
+    line-height: 1.2;
+  }
+
+  #ProbioticsMainProduct-{{ section.id }} .probiotics-main-product__variant-pricing {
+    grid-column: 4;
+    grid-row: 1 / span 2;
+    justify-items: end;
+    align-self: center;
+    text-align: right;
+    gap: 3px;
+  }
+
+  #ProbioticsMainProduct-{{ section.id }} .probiotics-main-product__variant-price {
+    font-size: 18px;
+    line-height: 1.1;
+  }
+
+  #ProbioticsMainProduct-{{ section.id }} .probiotics-main-product__variant-compare {
+    font-size: 14px;
+    line-height: 1.1;
+  }
+
+  #ProbioticsMainProduct-{{ section.id }} .probiotics-main-product__variant-badge {
+    top: -10px;
+    right: 10px;
+    min-width: 92px;
+    height: 20px;
+    padding: 0 8px;
+    font-size: 10px;
+  }
+
+  #ProbioticsMainProduct-{{ section.id }} .probiotics-main-product__submit {
+    min-height: 54px;
+    font-size: 16px;
+  }
+
+  #ProbioticsMainProduct-{{ section.id }} .probiotics-main-product__guarantee-inline {
+    font-size: 14px;
+  }
+
+  #ProbioticsMainProduct-{{ section.id }} .probiotics-main-product__guarantee-box {
+    grid-template-columns: 1fr;
+    text-align: center;
+    justify-items: center;
+  }
+}
+
+#ProbioticsMainProduct-{{ section.id }} .probiotics-main-product__accordions {
+  margin-top: 18px;
+  border-top: 1px solid #d8d8d8;
+}
+
+#ProbioticsMainProduct-{{ section.id }} .probiotics-main-product__accordion-item {
+  border-bottom: 1px solid #d8d8d8;
+}
+
+#ProbioticsMainProduct-{{ section.id }} .probiotics-main-product__accordion-trigger {
+  width: 100%;
+  background: transparent;
+  border: 0;
+  padding: 18px 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  text-align: left;
+  cursor: pointer;
+}
+
+#ProbioticsMainProduct-{{ section.id }} .probiotics-main-product__accordion-title {
+  font-family: Roboto, sans-serif;
+  font-size: 15px;
+  line-height: 1.2;
+  font-weight: 400;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #111111;
+}
+
+#ProbioticsMainProduct-{{ section.id }} .probiotics-main-product__accordion-icon {
+  position: relative;
+  width: 18px;
+  height: 18px;
+  flex: 0 0 18px;
+}
+
+#ProbioticsMainProduct-{{ section.id }} .probiotics-main-product__accordion-icon::before,
+#ProbioticsMainProduct-{{ section.id }} .probiotics-main-product__accordion-icon::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 14px;
+  height: 2px;
+  background: #111111;
+  border-radius: 999px;
+  transform: translate(-50%, -50%);
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+#ProbioticsMainProduct-{{ section.id }} .probiotics-main-product__accordion-icon::after {
+  transform: translate(-50%, -50%) rotate(90deg);
+}
+
+#ProbioticsMainProduct-{{ section.id }} .probiotics-main-product__accordion-item.is-open .probiotics-main-product__accordion-icon::after {
+  opacity: 0;
+  transform: translate(-50%, -50%) rotate(90deg) scale(0.4);
+}
+
+#ProbioticsMainProduct-{{ section.id }} .probiotics-main-product__accordion-panel {
+  padding: 0 0 18px;
+}
+
+#ProbioticsMainProduct-{{ section.id }} .probiotics-main-product__accordion-content,
+#ProbioticsMainProduct-{{ section.id }} .probiotics-main-product__accordion-content p,
+#ProbioticsMainProduct-{{ section.id }} .probiotics-main-product__accordion-content li {
+  font-family: Roboto, sans-serif;
+  font-size: 15px;
+  line-height: 1.6;
+  color: #222222;
+  text-transform: none;
+}
+
+#ProbioticsMainProduct-{{ section.id }} .probiotics-main-product__accordion-content > *:first-child {
+  margin-top: 0;
+}
+
+#ProbioticsMainProduct-{{ section.id }} .probiotics-main-product__accordion-content > *:last-child {
+  margin-bottom: 0;
+}
+
+#ProbioticsMainProduct-{{ section.id }} .probiotics-main-product__accordion-content p {
+  margin: 0 0 12px;
+}
+
+#ProbioticsMainProduct-{{ section.id }} .probiotics-main-product__accordion-content ul,
+#ProbioticsMainProduct-{{ section.id }} .probiotics-main-product__accordion-content ol {
+  margin: 0 0 12px 18px;
+  padding: 0;
+}
+
+#ProbioticsMainProduct-{{ section.id }} .probiotics-main-product__app-blocks {
+  margin-bottom: 14px;
+}
+
+#ProbioticsMainProduct-{{ section.id }} .probiotics-main-product__app-blocks > * + * {
+  margin-top: 10px;
+}
+
+@media screen and (max-width: 749px) {
+  #ProbioticsMainProduct-{{ section.id }} .probiotics-main-product__accordion-trigger {
+    padding: 16px 0;
+  }
+
+  #ProbioticsMainProduct-{{ section.id }} .probiotics-main-product__accordion-title {
+    font-size: 14px;
+    letter-spacing: 0.16em;
+  }
+
+  #ProbioticsMainProduct-{{ section.id }} .probiotics-main-product__accordion-content,
+  #ProbioticsMainProduct-{{ section.id }} .probiotics-main-product__accordion-content p,
+  #ProbioticsMainProduct-{{ section.id }} .probiotics-main-product__accordion-content li {
+    font-size: 14px;
+  }
+}
+#ProbioticsMainProduct-{{ section.id }} .probiotics-main-product__submit[data-loading-subscription="true"] {
+  opacity: 0.7;
+  cursor: wait;
+}
+</style>
+
+<script>
+  (function() {
+    const section = document.getElementById('ProbioticsMainProduct-{{ section.id }}');
+    if (!section) return;
+
+    const productDataEl = section.querySelector('[data-product-json]');
+    const form = section.querySelector('[data-product-form]');
+    const variantIdInput = section.querySelector('[data-variant-id-input]');
+    const addToCartButton = section.querySelector('[data-add-to-cart]');
+    const addToCartText = section.querySelector('[data-add-to-cart-text]');
+    const variantRadios = section.querySelectorAll('[data-variant-radio]');
+    const mediaThumbs = section.querySelectorAll('[data-media-thumb]');
+    const mainMediaContainer = section.querySelector('[data-main-media]');
+    const thumbsTrack = section.querySelector('[data-thumbs-track]');
+    const prevBtn = section.querySelector('[data-thumb-prev]');
+    const nextBtn = section.querySelector('[data-thumb-next]');
+    let productData = null;
+
+    try {
+      productData = JSON.parse(productDataEl.textContent);
+    } catch (e) {
+      productData = null;
+    }
+
+    function escapeHtml(str) {
+      return (str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/"/g, '&quot;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;');
+    }
+
+    function getMediaById(mediaId) {
+      if (!productData || !productData.media) return null;
+      return productData.media.find(item => String(item.id) === String(mediaId));
+    }
+
+    function renderMedia(media) {
+      if (!media) return '';
+
+      if (media.media_type === 'image') {
+        return `<img src="${media.preview_image.src}" alt="${escapeHtml(media.alt)}" class="probiotics-main-product__main-media-image">`;
+      }
+
+      if (media.media_type === 'video' && media.sources && media.sources.length) {
+        const sources = media.sources.map(source => `<source src="${source.url}" type="${source.mime_type}">`).join('');
+        return `<video class="probiotics-main-product__main-media-video" controls playsinline>${sources}</video>`;
+      }
+
+      if (media.media_type === 'external_video' && media.embed_url) {
+        return `<iframe class="probiotics-main-product__main-media-iframe" src="${media.embed_url}" allow="autoplay; encrypted-media" allowfullscreen></iframe>`;
+      }
+
+      if (media.preview_image && media.preview_image.src) {
+        return `<img src="${media.preview_image.src}" alt="${escapeHtml(media.alt)}" class="probiotics-main-product__main-media-image">`;
+      }
+
+      return '';
+    }
+
+    function setActiveThumb(mediaId) {
+      mediaThumbs.forEach(btn => {
+        btn.classList.toggle('is-active', String(btn.dataset.mediaId) === String(mediaId));
+      });
+    }
+
+function setMainMediaById(mediaId) {
+  if (!mainMediaContainer || !mediaId) return;
+  const media = getMediaById(mediaId);
+  if (!media) return;
+
+  const mediaAlt = ((media.alt || '') + '').toLowerCase().trim();
+  if (mediaAlt === 'variant-image') return;
+
+  mainMediaContainer.innerHTML = renderMedia(media);
+  mainMediaContainer.setAttribute('data-media-id', mediaId);
+  setActiveThumb(mediaId);
+
+  const activeThumb = section.querySelector(`[data-media-thumb][data-media-id="${mediaId}"]`);
+  if (activeThumb && typeof activeThumb.scrollIntoView === 'function') {
+    activeThumb.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+  }
+}
+
+    function updateVariantCardUI(selectedId) {
+      const cards = section.querySelectorAll('.probiotics-main-product__variant-card');
+      cards.forEach(card => {
+        const radio = card.querySelector('[data-variant-radio]');
+        card.classList.toggle('is-selected', radio && String(radio.value) === String(selectedId));
+      });
+    }
+
+    function updateVariant(selectedId) {
+      if (!productData) return;
+      const variant = productData.variants.find(v => String(v.id) === String(selectedId));
+      if (!variant) return;
+
+      if (variantIdInput) variantIdInput.value = variant.id;
+      updateVariantCardUI(variant.id);
+
+      if (addToCartButton && addToCartText) {
+  const isAvailable = selectedRadio.dataset.variantAvailable === 'true';
+
+  if (!addToCartButton.hasAttribute('data-loading-subscription')) {
+    addToCartButton.disabled = !isAvailable;
+    addToCartText.textContent = isAvailable ? '{{ button_text }}' : 'Sold out';
+  }
+}
+
+      // if (variant.featured_media && variant.featured_media.id) {
+      //  setMainMediaById(variant.featured_media.id);
+      // }
+    }
+
+    function tryOpenUpCart() {
+  const eventNames = [
+    'upcart:open',
+    'UpCart:open',
+    'cart:open',
+    'drawer:open'
+  ];
+
+  eventNames.forEach((eventName) => {
+    document.dispatchEvent(new CustomEvent(eventName, { bubbles: true }));
+    window.dispatchEvent(new CustomEvent(eventName));
+  });
+
+  const possibleSelectors = [
+    '[data-upcart-open]',
+    '.upcart-open-cart',
+    '.upcart-cart-button',
+    '.upcart-button',
+    '[href="#upcart"]'
+  ];
+
+  possibleSelectors.forEach((selector) => {
+    const trigger = document.querySelector(selector);
+    if (trigger) trigger.click();
+  });
+
+  setTimeout(() => {
+    eventNames.forEach((eventName) => {
+      document.dispatchEvent(new CustomEvent(eventName, { bubbles: true }));
+      window.dispatchEvent(new CustomEvent(eventName));
+    });
+
+    possibleSelectors.forEach((selector) => {
+      const trigger = document.querySelector(selector);
+      if (trigger) trigger.click();
+    });
+  }, 250);
+}
+let purchaseOptionsReady = false;
+let originalButtonText = addToCartText ? addToCartText.textContent : '';
+
+function setAddToCartLoadingState(isLoading) {
+  if (!addToCartButton) return;
+
+  const checkedRadio = section.querySelector('[data-variant-radio]:checked');
+  const isAvailable = checkedRadio ? checkedRadio.dataset.variantAvailable === 'true' : true;
+
+  if (isLoading) {
+    addToCartButton.disabled = true;
+    addToCartButton.setAttribute('data-loading-subscription', 'true');
+    if (addToCartText) {
+      addToCartText.textContent = 'Loading purchase options...';
+    }
+  } else {
+    addToCartButton.removeAttribute('data-loading-subscription');
+    addToCartButton.disabled = !isAvailable;
+
+    if (addToCartText) {
+      addToCartText.textContent = isAvailable ? originalButtonText : 'Sold out';
+    }
+  }
+}
+
+function hasSubscriptionWidgetLoaded() {
+  if (!form) return false;
+
+  return !!(
+    form.querySelector('[name="selling_plan"]') ||
+    form.querySelector('select[name="selling_plan"]') ||
+    form.querySelector('.rc-container-wrapper') ||
+    form.querySelector('.rc-widget') ||
+    form.querySelector('.rc-template__legacy-radio') ||
+    form.querySelector('.rc-radio') ||
+    form.querySelector('[data-subscription-option]') ||
+    form.querySelector('[data-selling-plan-group]')
+  );
+}
+
+function initPurchaseOptionsGate() {
+  if (!addToCartButton) return;
+
+  setAddToCartLoadingState(true);
+
+  let attempts = 0;
+  const maxAttempts = 20; // around 5 seconds at 250ms
+
+  const interval = setInterval(() => {
+    attempts += 1;
+
+    if (hasSubscriptionWidgetLoaded()) {
+      purchaseOptionsReady = true;
+      clearInterval(interval);
+      setAddToCartLoadingState(false);
+      return;
+    }
+
+    if (attempts >= maxAttempts) {
+      clearInterval(interval);
+
+      /* no subscription widget found for this product,
+         allow normal one-time purchase flow */
+      purchaseOptionsReady = true;
+      setAddToCartLoadingState(false);
+    }
+  }, 250);
+}
+    async function handleAjaxAddToCart(evt) {
+      if (!purchaseOptionsReady) {
+  evt.preventDefault();
+  return;
+}
+  evt.preventDefault();
+
+  if (!form || !variantIdInput || !addToCartButton) return;
+
+  addToCartButton.disabled = true;
+  if (addToCartText) addToCartText.textContent = 'Adding...';
+
+  try {
+    const formData = new FormData(form);
+    formData.set('id', variantIdInput.value);
+
+    if (!formData.get('quantity')) {
+      formData.set('quantity', '1');
+    }
+
+    const response = await fetch('/cart/add.js', {
+      method: 'POST',
+      headers: {
+        'Accept': 'application/json',
+        'X-Requested-With': 'XMLHttpRequest'
+      },
+      body: formData
+    });
+
+    const responseText = await response.text();
+
+    let item = null;
+    try {
+      item = JSON.parse(responseText);
+    } catch (parseError) {
+      throw new Error(`Cart add response parse failed: ${responseText}`);
+    }
+
+    if (!response.ok) {
+      throw new Error(item.description || item.message || 'Cart add failed');
+    }
+
+    document.dispatchEvent(new CustomEvent('cart:refresh', {
+      bubbles: true,
+      detail: { source: 'probiotics-main-product', item }
+    }));
+
+    document.dispatchEvent(new CustomEvent('ajaxProduct:added', {
+      bubbles: true,
+      detail: { product: item }
+    }));
+
+    window.dispatchEvent(new CustomEvent('cart:item-added', {
+      detail: { item }
+    }));
+
+    tryOpenUpCart();
+  } catch (error) {
+    console.error('probiotics-main-product add to cart error:', error);
+  } finally {
+    const checkedRadio = section.querySelector('[data-variant-radio]:checked');
+    const isAvailable = checkedRadio ? checkedRadio.dataset.variantAvailable === 'true' : true;
+
+    addToCartButton.disabled = !isAvailable;
+
+    if (addToCartText) {
+      addToCartText.textContent = isAvailable ? '{{ button_text }}' : 'Sold out';
+    }
+  }
+}
+
+    variantRadios.forEach(radio => {
+      radio.addEventListener('change', function() {
+        updateVariant(this.value);
+      });
+    });
+
+    mediaThumbs.forEach(btn => {
+      btn.addEventListener('click', function() {
+        const mediaId = this.dataset.mediaId;
+        setMainMediaById(mediaId);
+      });
+    });
+
+    if (prevBtn && thumbsTrack) {
+      prevBtn.addEventListener('click', function() {
+        thumbsTrack.scrollBy({ left: -220, behavior: 'smooth' });
+      });
+    }
+
+    if (nextBtn && thumbsTrack) {
+      nextBtn.addEventListener('click', function() {
+        thumbsTrack.scrollBy({ left: 220, behavior: 'smooth' });
+      });
+    }
+
+    if (form) {
+      form.addEventListener('submit', handleAjaxAddToCart);
+    }
+
+    const accordionItems = section.querySelectorAll('.probiotics-main-product__accordion-item');
+
+accordionItems.forEach((item) => {
+  const trigger = item.querySelector('.probiotics-main-product__accordion-trigger');
+  const panel = item.querySelector('.probiotics-main-product__accordion-panel');
+
+  if (!trigger || !panel) return;
+
+  trigger.addEventListener('click', function() {
+    const isOpen = item.classList.contains('is-open');
+
+    item.classList.toggle('is-open', !isOpen);
+    trigger.setAttribute('aria-expanded', String(!isOpen));
+
+    if (isOpen) {
+      panel.hidden = true;
+    } else {
+      panel.hidden = false;
+    }
+  });
+});
+initPurchaseOptionsGate();
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "Probiotics Main Product",
+  "tag": "section",
+  "class": "section section-probiotics-main-product",
+  "settings": [
+    {
+      "type": "text",
+      "id": "review_text",
+      "label": "Review text",
+      "default": "4.6/5 based on 1,396 reviews"
+    },
+    {
+      "type": "url",
+      "id": "review_link",
+      "label": "Review link"
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Background color",
+      "default": "#F5F5F5"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text color",
+      "default": "#111111"
+    },
+    {
+      "type": "range",
+      "id": "max_width",
+      "label": "Section max width",
+      "min": 1000,
+      "max": 1800,
+      "step": 20,
+      "unit": "px",
+      "default": 1440
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Padding top",
+      "min": 0,
+      "max": 220,
+      "step": 4,
+      "unit": "px",
+      "default": 24
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Padding bottom",
+      "min": 0,
+      "max": 220,
+      "step": 4,
+      "unit": "px",
+      "default": 40
+    },
+    {
+      "type": "text",
+      "id": "button_text",
+      "label": "Button text",
+      "default": "SHOP NOW"
+    },
+    {
+      "type": "color",
+      "id": "button_bg",
+      "label": "Button background",
+      "default": "#0D5960"
+    },
+    {
+      "type": "color",
+      "id": "button_color",
+      "label": "Button text color",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "text",
+      "id": "guarantee_text",
+      "label": "Inline guarantee text",
+      "default": "60-Day Money Back Guarantee"
+    },
+    {
+      "type": "image_picker",
+      "id": "payment_icons",
+      "label": "Payment icons image"
+    },
+    {
+      "type": "image_picker",
+      "id": "guarantee_box_icon",
+      "label": "Guarantee box icon"
+    },
+    {
+      "type": "text",
+      "id": "guarantee_box_heading",
+      "label": "Guarantee box heading",
+      "default": "60-DAY MONEY-BACK GUARANTEE"
+    },
+    {
+      "type": "richtext",
+      "id": "guarantee_box_text",
+      "label": "Guarantee box text",
+      "default": "<p>Try your oral probiotic risk-free for 60 days. If you're not completely satisfied with your oral health results, simply return it for a full refund.</p>"
+    }
+  ],
+  "blocks": [
+    {
+  "type": "@app"
+},
+  {
+    "type": "bullet",
+    "name": "Benefit bullet",
+    "settings": [
+      {
+        "type": "text",
+        "id": "text",
+        "label": "Bullet text",
+        "default": "Supports a healthier oral environment over time"
+      }
+    ]
+  },
+  {
+    "type": "accordion",
+    "name": "Accordion",
+    "settings": [
+      {
+        "type": "text",
+        "id": "title",
+        "label": "Title",
+        "default": "HOW IT WORKS"
+      },
+      {
+        "type": "richtext",
+        "id": "content",
+        "label": "Content",
+        "default": "<p>Add your accordion content here.</p>"
+      },
+      {
+        "type": "checkbox",
+        "id": "open_by_default",
+        "label": "Open by default",
+        "default": false
+      }
+    ]
+  }
+],
+  "presets": [
+    {
+      "name": "Probiotics Main Product",
+      "blocks": [
+        {
+          "type": "bullet",
+          "settings": {
+            "text": "Stops gums from bleeding and inflaming for good"
+          }
+        },
+        {
+          "type": "bullet",
+          "settings": {
+            "text": "Kills bad breath at the root not just covers it up"
+          }
+        },
+        {
+          "type": "bullet",
+          "settings": {
+            "text": "Reduces plaque buildup and tooth sensitivity over time"
+          }
+        },
+        {
+          "type": "bullet",
+          "settings": {
+            "text": "Protects against the dental problems that keep coming back"
+          }
+        },
+        {
+          "type": "accordion",
+          "settings": {
+            "title": "HOW IT WORKS"
+          }
+        },
+        {
+          "type": "accordion",
+          "settings": {
+            "title": "SHIPPING INFORMATION"
+          }
+        },
+        {
+          "type": "accordion",
+          "settings": {
+            "title": "OUR GUARANTEE"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,92 @@
+{{ 'nw-cta.css' | asset_url | stylesheet_tag }}
+
+<div class="nw-cta-main" id="section-{{ section.id }}">
+    <div class="nw-cta-container">
+        {% if section.settings.heading != blank %}
+            <h2 class="nw-cta-heading">{{ section.settings.heading }}</h2>
+        {% endif %}
+        
+        {% if section.settings.sub_heading != blank %}
+            <div class="nw-cta-subheading">{{ section.settings.sub_heading }}</div>
+        {% endif %}
+
+        {% if section.settings.desktop_image != blank %}
+            <div class="nw-cta-image">
+                <a href="{{ section.settings.image_url }}">
+                    <div class="nw-cta-image-item nw-cta-image-item--desktop">
+                        <img src="{{ section.settings.desktop_image | image_url }}" width="" height="" alt="">
+                    </div>
+                    {% if section.settings.mobile_image != blank %}
+                        <div class="nw-cta-image-item nw-cta-image-item--mobile">
+                            <img src="{{ section.settings.mobile_image | image_url }}" width="" height="" alt="">
+                        </div>
+                    {% else %}
+                        <div class="nw-cta-image-item nw-cta-image-item--mobile">
+                            <img src="{{ section.settings.desktop_image | image_url }}" width="" height="" alt="">
+                        </div>
+                    {% endif %}
+                </a>
+            </div>
+        {% endif %}
+        
+        {% if section.settings.button_label != blank %}
+            <div class="nw-cta-button-wrapper">
+                <a href="{{ section.settings.button_url }}" class="btn gf_button nw-cta-button">
+                    {{ section.settings.button_label }}
+                </a>
+            </div>
+        {% endif %}
+    </div>
+</div>
+
+{% schema %}
+{
+    "name": "NW CTA",
+    "settings": [
+        {
+            "type": "text",
+            "label": "Heading",
+            "id": "heading",
+            "default": "Are You Ready To Experience Dentist-Level Clean At Home?"
+        },
+        {
+            "type": "text",
+            "label": "Sub Heading",
+            "id": "sub_heading",
+            "default": "(Get YOUR EXCLUSIVE 55% OFF DISCOUNT When You Order RIGHT NOW)"
+        },
+        {
+            "type": "image_picker",
+            "label": "Desktop Image",
+            "id": "desktop_image"
+        },
+        {
+            "type": "image_picker",
+            "label": "Mobile Image",
+            "id": "mobile_image"
+        },
+        {
+            "type": "url",
+            "label": "Image URL",
+            "id": "image_url"
+        },
+        {
+            "type": "text",
+            "label": "Button Label",
+            "id": "button_label",
+            "default": "Here's everything you get today"
+        },
+        {
+            "type": "url",
+            "label": "Button URL",
+            "id": "button_url"
+        }
+    ],
+    "presets": [
+        {
+            "name": "NW CTA"
+        }
+    ]
+}
+{% endschema %}
+    

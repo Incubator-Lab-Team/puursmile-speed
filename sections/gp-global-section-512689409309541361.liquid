@@ -1,0 +1,2688 @@
+
+    {% render 'gp-head', isThemeSection: true %}
+    
+    <style {% if section.settings.section_preload == "false" %} class="gps-link gps-style" type="text/disabled-css" {% endif %}>.gps-512689409309541361.gps.gpsil [style*="--as:"]{align-self:var(--as)}.gps-512689409309541361.gps.gpsil [style*="--aspect:"]{aspect-ratio:var(--aspect)}.gps-512689409309541361.gps.gpsil [style*="--bg:"]{background:var(--bg)}.gps-512689409309541361.gps.gpsil [style*="--bga:"]{background-attachment:var(--bga)}.gps-512689409309541361.gps.gpsil [style*="--bgc:"]{background-color:var(--bgc)}.gps-512689409309541361.gps.gpsil [style*="--bgi:"]{background-image:var(--bgi)}.gps-512689409309541361.gps.gpsil [style*="--bgp:"]{background-position:var(--bgp)}.gps-512689409309541361.gps.gpsil [style*="--bgr:"]{background-repeat:var(--bgr)}.gps-512689409309541361.gps.gpsil [style*="--bgs:"]{background-size:var(--bgs)}.gps-512689409309541361.gps.gpsil [style*="--b:"]{border:var(--b)}.gps-512689409309541361.gps.gpsil [style*="--bc:"]{border-color:var(--bc)}.gps-512689409309541361.gps.gpsil [style*="--radius:"]{border-radius:var(--radius)}.gps-512689409309541361.gps.gpsil [style*="--bw:"]{border-width:var(--bw)}.gps-512689409309541361.gps.gpsil [style*="--shadow:"]{box-shadow:var(--shadow)}.gps-512689409309541361.gps.gpsil [style*="--c:"]{color:var(--c)}.gps-512689409309541361.gps.gpsil [style*="--cg:"]{-moz-column-gap:var(--cg);column-gap:var(--cg)}.gps-512689409309541361.gps.gpsil [style*="--ff:"]{font-family:var(--ff)}.gps-512689409309541361.gps.gpsil [style*="--size:"]{font-size:var(--size)}.gps-512689409309541361.gps.gpsil [style*="--weight:"]{font-weight:var(--weight)}.gps-512689409309541361.gps.gpsil [style*="--gtc:"]{grid-template-columns:var(--gtc)}.gps-512689409309541361.gps.gpsil [style*="--h:"]{height:var(--h)}.gps-512689409309541361.gps.gpsil [style*="--jc:"]{justify-content:var(--jc)}.gps-512689409309541361.gps.gpsil [style*="--tdt:"]{text-decoration-thickness:var(--tdt)}.gps-512689409309541361.gps.gpsil [style*="--tdl:"]{text-decoration-line:var(--tdl)}.gps-512689409309541361.gps.gpsil [style*="--m:"]{margin:var(--m)}.gps-512689409309541361.gps.gpsil [style*="--mb:"]{margin-bottom:var(--mb)}.gps-512689409309541361.gps.gpsil [style*="--mt:"]{margin-top:var(--mt)}.gps-512689409309541361.gps.gpsil [style*="--maxh:"]{max-height:var(--maxh)}.gps-512689409309541361.gps.gpsil [style*="--objf:"]{-o-object-fit:var(--objf);object-fit:var(--objf)}.gps-512689409309541361.gps.gpsil [style*="--op:"]{opacity:var(--op)}.gps-512689409309541361.gps.gpsil [style*="--o:"]{order:var(--o)}.gps-512689409309541361.gps.gpsil [style*="--pc:"]{place-content:var(--pc)}.gps-512689409309541361.gps.gpsil [style*="--p:"]{padding:var(--p)}.gps-512689409309541361.gps.gpsil [style*="--pb:"]{padding-bottom:var(--pb)}.gps-512689409309541361.gps.gpsil [style*="--pl:"]{padding-left:var(--pl)}.gps-512689409309541361.gps.gpsil [style*="--pr:"]{padding-right:var(--pr)}.gps-512689409309541361.gps.gpsil [style*="--pt:"]{padding-top:var(--pt)}.gps-512689409309541361.gps.gpsil [style*="--pos:"]{position:var(--pos)}.gps-512689409309541361.gps.gpsil [style*="--rg:"]{row-gap:var(--rg)}.gps-512689409309541361.gps.gpsil [style*="--ta:"]{text-align:var(--ta)}.gps-512689409309541361.gps.gpsil [style*="--t:"]{transform:var(--t)}.gps-512689409309541361.gps.gpsil [style*="--w:"]{width:var(--w)}.gps-512689409309541361.gps.gpsil [style*="--line-clamp:"]{display:-webkit-box;overflow:hidden;-webkit-box-orient:vertical;-webkit-line-clamp:var(--line-clamp)}@media only screen and (max-width:1024px){.gps-512689409309541361.gps.gpsil [style*="--aspect-tablet:"]{aspect-ratio:var(--aspect-tablet)}.gps-512689409309541361.gps.gpsil [style*="--size-tablet:"]{font-size:var(--size-tablet)}.gps-512689409309541361.gps.gpsil [style*="--h-tablet:"]{height:var(--h-tablet)}.gps-512689409309541361.gps.gpsil [style*="--maxh-tablet:"]{max-height:var(--maxh-tablet)}.gps-512689409309541361.gps.gpsil [style*="--pl-tablet:"]{padding-left:var(--pl-tablet)}.gps-512689409309541361.gps.gpsil [style*="--pr-tablet:"]{padding-right:var(--pr-tablet)}.gps-512689409309541361.gps.gpsil [style*="--w-tablet:"]{width:var(--w-tablet)}.gps-512689409309541361.gps.gpsil [style*="--line-clamp-tablet:"]{display:-webkit-box;overflow:hidden;-webkit-box-orient:vertical;-webkit-line-clamp:var(--line-clamp-tablet)}}@media only screen and (max-width:767px){.gps-512689409309541361.gps.gpsil [style*="--aspect-mobile:"]{aspect-ratio:var(--aspect-mobile)}.gps-512689409309541361.gps.gpsil [style*="--size-mobile:"]{font-size:var(--size-mobile)}.gps-512689409309541361.gps.gpsil [style*="--gtc-mobile:"]{grid-template-columns:var(--gtc-mobile)}.gps-512689409309541361.gps.gpsil [style*="--h-mobile:"]{height:var(--h-mobile)}.gps-512689409309541361.gps.gpsil [style*="--mt-mobile:"]{margin-top:var(--mt-mobile)}.gps-512689409309541361.gps.gpsil [style*="--maxh-mobile:"]{max-height:var(--maxh-mobile)}.gps-512689409309541361.gps.gpsil [style*="--pb-mobile:"]{padding-bottom:var(--pb-mobile)}.gps-512689409309541361.gps.gpsil [style*="--pl-mobile:"]{padding-left:var(--pl-mobile)}.gps-512689409309541361.gps.gpsil [style*="--pr-mobile:"]{padding-right:var(--pr-mobile)}.gps-512689409309541361.gps.gpsil [style*="--pt-mobile:"]{padding-top:var(--pt-mobile)}.gps-512689409309541361.gps.gpsil [style*="--w-mobile:"]{width:var(--w-mobile)}.gps-512689409309541361.gps.gpsil [style*="--line-clamp-mobile:"]{display:-webkit-box;overflow:hidden;-webkit-box-orient:vertical;-webkit-line-clamp:var(--line-clamp-mobile)}}.gps-512689409309541361 .gp-rotate-180{--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1}.gps-512689409309541361 [data-browser=safari]:after{--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: }.gps-512689409309541361 .gp-g-paragraph-1{font-family:var(--g-p1-ff);font-size:var(--g-p1-size);font-style:var(--g-p1-fs);font-weight:var(--g-p1-weight);letter-spacing:var(--g-p1-ls);line-height:var(--g-p1-lh)}.gps-512689409309541361 .gp-relative{position:relative}.gps-512689409309541361 .gp-mx-auto{margin-left:auto;margin-right:auto}.gps-512689409309541361 .gp-mb-0{margin-bottom:0}.gps-512689409309541361 .gp-ml-1{margin-left:4px}.gps-512689409309541361 .gp-mt-4{margin-top:16px}.gps-512689409309541361 .gp-block{display:block}.gps-512689409309541361 .gp-inline-block{display:inline-block}.gps-512689409309541361 .gp-flex{display:flex}.gps-512689409309541361 .gp-grid{display:grid}.gps-512689409309541361 .\!gp-hidden{display:none!important}.gps-512689409309541361 .gp-hidden{display:none}.gps-512689409309541361 .gp-h-auto{height:auto}.gps-512689409309541361 .gp-h-full{height:100%}.gps-512689409309541361 .gp-w-full{width:100%}.gps-512689409309541361 .gp-max-w-full{max-width:100%}.gps-512689409309541361 .gp-flex-none{flex:none}.gps-512689409309541361 .gp-rotate-180{--tw-rotate:180deg;transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.gps-512689409309541361 .gp-grid-rows-\[1fr\]{grid-template-rows:1fr}.gps-512689409309541361 .gp-flex-col{flex-direction:column}.gps-512689409309541361 .gp-items-center{align-items:center}.gps-512689409309541361 .gp-break-words{overflow-wrap:break-word}.gps-512689409309541361 .gp-text-center{text-align:center}.gps-512689409309541361 .gp-text-g-text-1{color:var(--g-c-text-1)}.gps-512689409309541361 .gp-transition-all{transition-duration:.15s;transition-property:all;transition-timing-function:cubic-bezier(.4,0,.2,1)}.gps-512689409309541361 .gp-transition-colors{transition-duration:.15s;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke;transition-timing-function:cubic-bezier(.4,0,.2,1)}.gps-512689409309541361 .gp-duration-200{transition-duration:.2s}.gps-512689409309541361 .gp-ease-in-out{transition-timing-function:cubic-bezier(.4,0,.2,1)}.gps-512689409309541361 .\[\&_\.shopify-payment-button\\_\\_button--unbranded\]\:\!gp-g-paragraph-1 .shopify-payment-button__button--unbranded{font-family:var(--g-p1-ff)!important;font-size:var(--g-p1-size)!important;font-style:var(--g-p1-fs)!important;font-weight:var(--g-p1-weight)!important;letter-spacing:var(--g-p1-ls)!important;line-height:var(--g-p1-lh)!important}.gps-512689409309541361 .\[\&_\.shopify-payment-button\\_\\_button--unbranded\]\:\!gp-g-s-medium .shopify-payment-button__button--unbranded{padding:8px 24px!important}@media (hover:hover) and (pointer:fine){.gps-512689409309541361 .hover\:gp-opacity-80:hover{opacity:.8}}.gps-512689409309541361 .data-\[browser\=safari\]\:after\:gp-absolute[data-browser=safari]:after{content:var(--tw-content);position:absolute}.gps-512689409309541361 .data-\[browser\=safari\]\:after\:gp-bottom-0[data-browser=safari]:after{bottom:0;content:var(--tw-content)}.gps-512689409309541361 .data-\[browser\=safari\]\:after\:gp-left-0[data-browser=safari]:after{content:var(--tw-content);left:0}.gps-512689409309541361 .data-\[browser\=safari\]\:after\:gp-right-0[data-browser=safari]:after{content:var(--tw-content);right:0}.gps-512689409309541361 .data-\[browser\=safari\]\:after\:gp-h-1\/2[data-browser=safari]:after{content:var(--tw-content);height:50%}.gps-512689409309541361 .data-\[browser\=safari\]\:after\:gp-w-full[data-browser=safari]:after{content:var(--tw-content);width:100%}.gps-512689409309541361 .data-\[browser\=safari\]\:after\:gp-bg-gradient-to-t[data-browser=safari]:after{background-image:linear-gradient(to top,var(--tw-gradient-stops));content:var(--tw-content)}.gps-512689409309541361 .data-\[browser\=safari\]\:after\:gp-from-white[data-browser=safari]:after{content:var(--tw-content);--tw-gradient-from:#fff var(--tw-gradient-from-position);--tw-gradient-to:hsla(0,0%,100%,0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),var(--tw-gradient-to)}@media (max-width:1024px){.gps-512689409309541361 .tablet\:\!gp-hidden{display:none!important}.gps-512689409309541361 .tablet\:gp-hidden{display:none}.gps-512689409309541361 .tablet\:gp-h-auto{height:auto}.gps-512689409309541361 .tablet\:gp-flex-none{flex:none}}@media (max-width:767px){.gps-512689409309541361 .mobile\:\!gp-hidden{display:none!important}.gps-512689409309541361 .mobile\:gp-hidden{display:none}.gps-512689409309541361 .mobile\:gp-h-auto{height:auto}.gps-512689409309541361 .mobile\:gp-flex-none{flex:none}}.gps-512689409309541361 .\[\&_\*\]\:gp-max-w-full *{max-width:100%}.gps-512689409309541361 .\[\&_\.shopify-payment-button\\_\\_button--unbranded\]\:gp-min-h-fit .shopify-payment-button__button--unbranded{min-height:-moz-fit-content;min-height:fit-content}.gps-512689409309541361 .\[\&_\.shopify-payment-button\\_\\_button--unbranded\]\:gp-text-g-text-3 .shopify-payment-button__button--unbranded{color:var(--g-c-text-3)}.gps-512689409309541361 .disabled\:\[\&_\.shopify-payment-button\\_\\_button--unbranded\]\:gp-pointer-events-none .shopify-payment-button__button--unbranded:disabled{pointer-events:none}@media not all and (min-resolution:0.001dpcm){.gps-512689409309541361 .safari\:\[\&_p\]\:gp-inline p{display:inline}.gps-512689409309541361 .safari\:\[\&_p\]\:after\:gp-whitespace-pre p:after{content:var(--tw-content);white-space:pre}}</style>
+    <style {% if section.settings.section_preload == "false" %} class="gps-link" type="text/disabled-css" {% endif %}>@font-face {
+  font-family: 'Assistant';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/l/font?kit=2sDPZGJYnIjSi6H75xkZZE1I0yCmYzzQtuZnIGaV2Q&skey=d0a91b9f68d720c8&v=v24) format('woff');
+}
+/* hebrew */
+@font-face {
+  font-family: 'Assistant';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/l/font?kit=2sDPZGJYnIjSi6H75xkZZE1I0yCmYzzQtuZnIGSV2YOrrM95Dylg&skey=d0a91b9f68d720c8&v=v24) format('woff');
+  unicode-range: U+0307-0308, U+0590-05FF, U+200C-2010, U+20AA, U+25CC, U+FB1D-FB4F;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Assistant';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/l/font?kit=2sDPZGJYnIjSi6H75xkZZE1I0yCmYzzQtuZnIGiV2YOrrM95Dylg&skey=d0a91b9f68d720c8&v=v24) format('woff');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Assistant';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/l/font?kit=2sDPZGJYnIjSi6H75xkZZE1I0yCmYzzQtuZnIGaV2YOrrM95Dw&skey=d0a91b9f68d720c8&v=v24) format('woff');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+</style>
+  
+    
+    
+    
+
+    {% assign locationOrigin = request.origin | append: routes.root_url | split: '/' | join: '/' %}
+
+    
+        <section
+          class="gp-mx-auto gp-max-w-full [&_*]:gp-max-w-full {% if section.settings.section_preload == "false" %}gps-lazy {% endif %}"
+          style="--pos:static;--w:100%;--w-tablet:calc(var(--g-ct-w, 100%) + 2 * var(--g-ct-p, 15px));--w-mobile:100%;--pl:none;--pl-tablet:var(--g-ct-p, 15px);--pl-mobile:none;--pr:none;--pr-tablet:var(--g-ct-p, 15px);--pr-mobile:none"
+        >
+          
+    <gp-row gp-data='{"background":{"desktop":{"attachment":"scroll","color":"#F3F9FF","image":{"height":0,"src":"","width":0},"position":{"x":50,"y":50},"repeat":"no-repeat","size":"cover","type":"color"}},"uid":"gCvyFJsSXa"}' data-id="gCvyFJsSXa" id="gCvyFJsSXa" data-same-height-subgrid-container class="gCvyFJsSXa gp-relative gp-mx-auto gp-mb-0 gp-grid gp-max-w-full gp-transition-colors gp-duration-200 gp-ease-in-out [&_*]:gp-max-w-full gp-grid-rows-[1fr]" style="--b:solid;--bc:#121212;--bw:0px;--shadow:none;--d:grid;--d-mobile:grid;--d-tablet:grid;--op:100%;--radius:var(--g-radius-none);--mt:0px;--pt:0px;--pb:0px;--cg:32px;--gtc:minmax(0, 12fr);--w:100%;--w-mobile:100%;--bgc:#F3F9FF;--bgi:url();--bgp:50% 50%;--bgs:cover;--bgr:no-repeat;--bga:scroll;--pc:start">
+      
+
+      <div
+      data-same-height-display-contents
+      style="--jc:start"
+      class="gYbLxEvbpb gp-relative gp-flex gp-flex-col"
+    >
+      
+    
+      {%- assign gpBkProduct = product -%}
+      
+      {%- liquid
+        if request.page_type == 'product'
+          if 'static' == 'static'
+            if '9350574440747' == 'latest'
+              paginate collections.all.products by 100000
+                assign product = collections.all.products | sort: 'created_at' | reverse | first
+              endpaginate
+            else
+              assign product = all_products['floss-drop-serum-3']
+              assign productId = '9350574440747' | times: 1
+              if product == empty or product == null
+                paginate collections.all.products by 100000
+                  for item in collections.all.products
+                    if item.id == productId
+                      assign product = item
+                    endif
+                  endfor
+                endpaginate
+              endif
+            endif
+          endif
+        else
+          if '9350574440747' == 'latest'
+            paginate collections.all.products by 100000
+              assign product = collections.all.products | sort: 'created_at'| reverse | first
+            endpaginate
+          else
+            assign product = all_products['floss-drop-serum-3']
+            assign productId = '9350574440747' | times: 1
+            if product == empty or product == null
+              paginate collections.all.products by 100000
+                for item in collections.all.products
+                  if item.id == productId
+                    assign product = item
+                  endif
+                endfor
+              endpaginate
+            endif
+          endif
+        endif
+      -%}
+    
+    
+    {% if product != empty and product != null %}
+      
+      {%- assign initVariantId = 48689915396395 -%}
+      {%- assign product_form_id = 'product-form-' | append: "gTiGQUS4Wn" -%}
+      {%- assign variant = product.variants | where: 'id', initVariantId | first -%}
+      {%- assign productSelectedVariant = product.variants | where: 'id', initVariantId | first -%}
+      {%-if productSelectedVariant == empty or productSelectedVariant == null -%}
+        {%- assign productSelectedVariant = product.selected_or_first_available_variant -%}
+      {%- endif -%}
+      {%-if variant == empty or variant == null -%}
+        {%- assign variant = product.selected_or_first_available_variant -%}
+      {%- endif -%}
+    
+      <gp-product
+        data-uid="gTiGQUS4Wn"
+        data-id="gTiGQUS4Wn"
+        
+        
+        gp-context='{"productId": {{ product.id }}, "preSelectedOptionIds": [], "isSyncProduct": "true", "hasPreSelected": false, "variantSelected": {{ variant | json | escape }},  "inventory_management": {{ variant.inventory_management | json | escape  }}, "inventory_policy": {{ variant.inventory_policy | json | escape }}, "inventoryQuantity": {{ variant.inventory_quantity | default: 0 }}, "quantity": 1, "formId": "{{ product_form_id }}" }'
+        gp-data='{"variantSelected": {{ variant | json | escape }}, "quantity": 1, "productUrl":{{ product.url | json | escape }}, "productHandle":{{ product.handle | json | escape }}, "collectionUrl": {{ collection.url | json | escape }}, "collectionHandle": {{ collection.handle | json | escape }}}'
+      >
+        <product-form class="product-form">
+          {%- form 'product', product, id: product_form_id, class: 'form contents', data-type: 'add-to-cart-form', autocomplete: 'off'  -%}
+            <input type="hidden" name="id" value="{{ variant.id }}" />
+            <input type="hidden" name="quantity" value="{{ quantity }}" />
+            <button type="submit" onclick="return false;" style="display:none;"></button>
+            
+    
+
+    
+
+    
+    <gp-row gp-data='{"background":{},"uid":"gTiGQUS4Wn"}' data-id="gTiGQUS4Wn-row" id="gTiGQUS4Wn" data-same-height-subgrid-container class="gTiGQUS4Wn gp-relative gp-mx-auto gp-mb-0 gp-grid gp-max-w-full gp-transition-colors gp-duration-200 gp-ease-in-out [&_*]:gp-max-w-full gp-grid-rows-[1fr]" style="--b:solid;--bc:#121212;--bw:0px;--shadow:none;--d:grid;--d-mobile:grid;--d-tablet:grid;--op:100%;--radius:var(--g-radius-none);--mt:0px;--mt-mobile:0px;--pl-mobile:var(--g-s-m);--pr-mobile:var(--g-s-m);--cg:var(--g-s-2xl);--rg:0px;--gtc:minmax(0, 6fr) minmax(0, 6fr);--gtc-mobile:minmax(0, 12fr);--w:1250px;--w-tablet:100%;--w-mobile:100%;--pc:start">
+      
+
+      <div
+      data-same-height-display-contents
+      style="--jc:start;--d-mobile:none"
+      class="gZB8KDtryM gp-relative gp-flex gp-flex-col"
+    >
+      
+    </div><div
+      data-same-height-display-contents
+      style="--jc:start"
+      class="gLWOxpxRpG gp-relative gp-flex gp-flex-col"
+    >
+      
+    
+
+    
+
+    
+    <gp-row gp-data='{"background":{"desktop":{"attachment":"scroll","color":"transparent","image":{"height":0,"src":"","width":0},"position":{"x":50,"y":50},"repeat":"no-repeat","size":"cover","type":"color"}},"uid":"gKZkNkdWjJ"}' data-id="gKZkNkdWjJ" id="gKZkNkdWjJ" data-same-height-subgrid-container class="gKZkNkdWjJ gp-relative gp-mx-auto gp-mb-0 gp-grid gp-max-w-full gp-transition-colors gp-duration-200 gp-ease-in-out [&_*]:gp-max-w-full gp-grid-rows-[1fr] bundle-1" style="--b:solid;--bc:#121212;--bw:0px;--shadow:none;--d:grid;--d-mobile:grid;--d-tablet:grid;--op:100%;--radius:var(--g-radius-none);--mb:0px;--cg:8px;--gtc:minmax(0, 12fr);--w:var(--g-ct-w, 1200px);--bgc:transparent;--bgi:url();--bgp:50% 50%;--bgs:cover;--bgr:no-repeat;--bga:scroll;--pc:start">
+      
+
+      <div
+      data-same-height-display-contents
+      style="--jc:start"
+      class="g6eDTrewbL gp-relative gp-flex gp-flex-col"
+    >
+      
+    
+
+    
+
+    
+    <gp-row gp-data='{"background":{"desktop":{"attachment":"scroll","color":"transparent","image":{"height":0,"src":"","width":0},"position":{"x":50,"y":50},"repeat":"no-repeat","size":"cover","type":"color"}},"uid":"g6DSVNORl_"}' data-id="g6DSVNORl_" id="g6DSVNORl_" data-same-height-subgrid-container class="g6DSVNORl_ gp-relative gp-mx-auto gp-mb-0 gp-grid gp-max-w-full gp-transition-colors gp-duration-200 gp-ease-in-out [&_*]:gp-max-w-full gp-grid-rows-[1fr] add-btn add_cart_new2 add_cart_sub1 active-class" style="--b:solid;--bc:#121212;--bw:0px;--shadow:none;--d:grid;--d-mobile:grid;--d-tablet:grid;--op:100%;--radius:var(--g-radius-none);--cg:8px;--gtc:minmax(0, 12fr);--w:var(--g-ct-w, 1200px);--bgc:transparent;--bgi:url();--bgp:50% 50%;--bgs:cover;--bgr:no-repeat;--bga:scroll;--pc:start">
+      
+
+      <div
+      data-same-height-display-contents
+      style="--jc:start"
+      class="guWe_Uevqv gp-relative gp-flex gp-flex-col"
+    >
+      
+    
+
+    
+
+    
+    <gp-row gp-data='{"background":{"desktop":{"attachment":"scroll","color":"transparent","image":{"height":0,"src":"","width":0},"position":{"x":50,"y":50},"repeat":"no-repeat","size":"cover","type":"color"}},"uid":"gLoRpw3VMO"}' data-id="gLoRpw3VMO" id="gLoRpw3VMO" data-same-height-subgrid-container class="gLoRpw3VMO gp-relative gp-mx-auto gp-mb-0 gp-grid gp-max-w-full gp-transition-colors gp-duration-200 gp-ease-in-out [&_*]:gp-max-w-full gp-grid-rows-[1fr]" style="--b:solid;--bc:#121212;--bw:0px;--shadow:none;--d:grid;--d-mobile:grid;--d-tablet:grid;--op:100%;--radius:var(--g-radius-none);--cg:8px;--gtc:minmax(0, 3fr) minmax(0, 3fr) minmax(0, 3fr) minmax(0, 3fr);--gtc-mobile:minmax(0, 3fr) minmax(0, 3fr) minmax(0, 3fr) minmax(0, 3fr);--w:var(--g-ct-w, 1200px);--bgc:transparent;--bgi:url();--bgp:50% 50%;--bgs:cover;--bgr:no-repeat;--bga:scroll;--pc:start">
+      
+
+      <div
+      data-same-height-display-contents
+      style="--jc:start"
+      class="gEFNLAOs7P gp-relative gp-flex gp-flex-col"
+    >
+      
+    
+
+    
+
+    
+    <gp-row gp-data='{"background":{"desktop":{"attachment":"scroll","color":"transparent","image":{"height":0,"src":"","width":0},"position":{"x":50,"y":50},"repeat":"no-repeat","size":"cover","type":"color"}},"uid":"gg-2RzElBN"}' data-id="gg-2RzElBN" id="gg-2RzElBN" data-same-height-subgrid-container class="gg-2RzElBN gp-relative gp-mx-auto gp-mb-0 gp-grid gp-max-w-full gp-transition-colors gp-duration-200 gp-ease-in-out [&_*]:gp-max-w-full gp-grid-rows-[1fr]" style="--b:dashed;--bc:#121212;--bw:1px 1px 1px 1px;--shadow:none;--d:grid;--d-mobile:grid;--d-tablet:grid;--op:100%;--radius:var(--g-radius-none);--cg:8px;--gtc:minmax(0, 12fr);--w:var(--g-ct-w, 1200px);--bgc:transparent;--bgi:url();--bgp:50% 50%;--bgs:cover;--bgr:no-repeat;--bga:scroll;--pc:start">
+      
+
+      <div
+      data-same-height-display-contents
+      style="--jc:start"
+      class="gF9yao33jA gp-relative gp-flex gp-flex-col"
+    >
+      
+    {% assign locationOrigin = request.origin | append: routes.root_url | split: '/' | join: '/' %}
+    <div data-id="g5GFE_Glvd"
+        class="g5GFE_Glvd"
+        style="--ta:left;--b:solid;--bc:#121212;--bw:0px;--shadow:none;--d:block;--d-mobile:block;--d-tablet:block;--op:100%;--radius:var(--g-radius-none);--mb:0px;--dynamic-source-color:#F4F4F4"
+      >
+      <div class="gp-flex" style="--jc:left">
+        <div
+          data-gp-text
+          class="gp-g-paragraph-1  gp-text-instant gp-text"
+          style="--w:100%;--w-tablet:100%;--w-mobile:100%;--tdt:auto;--ta:center;--line-clamp:unset;--line-clamp-tablet:unset;--line-clamp-mobile:unset;--weight:bold;--c:#000000;word-break:break-word;--bgc:transparent;--bgi:url();--bgp:50% 50%;--bgs:cover;--bgr:no-repeat;--bga:scroll;overflow:hidden;--tdl:"
+        >
+          <p>{{ section.settings.gg5GFE_Glvd_text | replace: '$locationOrigin', locationOrigin }}</p>
+        </div>
+      </div>
+    </div>
+    
+      <style id="custom-css-g5GFE_Glvd">
+        .g5GFE_Glvd {
+
+}
+.g5GFE_Glvd p {
+
+}
+      </style>
+    
+    <div
+      role="presentation"
+      data-id="gwFr8DbEyw"
+      style="--b:solid;--bc:#121212;--bw:0px;--shadow:none;--d:block;--d-mobile:block;--d-tablet:block;--op:100%;--radius:var(--g-radius-none);--ta:center"
+      class="gp-group/image gp-relative force-publish-1774982690078 gp-flex-none gp-h-auto mobile:gp-flex-none mobile:gp-h-auto tablet:gp-flex-none tablet:gp-h-auto gwFr8DbEyw"
+    >
+      <div
+        
+        style="border-radius:inherit;--jc:center"
+        class="gp-h-full gp-w-full gp-flex pointer-events-auto"
+      >
+        
+    <img
+      alt="Alt image" width="1080" height="1080" draggable="false" quality-type quality-percent data-sizes="auto" sizes="100vw" src="{{ "gempages_492227510432433274-d325df2b-5cea-423f-990e-68e37b61b5a5.jpg" | file_url }}" isNotLazyload="true" srcset base-src="{{ "gempages_492227510432433274-d325df2b-5cea-423f-990e-68e37b61b5a5.jpg" | file_url }}" loading="lazy"
+      id=""
+      style="--h:auto;--h-tablet:auto;--h-mobile:auto;--radius:var(--g-radius-none);--aspect:1080/1080;--aspect-tablet:1080/1080;--aspect-mobile:1080/1080;--objf:cover"
+      class="gp-inline-block gp-w-full gp-max-w-full gp_lazyload"
+    />
+      </div>
+    </div>
+  
+      <style id="custom-css-gwFr8DbEyw">
+        .gwFr8DbEyw {
+
+}
+.gwFr8DbEyw > figure > img {
+
+}
+      </style>
+    
+    </div>
+
+      
+    </gp-row>
+  
+  
+    {% assign locationOrigin = request.origin | append: routes.root_url | split: '/' | join: '/' %}
+    <div data-id="gKp0XLAKrB"
+        class="gKp0XLAKrB"
+        style="--ta:left;--b:solid;--bc:#121212;--bw:0px;--shadow:none;--d:block;--d-mobile:block;--d-tablet:block;--op:100%;--radius:var(--g-radius-none);--mt:var(--g-s-xs);--dynamic-source-color:#F4F4F4"
+      >
+      <div class="gp-flex" style="--jc:left">
+        <div
+          data-gp-text
+          class=" gp-text-instant gp-text"
+          style="--w:100%;--w-tablet:100%;--w-mobile:100%;--tdt:auto;--ta:center;--line-clamp:unset;--line-clamp-tablet:unset;--line-clamp-mobile:unset;--ff:var(--g-font-Assistant, 'Assistant'), var(--g-font-body, body);--size:16px;--size-tablet:16px;--size-mobile:14px;--weight:bold;--c:#000000;word-break:break-word;--bgc:transparent;--bgi:url();--bgp:50% 50%;--bgs:cover;--bgr:no-repeat;--bga:scroll;overflow:hidden;--tdl:"
+        >
+          <p>{{ section.settings.ggKp0XLAKrB_text | replace: '$locationOrigin', locationOrigin }}</p>
+        </div>
+      </div>
+    </div>
+    
+      <style id="custom-css-gKp0XLAKrB">
+        .gKp0XLAKrB {
+
+}
+.gKp0XLAKrB p {
+
+}
+      </style>
+    
+    </div><div
+      data-same-height-display-contents
+      style="--jc:start"
+      class="gwwllc4QPL gp-relative gp-flex gp-flex-col"
+    >
+      
+    
+
+    
+
+    
+    <gp-row gp-data='{"background":{"desktop":{"attachment":"scroll","color":"transparent","image":{"height":0,"src":"","width":0},"position":{"x":50,"y":50},"repeat":"no-repeat","size":"cover","type":"color"}},"uid":"g8Dgp5yJA7"}' data-id="g8Dgp5yJA7" id="g8Dgp5yJA7" data-same-height-subgrid-container class="g8Dgp5yJA7 gp-relative gp-mx-auto gp-mb-0 gp-grid gp-max-w-full gp-transition-colors gp-duration-200 gp-ease-in-out [&_*]:gp-max-w-full gp-grid-rows-[1fr]" style="--b:dashed;--bc:#121212;--bw:1px 1px 1px 1px;--shadow:none;--d:grid;--d-mobile:grid;--d-tablet:grid;--op:100%;--radius:var(--g-radius-none);--cg:8px;--gtc:minmax(0, 12fr);--w:var(--g-ct-w, 1200px);--bgc:transparent;--bgi:url();--bgp:50% 50%;--bgs:cover;--bgr:no-repeat;--bga:scroll;--pc:start">
+      
+
+      <div
+      data-same-height-display-contents
+      style="--jc:start"
+      class="gtKd06iA_c gp-relative gp-flex gp-flex-col"
+    >
+      
+    {% assign locationOrigin = request.origin | append: routes.root_url | split: '/' | join: '/' %}
+    <div data-id="g7ZKmF4QKi"
+        class="g7ZKmF4QKi"
+        style="--ta:left;--b:solid;--bc:#121212;--bw:0px;--shadow:none;--d:block;--d-mobile:block;--d-tablet:block;--op:100%;--radius:var(--g-radius-none);--mb:0px;--dynamic-source-color:#F4F4F4"
+      >
+      <div class="gp-flex" style="--jc:left">
+        <div
+          data-gp-text
+          class="gp-g-paragraph-1  gp-text-instant gp-text"
+          style="--w:100%;--w-tablet:100%;--w-mobile:100%;--tdt:auto;--ta:center;--line-clamp:unset;--line-clamp-tablet:unset;--line-clamp-mobile:unset;--weight:bold;--c:#000000;word-break:break-word;--bgc:transparent;--bgi:url();--bgp:50% 50%;--bgs:cover;--bgr:no-repeat;--bga:scroll;overflow:hidden;--tdl:"
+        >
+          <p>{{ section.settings.gg7ZKmF4QKi_text | replace: '$locationOrigin', locationOrigin }}</p>
+        </div>
+      </div>
+    </div>
+    
+      <style id="custom-css-g7ZKmF4QKi">
+        .g7ZKmF4QKi {
+
+}
+.g7ZKmF4QKi p {
+
+}
+      </style>
+    
+    <div
+      role="presentation"
+      data-id="gaJlPllxhw"
+      style="--b:solid;--bc:#121212;--bw:0px;--shadow:none;--d:block;--d-mobile:block;--d-tablet:block;--op:100%;--radius:var(--g-radius-none);--pt:0px;--pb:0px;--ta:center"
+      class="gp-group/image gp-relative force-publish-1774982690079 gp-flex-none gp-h-auto mobile:gp-flex-none mobile:gp-h-auto tablet:gp-flex-none tablet:gp-h-auto gaJlPllxhw"
+    >
+      <div
+        
+        style="border-radius:inherit;--jc:center"
+        class="gp-h-full gp-w-full gp-flex pointer-events-auto"
+      >
+        
+    <img
+      alt="Alt image" width="210" height="210" draggable="false" quality-type quality-percent data-sizes="auto" sizes="100vw" src="{{ "gempages_492227510432433274-0f7497d7-d923-4a1a-9fce-d4aad66e135b.png" | file_url }}" isNotLazyload="true" srcset base-src="{{ "gempages_492227510432433274-0f7497d7-d923-4a1a-9fce-d4aad66e135b.png" | file_url }}" loading="lazy"
+      id=""
+      style="--h:auto;--h-tablet:auto;--h-mobile:auto;--radius:var(--g-radius-none);--aspect:210/210;--aspect-tablet:210/210;--aspect-mobile:210/210;--objf:cover"
+      class="gp-inline-block gp-w-full gp-max-w-full gp_lazyload"
+    />
+      </div>
+    </div>
+  
+      <style id="custom-css-gaJlPllxhw">
+        .gaJlPllxhw {
+
+}
+.gaJlPllxhw > figure > img {
+
+}
+      </style>
+    
+    </div>
+
+      
+    </gp-row>
+  
+  
+    {% assign locationOrigin = request.origin | append: routes.root_url | split: '/' | join: '/' %}
+    <div data-id="gBjKN1A3lp"
+        class="gBjKN1A3lp"
+        style="--ta:left;--b:solid;--bc:#121212;--bw:0px;--shadow:none;--d:block;--d-mobile:block;--d-tablet:block;--op:100%;--radius:var(--g-radius-none);--mt:var(--g-s-xs);--dynamic-source-color:#F4F4F4"
+      >
+      <div class="gp-flex" style="--jc:left">
+        <div
+          data-gp-text
+          class=" gp-text-instant gp-text"
+          style="--w:100%;--w-tablet:100%;--w-mobile:100%;--tdt:auto;--ta:center;--line-clamp:unset;--line-clamp-tablet:unset;--line-clamp-mobile:unset;--ff:var(--g-font-Assistant, 'Assistant'), var(--g-font-body, body);--size:16px;--size-tablet:16px;--size-mobile:14px;--weight:bold;--c:#777777;word-break:break-word;--bgc:transparent;--bgi:url();--bgp:50% 50%;--bgs:cover;--bgr:no-repeat;--bga:scroll;overflow:hidden;--tdl:"
+        >
+          {{ section.settings.ggBjKN1A3lp_text | replace: '$locationOrigin', locationOrigin }}
+        </div>
+      </div>
+    </div>
+    
+      <style id="custom-css-gBjKN1A3lp">
+        .gBjKN1A3lp {
+
+}
+.gBjKN1A3lp p {
+
+}
+      </style>
+    
+    </div><div
+      data-same-height-display-contents
+      style="--jc:start"
+      class="gsjaKPjbVo gp-relative gp-flex gp-flex-col"
+    >
+      
+    
+
+    
+
+    
+    <gp-row gp-data='{"background":{"desktop":{"attachment":"scroll","color":"transparent","image":{"height":0,"src":"","width":0},"position":{"x":50,"y":50},"repeat":"no-repeat","size":"cover","type":"color"}},"uid":"g8SM8LE5vD"}' data-id="g8SM8LE5vD" id="g8SM8LE5vD" data-same-height-subgrid-container class="g8SM8LE5vD gp-relative gp-mx-auto gp-mb-0 gp-grid gp-max-w-full gp-transition-colors gp-duration-200 gp-ease-in-out [&_*]:gp-max-w-full gp-grid-rows-[1fr]" style="--b:dashed;--bc:#121212;--bw:1px 1px 1px 1px;--shadow:none;--d:grid;--d-mobile:grid;--d-tablet:grid;--op:100%;--radius:var(--g-radius-none);--cg:8px;--gtc:minmax(0, 12fr);--w:var(--g-ct-w, 1200px);--bgc:transparent;--bgi:url();--bgp:50% 50%;--bgs:cover;--bgr:no-repeat;--bga:scroll;--pc:start">
+      
+
+      <div
+      data-same-height-display-contents
+      style="--jc:start"
+      class="gAPWxMfayQ gp-relative gp-flex gp-flex-col"
+    >
+      
+    {% assign locationOrigin = request.origin | append: routes.root_url | split: '/' | join: '/' %}
+    <div data-id="gZH9tvfjIG"
+        class="gZH9tvfjIG"
+        style="--ta:left;--b:solid;--bc:#121212;--bw:0px;--shadow:none;--d:block;--d-mobile:block;--d-tablet:block;--op:100%;--radius:var(--g-radius-none);--mb:0px;--dynamic-source-color:#F4F4F4"
+      >
+      <div class="gp-flex" style="--jc:left">
+        <div
+          data-gp-text
+          class="gp-g-paragraph-1  gp-text-instant gp-text"
+          style="--w:100%;--w-tablet:100%;--w-mobile:100%;--tdt:auto;--ta:center;--line-clamp:unset;--line-clamp-tablet:unset;--line-clamp-mobile:unset;--weight:bold;--c:#000000;word-break:break-word;--bgc:transparent;--bgi:url();--bgp:50% 50%;--bgs:cover;--bgr:no-repeat;--bga:scroll;overflow:hidden;--tdl:"
+        >
+          <p>{{ section.settings.ggZH9tvfjIG_text | replace: '$locationOrigin', locationOrigin }}</p>
+        </div>
+      </div>
+    </div>
+    
+      <style id="custom-css-gZH9tvfjIG">
+        .gZH9tvfjIG {
+
+}
+.gZH9tvfjIG p {
+
+}
+      </style>
+    
+    <div
+      role="presentation"
+      data-id="g6TzFG7STK"
+      style="--b:solid;--bc:#121212;--bw:0px;--shadow:none;--d:block;--d-mobile:block;--d-tablet:block;--op:100%;--radius:var(--g-radius-none);--ta:center"
+      class="gp-group/image gp-relative force-publish-1774982690081 gp-flex-none gp-h-auto mobile:gp-flex-none mobile:gp-h-auto tablet:gp-flex-none tablet:gp-h-auto g6TzFG7STK"
+    >
+      <div
+        
+        style="border-radius:inherit;--jc:center"
+        class="gp-h-full gp-w-full gp-flex pointer-events-auto"
+      >
+        
+    <img
+      alt="Alt image" width="211" height="211" draggable="false" quality-type quality-percent data-sizes="auto" sizes="100vw" src="{{ "gempages_492227510432433274-c8e2c82d-891c-46da-9c41-c188ce7978cd.png" | file_url }}" isNotLazyload="true" srcset base-src="{{ "gempages_492227510432433274-c8e2c82d-891c-46da-9c41-c188ce7978cd.png" | file_url }}" loading="lazy"
+      id=""
+      style="--h:auto;--h-tablet:auto;--h-mobile:auto;--radius:var(--g-radius-none);--aspect:211/211;--aspect-tablet:211/211;--aspect-mobile:211/211;--objf:cover"
+      class="gp-inline-block gp-w-full gp-max-w-full gp_lazyload"
+    />
+      </div>
+    </div>
+  
+      <style id="custom-css-g6TzFG7STK">
+        .g6TzFG7STK {
+
+}
+.g6TzFG7STK > figure > img {
+
+}
+      </style>
+    
+    </div>
+
+      
+    </gp-row>
+  
+  
+    {% assign locationOrigin = request.origin | append: routes.root_url | split: '/' | join: '/' %}
+    <div data-id="glycD2PuM4"
+        class="glycD2PuM4"
+        style="--ta:left;--b:solid;--bc:#121212;--bw:0px;--shadow:none;--d:block;--d-mobile:block;--d-tablet:block;--op:100%;--radius:var(--g-radius-none);--mt:var(--g-s-xs);--dynamic-source-color:#F4F4F4"
+      >
+      <div class="gp-flex" style="--jc:left">
+        <div
+          data-gp-text
+          class=" gp-text-instant gp-text"
+          style="--w:100%;--w-tablet:100%;--w-mobile:100%;--tdt:auto;--ta:center;--line-clamp:unset;--line-clamp-tablet:unset;--line-clamp-mobile:unset;--ff:var(--g-font-Assistant, 'Assistant'), var(--g-font-body, body);--size:16px;--size-tablet:16px;--size-mobile:14px;--weight:bold;--c:#777777;word-break:break-word;--bgc:transparent;--bgi:url();--bgp:50% 50%;--bgs:cover;--bgr:no-repeat;--bga:scroll;overflow:hidden;--tdl:"
+        >
+          {{ section.settings.gglycD2PuM4_text | replace: '$locationOrigin', locationOrigin }}
+        </div>
+      </div>
+    </div>
+    
+      <style id="custom-css-glycD2PuM4">
+        .glycD2PuM4 {
+
+}
+.glycD2PuM4 p {
+
+}
+      </style>
+    
+    </div><div
+      data-same-height-display-contents
+      style="--jc:start"
+      class="gXJl0GLtio gp-relative gp-flex gp-flex-col"
+    >
+      
+    
+
+    
+
+    
+    <gp-row gp-data='{"background":{"desktop":{"attachment":"scroll","color":"transparent","image":{"height":0,"src":"","width":0},"position":{"x":50,"y":50},"repeat":"no-repeat","size":"cover","type":"color"}},"uid":"g5thqZejbo"}' data-id="g5thqZejbo" id="g5thqZejbo" data-same-height-subgrid-container class="g5thqZejbo gp-relative gp-mx-auto gp-mb-0 gp-grid gp-max-w-full gp-transition-colors gp-duration-200 gp-ease-in-out [&_*]:gp-max-w-full gp-grid-rows-[1fr]" style="--b:dashed;--bc:#121212;--bw:1px 1px 1px 1px;--shadow:none;--d:grid;--d-mobile:grid;--d-tablet:grid;--op:100%;--radius:var(--g-radius-none);--cg:8px;--gtc:minmax(0, 12fr);--w:var(--g-ct-w, 1200px);--bgc:transparent;--bgi:url();--bgp:50% 50%;--bgs:cover;--bgr:no-repeat;--bga:scroll;--pc:start">
+      
+
+      <div
+      data-same-height-display-contents
+      style="--jc:start"
+      class="glAB2DRFDi gp-relative gp-flex gp-flex-col"
+    >
+      
+    {% assign locationOrigin = request.origin | append: routes.root_url | split: '/' | join: '/' %}
+    <div data-id="gGQPH4lG1q"
+        class="gGQPH4lG1q"
+        style="--ta:left;--b:solid;--bc:#121212;--bw:0px;--shadow:none;--d:block;--d-mobile:block;--d-tablet:block;--op:100%;--radius:var(--g-radius-none);--mb:0px;--dynamic-source-color:#F4F4F4"
+      >
+      <div class="gp-flex" style="--jc:left">
+        <div
+          data-gp-text
+          class="gp-g-paragraph-1  gp-text-instant gp-text"
+          style="--w:100%;--w-tablet:100%;--w-mobile:100%;--tdt:auto;--ta:center;--line-clamp:unset;--line-clamp-tablet:unset;--line-clamp-mobile:unset;--weight:bold;--c:#000000;word-break:break-word;--bgc:transparent;--bgi:url();--bgp:50% 50%;--bgs:cover;--bgr:no-repeat;--bga:scroll;overflow:hidden;--tdl:"
+        >
+          <p>{{ section.settings.ggGQPH4lG1q_text | replace: '$locationOrigin', locationOrigin }}</p>
+        </div>
+      </div>
+    </div>
+    
+      <style id="custom-css-gGQPH4lG1q">
+        .gGQPH4lG1q {
+
+}
+.gGQPH4lG1q p {
+
+}
+      </style>
+    
+    <div
+      role="presentation"
+      data-id="gIx2x8ar7j"
+      style="--b:solid;--bc:#121212;--bw:0px;--shadow:none;--d:block;--d-mobile:block;--d-tablet:block;--op:100%;--radius:var(--g-radius-none);--ta:center"
+      class="gp-group/image gp-relative force-publish-1774982690082 gp-flex-none gp-h-auto mobile:gp-flex-none mobile:gp-h-auto tablet:gp-flex-none tablet:gp-h-auto gIx2x8ar7j"
+    >
+      <div
+        
+        style="border-radius:inherit;--jc:center"
+        class="gp-h-full gp-w-full gp-flex pointer-events-auto"
+      >
+        
+    <img
+      alt="Alt image" width="211" height="211" draggable="false" quality-type quality-percent data-sizes="auto" sizes="100vw" src="{{ "gempages_492227510432433274-2429a817-3dc5-459a-989b-42a73ad30506.png" | file_url }}" isNotLazyload="true" srcset base-src="{{ "gempages_492227510432433274-2429a817-3dc5-459a-989b-42a73ad30506.png" | file_url }}" loading="lazy"
+      id=""
+      style="--h:auto;--h-tablet:auto;--h-mobile:auto;--radius:var(--g-radius-none);--aspect:211/211;--aspect-tablet:211/211;--aspect-mobile:211/211;--objf:cover"
+      class="gp-inline-block gp-w-full gp-max-w-full gp_lazyload"
+    />
+      </div>
+    </div>
+  
+      <style id="custom-css-gIx2x8ar7j">
+        .gIx2x8ar7j {
+
+}
+.gIx2x8ar7j > figure > img {
+
+}
+      </style>
+    
+    </div>
+
+      
+    </gp-row>
+  
+  
+    {% assign locationOrigin = request.origin | append: routes.root_url | split: '/' | join: '/' %}
+    <div data-id="gBw68SrSzH"
+        class="gBw68SrSzH"
+        style="--ta:left;--b:solid;--bc:#121212;--bw:0px;--shadow:none;--d:block;--d-mobile:block;--d-tablet:block;--op:100%;--radius:var(--g-radius-none);--mt:var(--g-s-xs);--dynamic-source-color:#F4F4F4"
+      >
+      <div class="gp-flex" style="--jc:left">
+        <div
+          data-gp-text
+          class=" gp-text-instant gp-text"
+          style="--w:100%;--w-tablet:100%;--w-mobile:100%;--tdt:auto;--ta:center;--line-clamp:unset;--line-clamp-tablet:unset;--line-clamp-mobile:unset;--ff:var(--g-font-Assistant, 'Assistant'), var(--g-font-body, body);--size:16px;--size-tablet:16px;--size-mobile:14px;--weight:bold;--c:#777777;word-break:break-word;--bgc:transparent;--bgi:url();--bgp:50% 50%;--bgs:cover;--bgr:no-repeat;--bga:scroll;overflow:hidden;--tdl:"
+        >
+          {{ section.settings.ggBw68SrSzH_text | replace: '$locationOrigin', locationOrigin }}
+        </div>
+      </div>
+    </div>
+    
+      <style id="custom-css-gBw68SrSzH">
+        .gBw68SrSzH {
+
+}
+.gBw68SrSzH p {
+
+}
+      </style>
+    
+    </div>
+
+      
+    </gp-row>
+  
+  
+    </div>
+
+      
+    </gp-row>
+  
+  
+    
+
+    
+
+    
+    <gp-row gp-data='{"background":{"desktop":{"attachment":"scroll","color":"transparent","image":{"height":0,"src":"","width":0},"position":{"x":50,"y":50},"repeat":"no-repeat","size":"cover","type":"color"}},"uid":"gMTOv2aSwI"}' data-id="gMTOv2aSwI" id="gMTOv2aSwI" data-same-height-subgrid-container class="gMTOv2aSwI gp-relative gp-mx-auto gp-mb-0 gp-grid gp-max-w-full gp-transition-colors gp-duration-200 gp-ease-in-out [&_*]:gp-max-w-full gp-grid-rows-[1fr] add-btn add_cart_sub6x" style="--b:solid;--bc:#121212;--bw:0px;--shadow:none;--d:grid;--d-mobile:grid;--d-tablet:grid;--op:100%;--radius:var(--g-radius-none);--cg:8px;--gtc:minmax(0, 12fr);--w:var(--g-ct-w, 1200px);--bgc:transparent;--bgi:url();--bgp:50% 50%;--bgs:cover;--bgr:no-repeat;--bga:scroll;--pc:start">
+      
+
+      <div
+      data-same-height-display-contents
+      style="--jc:start"
+      class="gA3nfx9XfC gp-relative gp-flex gp-flex-col"
+    >
+      
+    
+
+    
+
+    
+    <gp-row gp-data='{"background":{"desktop":{"attachment":"scroll","color":"transparent","image":{"height":0,"src":"","width":0},"position":{"x":50,"y":50},"repeat":"no-repeat","size":"cover","type":"color"}},"uid":"gr6mjuYTk8"}' data-id="gr6mjuYTk8" id="gr6mjuYTk8" data-same-height-subgrid-container class="gr6mjuYTk8 gp-relative gp-mx-auto gp-mb-0 gp-grid gp-max-w-full gp-transition-colors gp-duration-200 gp-ease-in-out [&_*]:gp-max-w-full gp-grid-rows-[1fr]" style="--b:solid;--bc:#121212;--bw:0px;--shadow:none;--d:grid;--d-mobile:grid;--d-tablet:grid;--op:100%;--radius:var(--g-radius-none);--cg:8px;--gtc:minmax(0, 3fr) minmax(0, 3fr) minmax(0, 3fr) minmax(0, 3fr);--gtc-mobile:minmax(0, 3fr) minmax(0, 3fr) minmax(0, 3fr) minmax(0, 3fr);--w:var(--g-ct-w, 1200px);--bgc:transparent;--bgi:url();--bgp:50% 50%;--bgs:cover;--bgr:no-repeat;--bga:scroll;--pc:start">
+      
+
+      <div
+      data-same-height-display-contents
+      style="--jc:start"
+      class="g72kQzeUWI gp-relative gp-flex gp-flex-col"
+    >
+      
+    
+
+    
+
+    
+    <gp-row gp-data='{"background":{"desktop":{"attachment":"scroll","color":"transparent","image":{"height":0,"src":"","width":0},"position":{"x":50,"y":50},"repeat":"no-repeat","size":"cover","type":"color"}},"uid":"gAoTECUk2r"}' data-id="gAoTECUk2r" id="gAoTECUk2r" data-same-height-subgrid-container class="gAoTECUk2r gp-relative gp-mx-auto gp-mb-0 gp-grid gp-max-w-full gp-transition-colors gp-duration-200 gp-ease-in-out [&_*]:gp-max-w-full gp-grid-rows-[1fr]" style="--b:dashed;--bc:#121212;--bw:1px 1px 1px 1px;--shadow:none;--d:grid;--d-mobile:grid;--d-tablet:grid;--op:100%;--radius:var(--g-radius-none);--cg:8px;--gtc:minmax(0, 12fr);--w:var(--g-ct-w, 1200px);--bgc:transparent;--bgi:url();--bgp:50% 50%;--bgs:cover;--bgr:no-repeat;--bga:scroll;--pc:start">
+      
+
+      <div
+      data-same-height-display-contents
+      style="--jc:start"
+      class="gPzd_cxF34 gp-relative gp-flex gp-flex-col"
+    >
+      
+    {% assign locationOrigin = request.origin | append: routes.root_url | split: '/' | join: '/' %}
+    <div data-id="gdYGbWVffb"
+        class="gdYGbWVffb"
+        style="--ta:left;--b:solid;--bc:#121212;--bw:0px;--shadow:none;--d:block;--d-mobile:block;--d-tablet:block;--op:100%;--radius:var(--g-radius-none);--mb:0px;--dynamic-source-color:#F4F4F4"
+      >
+      <div class="gp-flex" style="--jc:left">
+        <div
+          data-gp-text
+          class="gp-g-paragraph-1  gp-text-instant gp-text"
+          style="--w:100%;--w-tablet:100%;--w-mobile:100%;--tdt:auto;--ta:center;--line-clamp:unset;--line-clamp-tablet:unset;--line-clamp-mobile:unset;--weight:bold;--c:#000000;word-break:break-word;--bgc:transparent;--bgi:url();--bgp:50% 50%;--bgs:cover;--bgr:no-repeat;--bga:scroll;overflow:hidden;--tdl:"
+        >
+          <p>{{ section.settings.ggdYGbWVffb_text | replace: '$locationOrigin', locationOrigin }}</p>
+        </div>
+      </div>
+    </div>
+    
+      <style id="custom-css-gdYGbWVffb">
+        .gdYGbWVffb {
+
+}
+.gdYGbWVffb p {
+
+}
+      </style>
+    
+    <div
+      role="presentation"
+      data-id="gTLaAgIllS"
+      style="--b:solid;--bc:#121212;--bw:0px;--shadow:none;--d:block;--d-mobile:block;--d-tablet:block;--op:100%;--radius:var(--g-radius-none);--ta:center"
+      class="gp-group/image gp-relative force-publish-1774982690115 gp-flex-none gp-h-auto mobile:gp-flex-none mobile:gp-h-auto tablet:gp-flex-none tablet:gp-h-auto gTLaAgIllS"
+    >
+      <div
+        
+        style="border-radius:inherit;--jc:center"
+        class="gp-h-full gp-w-full gp-flex pointer-events-auto"
+      >
+        
+    <img
+      alt="Alt image" width="1080" height="1080" draggable="false" quality-type quality-percent data-sizes="auto" sizes="100vw" src="{{ "gempages_492227510432433274-d325df2b-5cea-423f-990e-68e37b61b5a5.jpg" | file_url }}" isNotLazyload="true" srcset base-src="{{ "gempages_492227510432433274-d325df2b-5cea-423f-990e-68e37b61b5a5.jpg" | file_url }}" loading="lazy"
+      id=""
+      style="--h:auto;--h-tablet:auto;--h-mobile:auto;--radius:var(--g-radius-none);--aspect:1080/1080;--aspect-tablet:1080/1080;--aspect-mobile:1080/1080;--objf:cover"
+      class="gp-inline-block gp-w-full gp-max-w-full gp_lazyload"
+    />
+      </div>
+    </div>
+  
+      <style id="custom-css-gTLaAgIllS">
+        .gTLaAgIllS {
+
+}
+.gTLaAgIllS > figure > img {
+
+}
+      </style>
+    
+    </div>
+
+      
+    </gp-row>
+  
+  
+    {% assign locationOrigin = request.origin | append: routes.root_url | split: '/' | join: '/' %}
+    <div data-id="gPokjD3ER4"
+        class="gPokjD3ER4"
+        style="--ta:left;--b:solid;--bc:#121212;--bw:0px;--shadow:none;--d:block;--d-mobile:block;--d-tablet:block;--op:100%;--radius:var(--g-radius-none);--mt:var(--g-s-xs);--dynamic-source-color:#F4F4F4"
+      >
+      <div class="gp-flex" style="--jc:left">
+        <div
+          data-gp-text
+          class=" gp-text-instant gp-text"
+          style="--w:100%;--w-tablet:100%;--w-mobile:100%;--tdt:auto;--ta:center;--line-clamp:unset;--line-clamp-tablet:unset;--line-clamp-mobile:unset;--ff:var(--g-font-Assistant, 'Assistant'), var(--g-font-body, body);--size:16px;--size-tablet:16px;--size-mobile:14px;--weight:bold;--c:#000000;word-break:break-word;--bgc:transparent;--bgi:url();--bgp:50% 50%;--bgs:cover;--bgr:no-repeat;--bga:scroll;overflow:hidden;--tdl:"
+        >
+          <p>{{ section.settings.ggPokjD3ER4_text | replace: '$locationOrigin', locationOrigin }}</p>
+        </div>
+      </div>
+    </div>
+    
+      <style id="custom-css-gPokjD3ER4">
+        .gPokjD3ER4 {
+
+}
+.gPokjD3ER4 p {
+
+}
+      </style>
+    
+    </div><div
+      data-same-height-display-contents
+      style="--jc:start"
+      class="gZu90Jxm7h gp-relative gp-flex gp-flex-col"
+    >
+      
+    
+
+    
+
+    
+    <gp-row gp-data='{"background":{"desktop":{"attachment":"scroll","color":"transparent","image":{"height":0,"src":"","width":0},"position":{"x":50,"y":50},"repeat":"no-repeat","size":"cover","type":"color"}},"uid":"gayV4DfNdn"}' data-id="gayV4DfNdn" id="gayV4DfNdn" data-same-height-subgrid-container class="gayV4DfNdn gp-relative gp-mx-auto gp-mb-0 gp-grid gp-max-w-full gp-transition-colors gp-duration-200 gp-ease-in-out [&_*]:gp-max-w-full gp-grid-rows-[1fr]" style="--b:dashed;--bc:#121212;--bw:1px 1px 1px 1px;--shadow:none;--d:grid;--d-mobile:grid;--d-tablet:grid;--op:100%;--radius:var(--g-radius-none);--cg:8px;--gtc:minmax(0, 12fr);--w:var(--g-ct-w, 1200px);--bgc:transparent;--bgi:url();--bgp:50% 50%;--bgs:cover;--bgr:no-repeat;--bga:scroll;--pc:start">
+      
+
+      <div
+      data-same-height-display-contents
+      style="--jc:start"
+      class="g60Qqvoiec gp-relative gp-flex gp-flex-col"
+    >
+      
+    {% assign locationOrigin = request.origin | append: routes.root_url | split: '/' | join: '/' %}
+    <div data-id="gQ7JQWwxP_"
+        class="gQ7JQWwxP_"
+        style="--ta:left;--b:solid;--bc:#121212;--bw:0px;--shadow:none;--d:block;--d-mobile:block;--d-tablet:block;--op:100%;--radius:var(--g-radius-none);--mb:0px;--dynamic-source-color:#F4F4F4"
+      >
+      <div class="gp-flex" style="--jc:left">
+        <div
+          data-gp-text
+          class="gp-g-paragraph-1  gp-text-instant gp-text"
+          style="--w:100%;--w-tablet:100%;--w-mobile:100%;--tdt:auto;--ta:center;--line-clamp:unset;--line-clamp-tablet:unset;--line-clamp-mobile:unset;--weight:bold;--c:#000000;word-break:break-word;--bgc:transparent;--bgi:url();--bgp:50% 50%;--bgs:cover;--bgr:no-repeat;--bga:scroll;overflow:hidden;--tdl:"
+        >
+          <p>{{ section.settings.ggQ7JQWwxP__text | replace: '$locationOrigin', locationOrigin }}</p>
+        </div>
+      </div>
+    </div>
+    
+      <style id="custom-css-gQ7JQWwxP_">
+        .gQ7JQWwxP_ {
+
+}
+.gQ7JQWwxP_ p {
+
+}
+      </style>
+    
+    <div
+      role="presentation"
+      data-id="gZLp-QuF8S"
+      style="--b:solid;--bc:#121212;--bw:0px;--shadow:none;--d:block;--d-mobile:block;--d-tablet:block;--op:100%;--radius:var(--g-radius-none);--pt:0px;--pb:0px;--pt-mobile:0px;--pb-mobile:0px;--ta:center"
+      class="gp-group/image gp-relative force-publish-1774982690118 gp-flex-none gp-h-auto mobile:gp-flex-none mobile:gp-h-auto tablet:gp-flex-none tablet:gp-h-auto gZLp-QuF8S"
+    >
+      <div
+        
+        style="border-radius:inherit;--jc:center"
+        class="gp-h-full gp-w-full gp-flex pointer-events-auto"
+      >
+        
+    <img
+      alt="Alt image" width="1080" height="1080" draggable="false" quality-type quality-percent data-sizes="auto" sizes="100vw" src="{{ "gempages_492227510432433274-13165be2-e234-4594-baa9-3318b1f43f35.png" | file_url }}" isNotLazyload="true" srcset base-src="{{ "gempages_492227510432433274-13165be2-e234-4594-baa9-3318b1f43f35.png" | file_url }}" loading="lazy"
+      id=""
+      style="--h:auto;--h-tablet:auto;--h-mobile:auto;--radius:var(--g-radius-none);--aspect:1080/1080;--aspect-tablet:1080/1080;--aspect-mobile:1080/1080;--objf:cover"
+      class="gp-inline-block gp-w-full gp-max-w-full gp_lazyload"
+    />
+      </div>
+    </div>
+  
+      <style id="custom-css-gZLp-QuF8S">
+        .gZLp-QuF8S {
+
+}
+.gZLp-QuF8S > figure > img {
+
+}
+      </style>
+    
+    </div>
+
+      
+    </gp-row>
+  
+  
+    {% assign locationOrigin = request.origin | append: routes.root_url | split: '/' | join: '/' %}
+    <div data-id="gDx3WH23Eb"
+        class="gDx3WH23Eb"
+        style="--ta:left;--b:solid;--bc:#121212;--bw:0px;--shadow:none;--d:block;--d-mobile:block;--d-tablet:block;--op:100%;--radius:var(--g-radius-none);--mt:var(--g-s-xs);--dynamic-source-color:#F4F4F4"
+      >
+      <div class="gp-flex" style="--jc:left">
+        <div
+          data-gp-text
+          class=" gp-text-instant gp-text"
+          style="--w:100%;--w-tablet:100%;--w-mobile:100%;--tdt:auto;--ta:center;--line-clamp:unset;--line-clamp-tablet:unset;--line-clamp-mobile:unset;--ff:var(--g-font-Assistant, 'Assistant'), var(--g-font-body, body);--size:16px;--size-tablet:16px;--size-mobile:14px;--weight:bold;--c:#000000;word-break:break-word;--bgc:transparent;--bgi:url();--bgp:50% 50%;--bgs:cover;--bgr:no-repeat;--bga:scroll;overflow:hidden;--tdl:"
+        >
+          {{ section.settings.ggDx3WH23Eb_text | replace: '$locationOrigin', locationOrigin }}
+        </div>
+      </div>
+    </div>
+    
+      <style id="custom-css-gDx3WH23Eb">
+        .gDx3WH23Eb {
+
+}
+.gDx3WH23Eb p {
+
+}
+      </style>
+    
+    </div><div
+      data-same-height-display-contents
+      style="--jc:start"
+      class="g-ViBgoRIX gp-relative gp-flex gp-flex-col"
+    >
+      
+    
+
+    
+
+    
+    <gp-row gp-data='{"background":{"desktop":{"attachment":"scroll","color":"transparent","image":{"height":0,"src":"","width":0},"position":{"x":50,"y":50},"repeat":"no-repeat","size":"cover","type":"color"}},"uid":"g5aEPpTMwL"}' data-id="g5aEPpTMwL" id="g5aEPpTMwL" data-same-height-subgrid-container class="g5aEPpTMwL gp-relative gp-mx-auto gp-mb-0 gp-grid gp-max-w-full gp-transition-colors gp-duration-200 gp-ease-in-out [&_*]:gp-max-w-full gp-grid-rows-[1fr]" style="--b:dashed;--bc:#121212;--bw:1px 1px 1px 1px;--shadow:none;--d:grid;--d-mobile:grid;--d-tablet:grid;--op:100%;--radius:var(--g-radius-none);--cg:8px;--gtc:minmax(0, 12fr);--w:var(--g-ct-w, 1200px);--bgc:transparent;--bgi:url();--bgp:50% 50%;--bgs:cover;--bgr:no-repeat;--bga:scroll;--pc:start">
+      
+
+      <div
+      data-same-height-display-contents
+      style="--jc:start"
+      class="gMF1JVMWMi gp-relative gp-flex gp-flex-col"
+    >
+      
+    {% assign locationOrigin = request.origin | append: routes.root_url | split: '/' | join: '/' %}
+    <div data-id="go4iXtdnJ2"
+        class="go4iXtdnJ2"
+        style="--ta:left;--b:solid;--bc:#121212;--bw:0px;--shadow:none;--d:block;--d-mobile:block;--d-tablet:block;--op:100%;--radius:var(--g-radius-none);--mb:0px;--dynamic-source-color:#F4F4F4"
+      >
+      <div class="gp-flex" style="--jc:left">
+        <div
+          data-gp-text
+          class="gp-g-paragraph-1  gp-text-instant gp-text"
+          style="--w:100%;--w-tablet:100%;--w-mobile:100%;--tdt:auto;--ta:center;--line-clamp:unset;--line-clamp-tablet:unset;--line-clamp-mobile:unset;--weight:bold;--c:#000000;word-break:break-word;--bgc:transparent;--bgi:url();--bgp:50% 50%;--bgs:cover;--bgr:no-repeat;--bga:scroll;overflow:hidden;--tdl:"
+        >
+          <p>{{ section.settings.ggo4iXtdnJ2_text | replace: '$locationOrigin', locationOrigin }}</p>
+        </div>
+      </div>
+    </div>
+    
+      <style id="custom-css-go4iXtdnJ2">
+        .go4iXtdnJ2 {
+
+}
+.go4iXtdnJ2 p {
+
+}
+      </style>
+    
+    <div
+      role="presentation"
+      data-id="giwvoZR54t"
+      style="--b:solid;--bc:#121212;--bw:0px;--shadow:none;--d:block;--d-mobile:block;--d-tablet:block;--op:100%;--radius:var(--g-radius-none);--ta:center"
+      class="gp-group/image gp-relative force-publish-1774982690121 gp-flex-none gp-h-auto mobile:gp-flex-none mobile:gp-h-auto tablet:gp-flex-none tablet:gp-h-auto giwvoZR54t"
+    >
+      <div
+        
+        style="border-radius:inherit;--jc:center"
+        class="gp-h-full gp-w-full gp-flex pointer-events-auto"
+      >
+        
+    <img
+      alt="Alt image" width="768" height="768" draggable="false" quality-type quality-percent data-sizes="auto" sizes="100vw" src="{{ "gempages_492227510432433274-3508a886-0ba6-4396-b28c-2e7585e74430.jpg" | file_url }}" isNotLazyload="true" srcset base-src="{{ "gempages_492227510432433274-3508a886-0ba6-4396-b28c-2e7585e74430.jpg" | file_url }}" loading="lazy"
+      id=""
+      style="--h:auto;--h-tablet:auto;--h-mobile:auto;--radius:var(--g-radius-none);--aspect:768/768;--aspect-tablet:768/768;--aspect-mobile:768/768;--objf:cover"
+      class="gp-inline-block gp-w-full gp-max-w-full gp_lazyload"
+    />
+      </div>
+    </div>
+  
+      <style id="custom-css-giwvoZR54t">
+        .giwvoZR54t {
+
+}
+.giwvoZR54t > figure > img {
+
+}
+      </style>
+    
+    </div>
+
+      
+    </gp-row>
+  
+  
+    {% assign locationOrigin = request.origin | append: routes.root_url | split: '/' | join: '/' %}
+    <div data-id="gBvZt8oIdm"
+        class="gBvZt8oIdm"
+        style="--ta:left;--b:solid;--bc:#121212;--bw:0px;--shadow:none;--d:block;--d-mobile:block;--d-tablet:block;--op:100%;--radius:var(--g-radius-none);--mt:var(--g-s-xs);--dynamic-source-color:#F4F4F4"
+      >
+      <div class="gp-flex" style="--jc:left">
+        <div
+          data-gp-text
+          class=" gp-text-instant gp-text"
+          style="--w:100%;--w-tablet:100%;--w-mobile:100%;--tdt:auto;--ta:center;--line-clamp:unset;--line-clamp-tablet:unset;--line-clamp-mobile:unset;--ff:var(--g-font-Assistant, 'Assistant'), var(--g-font-body, body);--size:16px;--size-tablet:16px;--size-mobile:14px;--weight:bold;--c:#000000;word-break:break-word;--bgc:transparent;--bgi:url();--bgp:50% 50%;--bgs:cover;--bgr:no-repeat;--bga:scroll;overflow:hidden;--tdl:"
+        >
+          {{ section.settings.ggBvZt8oIdm_text | replace: '$locationOrigin', locationOrigin }}
+        </div>
+      </div>
+    </div>
+    
+      <style id="custom-css-gBvZt8oIdm">
+        .gBvZt8oIdm {
+
+}
+.gBvZt8oIdm p {
+
+}
+      </style>
+    
+    </div><div
+      data-same-height-display-contents
+      style="--jc:start"
+      class="g-fbYHAc3I gp-relative gp-flex gp-flex-col"
+    >
+      
+    
+
+    
+
+    
+    <gp-row gp-data='{"background":{"desktop":{"attachment":"scroll","color":"transparent","image":{"height":0,"src":"","width":0},"position":{"x":50,"y":50},"repeat":"no-repeat","size":"cover","type":"color"}},"uid":"gZT1_rj8oL"}' data-id="gZT1_rj8oL" id="gZT1_rj8oL" data-same-height-subgrid-container class="gZT1_rj8oL gp-relative gp-mx-auto gp-mb-0 gp-grid gp-max-w-full gp-transition-colors gp-duration-200 gp-ease-in-out [&_*]:gp-max-w-full gp-grid-rows-[1fr]" style="--b:dashed;--bc:#121212;--bw:1px 1px 1px 1px;--shadow:none;--d:grid;--d-mobile:grid;--d-tablet:grid;--op:100%;--radius:var(--g-radius-none);--cg:8px;--gtc:minmax(0, 12fr);--w:var(--g-ct-w, 1200px);--bgc:transparent;--bgi:url();--bgp:50% 50%;--bgs:cover;--bgr:no-repeat;--bga:scroll;--pc:start">
+      
+
+      <div
+      data-same-height-display-contents
+      style="--jc:start"
+      class="gYSHeU6qO9 gp-relative gp-flex gp-flex-col"
+    >
+      
+    {% assign locationOrigin = request.origin | append: routes.root_url | split: '/' | join: '/' %}
+    <div data-id="g7XXovPhIn"
+        class="g7XXovPhIn"
+        style="--ta:left;--b:solid;--bc:#121212;--bw:0px;--shadow:none;--d:block;--d-mobile:block;--d-tablet:block;--op:100%;--radius:var(--g-radius-none);--mb:0px;--dynamic-source-color:#F4F4F4"
+      >
+      <div class="gp-flex" style="--jc:left">
+        <div
+          data-gp-text
+          class="gp-g-paragraph-1  gp-text-instant gp-text"
+          style="--w:100%;--w-tablet:100%;--w-mobile:100%;--tdt:auto;--ta:center;--line-clamp:unset;--line-clamp-tablet:unset;--line-clamp-mobile:unset;--weight:bold;--c:#000000;word-break:break-word;--bgc:transparent;--bgi:url();--bgp:50% 50%;--bgs:cover;--bgr:no-repeat;--bga:scroll;overflow:hidden;--tdl:"
+        >
+          <p>{{ section.settings.gg7XXovPhIn_text | replace: '$locationOrigin', locationOrigin }}</p>
+        </div>
+      </div>
+    </div>
+    
+      <style id="custom-css-g7XXovPhIn">
+        .g7XXovPhIn {
+
+}
+.g7XXovPhIn p {
+
+}
+      </style>
+    
+    <div
+      role="presentation"
+      data-id="g3sXRduZlf"
+      style="--b:solid;--bc:#121212;--bw:0px;--shadow:none;--d:block;--d-mobile:block;--d-tablet:block;--op:100%;--radius:var(--g-radius-none);--ta:center"
+      class="gp-group/image gp-relative force-publish-1774982690124 gp-flex-none gp-h-auto mobile:gp-flex-none mobile:gp-h-auto tablet:gp-flex-none tablet:gp-h-auto g3sXRduZlf"
+    >
+      <div
+        
+        style="border-radius:inherit;--jc:center"
+        class="gp-h-full gp-w-full gp-flex pointer-events-auto"
+      >
+        
+    <img
+      alt="Alt image" width="280" height="280" draggable="false" quality-type quality-percent data-sizes="auto" sizes="100vw" src="{{ "gempages_492227510432433274-c0cc1bcd-5645-4c66-8a82-f3b8804351ab.png" | file_url }}" isNotLazyload="true" srcset base-src="{{ "gempages_492227510432433274-c0cc1bcd-5645-4c66-8a82-f3b8804351ab.png" | file_url }}" loading="lazy"
+      id=""
+      style="--h:auto;--h-tablet:auto;--h-mobile:auto;--radius:var(--g-radius-none);--aspect:280/280;--aspect-tablet:280/280;--aspect-mobile:280/280;--objf:cover"
+      class="gp-inline-block gp-w-full gp-max-w-full gp_lazyload"
+    />
+      </div>
+    </div>
+  
+      <style id="custom-css-g3sXRduZlf">
+        .g3sXRduZlf {
+
+}
+.g3sXRduZlf > figure > img {
+
+}
+      </style>
+    
+    </div>
+
+      
+    </gp-row>
+  
+  
+    {% assign locationOrigin = request.origin | append: routes.root_url | split: '/' | join: '/' %}
+    <div data-id="gP7tLHd4EV"
+        class="gP7tLHd4EV"
+        style="--ta:left;--b:solid;--bc:#121212;--bw:0px;--shadow:none;--d:block;--d-mobile:block;--d-tablet:block;--op:100%;--radius:var(--g-radius-none);--mt:var(--g-s-xs);--dynamic-source-color:#F4F4F4"
+      >
+      <div class="gp-flex" style="--jc:left">
+        <div
+          data-gp-text
+          class=" gp-text-instant gp-text"
+          style="--w:100%;--w-tablet:100%;--w-mobile:100%;--tdt:auto;--ta:center;--line-clamp:unset;--line-clamp-tablet:unset;--line-clamp-mobile:unset;--ff:var(--g-font-Assistant, 'Assistant'), var(--g-font-body, body);--size:16px;--size-tablet:16px;--size-mobile:14px;--weight:bold;--c:#000000;word-break:break-word;--bgc:transparent;--bgi:url();--bgp:50% 50%;--bgs:cover;--bgr:no-repeat;--bga:scroll;overflow:hidden;--tdl:"
+        >
+          {{ section.settings.ggP7tLHd4EV_text | replace: '$locationOrigin', locationOrigin }}
+        </div>
+      </div>
+    </div>
+    
+      <style id="custom-css-gP7tLHd4EV">
+        .gP7tLHd4EV {
+
+}
+.gP7tLHd4EV p {
+
+}
+      </style>
+    
+    </div>
+
+      
+    </gp-row>
+  
+  
+    </div>
+
+      
+    </gp-row>
+  
+  
+    
+
+    
+
+    
+    <gp-row gp-data='{"background":{"desktop":{"attachment":"scroll","color":"transparent","image":{"height":0,"src":"","width":0},"position":{"x":50,"y":50},"repeat":"no-repeat","size":"cover","type":"color"}},"uid":"gVzvm2aKlg"}' data-id="gVzvm2aKlg" id="gVzvm2aKlg" data-same-height-subgrid-container class="gVzvm2aKlg gp-relative gp-mx-auto gp-mb-0 gp-grid gp-max-w-full gp-transition-colors gp-duration-200 gp-ease-in-out [&_*]:gp-max-w-full gp-grid-rows-[1fr] add-btn add_cart_sub3x" style="--b:solid;--bc:#121212;--bw:0px;--shadow:none;--d:grid;--d-mobile:grid;--d-tablet:grid;--op:100%;--radius:var(--g-radius-none);--cg:8px;--gtc:minmax(0, 12fr);--w:var(--g-ct-w, 1200px);--bgc:transparent;--bgi:url();--bgp:50% 50%;--bgs:cover;--bgr:no-repeat;--bga:scroll;--pc:start">
+      
+
+      <div
+      data-same-height-display-contents
+      style="--jc:start"
+      class="gP0WzmM0Pe gp-relative gp-flex gp-flex-col"
+    >
+      
+    
+
+    
+
+    
+    <gp-row gp-data='{"background":{"desktop":{"attachment":"scroll","color":"transparent","image":{"height":0,"src":"","width":0},"position":{"x":50,"y":50},"repeat":"no-repeat","size":"cover","type":"color"}},"uid":"gSJta7tBKb"}' data-id="gSJta7tBKb" id="gSJta7tBKb" data-same-height-subgrid-container class="gSJta7tBKb gp-relative gp-mx-auto gp-mb-0 gp-grid gp-max-w-full gp-transition-colors gp-duration-200 gp-ease-in-out [&_*]:gp-max-w-full gp-grid-rows-[1fr]" style="--b:solid;--bc:#121212;--bw:0px;--shadow:none;--d:grid;--d-mobile:grid;--d-tablet:grid;--op:100%;--radius:var(--g-radius-none);--cg:8px;--gtc:minmax(0, 3fr) minmax(0, 3fr) minmax(0, 3fr) minmax(0, 3fr);--gtc-mobile:minmax(0, 3fr) minmax(0, 3fr) minmax(0, 3fr) minmax(0, 3fr);--w:var(--g-ct-w, 1200px);--bgc:transparent;--bgi:url();--bgp:50% 50%;--bgs:cover;--bgr:no-repeat;--bga:scroll;--pc:start">
+      
+
+      <div
+      data-same-height-display-contents
+      style="--jc:start"
+      class="gpHdTMJbBE gp-relative gp-flex gp-flex-col"
+    >
+      
+    
+
+    
+
+    
+    <gp-row gp-data='{"background":{"desktop":{"attachment":"scroll","color":"transparent","image":{"height":0,"src":"","width":0},"position":{"x":50,"y":50},"repeat":"no-repeat","size":"cover","type":"color"}},"uid":"gMHX2sHJUI"}' data-id="gMHX2sHJUI" id="gMHX2sHJUI" data-same-height-subgrid-container class="gMHX2sHJUI gp-relative gp-mx-auto gp-mb-0 gp-grid gp-max-w-full gp-transition-colors gp-duration-200 gp-ease-in-out [&_*]:gp-max-w-full gp-grid-rows-[1fr]" style="--b:dashed;--bc:#121212;--bw:1px 1px 1px 1px;--shadow:none;--d:grid;--d-mobile:grid;--d-tablet:grid;--op:100%;--radius:var(--g-radius-none);--cg:8px;--gtc:minmax(0, 12fr);--w:var(--g-ct-w, 1200px);--bgc:transparent;--bgi:url();--bgp:50% 50%;--bgs:cover;--bgr:no-repeat;--bga:scroll;--pc:start">
+      
+
+      <div
+      data-same-height-display-contents
+      style="--jc:start"
+      class="gqJHHwrJwe gp-relative gp-flex gp-flex-col"
+    >
+      
+    {% assign locationOrigin = request.origin | append: routes.root_url | split: '/' | join: '/' %}
+    <div data-id="g9xc4P1H06"
+        class="g9xc4P1H06"
+        style="--ta:left;--b:solid;--bc:#121212;--bw:0px;--shadow:none;--d:block;--d-mobile:block;--d-tablet:block;--op:100%;--radius:var(--g-radius-none);--mb:0px;--dynamic-source-color:#F4F4F4"
+      >
+      <div class="gp-flex" style="--jc:left">
+        <div
+          data-gp-text
+          class="gp-g-paragraph-1  gp-text-instant gp-text"
+          style="--w:100%;--w-tablet:100%;--w-mobile:100%;--tdt:auto;--ta:center;--line-clamp:unset;--line-clamp-tablet:unset;--line-clamp-mobile:unset;--weight:bold;--c:#000000;word-break:break-word;--bgc:transparent;--bgi:url();--bgp:50% 50%;--bgs:cover;--bgr:no-repeat;--bga:scroll;overflow:hidden;--tdl:"
+        >
+          <p>{{ section.settings.gg9xc4P1H06_text | replace: '$locationOrigin', locationOrigin }}</p>
+        </div>
+      </div>
+    </div>
+    
+      <style id="custom-css-g9xc4P1H06">
+        .g9xc4P1H06 {
+
+}
+.g9xc4P1H06 p {
+
+}
+      </style>
+    
+    <div
+      role="presentation"
+      data-id="g-Yv3sjLg3"
+      style="--b:solid;--bc:#121212;--bw:0px;--shadow:none;--d:block;--d-mobile:block;--d-tablet:block;--op:100%;--radius:var(--g-radius-none);--ta:center"
+      class="gp-group/image gp-relative force-publish-1774982690128 gp-flex-none gp-h-auto mobile:gp-flex-none mobile:gp-h-auto tablet:gp-flex-none tablet:gp-h-auto g-Yv3sjLg3"
+    >
+      <div
+        
+        style="border-radius:inherit;--jc:center"
+        class="gp-h-full gp-w-full gp-flex pointer-events-auto"
+      >
+        
+    <img
+      alt="Alt image" width="1080" height="1080" draggable="false" quality-type quality-percent data-sizes="auto" sizes="100vw" src="{{ "gempages_492227510432433274-d325df2b-5cea-423f-990e-68e37b61b5a5.jpg" | file_url }}" isNotLazyload="true" srcset base-src="{{ "gempages_492227510432433274-d325df2b-5cea-423f-990e-68e37b61b5a5.jpg" | file_url }}" loading="lazy"
+      id=""
+      style="--h:auto;--h-tablet:auto;--h-mobile:auto;--radius:var(--g-radius-none);--aspect:1080/1080;--aspect-tablet:1080/1080;--aspect-mobile:1080/1080;--objf:cover"
+      class="gp-inline-block gp-w-full gp-max-w-full gp_lazyload"
+    />
+      </div>
+    </div>
+  
+      <style id="custom-css-g-Yv3sjLg3">
+        .g-Yv3sjLg3 {
+
+}
+.g-Yv3sjLg3 > figure > img {
+
+}
+      </style>
+    
+    </div>
+
+      
+    </gp-row>
+  
+  
+    {% assign locationOrigin = request.origin | append: routes.root_url | split: '/' | join: '/' %}
+    <div data-id="gKoig742ox"
+        class="gKoig742ox"
+        style="--ta:left;--b:solid;--bc:#121212;--bw:0px;--shadow:none;--d:block;--d-mobile:block;--d-tablet:block;--op:100%;--radius:var(--g-radius-none);--mt:var(--g-s-xs);--dynamic-source-color:#F4F4F4"
+      >
+      <div class="gp-flex" style="--jc:left">
+        <div
+          data-gp-text
+          class=" gp-text-instant gp-text"
+          style="--w:100%;--w-tablet:100%;--w-mobile:100%;--tdt:auto;--ta:center;--line-clamp:unset;--line-clamp-tablet:unset;--line-clamp-mobile:unset;--ff:var(--g-font-Assistant, 'Assistant'), var(--g-font-body, body);--size:16px;--size-tablet:16px;--size-mobile:14px;--weight:bold;--c:#000000;word-break:break-word;--bgc:transparent;--bgi:url();--bgp:50% 50%;--bgs:cover;--bgr:no-repeat;--bga:scroll;overflow:hidden;--tdl:"
+        >
+          <p>{{ section.settings.ggKoig742ox_text | replace: '$locationOrigin', locationOrigin }}</p>
+        </div>
+      </div>
+    </div>
+    
+      <style id="custom-css-gKoig742ox">
+        .gKoig742ox {
+
+}
+.gKoig742ox p {
+
+}
+      </style>
+    
+    </div><div
+      data-same-height-display-contents
+      style="--jc:start"
+      class="gsdoKGP4R7 gp-relative gp-flex gp-flex-col"
+    >
+      
+    
+
+    
+
+    
+    <gp-row gp-data='{"background":{"desktop":{"attachment":"scroll","color":"transparent","image":{"height":0,"src":"","width":0},"position":{"x":50,"y":50},"repeat":"no-repeat","size":"cover","type":"color"}},"uid":"gWIYtzR9Gj"}' data-id="gWIYtzR9Gj" id="gWIYtzR9Gj" data-same-height-subgrid-container class="gWIYtzR9Gj gp-relative gp-mx-auto gp-mb-0 gp-grid gp-max-w-full gp-transition-colors gp-duration-200 gp-ease-in-out [&_*]:gp-max-w-full gp-grid-rows-[1fr]" style="--b:dashed;--bc:#121212;--bw:1px 1px 1px 1px;--shadow:none;--d:grid;--d-mobile:grid;--d-tablet:grid;--op:100%;--radius:var(--g-radius-none);--cg:8px;--gtc:minmax(0, 12fr);--w:var(--g-ct-w, 1200px);--bgc:transparent;--bgi:url();--bgp:50% 50%;--bgs:cover;--bgr:no-repeat;--bga:scroll;--pc:start">
+      
+
+      <div
+      data-same-height-display-contents
+      style="--jc:start"
+      class="gv9gDkix_I gp-relative gp-flex gp-flex-col"
+    >
+      
+    {% assign locationOrigin = request.origin | append: routes.root_url | split: '/' | join: '/' %}
+    <div data-id="g83YafJNKy"
+        class="g83YafJNKy"
+        style="--ta:left;--b:solid;--bc:#121212;--bw:0px;--shadow:none;--d:block;--d-mobile:block;--d-tablet:block;--op:100%;--radius:var(--g-radius-none);--mb:0px;--dynamic-source-color:#F4F4F4"
+      >
+      <div class="gp-flex" style="--jc:left">
+        <div
+          data-gp-text
+          class="gp-g-paragraph-1  gp-text-instant gp-text"
+          style="--w:100%;--w-tablet:100%;--w-mobile:100%;--tdt:auto;--ta:center;--line-clamp:unset;--line-clamp-tablet:unset;--line-clamp-mobile:unset;--weight:bold;--c:#000000;word-break:break-word;--bgc:transparent;--bgi:url();--bgp:50% 50%;--bgs:cover;--bgr:no-repeat;--bga:scroll;overflow:hidden;--tdl:"
+        >
+          <p>{{ section.settings.gg83YafJNKy_text | replace: '$locationOrigin', locationOrigin }}</p>
+        </div>
+      </div>
+    </div>
+    
+      <style id="custom-css-g83YafJNKy">
+        .g83YafJNKy {
+
+}
+.g83YafJNKy p {
+
+}
+      </style>
+    
+    <div
+      role="presentation"
+      data-id="g2JHauu-ap"
+      style="--b:solid;--bc:#121212;--bw:0px;--shadow:none;--d:block;--d-mobile:block;--d-tablet:block;--op:100%;--radius:var(--g-radius-none);--pt:0px;--pb:0px;--pt-mobile:0px;--pb-mobile:0px;--ta:center"
+      class="gp-group/image gp-relative force-publish-1774982690137 gp-flex-none gp-h-auto mobile:gp-flex-none mobile:gp-h-auto tablet:gp-flex-none tablet:gp-h-auto g2JHauu-ap"
+    >
+      <div
+        
+        style="border-radius:inherit;--jc:center"
+        class="gp-h-full gp-w-full gp-flex pointer-events-auto"
+      >
+        
+    <img
+      alt="Alt image" width="1080" height="1080" draggable="false" quality-type quality-percent data-sizes="auto" sizes="100vw" src="{{ "gempages_492227510432433274-13165be2-e234-4594-baa9-3318b1f43f35.png" | file_url }}" isNotLazyload="true" srcset base-src="{{ "gempages_492227510432433274-13165be2-e234-4594-baa9-3318b1f43f35.png" | file_url }}" loading="lazy"
+      id=""
+      style="--h:auto;--h-tablet:auto;--h-mobile:auto;--radius:var(--g-radius-none);--aspect:1080/1080;--aspect-tablet:1080/1080;--aspect-mobile:1080/1080;--objf:cover"
+      class="gp-inline-block gp-w-full gp-max-w-full gp_lazyload"
+    />
+      </div>
+    </div>
+  
+      <style id="custom-css-g2JHauu-ap">
+        .g2JHauu-ap {
+
+}
+.g2JHauu-ap > figure > img {
+
+}
+      </style>
+    
+    </div>
+
+      
+    </gp-row>
+  
+  
+    {% assign locationOrigin = request.origin | append: routes.root_url | split: '/' | join: '/' %}
+    <div data-id="g57DxC8RFs"
+        class="g57DxC8RFs"
+        style="--ta:left;--b:solid;--bc:#121212;--bw:0px;--shadow:none;--d:block;--d-mobile:block;--d-tablet:block;--op:100%;--radius:var(--g-radius-none);--mt:var(--g-s-xs);--dynamic-source-color:#F4F4F4"
+      >
+      <div class="gp-flex" style="--jc:left">
+        <div
+          data-gp-text
+          class=" gp-text-instant gp-text"
+          style="--w:100%;--w-tablet:100%;--w-mobile:100%;--tdt:auto;--ta:center;--line-clamp:unset;--line-clamp-tablet:unset;--line-clamp-mobile:unset;--ff:var(--g-font-Assistant, 'Assistant'), var(--g-font-body, body);--size:16px;--size-tablet:16px;--size-mobile:14px;--weight:bold;--c:#000000;word-break:break-word;--bgc:transparent;--bgi:url();--bgp:50% 50%;--bgs:cover;--bgr:no-repeat;--bga:scroll;overflow:hidden;--tdl:"
+        >
+          {{ section.settings.gg57DxC8RFs_text | replace: '$locationOrigin', locationOrigin }}
+        </div>
+      </div>
+    </div>
+    
+      <style id="custom-css-g57DxC8RFs">
+        .g57DxC8RFs {
+
+}
+.g57DxC8RFs p {
+
+}
+      </style>
+    
+    </div><div
+      data-same-height-display-contents
+      style="--jc:start"
+      class="gpcd_31YE7 gp-relative gp-flex gp-flex-col"
+    >
+      
+    
+
+    
+
+    
+    <gp-row gp-data='{"background":{"desktop":{"attachment":"scroll","color":"transparent","image":{"height":0,"src":"","width":0},"position":{"x":50,"y":50},"repeat":"no-repeat","size":"cover","type":"color"}},"uid":"g-wXj_3_Ny"}' data-id="g-wXj_3_Ny" id="g-wXj_3_Ny" data-same-height-subgrid-container class="g-wXj_3_Ny gp-relative gp-mx-auto gp-mb-0 gp-grid gp-max-w-full gp-transition-colors gp-duration-200 gp-ease-in-out [&_*]:gp-max-w-full gp-grid-rows-[1fr]" style="--b:dashed;--bc:#121212;--bw:1px 1px 1px 1px;--shadow:none;--d:grid;--d-mobile:grid;--d-tablet:grid;--op:100%;--radius:var(--g-radius-none);--cg:8px;--gtc:minmax(0, 12fr);--w:var(--g-ct-w, 1200px);--bgc:transparent;--bgi:url();--bgp:50% 50%;--bgs:cover;--bgr:no-repeat;--bga:scroll;--pc:start">
+      
+
+      <div
+      data-same-height-display-contents
+      style="--jc:start"
+      class="gZ6LDQxLwn gp-relative gp-flex gp-flex-col"
+    >
+      
+    {% assign locationOrigin = request.origin | append: routes.root_url | split: '/' | join: '/' %}
+    <div data-id="gCDbPLKChf"
+        class="gCDbPLKChf"
+        style="--ta:left;--b:solid;--bc:#121212;--bw:0px;--shadow:none;--d:block;--d-mobile:block;--d-tablet:block;--op:100%;--radius:var(--g-radius-none);--mb:0px;--dynamic-source-color:#F4F4F4"
+      >
+      <div class="gp-flex" style="--jc:left">
+        <div
+          data-gp-text
+          class="gp-g-paragraph-1  gp-text-instant gp-text"
+          style="--w:100%;--w-tablet:100%;--w-mobile:100%;--tdt:auto;--ta:center;--line-clamp:unset;--line-clamp-tablet:unset;--line-clamp-mobile:unset;--weight:bold;--c:#000000;word-break:break-word;--bgc:transparent;--bgi:url();--bgp:50% 50%;--bgs:cover;--bgr:no-repeat;--bga:scroll;overflow:hidden;--tdl:"
+        >
+          <p>{{ section.settings.ggCDbPLKChf_text | replace: '$locationOrigin', locationOrigin }}</p>
+        </div>
+      </div>
+    </div>
+    
+      <style id="custom-css-gCDbPLKChf">
+        .gCDbPLKChf {
+
+}
+.gCDbPLKChf p {
+
+}
+      </style>
+    
+    <div
+      role="presentation"
+      data-id="gMITx2b1Ln"
+      style="--b:solid;--bc:#121212;--bw:0px;--shadow:none;--d:block;--d-mobile:block;--d-tablet:block;--op:100%;--radius:var(--g-radius-none);--ta:center"
+      class="gp-group/image gp-relative force-publish-1774982690143 gp-flex-none gp-h-auto mobile:gp-flex-none mobile:gp-h-auto tablet:gp-flex-none tablet:gp-h-auto gMITx2b1Ln"
+    >
+      <div
+        
+        style="border-radius:inherit;--jc:center"
+        class="gp-h-full gp-w-full gp-flex pointer-events-auto"
+      >
+        
+    <img
+      alt="Alt image" width="768" height="768" draggable="false" quality-type quality-percent data-sizes="auto" sizes="100vw" src="{{ "gempages_492227510432433274-3508a886-0ba6-4396-b28c-2e7585e74430.jpg" | file_url }}" isNotLazyload="true" srcset base-src="{{ "gempages_492227510432433274-3508a886-0ba6-4396-b28c-2e7585e74430.jpg" | file_url }}" loading="lazy"
+      id=""
+      style="--h:auto;--h-tablet:auto;--h-mobile:auto;--radius:var(--g-radius-none);--aspect:768/768;--aspect-tablet:768/768;--aspect-mobile:768/768;--objf:cover"
+      class="gp-inline-block gp-w-full gp-max-w-full gp_lazyload"
+    />
+      </div>
+    </div>
+  
+      <style id="custom-css-gMITx2b1Ln">
+        .gMITx2b1Ln {
+
+}
+.gMITx2b1Ln > figure > img {
+
+}
+      </style>
+    
+    </div>
+
+      
+    </gp-row>
+  
+  
+    {% assign locationOrigin = request.origin | append: routes.root_url | split: '/' | join: '/' %}
+    <div data-id="gZOAxJ8sXO"
+        class="gZOAxJ8sXO"
+        style="--ta:left;--b:solid;--bc:#121212;--bw:0px;--shadow:none;--d:block;--d-mobile:block;--d-tablet:block;--op:100%;--radius:var(--g-radius-none);--mt:var(--g-s-xs);--dynamic-source-color:#F4F4F4"
+      >
+      <div class="gp-flex" style="--jc:left">
+        <div
+          data-gp-text
+          class=" gp-text-instant gp-text"
+          style="--w:100%;--w-tablet:100%;--w-mobile:100%;--tdt:auto;--ta:center;--line-clamp:unset;--line-clamp-tablet:unset;--line-clamp-mobile:unset;--ff:var(--g-font-Assistant, 'Assistant'), var(--g-font-body, body);--size:16px;--size-tablet:16px;--size-mobile:14px;--weight:bold;--c:#000000;word-break:break-word;--bgc:transparent;--bgi:url();--bgp:50% 50%;--bgs:cover;--bgr:no-repeat;--bga:scroll;overflow:hidden;--tdl:"
+        >
+          {{ section.settings.ggZOAxJ8sXO_text | replace: '$locationOrigin', locationOrigin }}
+        </div>
+      </div>
+    </div>
+    
+      <style id="custom-css-gZOAxJ8sXO">
+        .gZOAxJ8sXO {
+
+}
+.gZOAxJ8sXO p {
+
+}
+      </style>
+    
+    </div><div
+      data-same-height-display-contents
+      style="--jc:start"
+      class="gctDbLk-wS gp-relative gp-flex gp-flex-col"
+    >
+      
+    
+
+    
+
+    
+    <gp-row gp-data='{"background":{"desktop":{"attachment":"scroll","color":"transparent","image":{"height":0,"src":"","width":0},"position":{"x":50,"y":50},"repeat":"no-repeat","size":"cover","type":"color"}},"uid":"gPaRCes7fv"}' data-id="gPaRCes7fv" id="gPaRCes7fv" data-same-height-subgrid-container class="gPaRCes7fv gp-relative gp-mx-auto gp-mb-0 gp-grid gp-max-w-full gp-transition-colors gp-duration-200 gp-ease-in-out [&_*]:gp-max-w-full gp-grid-rows-[1fr]" style="--b:dashed;--bc:#121212;--bw:1px 1px 1px 1px;--shadow:none;--d:grid;--d-mobile:grid;--d-tablet:grid;--op:100%;--radius:var(--g-radius-none);--cg:8px;--gtc:minmax(0, 12fr);--w:var(--g-ct-w, 1200px);--bgc:transparent;--bgi:url();--bgp:50% 50%;--bgs:cover;--bgr:no-repeat;--bga:scroll;--pc:start">
+      
+
+      <div
+      data-same-height-display-contents
+      style="--jc:start"
+      class="gk_b-XQDMj gp-relative gp-flex gp-flex-col"
+    >
+      
+    {% assign locationOrigin = request.origin | append: routes.root_url | split: '/' | join: '/' %}
+    <div data-id="g_G5vInQAA"
+        class="g_G5vInQAA"
+        style="--ta:left;--b:solid;--bc:#121212;--bw:0px;--shadow:none;--d:block;--d-mobile:block;--d-tablet:block;--op:100%;--radius:var(--g-radius-none);--mb:0px;--dynamic-source-color:#F4F4F4"
+      >
+      <div class="gp-flex" style="--jc:left">
+        <div
+          data-gp-text
+          class="gp-g-paragraph-1  gp-text-instant gp-text"
+          style="--w:100%;--w-tablet:100%;--w-mobile:100%;--tdt:auto;--ta:center;--line-clamp:unset;--line-clamp-tablet:unset;--line-clamp-mobile:unset;--weight:bold;--c:#000000;word-break:break-word;--bgc:transparent;--bgi:url();--bgp:50% 50%;--bgs:cover;--bgr:no-repeat;--bga:scroll;overflow:hidden;--tdl:"
+        >
+          <p>{{ section.settings.gg_G5vInQAA_text | replace: '$locationOrigin', locationOrigin }}</p>
+        </div>
+      </div>
+    </div>
+    
+      <style id="custom-css-g_G5vInQAA">
+        .g_G5vInQAA {
+
+}
+.g_G5vInQAA p {
+
+}
+      </style>
+    
+    <div
+      role="presentation"
+      data-id="gZaTU0gdOc"
+      style="--b:solid;--bc:#121212;--bw:0px;--shadow:none;--d:block;--d-mobile:block;--d-tablet:block;--op:100%;--radius:var(--g-radius-none);--ta:center"
+      class="gp-group/image gp-relative force-publish-1774982690151 gp-flex-none gp-h-auto mobile:gp-flex-none mobile:gp-h-auto tablet:gp-flex-none tablet:gp-h-auto gZaTU0gdOc"
+    >
+      <div
+        
+        style="border-radius:inherit;--jc:center"
+        class="gp-h-full gp-w-full gp-flex pointer-events-auto"
+      >
+        
+    <img
+      alt="Alt image" width="211" height="211" draggable="false" quality-type quality-percent data-sizes="auto" sizes="100vw" src="{{ "gempages_492227510432433274-2429a817-3dc5-459a-989b-42a73ad30506.png" | file_url }}" isNotLazyload="true" srcset base-src="{{ "gempages_492227510432433274-2429a817-3dc5-459a-989b-42a73ad30506.png" | file_url }}" loading="lazy"
+      id=""
+      style="--h:auto;--h-tablet:auto;--h-mobile:auto;--radius:var(--g-radius-none);--aspect:211/211;--aspect-tablet:211/211;--aspect-mobile:211/211;--objf:cover"
+      class="gp-inline-block gp-w-full gp-max-w-full gp_lazyload"
+    />
+      </div>
+    </div>
+  
+      <style id="custom-css-gZaTU0gdOc">
+        .gZaTU0gdOc {
+
+}
+.gZaTU0gdOc > figure > img {
+
+}
+      </style>
+    
+    </div>
+
+      
+    </gp-row>
+  
+  
+    {% assign locationOrigin = request.origin | append: routes.root_url | split: '/' | join: '/' %}
+    <div data-id="gfuEP9AJVL"
+        class="gfuEP9AJVL"
+        style="--ta:left;--b:solid;--bc:#121212;--bw:0px;--shadow:none;--d:block;--d-mobile:block;--d-tablet:block;--op:100%;--radius:var(--g-radius-none);--mt:var(--g-s-xs);--dynamic-source-color:#F4F4F4"
+      >
+      <div class="gp-flex" style="--jc:left">
+        <div
+          data-gp-text
+          class=" gp-text-instant gp-text"
+          style="--w:100%;--w-tablet:100%;--w-mobile:100%;--tdt:auto;--ta:center;--line-clamp:unset;--line-clamp-tablet:unset;--line-clamp-mobile:unset;--ff:var(--g-font-Assistant, 'Assistant'), var(--g-font-body, body);--size:16px;--size-tablet:16px;--size-mobile:14px;--weight:bold;--c:#777777;word-break:break-word;--bgc:transparent;--bgi:url();--bgp:50% 50%;--bgs:cover;--bgr:no-repeat;--bga:scroll;overflow:hidden;--tdl:"
+        >
+          {{ section.settings.ggfuEP9AJVL_text | replace: '$locationOrigin', locationOrigin }}
+        </div>
+      </div>
+    </div>
+    
+      <style id="custom-css-gfuEP9AJVL">
+        .gfuEP9AJVL {
+
+}
+.gfuEP9AJVL p {
+
+}
+      </style>
+    
+    </div>
+
+      
+    </gp-row>
+  
+  
+    </div>
+
+      
+    </gp-row>
+  
+  
+    
+
+    
+
+    
+    <gp-row gp-data='{"background":{"desktop":{"attachment":"scroll","color":"transparent","image":{"height":0,"src":"","width":0},"position":{"x":50,"y":50},"repeat":"no-repeat","size":"cover","type":"color"}},"uid":"gpAzzIekma"}' data-id="gpAzzIekma" id="gpAzzIekma" data-same-height-subgrid-container class="gpAzzIekma gp-relative gp-mx-auto gp-mb-0 gp-grid gp-max-w-full gp-transition-colors gp-duration-200 gp-ease-in-out [&_*]:gp-max-w-full gp-grid-rows-[1fr] add-btn add_cart_sub2" style="--b:solid;--bc:#121212;--bw:0px;--shadow:none;--d:grid;--d-mobile:grid;--d-tablet:grid;--op:100%;--radius:var(--g-radius-none);--cg:8px;--gtc:minmax(0, 12fr);--w:var(--g-ct-w, 1200px);--bgc:transparent;--bgi:url();--bgp:50% 50%;--bgs:cover;--bgr:no-repeat;--bga:scroll;--pc:start">
+      
+
+      <div
+      data-same-height-display-contents
+      style="--jc:start"
+      class="gwZFQw9xmt gp-relative gp-flex gp-flex-col"
+    >
+      
+    
+
+    
+
+    
+    <gp-row gp-data='{"background":{"desktop":{"attachment":"scroll","color":"transparent","image":{"height":0,"src":"","width":0},"position":{"x":50,"y":50},"repeat":"no-repeat","size":"cover","type":"color"}},"uid":"gf-kf6_QSF"}' data-id="gf-kf6_QSF" id="gf-kf6_QSF" data-same-height-subgrid-container class="gf-kf6_QSF gp-relative gp-mx-auto gp-mb-0 gp-grid gp-max-w-full gp-transition-colors gp-duration-200 gp-ease-in-out [&_*]:gp-max-w-full gp-grid-rows-[1fr]" style="--b:solid;--bc:#121212;--bw:0px;--shadow:none;--d:grid;--d-mobile:grid;--d-tablet:grid;--op:100%;--radius:var(--g-radius-none);--cg:8px;--gtc:minmax(0, 3fr) minmax(0, 3fr) minmax(0, 3fr) minmax(0, 3fr);--gtc-mobile:minmax(0, 3fr) minmax(0, 3fr) minmax(0, 3fr) minmax(0, 3fr);--w:var(--g-ct-w, 1200px);--bgc:transparent;--bgi:url();--bgp:50% 50%;--bgs:cover;--bgr:no-repeat;--bga:scroll;--pc:start">
+      
+
+      <div
+      data-same-height-display-contents
+      style="--jc:start"
+      class="gpETUZb68q gp-relative gp-flex gp-flex-col"
+    >
+      
+    
+
+    
+
+    
+    <gp-row gp-data='{"background":{"desktop":{"attachment":"scroll","color":"transparent","image":{"height":0,"src":"","width":0},"position":{"x":50,"y":50},"repeat":"no-repeat","size":"cover","type":"color"}},"uid":"g3J1S2f28q"}' data-id="g3J1S2f28q" id="g3J1S2f28q" data-same-height-subgrid-container class="g3J1S2f28q gp-relative gp-mx-auto gp-mb-0 gp-grid gp-max-w-full gp-transition-colors gp-duration-200 gp-ease-in-out [&_*]:gp-max-w-full gp-grid-rows-[1fr]" style="--b:dashed;--bc:#121212;--bw:1px 1px 1px 1px;--shadow:none;--d:grid;--d-mobile:grid;--d-tablet:grid;--op:100%;--radius:var(--g-radius-none);--cg:8px;--gtc:minmax(0, 12fr);--w:var(--g-ct-w, 1200px);--bgc:transparent;--bgi:url();--bgp:50% 50%;--bgs:cover;--bgr:no-repeat;--bga:scroll;--pc:start">
+      
+
+      <div
+      data-same-height-display-contents
+      style="--jc:start"
+      class="gwqph8Vlzw gp-relative gp-flex gp-flex-col"
+    >
+      
+    {% assign locationOrigin = request.origin | append: routes.root_url | split: '/' | join: '/' %}
+    <div data-id="gkxCKkuzYi"
+        class="gkxCKkuzYi"
+        style="--ta:left;--b:solid;--bc:#121212;--bw:0px;--shadow:none;--d:block;--d-mobile:block;--d-tablet:block;--op:100%;--radius:var(--g-radius-none);--mb:0px;--dynamic-source-color:#F4F4F4"
+      >
+      <div class="gp-flex" style="--jc:left">
+        <div
+          data-gp-text
+          class="gp-g-paragraph-1  gp-text-instant gp-text"
+          style="--w:100%;--w-tablet:100%;--w-mobile:100%;--tdt:auto;--ta:center;--line-clamp:unset;--line-clamp-tablet:unset;--line-clamp-mobile:unset;--weight:bold;--c:#000000;word-break:break-word;--bgc:transparent;--bgi:url();--bgp:50% 50%;--bgs:cover;--bgr:no-repeat;--bga:scroll;overflow:hidden;--tdl:"
+        >
+          <p>{{ section.settings.ggkxCKkuzYi_text | replace: '$locationOrigin', locationOrigin }}</p>
+        </div>
+      </div>
+    </div>
+    
+      <style id="custom-css-gkxCKkuzYi">
+        .gkxCKkuzYi {
+
+}
+.gkxCKkuzYi p {
+
+}
+      </style>
+    
+    <div
+      role="presentation"
+      data-id="gPryHHycks"
+      style="--b:solid;--bc:#121212;--bw:0px;--shadow:none;--d:block;--d-mobile:block;--d-tablet:block;--op:100%;--radius:var(--g-radius-none);--ta:center"
+      class="gp-group/image gp-relative force-publish-1774982690209 gp-flex-none gp-h-auto mobile:gp-flex-none mobile:gp-h-auto tablet:gp-flex-none tablet:gp-h-auto gPryHHycks"
+    >
+      <div
+        
+        style="border-radius:inherit;--jc:center"
+        class="gp-h-full gp-w-full gp-flex pointer-events-auto"
+      >
+        
+    <img
+      alt="Alt image" width="1080" height="1080" draggable="false" quality-type quality-percent data-sizes="auto" sizes="100vw" src="{{ "gempages_492227510432433274-d325df2b-5cea-423f-990e-68e37b61b5a5.jpg" | file_url }}" isNotLazyload="true" srcset base-src="{{ "gempages_492227510432433274-d325df2b-5cea-423f-990e-68e37b61b5a5.jpg" | file_url }}" loading="lazy"
+      id=""
+      style="--h:auto;--h-tablet:auto;--h-mobile:auto;--radius:var(--g-radius-none);--aspect:1080/1080;--aspect-tablet:1080/1080;--aspect-mobile:1080/1080;--objf:cover"
+      class="gp-inline-block gp-w-full gp-max-w-full gp_lazyload"
+    />
+      </div>
+    </div>
+  
+      <style id="custom-css-gPryHHycks">
+        .gPryHHycks {
+
+}
+.gPryHHycks > figure > img {
+
+}
+      </style>
+    
+    </div>
+
+      
+    </gp-row>
+  
+  
+    {% assign locationOrigin = request.origin | append: routes.root_url | split: '/' | join: '/' %}
+    <div data-id="gW5ZdwhtZq"
+        class="gW5ZdwhtZq"
+        style="--ta:left;--b:solid;--bc:#121212;--bw:0px;--shadow:none;--d:block;--d-mobile:block;--d-tablet:block;--op:100%;--radius:var(--g-radius-none);--mt:var(--g-s-xs);--dynamic-source-color:#F4F4F4"
+      >
+      <div class="gp-flex" style="--jc:left">
+        <div
+          data-gp-text
+          class=" gp-text-instant gp-text"
+          style="--w:100%;--w-tablet:100%;--w-mobile:100%;--tdt:auto;--ta:center;--line-clamp:unset;--line-clamp-tablet:unset;--line-clamp-mobile:unset;--ff:var(--g-font-Assistant, 'Assistant'), var(--g-font-body, body);--size:16px;--size-tablet:16px;--size-mobile:14px;--weight:bold;--c:#000000;word-break:break-word;--bgc:transparent;--bgi:url();--bgp:50% 50%;--bgs:cover;--bgr:no-repeat;--bga:scroll;overflow:hidden;--tdl:"
+        >
+          <p>{{ section.settings.ggW5ZdwhtZq_text | replace: '$locationOrigin', locationOrigin }}</p>
+        </div>
+      </div>
+    </div>
+    
+      <style id="custom-css-gW5ZdwhtZq">
+        .gW5ZdwhtZq {
+
+}
+.gW5ZdwhtZq p {
+
+}
+      </style>
+    
+    </div><div
+      data-same-height-display-contents
+      style="--jc:start"
+      class="gPwPxdQtyP gp-relative gp-flex gp-flex-col"
+    >
+      
+    
+
+    
+
+    
+    <gp-row gp-data='{"background":{"desktop":{"attachment":"scroll","color":"transparent","image":{"height":0,"src":"","width":0},"position":{"x":50,"y":50},"repeat":"no-repeat","size":"cover","type":"color"}},"uid":"g61QIsDvy9"}' data-id="g61QIsDvy9" id="g61QIsDvy9" data-same-height-subgrid-container class="g61QIsDvy9 gp-relative gp-mx-auto gp-mb-0 gp-grid gp-max-w-full gp-transition-colors gp-duration-200 gp-ease-in-out [&_*]:gp-max-w-full gp-grid-rows-[1fr]" style="--b:dashed;--bc:#121212;--bw:1px 1px 1px 1px;--shadow:none;--d:grid;--d-mobile:grid;--d-tablet:grid;--op:100%;--radius:var(--g-radius-none);--cg:8px;--gtc:minmax(0, 12fr);--w:var(--g-ct-w, 1200px);--bgc:transparent;--bgi:url();--bgp:50% 50%;--bgs:cover;--bgr:no-repeat;--bga:scroll;--pc:start">
+      
+
+      <div
+      data-same-height-display-contents
+      style="--jc:start"
+      class="gm8chIdjXR gp-relative gp-flex gp-flex-col"
+    >
+      
+    {% assign locationOrigin = request.origin | append: routes.root_url | split: '/' | join: '/' %}
+    <div data-id="gayNWq1fp6"
+        class="gayNWq1fp6"
+        style="--ta:left;--b:solid;--bc:#121212;--bw:0px;--shadow:none;--d:block;--d-mobile:block;--d-tablet:block;--op:100%;--radius:var(--g-radius-none);--mb:0px;--dynamic-source-color:#F4F4F4"
+      >
+      <div class="gp-flex" style="--jc:left">
+        <div
+          data-gp-text
+          class="gp-g-paragraph-1  gp-text-instant gp-text"
+          style="--w:100%;--w-tablet:100%;--w-mobile:100%;--tdt:auto;--ta:center;--line-clamp:unset;--line-clamp-tablet:unset;--line-clamp-mobile:unset;--weight:bold;--c:#000000;word-break:break-word;--bgc:transparent;--bgi:url();--bgp:50% 50%;--bgs:cover;--bgr:no-repeat;--bga:scroll;overflow:hidden;--tdl:"
+        >
+          <p>{{ section.settings.ggayNWq1fp6_text | replace: '$locationOrigin', locationOrigin }}</p>
+        </div>
+      </div>
+    </div>
+    
+      <style id="custom-css-gayNWq1fp6">
+        .gayNWq1fp6 {
+
+}
+.gayNWq1fp6 p {
+
+}
+      </style>
+    
+    <div
+      role="presentation"
+      data-id="gvtSd0sK3Y"
+      style="--b:solid;--bc:#121212;--bw:0px;--shadow:none;--d:block;--d-mobile:block;--d-tablet:block;--op:100%;--radius:var(--g-radius-none);--pt:0px;--pb:0px;--pt-mobile:0px;--pb-mobile:0px;--ta:center"
+      class="gp-group/image gp-relative force-publish-1774982690212 gp-flex-none gp-h-auto mobile:gp-flex-none mobile:gp-h-auto tablet:gp-flex-none tablet:gp-h-auto gvtSd0sK3Y"
+    >
+      <div
+        
+        style="border-radius:inherit;--jc:center"
+        class="gp-h-full gp-w-full gp-flex pointer-events-auto"
+      >
+        
+    <img
+      alt="Alt image" width="1080" height="1080" draggable="false" quality-type quality-percent data-sizes="auto" sizes="100vw" src="{{ "gempages_492227510432433274-13165be2-e234-4594-baa9-3318b1f43f35.png" | file_url }}" isNotLazyload="true" srcset base-src="{{ "gempages_492227510432433274-13165be2-e234-4594-baa9-3318b1f43f35.png" | file_url }}" loading="lazy"
+      id=""
+      style="--h:auto;--h-tablet:auto;--h-mobile:auto;--radius:var(--g-radius-none);--aspect:1080/1080;--aspect-tablet:1080/1080;--aspect-mobile:1080/1080;--objf:cover"
+      class="gp-inline-block gp-w-full gp-max-w-full gp_lazyload"
+    />
+      </div>
+    </div>
+  
+      <style id="custom-css-gvtSd0sK3Y">
+        .gvtSd0sK3Y {
+
+}
+.gvtSd0sK3Y > figure > img {
+
+}
+      </style>
+    
+    </div>
+
+      
+    </gp-row>
+  
+  
+    {% assign locationOrigin = request.origin | append: routes.root_url | split: '/' | join: '/' %}
+    <div data-id="gm6Z5nDfZA"
+        class="gm6Z5nDfZA"
+        style="--ta:left;--b:solid;--bc:#121212;--bw:0px;--shadow:none;--d:block;--d-mobile:block;--d-tablet:block;--op:100%;--radius:var(--g-radius-none);--mt:var(--g-s-xs);--dynamic-source-color:#F4F4F4"
+      >
+      <div class="gp-flex" style="--jc:left">
+        <div
+          data-gp-text
+          class=" gp-text-instant gp-text"
+          style="--w:100%;--w-tablet:100%;--w-mobile:100%;--tdt:auto;--ta:center;--line-clamp:unset;--line-clamp-tablet:unset;--line-clamp-mobile:unset;--ff:var(--g-font-Assistant, 'Assistant'), var(--g-font-body, body);--size:16px;--size-tablet:16px;--size-mobile:14px;--weight:bold;--c:#000000;word-break:break-word;--bgc:transparent;--bgi:url();--bgp:50% 50%;--bgs:cover;--bgr:no-repeat;--bga:scroll;overflow:hidden;--tdl:"
+        >
+          {{ section.settings.ggm6Z5nDfZA_text | replace: '$locationOrigin', locationOrigin }}
+        </div>
+      </div>
+    </div>
+    
+      <style id="custom-css-gm6Z5nDfZA">
+        .gm6Z5nDfZA {
+
+}
+.gm6Z5nDfZA p {
+
+}
+      </style>
+    
+    </div><div
+      data-same-height-display-contents
+      style="--jc:start"
+      class="gKwCtITv9i gp-relative gp-flex gp-flex-col"
+    >
+      
+    
+
+    
+
+    
+    <gp-row gp-data='{"background":{"desktop":{"attachment":"scroll","color":"transparent","image":{"height":0,"src":"","width":0},"position":{"x":50,"y":50},"repeat":"no-repeat","size":"cover","type":"color"}},"uid":"gRhWKnAkyp"}' data-id="gRhWKnAkyp" id="gRhWKnAkyp" data-same-height-subgrid-container class="gRhWKnAkyp gp-relative gp-mx-auto gp-mb-0 gp-grid gp-max-w-full gp-transition-colors gp-duration-200 gp-ease-in-out [&_*]:gp-max-w-full gp-grid-rows-[1fr]" style="--b:dashed;--bc:#121212;--bw:1px 1px 1px 1px;--shadow:none;--d:grid;--d-mobile:grid;--d-tablet:grid;--op:100%;--radius:var(--g-radius-none);--cg:8px;--gtc:minmax(0, 12fr);--w:var(--g-ct-w, 1200px);--bgc:transparent;--bgi:url();--bgp:50% 50%;--bgs:cover;--bgr:no-repeat;--bga:scroll;--pc:start">
+      
+
+      <div
+      data-same-height-display-contents
+      style="--jc:start"
+      class="gOAm1N_cgW gp-relative gp-flex gp-flex-col"
+    >
+      
+    {% assign locationOrigin = request.origin | append: routes.root_url | split: '/' | join: '/' %}
+    <div data-id="gqEvBLQZsu"
+        class="gqEvBLQZsu"
+        style="--ta:left;--b:solid;--bc:#121212;--bw:0px;--shadow:none;--d:block;--d-mobile:block;--d-tablet:block;--op:100%;--radius:var(--g-radius-none);--mb:0px;--dynamic-source-color:#F4F4F4"
+      >
+      <div class="gp-flex" style="--jc:left">
+        <div
+          data-gp-text
+          class="gp-g-paragraph-1  gp-text-instant gp-text"
+          style="--w:100%;--w-tablet:100%;--w-mobile:100%;--tdt:auto;--ta:center;--line-clamp:unset;--line-clamp-tablet:unset;--line-clamp-mobile:unset;--weight:bold;--c:#000000;word-break:break-word;--bgc:transparent;--bgi:url();--bgp:50% 50%;--bgs:cover;--bgr:no-repeat;--bga:scroll;overflow:hidden;--tdl:"
+        >
+          <p>{{ section.settings.ggqEvBLQZsu_text | replace: '$locationOrigin', locationOrigin }}</p>
+        </div>
+      </div>
+    </div>
+    
+      <style id="custom-css-gqEvBLQZsu">
+        .gqEvBLQZsu {
+
+}
+.gqEvBLQZsu p {
+
+}
+      </style>
+    
+    <div
+      role="presentation"
+      data-id="g6Zt1nOgCr"
+      style="--b:solid;--bc:#121212;--bw:0px;--shadow:none;--d:block;--d-mobile:block;--d-tablet:block;--op:100%;--radius:var(--g-radius-none);--ta:center"
+      class="gp-group/image gp-relative force-publish-1774982690220 gp-flex-none gp-h-auto mobile:gp-flex-none mobile:gp-h-auto tablet:gp-flex-none tablet:gp-h-auto g6Zt1nOgCr"
+    >
+      <div
+        
+        style="border-radius:inherit;--jc:center"
+        class="gp-h-full gp-w-full gp-flex pointer-events-auto"
+      >
+        
+    <img
+      alt="Alt image" width="211" height="211" draggable="false" quality-type quality-percent data-sizes="auto" sizes="100vw" src="{{ "gempages_492227510432433274-c8e2c82d-891c-46da-9c41-c188ce7978cd.png" | file_url }}" isNotLazyload="true" srcset base-src="{{ "gempages_492227510432433274-c8e2c82d-891c-46da-9c41-c188ce7978cd.png" | file_url }}" loading="lazy"
+      id=""
+      style="--h:auto;--h-tablet:auto;--h-mobile:auto;--radius:var(--g-radius-none);--aspect:211/211;--aspect-tablet:211/211;--aspect-mobile:211/211;--objf:cover"
+      class="gp-inline-block gp-w-full gp-max-w-full gp_lazyload"
+    />
+      </div>
+    </div>
+  
+      <style id="custom-css-g6Zt1nOgCr">
+        .g6Zt1nOgCr {
+
+}
+.g6Zt1nOgCr > figure > img {
+
+}
+      </style>
+    
+    </div>
+
+      
+    </gp-row>
+  
+  
+    {% assign locationOrigin = request.origin | append: routes.root_url | split: '/' | join: '/' %}
+    <div data-id="gsTURZJnLf"
+        class="gsTURZJnLf"
+        style="--ta:left;--b:solid;--bc:#121212;--bw:0px;--shadow:none;--d:block;--d-mobile:block;--d-tablet:block;--op:100%;--radius:var(--g-radius-none);--mt:var(--g-s-xs);--dynamic-source-color:#F4F4F4"
+      >
+      <div class="gp-flex" style="--jc:left">
+        <div
+          data-gp-text
+          class=" gp-text-instant gp-text"
+          style="--w:100%;--w-tablet:100%;--w-mobile:100%;--tdt:auto;--ta:center;--line-clamp:unset;--line-clamp-tablet:unset;--line-clamp-mobile:unset;--ff:var(--g-font-Assistant, 'Assistant'), var(--g-font-body, body);--size:16px;--size-tablet:16px;--size-mobile:14px;--weight:bold;--c:#777777;word-break:break-word;--bgc:transparent;--bgi:url();--bgp:50% 50%;--bgs:cover;--bgr:no-repeat;--bga:scroll;overflow:hidden;--tdl:"
+        >
+          {{ section.settings.ggsTURZJnLf_text | replace: '$locationOrigin', locationOrigin }}
+        </div>
+      </div>
+    </div>
+    
+      <style id="custom-css-gsTURZJnLf">
+        .gsTURZJnLf {
+
+}
+.gsTURZJnLf p {
+
+}
+      </style>
+    
+    </div><div
+      data-same-height-display-contents
+      style="--jc:start"
+      class="gy7hAGF_K1 gp-relative gp-flex gp-flex-col"
+    >
+      
+    
+
+    
+
+    
+    <gp-row gp-data='{"background":{"desktop":{"attachment":"scroll","color":"transparent","image":{"height":0,"src":"","width":0},"position":{"x":50,"y":50},"repeat":"no-repeat","size":"cover","type":"color"}},"uid":"ghONy1bysB"}' data-id="ghONy1bysB" id="ghONy1bysB" data-same-height-subgrid-container class="ghONy1bysB gp-relative gp-mx-auto gp-mb-0 gp-grid gp-max-w-full gp-transition-colors gp-duration-200 gp-ease-in-out [&_*]:gp-max-w-full gp-grid-rows-[1fr]" style="--b:dashed;--bc:#121212;--bw:1px 1px 1px 1px;--shadow:none;--d:grid;--d-mobile:grid;--d-tablet:grid;--op:100%;--radius:var(--g-radius-none);--cg:8px;--gtc:minmax(0, 12fr);--w:var(--g-ct-w, 1200px);--bgc:transparent;--bgi:url();--bgp:50% 50%;--bgs:cover;--bgr:no-repeat;--bga:scroll;--pc:start">
+      
+
+      <div
+      data-same-height-display-contents
+      style="--jc:start"
+      class="gCLzp1p9wj gp-relative gp-flex gp-flex-col"
+    >
+      
+    {% assign locationOrigin = request.origin | append: routes.root_url | split: '/' | join: '/' %}
+    <div data-id="g4eMJsXHEd"
+        class="g4eMJsXHEd"
+        style="--ta:left;--b:solid;--bc:#121212;--bw:0px;--shadow:none;--d:block;--d-mobile:block;--d-tablet:block;--op:100%;--radius:var(--g-radius-none);--mb:0px;--dynamic-source-color:#F4F4F4"
+      >
+      <div class="gp-flex" style="--jc:left">
+        <div
+          data-gp-text
+          class="gp-g-paragraph-1  gp-text-instant gp-text"
+          style="--w:100%;--w-tablet:100%;--w-mobile:100%;--tdt:auto;--ta:center;--line-clamp:unset;--line-clamp-tablet:unset;--line-clamp-mobile:unset;--weight:bold;--c:#000000;word-break:break-word;--bgc:transparent;--bgi:url();--bgp:50% 50%;--bgs:cover;--bgr:no-repeat;--bga:scroll;overflow:hidden;--tdl:"
+        >
+          <p>{{ section.settings.gg4eMJsXHEd_text | replace: '$locationOrigin', locationOrigin }}</p>
+        </div>
+      </div>
+    </div>
+    
+      <style id="custom-css-g4eMJsXHEd">
+        .g4eMJsXHEd {
+
+}
+.g4eMJsXHEd p {
+
+}
+      </style>
+    
+    <div
+      role="presentation"
+      data-id="gWWjpKtHYs"
+      style="--b:solid;--bc:#121212;--bw:0px;--shadow:none;--d:block;--d-mobile:block;--d-tablet:block;--op:100%;--radius:var(--g-radius-none);--ta:center"
+      class="gp-group/image gp-relative force-publish-1774982690223 gp-flex-none gp-h-auto mobile:gp-flex-none mobile:gp-h-auto tablet:gp-flex-none tablet:gp-h-auto gWWjpKtHYs"
+    >
+      <div
+        
+        style="border-radius:inherit;--jc:center"
+        class="gp-h-full gp-w-full gp-flex pointer-events-auto"
+      >
+        
+    <img
+      alt="Alt image" width="211" height="211" draggable="false" quality-type quality-percent data-sizes="auto" sizes="100vw" src="{{ "gempages_492227510432433274-2429a817-3dc5-459a-989b-42a73ad30506.png" | file_url }}" isNotLazyload="true" srcset base-src="{{ "gempages_492227510432433274-2429a817-3dc5-459a-989b-42a73ad30506.png" | file_url }}" loading="lazy"
+      id=""
+      style="--h:auto;--h-tablet:auto;--h-mobile:auto;--radius:var(--g-radius-none);--aspect:211/211;--aspect-tablet:211/211;--aspect-mobile:211/211;--objf:cover"
+      class="gp-inline-block gp-w-full gp-max-w-full gp_lazyload"
+    />
+      </div>
+    </div>
+  
+      <style id="custom-css-gWWjpKtHYs">
+        .gWWjpKtHYs {
+
+}
+.gWWjpKtHYs > figure > img {
+
+}
+      </style>
+    
+    </div>
+
+      
+    </gp-row>
+  
+  
+    {% assign locationOrigin = request.origin | append: routes.root_url | split: '/' | join: '/' %}
+    <div data-id="gzEr20KOH8"
+        class="gzEr20KOH8"
+        style="--ta:left;--b:solid;--bc:#121212;--bw:0px;--shadow:none;--d:block;--d-mobile:block;--d-tablet:block;--op:100%;--radius:var(--g-radius-none);--mt:var(--g-s-xs);--dynamic-source-color:#F4F4F4"
+      >
+      <div class="gp-flex" style="--jc:left">
+        <div
+          data-gp-text
+          class=" gp-text-instant gp-text"
+          style="--w:100%;--w-tablet:100%;--w-mobile:100%;--tdt:auto;--ta:center;--line-clamp:unset;--line-clamp-tablet:unset;--line-clamp-mobile:unset;--ff:var(--g-font-Assistant, 'Assistant'), var(--g-font-body, body);--size:16px;--size-tablet:16px;--size-mobile:14px;--weight:bold;--c:#777777;word-break:break-word;--bgc:transparent;--bgi:url();--bgp:50% 50%;--bgs:cover;--bgr:no-repeat;--bga:scroll;overflow:hidden;--tdl:"
+        >
+          {{ section.settings.ggzEr20KOH8_text | replace: '$locationOrigin', locationOrigin }}
+        </div>
+      </div>
+    </div>
+    
+      <style id="custom-css-gzEr20KOH8">
+        .gzEr20KOH8 {
+
+}
+.gzEr20KOH8 p {
+
+}
+      </style>
+    
+    </div>
+
+      
+    </gp-row>
+  
+  
+    </div>
+
+      
+    </gp-row>
+  
+  
+  
+    <div
+      
+      style="--b:solid;--bc:#121212;--bw:0px;--shadow:none;--d:block;--d-mobile:block;--d-tablet:block;--op:100%;--radius:var(--g-radius-none);--mt:30px;--ta:center;--bgc:transparent;--bgi:url();--bgp:50% 50%;--bgs:cover;--bgr:no-repeat;--bga:scroll"
+      data-keep-class="true"
+      class="gLaHP0AvhJ gp-custom-code">
+      <div>
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+
+<p style="display:none;" id="numberDisplay">1</p>
+<script>
+$(document).ready(function() {
+    $('.gp-plus').click(function() {
+        var value = parseInt($('#numberDisplay').text());
+        $('#numberDisplay').text(value + 1);
+    });
+
+    $('.gp-minus').click(function() {
+        var value = parseInt($('#numberDisplay').text());
+        if (value > 1) {  // Only decrease if value is greater than 1
+            $('#numberDisplay').text(value - 1);
+        }
+    });
+
+    $('.add_cart_sub1').on('click', function() {
+        var quantity = parseInt($('#numberDisplay').text());  // Read the current value from numberDisplay
+        $.ajax({
+            type: 'POST',
+            url: '/cart/add.js',
+            data: {
+                items: [{
+                    quantity: quantity,  // Use the current value as the quantity
+                    id: 48119967088939
+                },
+                {
+                    id: 48822025060651, // Second variant ID
+                    quantity: 1
+                }
+                ]
+            },
+            dataType: 'json', 
+            success: function(data) { 
+                $('#CartCount span:first').text(data.quantity);
+                console.log(data.quantity);
+                
+            },
+            error: function(jqXHR, textStatus, errorThrown) {
+                console.log("AJAX request failed: ", textStatus, errorThrown);
+            }
+        });
+    });
+});
+</script>
+<p class="btn-style add-btn add_cart_new2 add_cart_sub1 active-class">ADD TO BAG →</p>
+    </div>
+    </div>
+  
+      <style id="custom-css-gLaHP0AvhJ">
+        .btn-form{
+	margin-bottom: 0px !important;
+}
+.btn-style{
+	border: 1px solid #00d3cc;
+	border-radius: 3px;
+	color: #ffffff !important;
+	padding: 13px 30px;
+	background: linear-gradient(273.93deg, #00F736 -21.23%, #00A6FF 112.32%) !important;
+	display: block;
+	text-align: center !important;
+	font-weight: bold !important;
+	cursor: pointer;
+	max-width: 100% !important;
+	width: 100% !important;
+	font-family: 'Inter' !important;
+	margin: 0 auto !important;
+}
+@media only screen and (max-width: 767px){
+.btn-style{
+width: 100% !important;
+}
+}
+      </style>
+    
+  
+    <div
+      
+      style="--b:solid;--bc:#121212;--bw:0px;--shadow:none;--d:block;--d-mobile:block;--d-tablet:block;--op:100%;--radius:var(--g-radius-none);--mt:0px;--ta:center;--bgc:transparent;--bgi:url();--bgp:50% 50%;--bgs:cover;--bgr:no-repeat;--bga:scroll"
+      data-keep-class="true"
+      class="gvZu-kthTQ gp-custom-code">
+      <div>
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+
+<p style="display:none;" id="numberDisplay6x">1</p>
+<script>
+$(document).ready(function() {
+    $('.gp-plus').click(function() {
+        var value = parseInt($('#numberDisplay6x').text());
+        $('#numberDisplay6x').text(value + 1);
+    });
+
+    $('.gp-minus').click(function() {
+        var value = parseInt($('#numberDisplay6x').text());
+        if (value > 1) {  // Only decrease if value is greater than 1
+            $('#numberDisplay6x').text(value - 1);
+        }
+    });
+
+    $('.add_cart_sub6x').on('click', function() {
+        var quantity = parseInt($('#numberDisplay6x').text());  // Read the current value from numberDisplay
+        $.ajax({
+            type: 'POST',
+            url: '/cart/add.js',
+            data: {
+                items: [{
+                    quantity: quantity,  // Use the current value as the quantity
+                    id: 48119967088939
+                },
+                {
+                    id: 48689915461931, // Second variant ID
+                    quantity: 6
+                },
+                 {
+                    id: 48822025060651, // Second variant ID
+                    quantity: 1
+                },
+                {
+                    id: 48822045638955, // Second variant ID
+                    quantity: 1
+                },
+                {
+                    id: 48822068609323, // Second variant ID
+                    quantity: 1
+                },
+                {
+                    id: 48822080110891, // Second variant ID
+                    quantity: 1
+                }
+                ]
+            },
+            dataType: 'json', 
+            success: function(data) { 
+                $('#CartCount span:first').text(data.quantity);
+                console.log(data.quantity);
+                
+            },
+            error: function(jqXHR, textStatus, errorThrown) {
+                console.log("AJAX request failed: ", textStatus, errorThrown);
+            }
+        });
+    });
+});
+</script>
+<p class="btn-style add-btn add_cart_sub6x">ADD TO BAG 6x→</p>
+    </div>
+    </div>
+  
+  
+    <div
+      
+      style="--b:solid;--bc:#121212;--bw:0px;--shadow:none;--d:block;--d-mobile:block;--d-tablet:block;--op:100%;--radius:var(--g-radius-none);--mt:0px;--ta:center;--bgc:transparent;--bgi:url();--bgp:50% 50%;--bgs:cover;--bgr:no-repeat;--bga:scroll"
+      data-keep-class="true"
+      class="g7qOA8GVJa gp-custom-code">
+      <div>
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+
+<p style="display:none;" id="numberDisplay3x">1</p>
+<script>
+$(document).ready(function() {
+    $('.gp-plus').click(function() {
+        var value = parseInt($('#numberDisplay3x').text());
+        $('#numberDisplay3x').text(value + 1);
+    });
+
+    $('.gp-minus').click(function() {
+        var value = parseInt($('#numberDisplay3x').text());
+        if (value > 1) {  // Only decrease if value is greater than 1
+            $('#numberDisplay3x').text(value - 1);
+        }
+    });
+
+    $('.add_cart_sub3x').on('click', function() {
+        var quantity = parseInt($('#numberDisplay3x').text());  // Read the current value from numberDisplay
+        $.ajax({
+            type: 'POST',
+            url: '/cart/add.js',
+            data: {
+                items: [{
+                    quantity: quantity,  // Use the current value as the quantity
+                    id: 48119967088939
+                },
+                {
+                    id: 48689915429163, // Second variant ID
+                    quantity: 3
+                },
+                {
+                    id: 48822025060651, // Second variant ID
+                    quantity: 1
+                },
+                {
+                    id: 48822045638955, // Second variant ID
+                    quantity: 1
+                },
+                {
+                    id: 48822068609323, // Second variant ID
+                    quantity: 1
+                }
+                ]
+            },
+            dataType: 'json', 
+            success: function(data) { 
+                $('#CartCount span:first').text(data.quantity);
+                console.log(data.quantity);
+                
+            },
+            error: function(jqXHR, textStatus, errorThrown) {
+                console.log("AJAX request failed: ", textStatus, errorThrown);
+            }
+        });
+    });
+});
+</script>
+<p class="btn-style add-btn add_cart_sub3x">ADD TO BAG 3x→</p>
+    </div>
+    </div>
+  
+  
+    <div
+      
+      style="--b:solid;--bc:#121212;--bw:0px;--shadow:none;--d:block;--d-mobile:block;--d-tablet:block;--op:100%;--radius:var(--g-radius-none);--mt:0px;--ta:center;--bgc:transparent;--bgi:url();--bgp:50% 50%;--bgs:cover;--bgr:no-repeat;--bga:scroll"
+      data-keep-class="true"
+      class="gsHE7wBmVm gp-custom-code">
+      <div>
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+
+<p style="display:none;" id="numberDisplay1x">1</p>
+<script>
+$(document).ready(function() {
+    $('.gp-plus').click(function() {
+        var value = parseInt($('#numberDisplay1x').text());
+        $('#numberDisplay1x').text(value + 1);
+    });
+
+    $('.gp-minus').click(function() {
+        var value = parseInt($('#numberDisplay1x').text());
+        if (value > 1) {  // Only decrease if value is greater than 1
+            $('#numberDisplay1x').text(value - 1);
+        }
+    });
+
+    $('.add_cart_sub2').on('click', function() {
+        var quantity = parseInt($('#numberDisplay1x').text());  // Read the current value from numberDisplay
+        $.ajax({
+            type: 'POST',
+            url: '/cart/add.js',
+            data: {
+                items: [{
+                    quantity: quantity,  // Use the current value as the quantity
+                    id: 48119967088939
+                },
+                {
+                    id: 48689915396395, // Second variant ID
+                    quantity: 1
+                },
+                {
+                    id: 48822025060651, // Second variant ID
+                    quantity: 1
+                },
+                {
+                    id: 48822045638955, // Second variant ID
+                    quantity: 1
+                }
+                ]
+            },
+            dataType: 'json', 
+            success: function(data) { 
+                $('#CartCount span:first').text(data.quantity);
+                console.log(data.quantity);
+                
+            },
+            error: function(jqXHR, textStatus, errorThrown) {
+                console.log("AJAX request failed: ", textStatus, errorThrown);
+            }
+        });
+    });
+});
+</script>
+<p class="btn-style add-btn add_cart_sub2">ADD TO BAG 1x→</p>
+    </div>
+    </div>
+  <div gp-el-wrapper style="--b:solid;--bc:#121212;--bw:0px;--shadow:none;--d:block;--d-mobile:block;--d-tablet:block;--op:100%;--radius:var(--g-radius-none);--mt:var(--g-s-m);--mb:var(--g-s-m)" class="g4UQo9-TQh ">
+      
+    {%- assign total_combinations = 1 -%}
+    {% for option in product.options_with_values %}{%- assign total_combinations = total_combinations | times: option.values.size -%}{% endfor %}
+    
+      {%- liquid
+        assign inventory_quantity = variant.inventory_quantity | default: 0
+        assign supported_payment_methods = shop.enabled_payment_types
+      -%}
+    
+    <gp-product-dynamic data-id="g4UQo9-TQh" data-translate-label='{{ section.settings.gg4UQo9-TQh_label_1384466472 }}'  gp-data='{"setting":{"label":"Buy it now"},"totalVariant":"{{total_combinations}}"}
+    '>
+    <div class="gp-block wrap__button--unbranded__g4UQo9-TQh [&_.shopify-payment-button\_\_button--unbranded]:gp-min-h-fit disabled:[&_.shopify-payment-button\_\_button--unbranded]:gp-pointer-events-none [&_.shopify-payment-button\_\_button--unbranded]:!gp-g-paragraph-1 [&_.shopify-payment-button\_\_button--unbranded]:!gp-g-s-medium [&_.shopify-payment-button\_\_button--unbranded]:gp-text-g-text-3">
+        {{ form | payment_button }}
+    </div>
+    {% style %}
+      
+    .wrap__button--unbranded__g4UQo9-TQh .shopify-payment-button {
+      display: inline-block;
+      min-height: unset !important;
+    }
+
+    .wrap__button--unbranded__g4UQo9-TQh .shopify-payment-button div {
+      width: 100%;
+      margin-top: 0px !important;
+    }
+
+    .wrap__button--unbranded__g4UQo9-TQh .shopify-payment-button .shopify-payment-button__more-options {
+      display: none;
+    }
+
+    .wrap__button--unbranded__g4UQo9-TQh .shopify-payment-button .shopify-payment-button__button--unbranded {
+      max-width: 100%;
+      min-width: unset;
+      min-height: unset !important;
+      background-color: unset !important;
+      position: relative;
+      border: none !important;
+      margin: 0;
+      z-index: 0;
+      border-radius: unset;
+      width: 100%;
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .wrap__button--unbranded__g4UQo9-TQh .shopify-payment-button .shopify-payment-button__button--unbranded::before {
+      content: "";
+      height: 100%;
+      width: 100%;
+      position: absolute;
+      top: 0;
+      left: 0;
+      pointer-events: none;
+      z-index: -1;
+      transition-duration: 0.2s;
+    }
+
+    .wrap__button--unbranded__g4UQo9-TQh .shopify-payment-button .shopify-payment-button__button--unbranded::after {
+      border-radius: 0;
+      box-shadow: none;
+    }
+
+    .wrap__button--unbranded__g4UQo9-TQh .shopify-payment-button .shopify-payment-button__button--unbranded::after:hover {
+      border-radius: 0;
+      box-shadow: none;
+    }
+
+    .wrap__button--unbranded__g4UQo9-TQh .shopify-payment-button > div {
+      max-width: 100%;
+    }
+
+    .wrap__button--unbranded__g4UQo9-TQh .shopify-payment-button > div > div {
+      max-width: 100%;
+    }
+
+    
+    .wrap__button--unbranded__g4UQo9-TQh {
+      text-align: left !important;
+    }
+
+    .wrap__button--unbranded__g4UQo9-TQh .shopify-payment-button {
+      width: 100%;
+    }
+
+    .wrap__button--unbranded__g4UQo9-TQh .shopify-payment-button .shopify-payment-button__button--unbranded {
+      width: 100%;
+      text-transform: unset;
+      
+      
+    padding-top: 8px !important;;
+    padding-bottom: 8px !important;;
+    padding-left: 24px !important;;
+    padding-right: 24px !important;;
+  
+      
+    width: 100%;
+    height: Auto;
+  
+      
+      
+      
+      
+      
+      
+      
+      
+  ;
+  ;
+  color: var(--g-c-text-3, text-3) !important;
+  ;
+  ;
+  ;
+  ;
+  ;
+  ;
+  none;
+  
+    }
+
+    .wrap__button--unbranded__g4UQo9-TQh .shopify-payment-button .shopify-payment-button__button--unbranded:hover {
+      
+      ;
+      
+    }
+
+    .wrap__button--unbranded__g4UQo9-TQh .shopify-payment-button .shopify-payment-button__button--unbranded::before {
+      border-style: none;
+  border-width: 1px 1px 1px 1px;
+  
+  
+      
+      
+      
+      
+      
+      
+      background-color: var(--g-c-brand, brand);
+      
+      
+
+
+    }
+
+    .wrap__button--unbranded__g4UQo9-TQh .shopify-payment-button .shopify-payment-button__button--unbranded:hover::before {
+      background-image : unset;
+      border-style: none;
+  border-width: 1px 1px 1px 1px;
+  
+  
+      
+      background-color: var(--g-c-highlight, highlight);
+      
+      
+    }
+  
+
+    @media only screen and (max-width: 1024px) and (min-width: 768px) {
+      
+    .wrap__button--unbranded__g4UQo9-TQh {
+      
+    }
+
+    .wrap__button--unbranded__g4UQo9-TQh .shopify-payment-button {
+      width: 100%;
+    }
+
+    .wrap__button--unbranded__g4UQo9-TQh .shopify-payment-button .shopify-payment-button__button--unbranded {
+      width: 100%;
+      text-transform: unset;
+      
+        
+        
+        
+      
+      
+    padding-top: ;
+    padding-bottom: ;
+    padding-left: ;
+    padding-right: ;
+  
+      
+    width: 100%;
+    height: Auto;
+  
+      
+      
+      
+      
+      
+      
+      
+      
+    }
+
+    .wrap__button--unbranded__g4UQo9-TQh .shopify-payment-button .shopify-payment-button__button--unbranded:hover {
+      
+      ;
+      
+    }
+
+    .wrap__button--unbranded__g4UQo9-TQh .shopify-payment-button .shopify-payment-button__button--unbranded::before {
+      border-style: none;
+  border-width: 1px 1px 1px 1px;
+  
+  
+      
+      
+      
+      
+      
+      
+      background-color: var(--g-c-brand, brand);
+      
+      
+
+
+    }
+
+    .wrap__button--unbranded__g4UQo9-TQh .shopify-payment-button .shopify-payment-button__button--unbranded:hover::before {
+      background-image : unset;
+      border-style: none;
+  border-width: 1px 1px 1px 1px;
+  
+  
+      
+      background-color: var(--g-c-highlight, highlight);
+      
+      
+    }
+  
+    }
+
+    @media only screen and (max-width: 767px) {
+      
+    .wrap__button--unbranded__g4UQo9-TQh {
+      
+    }
+
+    .wrap__button--unbranded__g4UQo9-TQh .shopify-payment-button {
+      width: 100%;
+    }
+
+    .wrap__button--unbranded__g4UQo9-TQh .shopify-payment-button .shopify-payment-button__button--unbranded {
+      width: 100%;
+      text-transform: unset;
+      
+        
+        
+        
+      
+      
+    padding-top: ;
+    padding-bottom: ;
+    padding-left: ;
+    padding-right: ;
+  
+      
+    width: 100%;
+    height: Auto;
+  
+      
+      
+      
+      
+      
+      
+      
+      
+    }
+
+    .wrap__button--unbranded__g4UQo9-TQh .shopify-payment-button .shopify-payment-button__button--unbranded:hover {
+      
+      ;
+      
+    }
+
+    .wrap__button--unbranded__g4UQo9-TQh .shopify-payment-button .shopify-payment-button__button--unbranded::before {
+      border-style: none;
+  border-width: 1px 1px 1px 1px;
+  
+  
+      
+      
+      
+      
+      
+      
+      background-color: var(--g-c-brand, brand);
+      
+      
+
+
+    }
+
+    .wrap__button--unbranded__g4UQo9-TQh .shopify-payment-button .shopify-payment-button__button--unbranded:hover::before {
+      background-image : unset;
+      border-style: none;
+  border-width: 1px 1px 1px 1px;
+  
+  
+      
+      background-color: var(--g-c-highlight, highlight);
+      
+      
+    }
+  
+    }
+  
+    {% endstyle %}
+    </gp-product-dynamic>
+    <script {% if section.settings.section_preload == "false" %}class="gps-link" delay {% else %}src{% endif %}="https://assets.gemcommerce.com/assets-v2/gp-product-dynamic-v7-5.js?v={{ shop.metafields.GEMPAGES.ASSETS_VERSION }}" defer="defer"></script>
+  
+      </div>
+    </div>
+
+      
+    </gp-row>
+  
+  <div gp-el-wrapper style="--b:solid;--bc:#121212;--bw:0px;--shadow:none;--d:block;--d-mobile:block;--d-tablet:block;--op:100%;--radius:var(--g-radius-none)" class="glAmuQeJEu ">
+      {% if product.description == blank %}{% else %}
+    <gp-product-description
+      data-id="glAmuQeJEu"
+      class="gp-product-description undefined"
+      gp-data='{"setting":{"lineClamp":{"desktop":12},"hasLineClamp":{"desktop":true},"viewMoreText":"{{ section.settings.gglAmuQeJEu_viewMoreText_-1361653502 }}","viewLessText":"{{ section.settings.gglAmuQeJEu_viewLessText_-164448351 }}","enableViewMoreIcon":true},"textStyle":{"--ta":"left","--c":"var(--g-c-text-1, text-1)","--maxh":"calc(12 * 1lh)","--maxh-tablet":"calc(12 * 1lh)","--maxh-mobile":"calc(12 * 1lh)","--line-clamp":12,"--line-clamp-tablet":12,"--line-clamp-mobile":12}}'
+      data-view-more-text="{{ section.settings.gglAmuQeJEu_viewMoreText_-1361653502 }}"
+      data-view-less-text="{{ section.settings.gglAmuQeJEu_viewLessText_-164448351 }}"
+    >
+      <style>
+      .p-description-wrapper.gp-p-description-text * {
+        color: inherit;
+        line-height: inherit !important;
+      }</style>
+      <style>
+   .gp-p-description-text > :not(ol, ul, table, div, style, script) {
+      display: inline !important;
+    }
+
+    .gp-p-description-text > :not(ol, ul, table, div, style, script)::after {
+      content: "";
+      display: block; /* đảm bảo xuống dòng trên Safari/iOS */
+    }
+    .gp-p-description-text > table {
+      box-shadow: none;
+    }
+  </style>
+      <div class="gp-rotate-180 gp-hidden" ></div>
+      {% unless product %}<p>Product not found</p>{% else %}<div data-gp-text class="gp-relative  gp-p-description-text gp-break-words safari:[&_p]:gp-inline safari:[&_p]:after:gp-whitespace-pre p-description-wrapper gp-g-paragraph-1 gp-text-g-text-1 data-[browser=safari]:after:gp-content-[' '] data-[browser=safari]:after:gp-absolute data-[browser=safari]:after:gp-left-0 data-[browser=safari]:after:gp-right-0 data-[browser=safari]:after:gp-bottom-0 data-[browser=safari]:after:gp-w-full data-[browser=safari]:after:gp-h-1/2 data-[browser=safari]:after:gp-bg-gradient-to-t data-[browser=safari]:after:gp-from-white" style="--ta:left;--c:var(--g-c-text-1, text-1);--maxh:calc(12 * 1lh);--maxh-tablet:calc(12 * 1lh);--maxh-mobile:calc(12 * 1lh);--line-clamp:12;--line-clamp-tablet:12;--line-clamp-mobile:12">
+          {{product.description}}
+        </div>
+        {% unless product.description == blank %}<button type="button" class="p-description-show-more gp-items-center gp-mt-4 gp-w-full gp-transition-all hover:gp-opacity-80 gp-g-paragraph-1 gp-text-g-text-1" style="--jc:left;--c:var(--g-c-text-1, text-1);--d:inline-flex;--d-mobile:inline-flex;--d-tablet:inline-flex">
+          <span class="gp-show-more-text">
+            {{ section.settings.gglAmuQeJEu_viewMoreText_-1361653502 }}
+          </span>
+          <span class="gp-show-more-icon gp-ml-1"><svg height="1em" width="1em" viewBox="0 0 22 12" fill="none" xmlns="http://www.w3.org/2000/svg" ><path d="M1.70711 0.292893C1.31658 -0.0976311 0.683417 -0.0976311 0.292893 0.292893C-0.0976311 0.683417 -0.0976311 1.31658 0.292893 1.70711L1.70711 0.292893ZM11 11L10.2929 11.7071C10.6834 12.0976 11.3166 12.0976 11.7071 11.7071L11 11ZM21.7071 1.70711C22.0976 1.31658 22.0976 0.683417 21.7071 0.292893C21.3166 -0.0976311 20.6834 -0.0976311 20.2929 0.292893L21.7071 1.70711ZM0.292893 1.70711L10.2929 11.7071L11.7071 10.2929L1.70711 0.292893L0.292893 1.70711ZM11.7071 11.7071L21.7071 1.70711L20.2929 0.292893L10.2929 10.2929L11.7071 11.7071Z"
+              fill="currentColor"/>
+        </svg></span>
+          </button>{% endunless %}{% endunless %}
+    </gp-product-description>
+
+    <script {% if section.settings.section_preload == "false" %}class="gps-link" delay {% else %}src{% endif %}="https://assets.gemcommerce.com/assets-v2/gp-product-description-v7-5.js?v={{ shop.metafields.GEMPAGES.ASSETS_VERSION }}" defer="defer"></script>
+  {% endif %}
+      </div>
+    </div>
+
+      
+    </gp-row>
+  
+  
+          {%- endform -%}
+        </product-form>
+      </gp-product>
+      {%- assign product = gpBkProduct -%}
+    {% else %}
+      <div class="gp-text-center">{{ 'gempages.Product.product_not_found' | t }}</div>
+    {% endif %}
+    <script {% if section.settings.section_preload == "false" %}class="gps-link" delay {% else %}src{% endif %}="https://assets.gemcommerce.com/assets-v2/gp-product-v7-5.js?v={{ shop.metafields.GEMPAGES.ASSETS_VERSION }}" defer="defer"></script>
+  
+    </div>
+
+      
+    </gp-row>
+  
+        </section>
+      
+  
+    
+{% schema %}
+  {
+    "presets": [{ "name": "check" }],
+    "name": "check",
+    "tag": "section",
+    "class": "gps-512689409309541361 gps gpsil",
+    "settings": [{"type":"paragraph","content":"Section design by GemPages. [Click here to start design](https://admin.shopify.com/store/water-flosserstore/apps/gempages-cro/app/shopify/edit?pageType=THEME_SECTION&editorId=512689409309541361)"},{"type":"select","label":"Section Preload","id":"section_preload","options":[{"label":"On","value":"true"},{"label":"Off","value":"false"},{"label":"Off Lazy Script","value":"off_lazy_script"}],"default":"off_lazy_script"},{"type":"text","label":"Checksum","id":"checksum"},{"type":"html","id":"gg5GFE_Glvd_text","label":"gg5GFE_Glvd_text","default":"FREE <s>$40</s>"},{"type":"html","id":"ggwFr8DbEyw_srcSet_desktop_src_-555133884","label":"ggwFr8DbEyw_srcSet_desktop_src_-555133884","default":"https://ucarecdn.com/ee6d5074-1640-4cc7-8933-47c8589c3dee/-/format/auto/"},{"type":"html","id":"ggKp0XLAKrB_text","label":"ggKp0XLAKrB_text","default":"Set of all 7 attachments"},{"type":"html","id":"gg7ZKmF4QKi_text","label":"gg7ZKmF4QKi_text","default":"FREE <s>$7.95</s>"},{"type":"html","id":"ggaJlPllxhw_srcSet_desktop_src_-555133884","label":"ggaJlPllxhw_srcSet_desktop_src_-555133884","default":"https://ucarecdn.com/ee6d5074-1640-4cc7-8933-47c8589c3dee/-/format/auto/"},{"type":"html","id":"ggBjKN1A3lp_text","label":"ggBjKN1A3lp_text","default":"<p>Express</p><p>Shipping</p>"},{"type":"html","id":"ggZH9tvfjIG_text","label":"ggZH9tvfjIG_text","default":"FREE <s>$30</s>"},{"type":"html","id":"gg6TzFG7STK_srcSet_desktop_src_-555133884","label":"gg6TzFG7STK_srcSet_desktop_src_-555133884","default":"https://ucarecdn.com/ee6d5074-1640-4cc7-8933-47c8589c3dee/-/format/auto/"},{"type":"html","id":"gglycD2PuM4_text","label":"gglycD2PuM4_text","default":"<p>Luxury Travel</p><p>Bag</p>"},{"type":"html","id":"ggGQPH4lG1q_text","label":"ggGQPH4lG1q_text","default":"FREE <s>$30</s>"},{"type":"html","id":"ggIx2x8ar7j_srcSet_desktop_src_-555133884","label":"ggIx2x8ar7j_srcSet_desktop_src_-555133884","default":"https://ucarecdn.com/ee6d5074-1640-4cc7-8933-47c8589c3dee/-/format/auto/"},{"type":"html","id":"ggBw68SrSzH_text","label":"ggBw68SrSzH_text","default":"<p>Mystery&nbsp;</p><p>Gift</p>"},{"type":"html","id":"ggdYGbWVffb_text","label":"ggdYGbWVffb_text","default":"FREE <s>$40</s>"},{"type":"html","id":"ggTLaAgIllS_srcSet_desktop_src_-555133884","label":"ggTLaAgIllS_srcSet_desktop_src_-555133884","default":"https://ucarecdn.com/ee6d5074-1640-4cc7-8933-47c8589c3dee/-/format/auto/"},{"type":"html","id":"ggPokjD3ER4_text","label":"ggPokjD3ER4_text","default":"Set of all 7 attachments"},{"type":"html","id":"ggQ7JQWwxP__text","label":"ggQ7JQWwxP__text","default":"FREE <s>$7.95</s>"},{"type":"html","id":"ggZLp-QuF8S_srcSet_desktop_src_-555133884","label":"ggZLp-QuF8S_srcSet_desktop_src_-555133884","default":"https://ucarecdn.com/ee6d5074-1640-4cc7-8933-47c8589c3dee/-/format/auto/"},{"type":"html","id":"ggDx3WH23Eb_text","label":"ggDx3WH23Eb_text","default":"<p>Express</p><p>Shipping</p>"},{"type":"html","id":"ggo4iXtdnJ2_text","label":"ggo4iXtdnJ2_text","default":"FREE <s>$30</s>"},{"type":"html","id":"ggiwvoZR54t_srcSet_desktop_src_-555133884","label":"ggiwvoZR54t_srcSet_desktop_src_-555133884","default":"https://ucarecdn.com/ee6d5074-1640-4cc7-8933-47c8589c3dee/-/format/auto/"},{"type":"html","id":"ggBvZt8oIdm_text","label":"ggBvZt8oIdm_text","default":"<p>Luxury Travel</p><p>Bag</p>"},{"type":"html","id":"gg7XXovPhIn_text","label":"gg7XXovPhIn_text","default":"FREE <s>$30</s>"},{"type":"html","id":"gg3sXRduZlf_srcSet_desktop_src_-555133884","label":"gg3sXRduZlf_srcSet_desktop_src_-555133884","default":"https://ucarecdn.com/ee6d5074-1640-4cc7-8933-47c8589c3dee/-/format/auto/"},{"type":"html","id":"ggP7tLHd4EV_text","label":"ggP7tLHd4EV_text","default":"<p>Mystery&nbsp;</p><p>Gift</p>"},{"type":"html","id":"gg9xc4P1H06_text","label":"gg9xc4P1H06_text","default":"FREE <s>$40</s>"},{"type":"html","id":"gg-Yv3sjLg3_srcSet_desktop_src_-555133884","label":"gg-Yv3sjLg3_srcSet_desktop_src_-555133884","default":"https://ucarecdn.com/ee6d5074-1640-4cc7-8933-47c8589c3dee/-/format/auto/"},{"type":"html","id":"ggKoig742ox_text","label":"ggKoig742ox_text","default":"Set of all 7 attachments"},{"type":"html","id":"gg83YafJNKy_text","label":"gg83YafJNKy_text","default":"FREE <s>$7.95</s>"},{"type":"html","id":"gg2JHauu-ap_srcSet_desktop_src_-555133884","label":"gg2JHauu-ap_srcSet_desktop_src_-555133884","default":"https://ucarecdn.com/ee6d5074-1640-4cc7-8933-47c8589c3dee/-/format/auto/"},{"type":"html","id":"gg57DxC8RFs_text","label":"gg57DxC8RFs_text","default":"<p>Express</p><p>Shipping</p>"},{"type":"html","id":"ggCDbPLKChf_text","label":"ggCDbPLKChf_text","default":"FREE <s>$30</s>"},{"type":"html","id":"ggMITx2b1Ln_srcSet_desktop_src_-555133884","label":"ggMITx2b1Ln_srcSet_desktop_src_-555133884","default":"https://ucarecdn.com/ee6d5074-1640-4cc7-8933-47c8589c3dee/-/format/auto/"},{"type":"html","id":"ggZOAxJ8sXO_text","label":"ggZOAxJ8sXO_text","default":"<p>Luxury Travel</p><p>Bag</p>"},{"type":"html","id":"gg_G5vInQAA_text","label":"gg_G5vInQAA_text","default":"FREE <s>$30</s>"},{"type":"html","id":"ggZaTU0gdOc_srcSet_desktop_src_-555133884","label":"ggZaTU0gdOc_srcSet_desktop_src_-555133884","default":"https://ucarecdn.com/ee6d5074-1640-4cc7-8933-47c8589c3dee/-/format/auto/"},{"type":"html","id":"ggfuEP9AJVL_text","label":"ggfuEP9AJVL_text","default":"<p>Mystery&nbsp;</p><p>Gift</p>"},{"type":"html","id":"ggkxCKkuzYi_text","label":"ggkxCKkuzYi_text","default":"FREE <s>$40</s>"},{"type":"html","id":"ggPryHHycks_srcSet_desktop_src_-555133884","label":"ggPryHHycks_srcSet_desktop_src_-555133884","default":"https://ucarecdn.com/ee6d5074-1640-4cc7-8933-47c8589c3dee/-/format/auto/"},{"type":"html","id":"ggW5ZdwhtZq_text","label":"ggW5ZdwhtZq_text","default":"Set of all 7 attachments"},{"type":"html","id":"ggayNWq1fp6_text","label":"ggayNWq1fp6_text","default":"FREE <s>$7.95</s>"},{"type":"html","id":"ggvtSd0sK3Y_srcSet_desktop_src_-555133884","label":"ggvtSd0sK3Y_srcSet_desktop_src_-555133884","default":"https://ucarecdn.com/ee6d5074-1640-4cc7-8933-47c8589c3dee/-/format/auto/"},{"type":"html","id":"ggm6Z5nDfZA_text","label":"ggm6Z5nDfZA_text","default":"<p>Express</p><p>Shipping</p>"},{"type":"html","id":"ggqEvBLQZsu_text","label":"ggqEvBLQZsu_text","default":"FREE <s>$30</s>"},{"type":"html","id":"gg6Zt1nOgCr_srcSet_desktop_src_-555133884","label":"gg6Zt1nOgCr_srcSet_desktop_src_-555133884","default":"https://ucarecdn.com/ee6d5074-1640-4cc7-8933-47c8589c3dee/-/format/auto/"},{"type":"html","id":"ggsTURZJnLf_text","label":"ggsTURZJnLf_text","default":"<p>Luxury Travel</p><p>Bag</p>"},{"type":"html","id":"gg4eMJsXHEd_text","label":"gg4eMJsXHEd_text","default":"FREE <s>$30</s>"},{"type":"html","id":"ggWWjpKtHYs_srcSet_desktop_src_-555133884","label":"ggWWjpKtHYs_srcSet_desktop_src_-555133884","default":"https://ucarecdn.com/ee6d5074-1640-4cc7-8933-47c8589c3dee/-/format/auto/"},{"type":"html","id":"ggzEr20KOH8_text","label":"ggzEr20KOH8_text","default":"<p>Mystery&nbsp;</p><p>Gift</p>"},{"type":"html","id":"gglAmuQeJEu_viewMoreText_-1361653502","label":"gglAmuQeJEu_viewMoreText_-1361653502","default":"Show more"},{"type":"html","id":"gglAmuQeJEu_viewLessText_-164448351","label":"gglAmuQeJEu_viewLessText_-164448351","default":"Show less"}],
+    "blocks": [{"type": "@app"}],
+    "locales": {}
+  }
+{% endschema %}

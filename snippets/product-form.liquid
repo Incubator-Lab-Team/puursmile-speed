@@ -1,0 +1,430 @@
+{%- form 'product', product, data-productid: product.id, id: form_id, class: 'product-single__form' -%}
+
+
+  {% if product.id == 10072359862571 %}
+<div class="variant-swatches">
+  {% for variant in product.variants %}
+    {% if variant.available %}
+      <div 
+        class="swatch" 
+        data-value="{{ variant.title | escape }}" 
+        data-variant-id="{{ variant.id }}"
+      >
+        {% if variant.featured_image %}
+          <img src="{{ variant.featured_image.src | img_url: '200x200' }}" alt="{{ variant.title }}">
+        {% else %}
+          <span>{{ variant.title }}</span>
+        {% endif %}
+        <div class="swatch-label">{{ variant.title }}</div>
+      </div>
+    {% endif %}
+  {% endfor %}
+</div>
+
+<style>
+.variant-swatches {
+  display: flex;
+  gap: 15px;
+  margin: 1rem 0;
+}
+
+.swatch {
+  text-align: center;
+  cursor: pointer;
+}
+
+.swatch img {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  border: 1px solid #ddd;
+  object-fit: cover;
+  display: block;
+  margin: 0 auto 5px;
+}
+
+.swatch-label {
+  font-size: 13px;
+  color: #333;
+  margin-top: 2px;
+}
+
+.swatch.active img {
+  border: 2px solid #000;
+}
+
+</style>
+
+    <script>
+document.addEventListener("DOMContentLoaded", function () {
+  const select = document.querySelector(".product-single__variants");
+  const swatches = document.querySelectorAll(".variant-swatches .swatch");
+
+  // Function to set active swatch
+  function setActiveSwatch(variantId) {
+    swatches.forEach((s) => s.classList.remove("active"));
+    const activeSwatch = document.querySelector(`.swatch[data-variant-id="${variantId}"]`);
+    if (activeSwatch) {
+      activeSwatch.classList.add("active");
+    }
+  }
+
+  // On swatch click → update select
+  swatches.forEach((swatch) => {
+    swatch.addEventListener("click", function () {
+      const variantId = this.dataset.variantId;
+
+      select.value = variantId;
+      select.dispatchEvent(new Event("change", { bubbles: true }));
+
+      setActiveSwatch(variantId);
+      updateMainImage(variantId);
+    });
+  });
+
+  // ✅ On page load → select default variant
+  if (select.value) {
+    setActiveSwatch(select.value);
+  }
+});
+
+document.addEventListener("DOMContentLoaded", function () {
+  const select2 = document.querySelector(".product-single__variants");
+  const productJsonEl = document.getElementById("ProductJson");
+
+  if (!select2) {
+    alert("❌ Select element (.product-single__variants) not found!");
+    return;
+  }
+  if (!productJsonEl) {
+    alert("❌ ProductJson element not found!");
+    return;
+  }
+
+  const productData = JSON.parse(productJsonEl.textContent);
+
+  function updateMainImage(variantId) {
+    const variant = productData.variants.find(v => String(v.id) === String(variantId));
+    console.log("👉 VariantId:", variantId, " Found:", variant);
+
+    if (variant && variant.featured_image) {
+      const imageUrl = variant.featured_image.src;
+      console.log("✅ Variant Image:", imageUrl);
+      //alert("Image: " + imageUrl);
+
+      const mainImg = document.querySelector(".product-image-main .feature__img.image-wrap img"); 
+      if (mainImg) {
+        //alert();
+        mainImg.src = imageUrl;
+        mainImg.setAttribute("data-photoswipe-src", imageUrl);
+        mainImg.setAttribute("src", imageUrl);
+        mainImg.setAttribute("srcset", imageUrl);
+        
+      } else {
+        alert("❌ Main image element not found (.product-image-main img)");
+      }
+    } else {
+      alert("❌ Variant has no featured_image");
+    }
+  }
+
+  // 🔥 Call function on dropdown change
+  select2.addEventListener("change", function () {
+    updateMainImage(this.value);
+  });
+
+  // 🔥 Call once on page load (default variant)
+  if (select2.value) {
+    updateMainImage(select2.value);
+  }
+});
+</script>
+<script id="ProductJson" type="application/json">
+  {{ product | json }}
+</script>
+  {% endif %}
+  {%- liquid
+    assign enable_dynamic_buttons = false
+    if show_dynamic_checkout and template != 'product.preorder'
+      assign enable_dynamic_buttons = true
+    endif
+  -%}
+
+  {%- if enable_dynamic_buttons -%}
+    <div class="payment-buttons">
+  {%- endif -%}
+    {%- if product.id == 9983355617579 -%} 
+      <style>
+        .sep-none{
+          display: none;
+        }
+        #upCart, #upcart-stylesheet, #upCartStickyButton, #upCart-customCSS{
+          display: none;
+        }
+        #shopify-section-header #SiteHeader .header-layout.header-layout--center-drawer .site-nav .site-nav__icons .site-nav__link {
+          pointer-events: none !important;
+        }
+        .red-chk{
+          background-color: transparent;
+          border: 1px solid #C20000;
+          color: #C20000;
+          box-shadow: none;
+          padding: 10px 0;
+          min-height: 44px;
+          height: 100%;
+          transition: 0.3s;
+          font-family: "Oswald", sans-serif;
+          font-weight: 400;
+          font-style: normal;
+          font-size: 14px;
+          text-transform: uppercase;
+          letter-spacing: 0px;
+          line-height: 1.5;
+          border-radius: 3px;
+          width: 100%;
+          text-decoration: none;
+          text-align: center;
+          white-space: normal;
+          display: inline-block;
+          margin: 0;
+          min-width: 90px;
+          vertical-align: middle;
+          cursor: pointer;
+        }
+        .red-chk:hover{
+          background-color: #C20000 !important;
+          color: #fff !important;
+          transition: 0.3s;
+        }
+      </style>
+      <button class="red-chk">ADD TO CART</button>
+
+
+<script>
+document.querySelector('.red-chk').addEventListener('click', function (e) {
+  e.preventDefault();
+
+  const productId = 50561357054251;
+  const quantity = 1;
+
+  // Step 1: Get current cart contents
+  fetch('/cart.js')
+    .then(response => response.json())
+    .then(cart => {
+      const productInCart = cart.items.some(item => item.id === productId);
+
+      if (productInCart) {
+        // Already in cart, just go to checkout
+        window.location.href = '/checkout';
+        return;
+      }
+
+      // Step 2: Not in cart, add it
+      return fetch('/cart/add.js', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Accept': 'application/json'
+        },
+        body: JSON.stringify({
+          id: productId,
+          quantity: quantity
+        })
+      });
+    })
+    .then(response => {
+      if (response && !response.ok) throw new Error('Add to cart failed');
+      return response ? response.json() : null;
+    })
+    .then(data => {
+      // Step 3: Redirect to checkout
+      window.location.href = '/checkout';
+    })
+    .catch(error => {
+      console.error('Errorsss:', error);
+      alert('Could not add to cart.');
+    });
+});
+</script>
+
+
+
+    {% endif %}
+
+
+
+
+
+  {%- if product.id == 10165580890411 -%} 
+      <style>
+        .sep-none{
+          display: none;
+        }
+        #upCart, #upcart-stylesheet, #upCartStickyButton, #upCart-customCSS{
+          display: none;
+        }
+        #shopify-section-header #SiteHeader .header-layout.header-layout--center-drawer .site-nav .site-nav__icons .site-nav__link {
+          pointer-events: none !important;
+        }
+        .red-chk{
+          background-color: transparent;
+          border: 1px solid #C20000;
+          color: #C20000;
+          box-shadow: none;
+          padding: 10px 0;
+          min-height: 44px;
+          height: 100%;
+          transition: 0.3s;
+          font-family: "Oswald", sans-serif;
+          font-weight: 400;
+          font-style: normal;
+          font-size: 14px;
+          text-transform: uppercase;
+          letter-spacing: 0px;
+          line-height: 1.5;
+          border-radius: 3px;
+          width: 100%;
+          text-decoration: none;
+          text-align: center;
+          white-space: normal;
+          display: inline-block;
+          margin: 0;
+          min-width: 90px;
+          vertical-align: middle;
+          cursor: pointer;
+        }
+        .red-chk:hover{
+          background-color: #C20000 !important;
+          color: #fff !important;
+          transition: 0.3s;
+        }
+      </style>
+      <button class="red-chk">BUY NOW</button>
+
+
+<script>
+document.querySelector('.red-chk').addEventListener('click', function (e) {
+  e.preventDefault();
+
+  const productId = 51547511390507;
+  const quantity = 1;
+
+  // Step 1: Get current cart contents
+  fetch('/cart.js')
+    .then(response => response.json())
+    .then(cart => {
+      const productInCart = cart.items.some(item => item.id === productId);
+
+      if (productInCart) {
+        // Already in cart, just go to checkout
+        window.location.href = '/checkout';
+        return;
+      }
+
+      // Step 2: Not in cart, add it
+      return fetch('/cart/add.js', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Accept': 'application/json'
+        },
+        body: JSON.stringify({
+          id: productId,
+          quantity: quantity
+        })
+      });
+    })
+    .then(response => {
+      if (response && !response.ok) throw new Error('Add to cart failed');
+      return response ? response.json() : null;
+    })
+    .then(data => {
+      // Step 3: Redirect to checkout
+      window.location.href = '/checkout';
+    })
+    .catch(error => {
+      console.error('Errodddddddr:', error);
+      alert('Could not add to cart.');
+    });
+});
+</script>
+
+
+
+    {% endif %}
+
+
+
+    {%- liquid
+      assign default_text = 'products.product.add_to_cart' | t
+      assign button_text = 'products.product.add_to_cart' | t
+      if template contains 'preorder'
+        assign default_text = 'products.product.preorder' | t
+        assign button_text = 'products.product.preorder' | t
+      endif
+      unless current_variant.available
+        assign button_text = 'products.product.sold_out' | t
+      endunless
+    -%}
+    {% if section.settings.enable_skip_cart %}
+      <input type="hidden" name="return_to" value="/checkout" />
+    {% endif %}
+      {% if product.id == 9744687300907 %}
+        <a class="btn btn--full  add-to-cart btn--secondary" href="https://www.smilewaterflosser.com/en/order-shop.html?qt=1">Add to Cart</a>
+
+        {% elsif template == 'product.spring-sale' %}  
+          {% render 'spring-sale' %}
+
+
+        
+      {% else %}
+      <button
+        {% if product.empty? %}type="button"{% else %}type="submit"{% endif %}
+        name="add"
+        data-add-to-cart
+        class="sep-none btn btn--full  add-to-cart{% if enable_dynamic_buttons and product.selling_plan_groups == empty %} btn--secondary{% endif %}"
+        {% unless current_variant.available %} disabled="disabled"{% endunless %}>
+        <span data-add-to-cart-text data-default-text="{{ default_text }}">
+          {{ button_text }}
+        </span>
+      </button>
+{% endif %}
+  
+    {%- if enable_dynamic_buttons -%}
+      {{ form | payment_button }}
+    {%- endif -%}
+
+  {%- if enable_dynamic_buttons -%}
+    </div>
+  {%- endif -%}
+
+  <div class="shopify-payment-terms product__policies">{{ form | payment_terms }}</div>
+
+  <select name="id" data-productid="{{ product.id }}" data-product-select class="product-single__variants no-js">
+    {%- for variant in product.variants -%}
+      {%- if variant.available -%}
+        <option {% if variant == product.selected_or_first_available_variant %}
+          selected="selected"{% endif %}
+          value="{{ variant.id }}">
+          {{ variant.title }} - {{ variant.price | money_with_currency }}
+        </option>
+      {%- else -%}
+        <option disabled="disabled">
+          {{ variant.title }} - {{ 'products.product.sold_out' | t }}
+        </option>
+      {%- endif -%}
+    {%- endfor -%}
+  </select>
+{%- endform -%}
+
+
+{% style %}
+  shopify-accelerated-checkout shopify-paypal-button,
+  shopify-accelerated-checkout shopify-google-pay-button,
+  shopify-accelerated-checkout shopify-apple-pay-button{
+    /* display: none !important;  */
+  }
+  shopify-accelerated-checkout shopify-apple-pay-button{
+    display: none !important; 
+  }
+{% endstyle %}

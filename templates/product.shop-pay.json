@@ -1,0 +1,168 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-product",
+      "blocks": {
+        "loox-rating": {
+          "type": "shopify://apps/loox-reviews/blocks/loox-rating/5c3b337f-fd14-4df5-b1d6-80ec13e6e28e",
+          "disabled": true,
+          "settings": {
+            "contentSize": 16
+          }
+        },
+        "ea430068-684e-4f37-8399-2fca0a02a1ee": {
+          "type": "text",
+          "settings": {
+            "text": "\"#1 Rated Water Flosser of 2026\""
+          }
+        },
+        "price": {
+          "type": "price",
+          "settings": {}
+        },
+        "quantity_selector_YfQCyR": {
+          "type": "quantity_selector",
+          "settings": {}
+        },
+        "buy_buttons": {
+          "type": "buy_buttons",
+          "settings": {
+            "show_dynamic_checkout": true,
+            "surface_pickup_enable": true
+          }
+        },
+        "58aefb36-e6f9-47aa-85af-066f169be2a8": {
+          "type": "product_description",
+          "settings": {
+            "description_body": "<ul><li><strong>Powerful and efficient cleaning: </strong>With a 110 psi power, Puur Smile™ advanced 3D Pro patented technology removes debris and plaque effectively, providing a thorough and deep cleaning experience for your teeth and gums.</li><li><strong>Large water tank and functional modes: </strong>The water flosser comes with a large <strong>300ml</strong> water tank and six functional modes, making it suitable for people of all ages, including kids, and allowing for customizable and convenient flossing.</li><li><strong>Fast charging and long-lasting battery: </strong>Puur Smile's portable water flosser features a higher battery capacity (300mAh) that is fast-charge enabled, providing an efficient and reliable power source for your flossing needs.</li><li><strong>IPX7 water-proof and travel-friendly: </strong>With an IPX7 water-proof rating, Puur Smile's water flosser is safe and durable to use in wet environments, such as the shower, and comes with four replacement tips and a travel bag for easy and convenient storage and transportation.</li><li><strong>30-day money-back guarantee and expert-approved:</strong> Based in Florida, USA, Puur Smile™ offers a 30-day money-back guarantee and has received high ratings and reviews from both experts and users, making it a reliable and trustworthy option for your dental health needs.</li></ul>"
+          }
+        },
+        "tab_CmBfzi": {
+          "type": "tab",
+          "settings": {
+            "title": "FEATURES",
+            "content": "<p>● <strong>140 PSI Strength </strong>- Strongest water flossing strength available on the market, allowing you to blast away all signs of plaque every-time</p><p>● <strong>7 Attachment Heads </strong>- Whether you are cleaning in-between teeth, the back of your teeth, gum lines, or even tongue - we have the perfect tip to get the job done in the most effective way!</p><p>●<strong> 5 Strength settings</strong> - Water floss at your own comfort level so it's always a blissful experience, every time</p><p>● <strong>Portable and Lightweight</strong> - you can use it anytime, anywhere whether it's over the sink, in the shower, or even the bathtub - floss on your own time!</p><p>● <strong>300 ML Water Tank </strong>- Even though it is portable, our tank is bigger than any competitor meaning you won’t have to refill mid water flossing sessions ever.</p><p>● <strong>Long Lasting Battery Life</strong> - Just one charge can last you up to 40 days!</p><p>● <strong>FREE Travel Bag Included</strong> - Take your water flosser anywhere with you so you always stick with the routine.</p>"
+          }
+        },
+        "50b2e22c-1738-465e-bca6-56f8c54e56dd": {
+          "type": "tab",
+          "settings": {
+            "title": "Whats in the box?",
+            "content": "<p>● <strong>1x Flosser Brush Tips</strong> - to floss and brush at the same time so you never miss a session</p><p>● <strong>1x Classic Orthodontic Tip</strong> - the basic water flosser tip to clean in between teeth and braces</p><p>● <strong>1x Jet Tip</strong> - strongest tip for blasting away the toughest of plaque</p><p>● <strong>1x Hook Tip </strong>- designed to get the tough to reach plaque hiding behind your teeth</p><p>● <strong>1x Gumline Tip</strong> - softer tip designed for cleaning the gum lining and preventing gum disease</p><p>● <strong>1x Tongue Tip</strong> - to clean out your tongue and eliminate bad breath</p><p>● <strong>1x Travel Bag </strong>- Bring your Puur smile anywhere with the included travel bag</p><p>● <strong>1x Gift Box</strong> - beautiful package to store the product or gift it</p>"
+          }
+        },
+        "e9056230-9282-4465-82e8-92c52c343287": {
+          "type": "tab",
+          "settings": {
+            "title": "Shipping information",
+            "content": "<p>Please allow 3 - 5 business days for delivery in the United States, and 5 - 7 business days for delivery in Canada. Please allow 9 - 15 business days for delivery in all other regions.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "loox-rating",
+        "ea430068-684e-4f37-8399-2fca0a02a1ee",
+        "price",
+        "quantity_selector_YfQCyR",
+        "buy_buttons",
+        "58aefb36-e6f9-47aa-85af-066f169be2a8",
+        "tab_CmBfzi",
+        "50b2e22c-1738-465e-bca6-56f8c54e56dd",
+        "e9056230-9282-4465-82e8-92c52c343287"
+      ],
+      "settings": {
+        "enable_skip_cart": true,
+        "image_position": "left",
+        "image_size": "small",
+        "product_zoom_enable": true,
+        "thumbnail_position": "below",
+        "thumbnail_height": "flexible",
+        "mobile_layout": "full",
+        "enable_video_looping": true,
+        "product_video_style": "muted"
+      }
+    },
+    "d92228ad-85fc-44e6-8417-60ad2ec7f770": {
+      "type": "rich-text-with-divider",
+      "blocks": {
+        "template--16665187254503__d92228ad-85fc-44e6-8417-60ad2ec7f770-1671744101360fe606-0": {
+          "type": "heading",
+          "settings": {
+            "title": "Try it at Home for 90 Days"
+          }
+        },
+        "template--16665187254503__d92228ad-85fc-44e6-8417-60ad2ec7f770-1671744101360fe606-1": {
+          "type": "text",
+          "settings": {
+            "text": "<p>We are processing all the orders within 24 hours.<br/>Please allow 3 - 5 business days for delivery in the United States, and 5 - 7 business days for delivery in Canada. Please allow 9 - 15 business days for delivery in all other regions.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "template--16665187254503__d92228ad-85fc-44e6-8417-60ad2ec7f770-1671744101360fe606-0",
+        "template--16665187254503__d92228ad-85fc-44e6-8417-60ad2ec7f770-1671744101360fe606-1"
+      ],
+      "settings": {
+        "align_text": "center"
+      }
+    },
+    "sub": {
+      "type": "product-full-width",
+      "disabled": true,
+      "settings": {
+        "max_width": true
+      }
+    },
+    "product-recommendations": {
+      "type": "product-recommendations",
+      "disabled": true,
+      "settings": {
+        "product_recommendations_heading": "You may also like",
+        "related_count": 5
+      }
+    },
+    "recently-viewed": {
+      "type": "recently-viewed",
+      "disabled": true,
+      "settings": {
+        "recent_count": 5
+      }
+    },
+    "collection-return": {
+      "type": "collection-return",
+      "disabled": true,
+      "settings": {}
+    },
+    "areviews_codes_new_At8z4p": {
+      "type": "AreviewsCodes-New",
+      "settings": {
+        "areviews_theme_font": "inherit",
+        "areviews_stars_colors": "#f3c621",
+        "areviews_write_reviews_botton_color": "#373737"
+      }
+    },
+    "1629746450643786911": {
+      "type": "areviews-section",
+      "settings": {}
+    }
+  },
+  "order": [
+    "main",
+    "d92228ad-85fc-44e6-8417-60ad2ec7f770",
+    "sub",
+    "product-recommendations",
+    "recently-viewed",
+    "collection-return",
+    "areviews_codes_new_At8z4p",
+    "1629746450643786911"
+  ]
+}

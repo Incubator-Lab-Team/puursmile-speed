@@ -1,0 +1,116 @@
+<div class="Product-page-image-text">
+{% if section.settings.section-heading != blank %} <h2 class="section-hds">{{ section.settings.section-heading }}</h2>   {% endif %} 
+
+<table>
+  <thead>
+  <tr>
+    <th style="width:50%"></th>
+    <th>
+    {% if section.settings.product1 != blank %}<img src="{{ section.settings.product1 | img_url: 'master' }}">{% endif %}
+    </th>
+    <th>
+    {% if section.settings.product2 != blank %}<img src="{{ section.settings.product2 | img_url: 'master' }}">{% endif %}
+    </th>
+    <th>
+    {% if section.settings.product3 != blank %}<img src="{{ section.settings.product3 | img_url: 'master' }}">{% endif %}
+    </th>
+  </tr>
+</thead>
+
+  {% for block in section.blocks %}
+  <tr>
+    <td>{% if block.settings.text != blank %} {{ block.settings.text }}{% endif %}</td>
+    <td>
+      {% if block.settings.p1 != blank %} 
+       <img src="https://cdn.shopify.com/s/files/1/0677/5393/5164/files/017709df95a5b6ffe8d6f2a56400b599.svg?v=1685078946">
+       {% else %}
+       <img src="https://cdn.shopify.com/s/files/1/0677/5393/5164/files/243b14b8d1081e6e8dfacc06f7b098c8.svg?v=1685078961">
+      {% endif %}
+    </td>
+    <td>
+      {% if block.settings.p2 != blank %} 
+       <img src="https://cdn.shopify.com/s/files/1/0677/5393/5164/files/017709df95a5b6ffe8d6f2a56400b599.svg?v=1685078946">
+       {% else %}
+       <img src="https://cdn.shopify.com/s/files/1/0677/5393/5164/files/243b14b8d1081e6e8dfacc06f7b098c8.svg?v=1685078961">
+      {% endif %}
+    </td>
+    <td>
+      {% if block.settings.p3 != blank %} 
+       <img src="https://cdn.shopify.com/s/files/1/0677/5393/5164/files/017709df95a5b6ffe8d6f2a56400b599.svg?v=1685078946">
+       {% else %}
+       <img src="https://cdn.shopify.com/s/files/1/0677/5393/5164/files/243b14b8d1081e6e8dfacc06f7b098c8.svg?v=1685078961">
+      {% endif %}
+    </td>
+  </tr>
+  {% endfor %}
+</table>
+</div>
+
+{% schema %}
+  {
+    "name": "Product Compare",
+    "settings": [
+      {
+        "type": "text",
+        "id": "section-heading",
+        "label": "Header"
+      },
+      {
+        "type": "image_picker",
+        "id": "product1",
+        "label": "Product image"
+      },
+      {
+        "type": "image_picker",
+        "id": "product2",
+        "label": "Product image"
+      },
+      {
+        "type": "image_picker",
+        "id": "product3",
+        "label": "Product image"
+      }
+    ],
+"name": "Product Compare",
+"blocks": [
+          {
+              "type": "image",
+              "name": "Blocks",
+              "settings": [
+                  {
+                      "type": "text",
+                      "id": "text",
+                      "label": "Heading"
+                  },
+                {
+                  "type": "checkbox",
+                  "id": "p1",
+                  "label": "Product 1",
+                  "info": "Tick checkbox if you want to add green tick for this option",
+                  "default": true
+                },
+                {
+                  "type": "checkbox",
+                  "id": "p2",
+                  "label": "Product 2",
+                  "info": "Tick checkbox if you want to add green tick for this option",
+                  "default": false
+                },
+                {
+                  "type": "checkbox",
+                  "id": "p3",
+                  "label": "Product 3",
+                  "info": "Tick checkbox if you want to add green tick for this option",
+                  "default": false
+                }
+              ]
+          }
+		]
+  }
+{% endschema %}
+
+{% stylesheet %}
+{% endstylesheet %}
+
+{% javascript %}
+{% endjavascript %}

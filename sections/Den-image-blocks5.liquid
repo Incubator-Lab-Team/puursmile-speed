@@ -1,0 +1,55 @@
+<div class="Product-page-image-text flat-100">
+{% if section.settings.section-heading != blank %} <h2 class="section-hds">{{ section.settings.section-heading }}</h2>   {% endif %} 
+  <div class="imge-text-blocks">
+    <ul>
+      {% for block in section.blocks %}
+      <li>       
+        {% if block.settings.text != blank %}<h4>{{ block.settings.text }}</h4>{% endif %}
+        {% if block.settings.text-sub != blank %} <p>{{ block.settings.text-sub }}</p>{% endif %}
+         {% if block.settings.image != blank %} <img src="{{ block.settings.image | img_url: 'master'}}">{% endif %}
+      </li>
+      {% endfor %}
+    </ul>
+  </div>
+</div>
+
+
+{% schema %}
+{
+"name": "Image with Text block",
+    "settings": [ 
+      {
+        "type": "text",
+        "id": "section-heading",
+        "label": "Header"
+      }
+],
+"name": "Image with Text block",
+"blocks": [
+          {
+              "type": "image",
+              "name": "Blocks",
+              "settings": [
+                  {
+                      "type": "image_picker",
+                      "id": "image",
+                      "label": "Icon Image"
+                  },
+                  {
+                      "type": "text",
+                      "id": "text",
+                      "label": "Heading"
+                  },
+                {
+                      "type": "html",
+                      "id": "text-sub",
+                      "label": "Sub Heading"
+                  }
+              ]
+          }
+		]
+  
+		
+	}
+
+  {% endschema %}

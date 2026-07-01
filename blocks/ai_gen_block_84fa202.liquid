@@ -1,0 +1,438 @@
+{% doc %}
+  @prompt
+    please create a countdown timer with text on the left and the timer on the right for desktop, and for mobile text on top and timer on bottom. Allow me to edit the padding on all sides.
+
+{% enddoc %}
+{% assign ai_gen_id = block.id | replace: '_', '' | downcase %}
+
+{% style %}
+  .ai-countdown-container-{{ ai_gen_id }} {
+    padding: {{ block.settings.padding_top }}px {{ block.settings.padding_right }}px {{ block.settings.padding_bottom }}px {{ block.settings.padding_left }}px;background-color: {{ block.settings.background_color }};
+    border-radius: {{ block.settings.border_radius }}px;}
+
+  .ai-countdown-wrapper-{{ ai_gen_id }} {
+    display: flex;
+    align-items: center;
+    gap: 40px;
+  }
+
+  .ai-countdown-text-{{ ai_gen_id }} {
+    flex: 1;}
+
+  .ai-countdown-title-{{ ai_gen_id }} {
+    font-size: {{ block.settings.title_size }}px;
+    color: {{ block.settings.title_color }};
+    margin: 0 0 8px 0;font-weight: 600;
+  }
+
+  .ai-countdown-description-{{ ai_gen_id }} {
+    font-size: {{ block.settings.description_size }}px;
+    color: {{ block.settings.description_color }};
+    margin: 0;
+    line-height: 1.5;
+  }
+
+  .ai-countdown-timer-{{ ai_gen_id }} {
+    display: flex;
+    gap: 16px;
+    flex-shrink: 0;
+  }
+
+  .ai-countdown-unit-{{ ai_gen_id }} {
+    text-align: center;
+    background-color: {{ block.settings.timer_background_color }};
+    padding: 16px 12px;
+    border-radius: {{ block.settings.timer_border_radius }}px;
+    min-width: 60px;
+    border: 1px solid {{ block.settings.timer_border_color }};
+  }
+
+  .ai-countdown-number-{{ ai_gen_id }} {
+    display: block;
+    font-size: {{ block.settings.timer_number_size }}px;
+    font-weight: 700;
+    color: {{ block.settings.timer_number_color }};
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+
+  .ai-countdown-label-{{ ai_gen_id }} {
+    display: block;
+    font-size: {{ block.settings.timer_label_size }}px;
+    color: {{ block.settings.timer_label_color }};
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    line-height: 1;
+  }
+
+  .ai-countdown-expired-{{ ai_gen_id }} {
+    display: none;
+    text-align: center;
+    font-size: {{ block.settings.expired_text_size }}px;
+    color: {{ block.settings.expired_text_color }};
+    font-weight: 600;
+  }
+
+  @media screen and (max-width: 749px) {
+    .ai-countdown-wrapper-{{ ai_gen_id }} {
+      flex-direction: column;
+      gap: 24px;
+      text-align: center;
+    }
+
+    .ai-countdown-timer-{{ ai_gen_id }} {
+      justify-content: center;gap: 12px;
+    }
+
+    .ai-countdown-unit-{{ ai_gen_id }} {
+      padding: 12px 8px;
+      min-width: 50px;
+    }
+
+    .ai-countdown-number-{{ ai_gen_id }} {
+      font-size: {{ block.settings.timer_number_size | times: 0.8 }}px;
+    }
+
+    .ai-countdown-label-{{ ai_gen_id }} {
+      font-size: {{ block.settings.timer_label_size | times: 0.9 }}px;
+    }
+  }
+{% endstyle %}
+
+<countdown-timer-{{ ai_gen_id }}
+  class="ai-countdown-container-{{ ai_gen_id }}"
+  data-end-date="{{ block.settings.end_date }}"
+  data-end-time="{{ block.settings.end_time }}"
+  {{ block.shopify_attributes }}
+>
+  <div class="ai-countdown-wrapper-{{ ai_gen_id }}">
+    <div class="ai-countdown-text-{{ ai_gen_id }}">
+      {% if block.settings.title != blank %}
+        <h2 class="ai-countdown-title-{{ ai_gen_id }}">{{ block.settings.title }}</h2>
+      {% endif %}
+      {% if block.settings.description != blank %}
+        <div class="ai-countdown-description-{{ ai_gen_id }}">{{ block.settings.description }}</div>
+      {% endif %}
+    </div>
+
+    <div class="ai-countdown-timer-{{ ai_gen_id }}">
+      <div class="ai-countdown-unit-{{ ai_gen_id }}">
+        <span class="ai-countdown-number-{{ ai_gen_id }}" data-days>00</span>
+        <span class="ai-countdown-label-{{ ai_gen_id }}">Days</span>
+      </div>
+      <div class="ai-countdown-unit-{{ ai_gen_id }}">
+        <span class="ai-countdown-number-{{ ai_gen_id }}" data-hours>00</span>
+        <span class="ai-countdown-label-{{ ai_gen_id }}">Hours</span>
+      </div>
+      <div class="ai-countdown-unit-{{ ai_gen_id }}">
+        <span class="ai-countdown-number-{{ ai_gen_id }}" data-minutes>00</span>
+        <span class="ai-countdown-label-{{ ai_gen_id }}">Min</span>
+      </div>
+      <div class="ai-countdown-unit-{{ ai_gen_id }}">
+        <span class="ai-countdown-number-{{ ai_gen_id }}" data-seconds>00</span>
+        <span class="ai-countdown-label-{{ ai_gen_id }}">Sec</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="ai-countdown-expired-{{ ai_gen_id }}">
+    {{ block.settings.expired_message }}
+  </div>
+</countdown-timer-{{ ai_gen_id }}><script>
+  (function() {
+    class CountdownTimer{{ ai_gen_id }} extends HTMLElement {
+      constructor() {
+        super();
+        this.timer = null;
+      }
+
+      connectedCallback() {
+        this.endDate = this.dataset.endDate;
+        this.endTime = this.dataset.endTime;
+        
+        if (!this.endDate) {
+          return;
+        }
+
+        this.targetDate = new Date(`${this.endDate}T${this.endTime || '23:59:59'}`);
+        this.timerElement = this.querySelector('.ai-countdown-timer-{{ ai_gen_id }}');
+        this.expiredElement = this.querySelector('.ai-countdown-expired-{{ ai_gen_id }}');
+        this.daysElement = this.querySelector('[data-days]');
+        this.hoursElement = this.querySelector('[data-hours]');
+        this.minutesElement = this.querySelector('[data-minutes]');
+        this.secondsElement = this.querySelector('[data-seconds]');
+
+        this.updateCountdown();
+        this.timer = setInterval(() => this.updateCountdown(), 1000);
+      }
+
+      disconnectedCallback() {
+        if (this.timer) {
+          clearInterval(this.timer);
+        }
+      }
+
+      updateCountdown() {
+        const now = new Date().getTime();
+        const distance = this.targetDate.getTime() - now;
+
+        if (distance < 0) {
+          this.showExpired();
+          return;
+        }
+
+        const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+        const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+        const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+        this.daysElement.textContent = this.padZero(days);
+        this.hoursElement.textContent = this.padZero(hours);
+        this.minutesElement.textContent = this.padZero(minutes);
+        this.secondsElement.textContent = this.padZero(seconds);
+      }
+
+      showExpired() {
+        if (this.timer) {
+          clearInterval(this.timer);
+        }
+        this.timerElement.style.display = 'none';
+        this.expiredElement.style.display = 'block';
+      }
+
+      padZero(num) {
+        return num.toString().padStart(2, '0');
+      }
+    }
+
+    customElements.define('countdown-timer-{{ ai_gen_id }}', CountdownTimer{{ ai_gen_id }});
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "Countdown Timer",
+  "tag": null,
+  "settings": [
+    {
+      "type": "header",
+      "content": "Timer Settings"
+    },
+    {
+      "type": "text",
+      "id": "end_date",
+      "label": "End date",
+      "info": "Format: YYYY-MM-DD (e.g., 2024-12-31)",
+      "default": "2024-12-31"
+    },
+    {
+      "type": "text",
+      "id": "end_time",
+      "label": "End time",
+      "info": "Format: HH:MM:SS (e.g., 23:59:59). Leave blank for end of day.",
+      "default": "23:59:59"
+    },
+    {
+      "type": "header",
+      "content": "Content"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Title",
+      "default": "Limited Time Offer"
+    },
+    {
+      "type": "richtext",
+      "id": "description",
+      "label": "Description",
+      "default": "<p>Don't miss out on this amazing deal. Offer ends soon!</p>"
+    },
+    {
+      "type": "text",
+      "id": "expired_message",
+      "label": "Expired message",
+      "default": "This offer has expired"
+    },
+    {
+      "type": "header",
+      "content": "Spacing"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Top padding",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Bottom padding",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "padding_left",
+      "label": "Left padding",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "padding_right",
+      "label": "Right padding",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "default": 40
+    },
+    {
+      "type": "header",
+      "content": "Colors"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background color",
+      "default": "#f8f8f8"
+    },
+    {
+      "type": "color",
+      "id": "title_color",
+      "label": "Title color",
+      "default": "#000000"
+    },
+    {
+      "type": "color",
+      "id": "description_color",
+      "label": "Description color",
+      "default": "#666666"
+    },
+    {
+      "type": "color",
+      "id": "timer_background_color",
+      "label": "Timer background color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "timer_border_color",
+      "label": "Timer border color",
+      "default": "#e0e0e0"
+    },
+    {
+      "type": "color",
+      "id": "timer_number_color",
+      "label": "Timer number color",
+      "default": "#000000"
+    },
+    {
+      "type": "color",
+      "id": "timer_label_color",
+      "label": "Timer label color",
+      "default": "#666666"
+    },
+    {
+      "type": "color",
+      "id": "expired_text_color",
+      "label": "Expired text color",
+      "default": "#ff0000"
+    },
+    {
+      "type": "header",
+      "content": "Typography"
+    },
+    {
+      "type": "range",
+      "id": "title_size",
+      "label": "Title size",
+      "min": 16,
+      "max": 48,
+      "step": 2,
+      "unit": "px",
+      "default": 28
+    },
+    {
+      "type": "range",
+      "id": "description_size",
+      "label": "Description size",
+      "min": 12,
+      "max": 24,
+      "step": 1,
+      "unit": "px",
+      "default": 16
+    },
+    {
+      "type": "range",
+      "id": "timer_number_size",
+      "label": "Timer number size",
+      "min": 16,
+      "max": 48,
+      "step": 2,
+      "unit": "px",
+      "default": 32
+    },
+    {
+      "type": "range",
+      "id": "timer_label_size",
+      "label": "Timer label size",
+      "min": 10,
+      "max": 16,
+      "step": 1,
+      "unit": "px",
+      "default": 12
+    },
+    {
+      "type": "range",
+      "id": "expired_text_size",
+      "label": "Expired text size",
+      "min": 16,
+      "max": 32,
+      "step": 2,
+      "unit": "px",
+      "default": 24
+    },
+    {
+      "type": "header",
+      "content": "Style"
+    },
+    {
+      "type": "range",
+      "id": "border_radius",
+      "label": "Container border radius",
+      "min": 0,
+      "max": 40,
+      "step": 2,
+      "unit": "px",
+      "default": 8
+    },
+    {
+      "type": "range",
+      "id": "timer_border_radius",
+      "label": "Timer border radius",
+      "min": 0,
+      "max": 20,
+      "step": 1,
+      "unit": "px",
+      "default": 4
+    }
+  ],
+  "presets": [
+    {
+      "name": "Countdown Timer"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,440 @@
+{% schema %}
+{
+  "name": "Probiotics Time Gap",
+  "tag": "section",
+  "class": "section probiotics-time-gap",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "THE REAL PROBLEM"
+    },
+    {
+      "type": "textarea",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Your routine only works for 4 minutes. Bacteria take over the other 23 hours and 56 minutes."
+    },
+    {
+      "type": "textarea",
+      "id": "subtext",
+      "label": "Subtext",
+      "default": "Brushing and mouthwash only affect your mouth briefly. The rest of the day, bad bacteria continue multiplying, rebuilding biofilm, and overpowering good bacteria."
+    },
+    {
+  "type": "image_picker",
+  "id": "left_image",
+  "label": "Left Image"
+},
+{
+  "type": "text",
+  "id": "left_title",
+  "label": "Left Title",
+  "default": "Temporary clean feeling."
+},
+{
+  "type": "text",
+  "id": "left_description",
+  "label": "Left Description",
+  "default": "Active oral defense."
+},
+{
+  "type": "image_picker",
+  "id": "right_image",
+  "label": "Right Image"
+},
+{
+  "type": "text",
+  "id": "right_title",
+  "label": "Right Title",
+  "default": "Bad bacteria regrow all day."
+},
+{
+  "type": "text",
+  "id": "right_description",
+  "label": "Right Description",
+  "default": "Oral defense weakened."
+},
+    {
+      "type": "color",
+      "id": "background",
+      "label": "Background",
+      "default": "#f7f6f1"
+    },
+    {
+      "type": "color",
+      "id": "accent",
+      "label": "Accent Color",
+      "default": "#0A5457"
+    },
+    {
+      "type": "color",
+      "id": "danger",
+      "label": "Danger Color",
+      "default": "#d65c4b"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Probiotics Time Gap"
+    }
+  ]
+}
+{% endschema %}
+
+<section
+  id="ProbioticsTimeGap-{{ section.id }}"
+  class="probiotics-time-gap"
+  style="background: {{ section.settings.background }};"
+>
+  <div class="probiotics-time-gap__inner page-width">
+
+    {% if section.settings.eyebrow != blank %}
+      <div class="probiotics-time-gap__eyebrow">
+        {{ section.settings.eyebrow }}
+      </div>
+    {% endif %}
+
+    {% if section.settings.heading != blank %}
+      <h2 class="probiotics-time-gap__heading">
+        {{ section.settings.heading }}
+      </h2>
+    {% endif %}
+
+    {% if section.settings.subtext != blank %}
+      <div class="probiotics-time-gap__subtext">
+        {{ section.settings.subtext }}
+      </div>
+    {% endif %}
+
+    <div class="probiotics-time-gap__visual">
+
+      <div class="probiotics-time-gap__side probiotics-time-gap__side--left">
+
+  {% if section.settings.left_image != blank %}
+    <div class="probiotics-time-gap__image-wrap">
+      {{
+        section.settings.left_image
+        | image_url: width: 500
+        | image_tag:
+          loading: 'lazy',
+          widths: '180,300,500',
+          class: 'probiotics-time-gap__image'
+      }}
+    </div>
+  {% endif %}
+
+  {% if section.settings.left_title != blank %}
+    <div class="probiotics-time-gap__title">
+      {{ section.settings.left_title }}
+    </div>
+  {% endif %}
+
+  {% if section.settings.left_description != blank %}
+    <div class="probiotics-time-gap__description">
+      {{ section.settings.left_description }}
+    </div>
+  {% endif %}
+
+</div>
+
+      <div class="probiotics-time-gap__divider">
+
+        <div class="probiotics-time-gap__divider-line"></div>
+
+        <div class="probiotics-time-gap__vs">
+          VS
+        </div>
+
+      </div>
+
+      <div class="probiotics-time-gap__side probiotics-time-gap__side--right">
+
+  {% if section.settings.right_image != blank %}
+    <div class="probiotics-time-gap__image-wrap">
+      {{
+        section.settings.right_image
+        | image_url: width: 500
+        | image_tag:
+          loading: 'lazy',
+          widths: '180,300,500',
+          class: 'probiotics-time-gap__image'
+      }}
+    </div>
+  {% endif %}
+
+  {% if section.settings.right_title != blank %}
+    <div class="probiotics-time-gap__title">
+      {{ section.settings.right_title }}
+    </div>
+  {% endif %}
+
+  {% if section.settings.right_description != blank %}
+    <div class="probiotics-time-gap__description">
+      {{ section.settings.right_description }}
+    </div>
+  {% endif %}
+
+</div>
+
+    </div>
+
+    <div class="probiotics-time-gap__timeline">
+
+      <div class="probiotics-time-gap__timeline-fill"></div>
+
+      <div class="probiotics-time-gap__timeline-marker probiotics-time-gap__timeline-marker--left">
+        4 min
+      </div>
+
+      <div class="probiotics-time-gap__timeline-marker probiotics-time-gap__timeline-marker--right">
+        23h 56m
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+<style>
+#ProbioticsTimeGap-{{ section.id }} {
+  padding: 90px 20px;
+  overflow: hidden;
+}
+
+#ProbioticsTimeGap-{{ section.id }} .probiotics-time-gap__inner {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+#ProbioticsTimeGap-{{ section.id }} .probiotics-time-gap__eyebrow {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #085946;
+  margin-bottom: 14px;
+  font-family: Outfit, sans-serif;
+  text-align: center;
+}
+
+#ProbioticsTimeGap-{{ section.id }} .probiotics-time-gap__heading {
+  font-size: 34px;
+  line-height: 1.04;
+  text-align: center;
+  color: #121212;
+  max-width: 980px;
+  margin: 0 auto 26px;
+  font-family: Tenor Sans, sans-serif;
+  font-weight: 400;
+      text-transform: capitalize;
+}
+
+#ProbioticsTimeGap-{{ section.id }} .probiotics-time-gap__subtext {
+  max-width: 900px;
+  margin: 0 auto 60px;
+  text-align: center;
+  font-size: 20px;
+  line-height: 1.6;
+  color: #575757;
+  font-family: Outfit, sans-serif;
+}
+
+#ProbioticsTimeGap-{{ section.id }} .probiotics-time-gap__visual {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: 40px;
+  align-items: center;
+}
+
+#ProbioticsTimeGap-{{ section.id }} .probiotics-time-gap__side {
+  border-radius: 28px;
+  padding: 60px 40px;
+  text-align: center;
+  position: relative;
+}
+
+#ProbioticsTimeGap-{{ section.id }} .probiotics-time-gap__side--left {
+  background: rgba(10,84,87,0.08);
+  border: 1px solid rgba(10,84,87,0.12);
+}
+
+#ProbioticsTimeGap-{{ section.id }} .probiotics-time-gap__side--right {
+  background: rgba(214,92,75,0.08);
+  border: 1px solid rgba(214,92,75,0.12);
+}
+
+#ProbioticsTimeGap-{{ section.id }} .probiotics-time-gap__image-wrap {
+  margin-bottom: 20px;
+}
+
+#ProbioticsTimeGap-{{ section.id }} .probiotics-time-gap__image {
+  width: 100%;
+  max-width: 280px;
+  height: auto;
+  display: block;
+  margin: 0 auto;
+}
+
+#ProbioticsTimeGap-{{ section.id }} .probiotics-time-gap__title {
+  font-size: 26px;
+  line-height: 1.2;
+  color: #111;
+  font-family: Tenor Sans, serif;
+  margin-bottom: 8px;
+  font-weight: 400;
+  text-transform: none;
+}
+
+#ProbioticsTimeGap-{{ section.id }} .probiotics-time-gap__description {
+  font-size: 18px;
+  line-height: 1.5;
+  color: #555;
+  font-family: Outfit, sans-serif;
+}
+
+#ProbioticsTimeGap-{{ section.id }} .probiotics-time-gap__side {
+  background: transparent;
+  border: 0;
+  padding: 20px;
+}
+
+#ProbioticsTimeGap-{{ section.id }} .probiotics-time-gap__divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 220px;
+  position: relative;
+}
+
+#ProbioticsTimeGap-{{ section.id }} .probiotics-time-gap__divider-line {
+  position: absolute;
+  width: 1px;
+  height: 100%;
+  background: linear-gradient(
+    to bottom,
+    transparent 0%,
+    rgba(10, 84, 87, 0.16) 22%,
+    rgba(10, 84, 87, 0.16) 78%,
+    transparent 100%
+  );
+}
+
+#ProbioticsTimeGap-{{ section.id }} .probiotics-time-gap__vs {
+  position: relative;
+  z-index: 2;
+  width: 42px;
+  height: 42px;
+  border-radius: 999px;
+  background: {{ section.settings.background }};
+  border: 1px solid rgba(10, 84, 87, 0.12);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: Outfit, sans-serif;
+  font-size: 12px;
+  line-height: 1;
+  font-weight: 700;
+  color: #111;
+  box-shadow: none;
+}
+
+#ProbioticsTimeGap-{{ section.id }} .probiotics-time-gap__timeline {
+  position: relative;
+  height: 16px;
+  margin-top: 54px;
+  border-radius: 999px;
+  overflow: hidden;
+  background: rgba(0,0,0,0.08);
+}
+
+#ProbioticsTimeGap-{{ section.id }} .probiotics-time-gap__timeline-fill {
+  width: 98%;
+  height: 100%;
+  background: linear-gradient(
+    to right,
+    {{ section.settings.accent }},
+    {{ section.settings.danger }}
+  );
+  border-radius: inherit;
+}
+
+#ProbioticsTimeGap-{{ section.id }} .probiotics-time-gap__timeline-marker {
+  position: absolute;
+  top: -34px;
+  font-size: 13px;
+  font-weight: 700;
+  color: #222;
+  font-family: Outfit, sans-serif;
+}
+
+#ProbioticsTimeGap-{{ section.id }} .probiotics-time-gap__timeline-marker--left {
+  left: 0;
+}
+
+#ProbioticsTimeGap-{{ section.id }} .probiotics-time-gap__timeline-marker--right {
+  right: 0;
+}
+
+@media screen and (max-width: 989px) {
+
+  #ProbioticsTimeGap-{{ section.id }} {
+    padding: 70px 20px;
+  }
+
+  #ProbioticsTimeGap-{{ section.id }} .probiotics-time-gap__heading {
+    font-size: 38px;
+  }
+
+  #ProbioticsTimeGap-{{ section.id }} .probiotics-time-gap__subtext {
+    font-size: 18px;
+    margin-bottom: 40px;
+  }
+
+  #ProbioticsTimeGap-{{ section.id }} .probiotics-time-gap__visual {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  #ProbioticsTimeGap-{{ section.id }} .probiotics-time-gap__divider {
+  min-height: auto;
+  height: 48px;
+}
+
+#ProbioticsTimeGap-{{ section.id }} .probiotics-time-gap__divider-line {
+  width: 80px;
+  height: 1px;
+  background: linear-gradient(
+    to right,
+    transparent 0%,
+    rgba(10, 84, 87, 0.16) 22%,
+    rgba(10, 84, 87, 0.16) 78%,
+    transparent 100%
+  );
+}
+
+  #ProbioticsTimeGap-{{ section.id }} .probiotics-time-gap__time {
+    font-size: 72px;
+  }
+
+  #ProbioticsTimeGap-{{ section.id }} .probiotics-time-gap__label {
+    font-size: 18px;
+  }
+
+  #ProbioticsTimeGap-{{ section.id }} .probiotics-time-gap__side {
+    padding: 42px 24px;
+  }
+  #ProbioticsTimeGap-{{ section.id }} .probiotics-time-gap__image {
+    max-width: 220px;
+  }
+
+  #ProbioticsTimeGap-{{ section.id }} .probiotics-time-gap__title {
+    font-size: 22px;
+  }
+
+  #ProbioticsTimeGap-{{ section.id }} .probiotics-time-gap__description {
+    font-size: 16px;
+  }
+}
+</style>

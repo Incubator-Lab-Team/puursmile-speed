@@ -1,0 +1,280 @@
+<style>
+  .main-acc .faq-1 {
+    padding-left: 0px;
+    width: 100%;
+    margin: 0px;
+  }
+  .main-acc .acc-que {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 0px;
+    font-size: 16px;
+    color: black;
+    padding: 15px 15px;
+    cursor: pointer;
+  }
+  .acc-brd {
+    border: 1px solid #e8e8e1;
+  }
+  .acc-ans {
+    font-size: 14px;
+    padding: 10px 20px;
+    display: none;
+  }
+  .acc-ans p {
+    font-size: 14px;
+  }
+  .acc-que p {
+    margin-bottom: 0px;
+    text-transform: uppercase;
+    font-size: 13px;
+    font-family: var(--typeBasePrimary), var(--typeBaseFallback);
+    letter-spacing: 3px;
+  }
+  .acc-que i {
+    transition: transform 0.3s ease;
+  }
+  .acc-que.active i {
+    transform: rotate(180deg);
+  }
+  
+  @media only screen and (max-width: 768px) {
+    .acc-que p {
+      font-size: 13px;
+    }
+  }
+</style>
+
+<div class="main-acc" data-accordion>
+  
+  {% if block.settings.question_1 != blank %}
+  <div class="acc-brd">
+    <div class="acc-que">
+      <p>{{ block.settings.question_1 }}</p>
+      <i class="fas fa-chevron-down"></i>
+    </div>
+    <div class="acc-ans">
+      <p class="acc-con">{{ block.settings.answer_1 }}</p>
+      {% if block.settings.cont-img_1 != blank %}
+        <img src="{{ block.settings.cont-img_1 | img_url: 'master' }}" />
+      {% endif %}
+    </div>
+  </div>
+  {% endif %}
+
+  {% if block.settings.question_2 != blank %}
+    <div class="acc-brd">
+      <div class="acc-que">
+        <p>{{ block.settings.question_2 }}</p>
+        <i class="fas fa-chevron-down"></i>
+      </div>
+      <div class="acc-ans">
+        <p class="acc-con">{{ block.settings.answer_2 }}</p>
+        {% if block.settings.cont-img_2 != blank %}
+          <img src="{{ block.settings.cont-img_2 | img_url: 'master' }}" />
+        {% endif %}
+      </div>
+    </div>
+  {% endif %}
+  
+  {% if block.settings.question_3 != blank %}
+    <div class="acc-brd">
+      <div class="acc-que">
+        <p>{{ block.settings.question_3 }}</p>
+        <i class="fas fa-chevron-down"></i>
+      </div>
+      <div class="acc-ans">
+        <p class="acc-con">{{ block.settings.answer_3 }}</p>
+        {% if block.settings.cont-img_3 != blank %}
+          <img src="{{ block.settings.cont-img_3 | img_url: 'master' }}" />
+        {% endif %}
+      </div>
+    </div>
+  {% endif %}
+  
+  {% if block.settings.question_4 != blank %}
+    <div class="acc-brd">
+      <div class="acc-que">
+        <p>{{ block.settings.question_4 }}</p>
+        <i class="fas fa-chevron-down"></i>
+      </div>
+      <div class="acc-ans">
+        <p class="acc-con">{{ block.settings.answer_4 }}</p>
+        {% if block.settings.cont-img_4 != blank %}
+          <img src="{{ block.settings.cont-img_4 | img_url: 'master' }}" />
+        {% endif %}
+      </div>
+    </div>
+  {% endif %}
+  
+  {% if block.settings.question_5 != blank %}
+    <div class="acc-brd">
+      <div class="acc-que">
+        <p>{{ block.settings.question_5 }}</p>
+        <i class="fas fa-chevron-down"></i>
+      </div>
+      <div class="acc-ans">
+        <p class="acc-con">{{ block.settings.answer_5 }}</p>
+        {% if block.settings.cont-img_5 != blank %}
+          <img src="{{ block.settings.cont-img_5 | img_url: 'master' }}" />
+        {% endif %}
+      </div>
+    </div>
+  {% endif %}
+    {% if block.settings.question_6 != blank %}
+    <div class="acc-brd">
+      <div class="acc-que">
+        <p>{{ block.settings.question_6 }}</p>
+        <i class="fas fa-chevron-down"></i>
+      </div>
+      <div class="acc-ans">
+        <p class="acc-con">{{ block.settings.answer_6 }}</p>
+        {% if block.settings.cont-img_6 != blank %}
+          <img src="{{ block.settings.cont-img_6 | img_url: 'master' }}" />
+        {% endif %}
+      </div>
+    </div>
+  {% endif %}
+    {% if block.settings.question_7 != blank %}
+    <div class="acc-brd">
+      <div class="acc-que">
+        <p>{{ block.settings.question_7 }}</p>
+        <i class="fas fa-chevron-down"></i>
+      </div>
+      <div class="acc-ans">
+        <p class="acc-con">{{ block.settings.answer_7 }}</p>
+        {% if block.settings.cont-img_7 != blank %}
+          <img src="{{ block.settings.cont-img_7 | img_url: 'master' }}" />
+        {% endif %}
+      </div>
+    </div>
+  {% endif %}
+
+  {% if block.settings.question_8 != blank %}
+    <div class="acc-brd">
+      <div class="acc-que">
+        <p>{{ block.settings.question_8 }}</p>
+        <i class="fas fa-chevron-down"></i>
+      </div>
+      <div class="acc-ans">
+        <p class="acc-con">{{ block.settings.answer_8 }}</p>
+        {% if block.settings.cont-img_8 != blank %}
+          <img src="{{ block.settings.cont-img_8 | img_url: 'master' }}" />
+        {% endif %}
+      </div>
+    </div>
+  {% endif %}
+
+  {% if block.settings.question_9 != blank %}
+    <div class="acc-brd">
+      <div class="acc-que">
+        <p>{{ block.settings.question_9 }}</p>
+        <i class="fas fa-chevron-down"></i>
+      </div>
+      <div class="acc-ans">
+        <p class="acc-con">{{ block.settings.answer_9 }}</p>
+        {% if block.settings.cont-img_9 != blank %}
+          <img src="{{ block.settings.cont-img_9 | img_url: 'master' }}" />
+        {% endif %}
+      </div>
+    </div>
+  {% endif %}
+
+  {% if block.settings.question_10 != blank %}
+    <div class="acc-brd">
+      <div class="acc-que">
+        <p>{{ block.settings.question_10 }}</p>
+        <i class="fas fa-chevron-down"></i>
+      </div>
+      <div class="acc-ans">
+        <p class="acc-con">{{ block.settings.answer_10 }}</p>
+        {% if block.settings.cont-img_10 != blank %}
+          <img src="{{ block.settings.cont-img_10 | img_url: 'master' }}" />
+        {% endif %}
+      </div>
+    </div>
+  {% endif %}
+
+  {% if block.settings.question_11 != blank %}
+    <div class="acc-brd">
+      <div class="acc-que">
+        <p>{{ block.settings.question_11 }}</p>
+        <i class="fas fa-chevron-down"></i>
+      </div>
+      <div class="acc-ans">
+        <p class="acc-con">{{ block.settings.answer_11 }}</p>
+        {% if block.settings.cont-img_11 != blank %}
+          <img src="{{ block.settings.cont-img_11 | img_url: 'master' }}" />
+        {% endif %}
+      </div>
+    </div>
+  {% endif %}
+  
+</div>
+  {% if product.id == 10085721375019 %}
+      <script>
+    setTimeout(function() {
+      // Custom script for this product
+      $('#ak-timer-message').html('Sale Ending Soon! Order Now & Get 55% Off');
+      $('.are-imt').text('55% offer ends in:');
+      {% comment %} $('.pur-imp').attr('src', 'https://cdn.shopify.com/s/files/1/0735/4672/7723/files/image_57.png?v=1749404164'); {% endcomment %}
+    }, 500); // 1000ms = 1 second
+  </script>
+    <div class="product-block">
+                      <style>
+  .uyt-lumb {
+    width: 100%;
+    height: auto;
+  }
+    .uyt-lumb.new {
+    padding-top:30px;
+  }
+
+  @media only screen and (min-width: 767px) {
+    .sea-dli {
+      
+    }
+  }
+</style>
+
+<div class="uyt-lumb new">
+
+<img class="pur-imp" src="https://cdn.shopify.com/s/files/1/0735/4672/7723/files/02-03-02__1.jpg?v=1770150768">
+
+</div>
+                    </div>
+      {% endif %}
+<script>
+var action = 'click';
+var speed = "500";
+
+$(document).ready(function() {
+  var preventClosing = false;
+
+  $('.acc-que').on('click touchstart', function(e) {
+    if (preventClosing) return; // Prevent immediate closing on touch devices
+    preventClosing = true;
+    
+    var isOpen = $(this).hasClass('rotate');
+    $('.acc-que').removeClass('rotate');
+    $('.acc-ans').slideUp(speed);
+    $('.acc-que i').removeClass('fa-chevron-up').addClass('fa-chevron-down'); // Reset all icons to chevron down
+
+    if (!isOpen) {
+      $(this).addClass('rotate');
+      $(this).next().slideDown(speed);
+      $(this).find('i').removeClass('fa-chevron-down').addClass('fa-chevron-up'); // Change icon to chevron up
+    }
+
+    // Allow the user to finish the action
+    setTimeout(function() {
+      preventClosing = false;
+    }, 500); // Adjust this delay as needed
+  });
+});
+
+// Initially hide all answers
+$('.acc-ans').hide();
+
+</script>

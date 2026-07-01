@@ -1,0 +1,523 @@
+
+  
+  
+      <style>
+        @font-face {
+  font-family: 'Assistant';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/l/font?kit=2sDPZGJYnIjSi6H75xkZZE1I0yCmYzzQtgFgIGaV2Q&skey=d0a91b9f68d720c8&v=v19) format('woff');
+}
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/l/font?kit=UcCO3FwrK3iLTeHuS_fvQtMwCp50KnMw2boKoduKmMEVuFuYAZ9hjg&skey=c491285d6722e4fa&v=v13) format('woff');
+}
+/* hebrew */
+@font-face {
+  font-family: 'Assistant';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/l/font?kit=2sDPZGJYnIjSi6H75xkZZE1I0yCmYzzQtgFgIGSV2YOrrM95Dylg&skey=d0a91b9f68d720c8&v=v19) format('woff');
+  unicode-range: U+0590-05FF, U+200C-2010, U+20AA, U+25CC, U+FB1D-FB4F;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Assistant';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/l/font?kit=2sDPZGJYnIjSi6H75xkZZE1I0yCmYzzQtgFgIGiV2YOrrM95Dylg&skey=d0a91b9f68d720c8&v=v19) format('woff');
+  unicode-range: U+0100-02AF, U+0304, U+0308, U+0329, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Assistant';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/l/font?kit=2sDPZGJYnIjSi6H75xkZZE1I0yCmYzzQtgFgIGaV2YOrrM95Dw&skey=d0a91b9f68d720c8&v=v19) format('woff');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* cyrillic-ext */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/l/font?kit=UcCO3FwrK3iLTeHuS_fvQtMwCp50KnMw2boKoduKmMEVuFuYAZJhjp-Ek-_EeAmM&skey=c491285d6722e4fa&v=v13) format('woff');
+  unicode-range: U+0460-052F, U+1C80-1C88, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+/* cyrillic */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/l/font?kit=UcCO3FwrK3iLTeHuS_fvQtMwCp50KnMw2boKoduKmMEVuFuYAZthjp-Ek-_EeAmM&skey=c491285d6722e4fa&v=v13) format('woff');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+/* greek-ext */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/l/font?kit=UcCO3FwrK3iLTeHuS_fvQtMwCp50KnMw2boKoduKmMEVuFuYAZNhjp-Ek-_EeAmM&skey=c491285d6722e4fa&v=v13) format('woff');
+  unicode-range: U+1F00-1FFF;
+}
+/* greek */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/l/font?kit=UcCO3FwrK3iLTeHuS_fvQtMwCp50KnMw2boKoduKmMEVuFuYAZxhjp-Ek-_EeAmM&skey=c491285d6722e4fa&v=v13) format('woff');
+  unicode-range: U+0370-0377, U+037A-037F, U+0384-038A, U+038C, U+038E-03A1, U+03A3-03FF;
+}
+/* vietnamese */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/l/font?kit=UcCO3FwrK3iLTeHuS_fvQtMwCp50KnMw2boKoduKmMEVuFuYAZBhjp-Ek-_EeAmM&skey=c491285d6722e4fa&v=v13) format('woff');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/l/font?kit=UcCO3FwrK3iLTeHuS_fvQtMwCp50KnMw2boKoduKmMEVuFuYAZFhjp-Ek-_EeAmM&skey=c491285d6722e4fa&v=v13) format('woff');
+  unicode-range: U+0100-02AF, U+0304, U+0308, U+0329, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/l/font?kit=UcCO3FwrK3iLTeHuS_fvQtMwCp50KnMw2boKoduKmMEVuFuYAZ9hjp-Ek-_EeA&skey=c491285d6722e4fa&v=v13) format('woff');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+      </style>
+    
+  <style>
+    .gps-503694494634345351 .transform{--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1}.gps-503694494634345351 .pointer-events-auto{pointer-events:auto}.gps-503694494634345351 .invisible{visibility:hidden}.gps-503694494634345351 .fixed{position:fixed}.gps-503694494634345351 .absolute{position:absolute}.gps-503694494634345351 .relative{position:relative}.gps-503694494634345351 .z-1{z-index:1}.gps-503694494634345351 .mx-auto{margin-left:auto;margin-right:auto}.gps-503694494634345351 .mb-0{margin-bottom:0}.gps-503694494634345351 .\!inline{display:inline!important}.gps-503694494634345351 .flex{display:flex}.gps-503694494634345351 .inline-flex{display:inline-flex}.gps-503694494634345351 .grid{display:grid}.gps-503694494634345351 .h-5{height:20px}.gps-503694494634345351 .h-full{height:100%}.gps-503694494634345351 .w-5{width:20px}.gps-503694494634345351 .w-full{width:100%}.gps-503694494634345351 .max-w-full{max-width:100%}.gps-503694494634345351 .transform{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}@keyframes spin{to{transform:rotate(1turn)}}.gps-503694494634345351 .animate-spin{animation:spin 1s linear infinite}.gps-503694494634345351 .flex-col{flex-direction:column}.gps-503694494634345351 .items-center{align-items:center}.gps-503694494634345351 .justify-center{justify-content:center}.gps-503694494634345351 .gap-y-0{row-gap:0}.gps-503694494634345351 .overflow-hidden{overflow:hidden}.gps-503694494634345351 .break-words{overflow-wrap:break-word}.gps-503694494634345351 .rounded-none{border-radius:0}.gps-503694494634345351 .border{border-width:1px}.gps-503694494634345351 .bg-g-brand{background-color:var(--g-c-brand)}.gps-503694494634345351 .text-g-text-3{color:var(--g-c-text-3)}.gps-503694494634345351 .underline{text-decoration-line:underline}.gps-503694494634345351 .no-underline{text-decoration-line:none}.gps-503694494634345351 .opacity-25{opacity:.25}.gps-503694494634345351 .opacity-75{opacity:.75}.gps-503694494634345351 .transition-colors{transition-duration:.15s;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke;transition-timing-function:cubic-bezier(.4,0,.2,1)}.gps-503694494634345351 .duration-200{transition-duration:.2s}.gps-503694494634345351 .duration-300{transition-duration:.3s}.gps-503694494634345351 .ease-in-out{transition-timing-function:cubic-bezier(.4,0,.2,1)}.gps-503694494634345351 .disabled\:btn-disabled:disabled{cursor:default}@media (hover:hover) and (pointer:fine){.gps-503694494634345351 .hover\:bg-g-highlight:hover{background-color:var(--g-c-highlight)}}.gps-503694494634345351 .disabled\:pointer-events-none:disabled{pointer-events:none}.gps-503694494634345351 .disabled\:opacity-30:disabled{opacity:.3}.gps-503694494634345351 .group[data-state=loading] .group-data-\[state\=loading\]\:visible{visibility:visible}.gps-503694494634345351 .group[data-state=loading] .group-data-\[state\=loading\]\:invisible{visibility:hidden}.gps-503694494634345351 .\[\&_\*\]\:max-w-full *{max-width:100%}.gps-503694494634345351 .\[\&_p\]\:inline p{display:inline}.gps-503694494634345351 .\[\&_p\]\:whitespace-pre-line p{white-space:pre-line}.gps-503694494634345351 .\[\&_p\]\:after\:whitespace-pre-wrap p:after{content:var(--tw-content);white-space:pre-wrap}.gps-503694494634345351 .\[\&_p\]\:after\:content-\[\'\\A\'\] p:after{--tw-content:"\A";content:var(--tw-content)}
+  </style>
+  
+      
+      
+            <section
+              class="mx-auto max-w-full"
+              style="--w:calc(var(--g-ct-w, 1200px) + 2 * var(--g-ct-p, 15px));--w-tablet:calc(var(--g-ct-w, 100%) + 2 * var(--g-ct-p, 15px));--w-mobile:calc(var(--g-ct-w, 100%) + 2 * var(--g-ct-p, 15px));--pl:var(--g-ct-p, 15px);--pl-tablet:var(--g-ct-p, 15px);--pl-mobile:var(--g-ct-p, 15px);--pr:var(--g-ct-p, 15px);--pr-tablet:var(--g-ct-p, 15px);--pr-mobile:var(--g-ct-p, 15px)"
+            >
+              
+    <div
+      id="gcqpQtWKK2"
+        style="--animation:[object Object];--b:solid;--bc:#121212;--bw:0px;--shadow:none;--d:none;--d-mobile:grid;--d-tablet:grid;--op:100%;--radius:var(--g-radius-none);--pt:var(--g-s-2xl);--pb:var(--g-s-2xl);--pt-mobile:var(--g-s-2xl);--pb-mobile:var(--g-s-xl);--cg:32px;--pc:start;--gtc:minmax(0, 12fr);--w:var(--g-ct-w, 1200px);--w-tablet:var(--g-ct-w, 100%);--w-mobile:var(--g-ct-w, 100%);--bgc:transparent;--bgi:url();--bgp:50% 50%;--bgs:cover;--bgr:no-repeat;--bga:scroll"
+        class="gcqpQtWKK2 mx-auto mb-0 grid max-w-full gap-y-0 transition-colors duration-200 ease-in-out [&_*]:max-w-full"
+    >
+    <div
+      label="Block" tag="Col" type="component"
+      style="--jc:start"
+      class="gsjLyY9leU relative flex flex-col"
+    >
+      
+    <div
+      parentTag="Col"
+        class="gVoZUGRxsO "
+        style="--ta:left;--animation:[object Object];--b:solid;--bc:#121212;--bw:0px;--shadow:none;--d:block;--d-mobile:block;--d-tablet:block;--op:100%;--radius:var(--g-radius-none);--mb:var(--g-s-l)"
+      >
+      <div class="flex" style="--jc:left">
+        <div
+          data-gp-text
+          class="[&_p]:inline [&_p]:after:whitespace-pre-wrap [&_p]:after:content-['\A'] gp-text"
+          style="--w:100%;--w-tablet:100%;--w-mobile:100%;--ta:left;--ta-mobile:center;--line-clamp:unset;--line-clamp-tablet:unset;--line-clamp-mobile:unset;--ff:var(--g-font-Inter, 'Inter');--weight:700;--lh:150%;--size:16px;--size-tablet:16px;--size-mobile:26px;--c:#171A21;word-break:break-word;--bgc:transparent;--bgi:url();--bgp:50% 50%;--bgs:cover;--bgr:no-repeat;--bga:scroll;overflow:hidden"
+        >
+        <p><span style="color:#3D52D5;">Kill 99% </span><span style="color:#171A21;">of</span><span style="color:#3D52D5;"> Gum Disease Bacteria </span><span style="color:#171A21;">Instantly With</span><span style="color:#3D52D5;"> Floss Drop Serum</span></p>
+        </div>
+      </div>
+    </div><div
+    
+    role="presentation"
+    class="group/image goGwJH5Wx8"
+    style="--animation:[object Object];--b:solid;--bc:#121212;--bw:0px;--shadow:none;--d:block;--d-mobile:block;--d-tablet:block;--op:100%;--bblr:0px;--bbrr:0px;--btlr:16px;--btrr:16px;--mb:var(--g-s-l);--mb-mobile:0px;--ta:center"
+    >
+      <div
+        class="pointer-events-auto h-full"
+        
+        class="h-full w-full"
+        style="--shadow:none;border-radius:inherit;--ta:center"
+      >
+        <img
+    quality="70" title
+    draggable="false"
+    class="!inline h-full max-w-full flex gp_lazyload"
+    data-src="{{ "492227510432433274-ed7b2a05-655c-4d7e-92e9-ce6937ad781d.png" | asset_url }}" data-srcset="{{ '492227510432433274-ed7b2a05-655c-4d7e-92e9-ce6937ad781d.png' | asset_img_url: '768x768' }} 768w, {{ '492227510432433274-ed7b2a05-655c-4d7e-92e9-ce6937ad781d.png' | asset_img_url: '1024x1024' }} 1024w, {{ '492227510432433274-ed7b2a05-655c-4d7e-92e9-ce6937ad781d.png' | asset_img_url: 'master' }} 1440w" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAAAXNSR0IArs4c6QAAAA1JREFUGFdj+Pr1638ACaED3/nOThIAAAAASUVORK5CYII=" width="686" height="400" alt="Alt image" priority base-src
+    sizes="100vw"
+    style="--aspect:686/400;--aspect-tablet:686/400;--aspect-mobile:686/400;--objf:cover;--h:auto;--h-tablet:auto;--h-mobile:auto;--bs:none;--bw:1px 1px 1px 1px;--bc:#000000;border-radius:inherit"
+  />
+      </div>
+  </div>
+    <div
+      parentTag="Col"
+        class="gHmY29ZiGL "
+        style="--ta:left;--animation:[object Object];--b:solid;--bc:#EFEFEF;--bw:1px 1px 1px 1px;--shadow:none;--d:block;--d-mobile:block;--d-tablet:block;--op:100%;--bblr:32px;--bbrr:16px;--btlr:0px;--btrr:0px;--mb:var(--g-s-l)"
+      >
+      <div class="flex" style="--jc:left">
+        <div
+          data-gp-text
+          class="[&_p]:inline [&_p]:after:whitespace-pre-wrap [&_p]:after:content-['\A'] gp-text"
+          style="--w:100%;--w-tablet:100%;--w-mobile:100%;--ta:left;--line-clamp:unset;--line-clamp-tablet:unset;--line-clamp-mobile:unset;--ff:var(--g-font-Assistant, 'Assistant');--weight:700;--lh:150%;--size:16px;--size-tablet:16px;--size-mobile:16px;--c:#171A21;word-break:break-word;--bgc:transparent;--bgi:url();--bgp:50% 50%;--bgs:cover;--bgr:no-repeat;--bga:scroll;--pl-mobile:var(--g-s-xl);--pr-mobile:var(--g-s-xl);--pt-mobile:var(--g-s-xl);--pb-mobile:var(--g-s-xl);--bblr:32px;--bbrr:16px;--btlr:0px;--btrr:0px;overflow:hidden"
+        >
+        <p>This minty formula kills bacteria on contact and infuses right into PuurSmile's water tank...</p>
+        </div>
+      </div>
+    </div><div
+    
+    role="presentation"
+    class="group/image gg_tBct7Av"
+    style="--animation:[object Object];--b:solid;--bc:#121212;--bw:0px;--shadow:none;--d:block;--d-mobile:block;--d-tablet:block;--op:100%;--bblr:0px;--bbrr:0px;--btlr:16px;--btrr:16px;--mb:var(--g-s-l);--mb-mobile:0px;--ta:center"
+    >
+      <div
+        class="pointer-events-auto h-full"
+        
+        class="h-full w-full"
+        style="--shadow:none;border-radius:inherit;--ta:center"
+      >
+        <img
+    quality="70" title
+    draggable="false"
+    class="!inline h-full max-w-full flex gp_lazyload"
+    data-src="{{ "492227510432433274-6c4d20b3-df95-453f-97cd-7c9372f7c09d.gif" | asset_url }}" data-srcset="{{ '492227510432433274-6c4d20b3-df95-453f-97cd-7c9372f7c09d.gif' | asset_img_url: '768x768' }} 768w, {{ '492227510432433274-6c4d20b3-df95-453f-97cd-7c9372f7c09d.gif' | asset_img_url: '1024x1024' }} 1024w, {{ '492227510432433274-6c4d20b3-df95-453f-97cd-7c9372f7c09d.gif' | asset_img_url: 'master' }} 1440w" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAAAXNSR0IArs4c6QAAAA1JREFUGFdj+Pr1638ACaED3/nOThIAAAAASUVORK5CYII=" width height alt="Alt image" priority base-src
+    sizes="100vw"
+    style="--aspect:0/0;--aspect-tablet:0/0;--aspect-mobile:0/0;--objf:cover;--w-mobile:100%;--h:auto;--h-tablet:auto;--h-mobile:auto;--bs:none;--bw:1px 1px 1px 1px;--bc:#000000;border-radius:inherit"
+  />
+      </div>
+  </div>
+    <div
+      parentTag="Col"
+        class="gETvovHViS "
+        style="--ta:left;--animation:[object Object];--b:solid;--bc:#EFEFEF;--bw:1px 1px 1px 1px;--shadow:none;--d:block;--d-mobile:block;--d-tablet:block;--op:100%;--bblr:32px;--bbrr:16px;--btlr:0px;--btrr:0px;--mb:var(--g-s-l)"
+      >
+      <div class="flex" style="--jc:left">
+        <div
+          data-gp-text
+          class="[&_p]:inline [&_p]:after:whitespace-pre-wrap [&_p]:after:content-['\A'] gp-text"
+          style="--w:100%;--w-tablet:100%;--w-mobile:100%;--ta:left;--line-clamp:unset;--line-clamp-tablet:unset;--line-clamp-mobile:unset;--ff:var(--g-font-Assistant, 'Assistant');--weight:700;--lh:150%;--size:16px;--size-tablet:16px;--size-mobile:16px;--c:#171A21;word-break:break-word;--bgc:transparent;--bgi:url();--bgp:50% 50%;--bgs:cover;--bgr:no-repeat;--bga:scroll;--pl-mobile:var(--g-s-xl);--pr-mobile:var(--g-s-xl);--pt-mobile:var(--g-s-xl);--pb-mobile:var(--g-s-xl);--bblr:32px;--bbrr:16px;--btlr:0px;--btrr:0px;overflow:hidden"
+        >
+        <p>After a couple drops, no bad breath or gum disease germs can hide from PuurSmile's smile-brightening jet.</p>
+        </div>
+      </div>
+    </div><div
+    
+    role="presentation"
+    class="group/image gFDQFGWEDR"
+    style="--animation:[object Object];--b:solid;--bc:#121212;--bw:0px;--shadow:none;--d:block;--d-mobile:block;--d-tablet:block;--op:100%;--bblr:0px;--bbrr:0px;--btlr:16px;--btrr:16px;--mb:var(--g-s-l);--mb-mobile:0px;--ta:center"
+    >
+      <div
+        class="pointer-events-auto h-full"
+        
+        class="h-full w-full"
+        style="--shadow:none;border-radius:inherit;--ta:center"
+      >
+        <img
+    quality="70" title
+    draggable="false"
+    class="!inline h-full max-w-full flex gp_lazyload"
+    data-src="{{ "492227510432433274-d3d43214-ce1b-42c2-8123-d9ebefc76200.png" | asset_url }}" data-srcset="{{ '492227510432433274-d3d43214-ce1b-42c2-8123-d9ebefc76200.png' | asset_img_url: '768x768' }} 768w, {{ '492227510432433274-d3d43214-ce1b-42c2-8123-d9ebefc76200.png' | asset_img_url: '1024x1024' }} 1024w, {{ '492227510432433274-d3d43214-ce1b-42c2-8123-d9ebefc76200.png' | asset_img_url: 'master' }} 1440w" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAAAXNSR0IArs4c6QAAAA1JREFUGFdj+Pr1638ACaED3/nOThIAAAAASUVORK5CYII=" width="686" height="400" alt="Alt image" priority base-src
+    sizes="100vw"
+    style="--aspect:686/400;--aspect-tablet:686/400;--aspect-mobile:686/400;--objf:cover;--h:auto;--h-tablet:auto;--h-mobile:auto;--bs:none;--bw:1px 1px 1px 1px;--bc:#000000;border-radius:inherit"
+  />
+      </div>
+  </div>
+    <div
+      parentTag="Col"
+        class="gFhOULLLuU "
+        style="--ta:left;--animation:[object Object];--b:solid;--bc:#EFEFEF;--bw:1px 1px 1px 1px;--shadow:none;--d:block;--d-mobile:block;--d-tablet:block;--op:100%;--bblr:32px;--bbrr:16px;--btlr:0px;--btrr:0px;--mb:var(--g-s-l)"
+      >
+      <div class="flex" style="--jc:left">
+        <div
+          data-gp-text
+          class="[&_p]:inline [&_p]:after:whitespace-pre-wrap [&_p]:after:content-['\A'] gp-text"
+          style="--w:100%;--w-tablet:100%;--w-mobile:100%;--ta:left;--line-clamp:unset;--line-clamp-tablet:unset;--line-clamp-mobile:unset;--ff:var(--g-font-Assistant, 'Assistant');--weight:700;--lh:150%;--size:16px;--size-tablet:16px;--size-mobile:16px;--c:#171A21;word-break:break-word;--bgc:transparent;--bgi:url();--bgp:50% 50%;--bgs:cover;--bgr:no-repeat;--bga:scroll;--pl-mobile:var(--g-s-xl);--pr-mobile:var(--g-s-xl);--pt-mobile:var(--g-s-xl);--pb-mobile:var(--g-s-xl);--bblr:32px;--bbrr:16px;--btlr:0px;--btrr:0px;overflow:hidden"
+        >
+        <p>With Floss Drop, PuurSmile offers 2x more protection, since other flossers simply blast plaque without killing germs!</p>
+        </div>
+      </div>
+    </div><div
+    
+    role="presentation"
+    class="group/image gdJkAo4sUB"
+    style="--animation:[object Object];--b:solid;--bc:#EFEFEF;--bw:1px 1px 1px 1px;--shadow:none;--d:block;--d-mobile:block;--d-tablet:block;--op:100%;--bblr:0px;--bbrr:0px;--btlr:16px;--btrr:16px;--mb:var(--g-s-l);--mb-mobile:0px;--ta:center"
+    >
+      <div
+        class="pointer-events-auto h-full"
+        
+        class="h-full w-full"
+        style="--shadow:none;border-radius:inherit;--ta:center"
+      >
+        <img
+    quality="70" title
+    draggable="false"
+    class="!inline h-full max-w-full flex gp_lazyload"
+    data-src="{{ "492227510432433274-f74d6ea7-c63f-4744-be78-015e693f88c1.jpg" | file_url }}" data-srcset="{{ '492227510432433274-f74d6ea7-c63f-4744-be78-015e693f88c1.jpg' | file_img_url: '768x768' }} 768w, {{ '492227510432433274-f74d6ea7-c63f-4744-be78-015e693f88c1.jpg' | file_img_url: '1024x1024' }} 1024w, {{ '492227510432433274-f74d6ea7-c63f-4744-be78-015e693f88c1.jpg' | file_img_url: 'master' }} 1440w" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAAAXNSR0IArs4c6QAAAA1JREFUGFdj+Pr1638ACaED3/nOThIAAAAASUVORK5CYII=" width="700" height="469" alt="Alt image" priority base-src
+    sizes="100vw"
+    style="--aspect:700/469;--aspect-tablet:700/469;--aspect-mobile:700/469;--objf:cover;--h:auto;--h-tablet:auto;--h-mobile:auto;--bs:none;--bw:1px 1px 1px 1px;--bc:#000000;border-radius:inherit"
+  />
+      </div>
+  </div>
+  
+    <div
+      
+      style="--animation:[object Object];--b:solid;--bc:#EFEFEF;--bw:0px 0px 0px 0px;--shadow:none;--d:block;--d-mobile:block;--d-tablet:block;--op:100%;--bblr:32px;--bbrr:32px;--btlr:0px;--btrr:0px;--bgc:transparent;--bgi:url();--bgp:50% 50%;--bgs:cover;--bgr:no-repeat;--bga:scroll;--ta:left"
+      data-keep-class="true"
+      class="g2n-xU0RJa "
+    ><div><script src="https://code.jquery.com/jquery-3.6.0.min.js" integrity="sha256-/xUj+3OJU5yExlq6GSYGSHk7tPXikynS7ogEvDej/m4=" crossorigin="anonymous"></script>
+
+<div class="main-popup-2">
+    <p class="popup-text" >Plus, this refreshing formula is made from herbs, not fluoride or chemicals!</p>
+    </br>
+    <a class="popup-2" href="#">see the list</a>
+    <div id="popup-2"></div>
+</div></div></div>
+  
+      <style
+        id="custom-css-g2n-xU0RJa"
+      >.main-popup-2{
+    padding: 20px;
+    border: 1px solid #EFEFEF;
+    border-bottom-left-radius: 32px;
+    border-bottom-right-radius: 32px;
+}
+.popup-text{
+    font-size: 16px !important;
+    font-family: 'Inter'!important;
+    font-weight: 600 !important;
+    color: #171A21 !important;
+}
+
+.popup-2{
+    font-size: 16px;
+    color: #0CB1A9 !important;
+    font-weight: 600;
+    text-decoration: underline !important;
+}
+
+
+#popup-2 {
+    width: 80%;
+    display: none;
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background-color: white;
+    padding: 20px;
+    border: 1px solid black;
+    z-index: 9999;
+}
+/*.g2n-xU0RJa{*/
+/*    border: 1px solid #EFEFEF !important;*/
+/*}*/
+</style>
+    
+      <script
+        id="custom-js-g2n-xU0RJa"
+      >
+        try {
+          $(document).ready(function(){
+    $('a.popup-2').click(function(e){
+        e.preventDefault();
+        $('#popup-2').html('<img src="https://cdn.shopify.com/s/files/1/0735/4672/7723/files/Untitled_design_7.png?v=1709838357" alt="">');
+        $('#popup-2').show();
+    });
+
+    $('#popup-2').click(function() {
+        $(this).hide();
+    });
+});
+        } catch(err){}
+      </script>
+    
+  <script src="https://d2ls1pfffhvy22.cloudfront.net/assets-v2/gp-button.js?v={{ shop.metafields.GEMPAGES.ASSETS_VERSION }}" defer="defer"></script>
+  <gp-button gp-data='{"setting":{"btnLink":{"link":"#gHSirC-EFS","target":"_self"},"disabled":false,"htmlType":"button","iconAlign":"left","iconSvg":"<svg style=\"width: 100%; height: 100%\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 512 512\" fill=\"currentColor\"> <path fill=\"currentColor\" strokeLinecap=\"round\" strokeLinejoin=\"round\" fill=\"currentColor\" d=\"M115.584 494.176c-12.352 6.336 -26.368 -4.768 -23.872 -18.944l26.56 -151.36L5.536 216.48c-10.528 -10.048 -5.056 -28.416 9.056 -30.4l156.736 -22.272L241.216 25.344c6.304 -12.48 23.36 -12.48 29.664 0l69.888 138.464 156.736 22.272c14.112 1.984 19.584 20.352 9.024 30.4l-112.704 107.392 26.56 151.36c2.496 14.176 -11.52 25.28 -23.872 18.944L256 421.984l-140.448 72.192z\" /></svg>","iconVisible":false,"label":"See Family Deals","shouldClearSpace":false}}' style="">
+  <div
+    
+    style="--animation:[object Object];--b:solid;--bc:#121212;--bw:0px;--shadow:none;--d:none;--d-mobile:block;--d-tablet:none;--op:100%;--radius:var(--g-radius-none);--mb:var(--g-s-l);--mt-mobile:var(--g-s-l);--mb-mobile:var(--g-s-l);--ta:center"
+    class=""
+  >
+    <style>
+    .g_nzl2Ljd2.gp-button-base::before {
+      content: "";
+      height: 100%;
+      width: 100%;
+      position: absolute;
+      pointer-events: none;
+      border-style: none;
+  border-width: 1px 1px 1px 1px;
+  
+  
+      
+      border-bottom-left-radius: 8px;
+      border-bottom-right-radius: 8px;
+      border-top-left-radius: 8px;
+      border-top-right-radius: 8px;
+      
+    }
+
+    .g_nzl2Ljd2:hover::before {
+      
+      
+    }
+  </style>
+    <a
+      href="#gHSirC-EFS" target="_self" data-id="g_nzl2Ljd2" aria-label="See Family Deals"
+      data-state="idle"
+      class="g_nzl2Ljd2 gp-button-base rounded-none max-w-full relative group inline-flex items-center justify-center no-underline transition-colors duration-300 disabled:btn-disabled disabled:opacity-30 disabled:pointer-events-none hover:bg-g-highlight bg-g-brand text-g-text-3"
+      style="--hvr-bg:var(--g-c-highlight, highlight);--bg:var(--g-c-brand, brand);--bblr:8px;--bbrr:8px;--btlr:8px;--btrr:8px;--shadow:none;--c:var(--g-c-text-3, text-3);--w:250px;--w-tablet:250px;--w-mobile:75%;--h:Auto;--h-tablet:Auto;--h-mobile:55px;--pl:24px;--pr:24px;--pt:8px;--pb:8px;--pl-mobile:24px;--pr-mobile:24px;--pt-mobile:8px;--pb-mobile:8px;--tt:default;--ff:var(--g-font-Inter, 'Inter');--weight:700;--lh:200%;--size:16px;--size-tablet:16px;--size-mobile:22px"
+    >
+        <svg
+          class="invisible absolute h-5 w-5 animate-spin group-data-[state=loading]:visible"
+          xmlns="http://www.w3.org/2000/svg"
+          fill="none"
+          viewBox="0 0 24 24"
+        >
+          <circle
+            class="opacity-25"
+            cx="12"
+            cy="12"
+            r="10"
+            stroke="currentColor"
+            stroke-width="4"
+          ></circle>
+          <path
+            class="opacity-75"
+            fill="currentColor"
+            d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
+          ></path>
+        </svg>
+
+    
+      <span
+        class="break-words group-data-[state=loading]:invisible [&_p]:whitespace-pre-line z-1 h-full flex items-center overflow-hidden "
+        style="--tt:default"
+      >
+        See Family Deals
+      </span>
+    </a>
+  </div>
+  </gp-button>
+  
+      <style
+        id="custom-css-g_nzl2Ljd2"
+      >.g_nzl2Ljd2 {
+ background: linear-gradient(273.93deg, #00F736 -21.23%, #00A6FF 112.32%) !important;
+
+}</style>
+    
+  <script src="https://d2ls1pfffhvy22.cloudfront.net/assets-v2/gp-button.js?v={{ shop.metafields.GEMPAGES.ASSETS_VERSION }}" defer="defer"></script>
+  <gp-button gp-data='{"setting":{"btnLink":{"link":"#gHSirC-EFS","target":"_self"},"disabled":false,"htmlType":"button","iconAlign":"left","iconSvg":"<svg style=\"width: 100%; height: 100%\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 512 512\" fill=\"currentColor\"> <path fill=\"currentColor\" strokeLinecap=\"round\" strokeLinejoin=\"round\" fill=\"currentColor\" d=\"M115.584 494.176c-12.352 6.336 -26.368 -4.768 -23.872 -18.944l26.56 -151.36L5.536 216.48c-10.528 -10.048 -5.056 -28.416 9.056 -30.4l156.736 -22.272L241.216 25.344c6.304 -12.48 23.36 -12.48 29.664 0l69.888 138.464 156.736 22.272c14.112 1.984 19.584 20.352 9.024 30.4l-112.704 107.392 26.56 151.36c2.496 14.176 -11.52 25.28 -23.872 18.944L256 421.984l-140.448 72.192z\" /></svg>","iconVisible":false,"label":"See Family Deals","shouldClearSpace":false}}' style="">
+  <div
+    
+    style="--animation:[object Object];--b:solid;--bc:#121212;--bw:0px;--shadow:none;--d:block;--d-mobile:none;--d-tablet:block;--op:100%;--radius:var(--g-radius-none);--mb:var(--g-s-l);--mt-mobile:var(--g-s-l);--mb-mobile:var(--g-s-l);--ta:center"
+    class=""
+  >
+    <style>
+    .gsq2aJ9Jmr.gp-button-base::before {
+      content: "";
+      height: 100%;
+      width: 100%;
+      position: absolute;
+      pointer-events: none;
+      border-style: none;
+  border-width: 1px 1px 1px 1px;
+  
+  
+      
+      border-bottom-left-radius: 8px;
+      border-bottom-right-radius: 8px;
+      border-top-left-radius: 8px;
+      border-top-right-radius: 8px;
+      
+    }
+
+    .gsq2aJ9Jmr:hover::before {
+      
+      
+    }
+  </style>
+    <a
+      href="#gHSirC-EFS" target="_self" data-id="gsq2aJ9Jmr" aria-label="See Family Deals"
+      data-state="idle"
+      class="gsq2aJ9Jmr gp-button-base rounded-none max-w-full relative group inline-flex items-center justify-center no-underline transition-colors duration-300 disabled:btn-disabled disabled:opacity-30 disabled:pointer-events-none hover:bg-g-highlight bg-g-brand text-g-text-3"
+      style="--hvr-bg:var(--g-c-highlight, highlight);--bg:var(--g-c-brand, brand);--bblr:8px;--bbrr:8px;--btlr:8px;--btrr:8px;--shadow:none;--c:var(--g-c-text-3, text-3);--w:250px;--w-tablet:250px;--w-mobile:75%;--h:Auto;--h-tablet:Auto;--h-mobile:55px;--pl:24px;--pr:24px;--pt:8px;--pb:8px;--pl-mobile:24px;--pr-mobile:24px;--pt-mobile:8px;--pb-mobile:8px;--tt:default;--ff:var(--g-font-Inter, 'Inter');--weight:700;--lh:200%;--size:16px;--size-tablet:16px;--size-mobile:22px"
+    >
+        <svg
+          class="invisible absolute h-5 w-5 animate-spin group-data-[state=loading]:visible"
+          xmlns="http://www.w3.org/2000/svg"
+          fill="none"
+          viewBox="0 0 24 24"
+        >
+          <circle
+            class="opacity-25"
+            cx="12"
+            cy="12"
+            r="10"
+            stroke="currentColor"
+            stroke-width="4"
+          ></circle>
+          <path
+            class="opacity-75"
+            fill="currentColor"
+            d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
+          ></path>
+        </svg>
+
+    
+      <span
+        class="break-words group-data-[state=loading]:invisible [&_p]:whitespace-pre-line z-1 h-full flex items-center overflow-hidden "
+        style="--tt:default"
+      >
+        See Family Deals
+      </span>
+    </a>
+  </div>
+  </gp-button>
+  
+      <style
+        id="custom-css-gsq2aJ9Jmr"
+      >.gsq2aJ9Jmr {
+ background: linear-gradient(273.93deg, #00F736 -21.23%, #00A6FF 112.32%) !important;
+
+}</style>
+    
+    </div>
+    </div>
+  
+            </section>
+          
+    
+{% schema %}
+  {
+    
+    "name": "Section 7",
+    "tag": "section",
+    "class": "gps-503694494634345351 gps gpsi",
+    "settings": [
+      {
+        "type": "paragraph",
+        "content": "Section design by GemPages. [Click here to start design](https://admin.shopify.com/store/water-flosserstore/apps/bold/app/shopify/edit?pageType=GP_PRODUCT&editorId=503694494500127623&sectionId=503694494634345351)"
+      }
+    ],
+    "blocks": [{"type": "@app"}]
+  }
+{% endschema %}

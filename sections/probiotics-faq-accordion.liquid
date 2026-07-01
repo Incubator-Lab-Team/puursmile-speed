@@ -1,0 +1,602 @@
+{% liquid
+  assign bg_mode = section.settings.bg_mode
+  assign bg_color = section.settings.bg_color
+  assign gradient_color_1 = section.settings.gradient_color_1
+  assign gradient_color_2 = section.settings.gradient_color_2
+  assign gradient_angle = section.settings.gradient_angle
+  assign text_color = section.settings.text_color
+  assign max_width = section.settings.max_width
+  assign padding_top = section.settings.padding_top
+  assign padding_bottom = section.settings.padding_bottom
+  assign section_heading = section.settings.section_heading
+
+  assign faq_bg = section.settings.faq_bg
+  assign faq_border_color = section.settings.faq_border_color
+  assign faq_radius = section.settings.faq_radius
+  assign faq_gap = section.settings.faq_gap
+  assign question_size = section.settings.question_size
+  assign answer_size = section.settings.answer_size
+  assign icon_color = section.settings.icon_color
+
+  assign button_label = section.settings.button_label
+  assign button_link = section.settings.button_link
+  assign button_bg = section.settings.button_bg
+  assign button_text = section.settings.button_text
+
+  assign money_back_text = section.settings.money_back_text
+  assign money_back_icon = section.settings.money_back_icon
+  assign first_open = section.settings.first_open
+%}
+
+<section
+  id="ProbioticsFaqAccordion-{{ section.id }}"
+  class="probiotics-faq-accordion"
+  style="
+    --text-color: {{ text_color }};
+    --max-width: {{ max_width }}px;
+    --pt: {{ padding_top }}px;
+    --pb: {{ padding_bottom }}px;
+    --faq-bg: {{ faq_bg }};
+    --faq-border-color: {{ faq_border_color }};
+    --faq-radius: {{ faq_radius }}px;
+    --faq-gap: {{ faq_gap }}px;
+    --question-size: {{ question_size }}px;
+    --answer-size: {{ answer_size }}px;
+    --icon-color: {{ icon_color }};
+    --button-bg: {{ button_bg }};
+    --button-text: {{ button_text }};
+    {% if bg_mode == 'gradient' %}
+      --section-bg: linear-gradient({{ gradient_angle }}deg, {{ gradient_color_1 }}, {{ gradient_color_2 }});
+    {% else %}
+      --section-bg: {{ bg_color }};
+    {% endif %}
+  "
+>
+  <div class="probiotics-faq-accordion__inner">
+    {% if section_heading != blank %}
+      <h2 class="probiotics-faq-accordion__heading">{{ section_heading }}</h2>
+    {% endif %}
+
+    <div class="probiotics-faq-accordion__list">
+      {% for block in section.blocks %}
+        {% liquid
+          assign question = block.settings.question
+          assign answer = block.settings.answer
+          assign is_open = false
+          if first_open and forloop.first
+            assign is_open = true
+          endif
+        %}
+
+        <div
+          class="probiotics-faq-accordion__item{% if is_open %} is-open{% endif %}"
+          {{ block.shopify_attributes }}
+        >
+          <button
+            type="button"
+            class="probiotics-faq-accordion__trigger"
+            aria-expanded="{% if is_open %}true{% else %}false{% endif %}"
+          >
+            <span class="probiotics-faq-accordion__question">{{ question }}</span>
+            <span class="probiotics-faq-accordion__icon" aria-hidden="true"></span>
+          </button>
+
+          <div class="probiotics-faq-accordion__panel"{% unless is_open %} hidden{% endunless %}>
+            <div class="probiotics-faq-accordion__answer rte">
+              {{ answer }}
+            </div>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+
+    {% if button_label != blank and button_link != blank %}
+      <div class="probiotics-faq-accordion__cta">
+        <a href="{{ button_link }}" class="probiotics-faq-accordion__button">
+          {{ button_label }}
+        </a>
+      </div>
+    {% endif %}
+
+    {% if money_back_text != blank %}
+      <div class="probiotics-faq-accordion__guarantee">
+        {% if money_back_icon != blank %}
+          {{
+            money_back_icon
+            | image_url: width: 40
+            | image_tag:
+              loading: 'lazy',
+              widths: '20, 40, 60',
+              sizes: '20px',
+              class: 'probiotics-faq-accordion__guarantee-icon'
+          }}
+        {% else %}
+          <svg class="probiotics-faq-accordion__guarantee-icon probiotics-faq-accordion__guarantee-icon--svg" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path d="M10 1.5L16.5 4V9.2C16.5 13.2 13.95 16.75 10 18.5C6.05 16.75 3.5 13.2 3.5 9.2V4L10 1.5Z" fill="currentColor"></path>
+            <path d="M8.7 11.9L6.7 9.95L5.7 10.95L8.7 13.95L14.3 8.35L13.3 7.35L8.7 11.9Z" fill="white"></path>
+          </svg>
+        {% endif %}
+        <span>{{ money_back_text }}</span>
+      </div>
+    {% endif %}
+  </div>
+</section>
+
+<style>
+  #ProbioticsFaqAccordion-{{ section.id }} {
+    background: var(--section-bg);
+    color: var(--text-color);
+    padding-top: var(--pt);
+    padding-bottom: var(--pb);
+  }
+
+  #ProbioticsFaqAccordion-{{ section.id }} .probiotics-faq-accordion__inner {
+    max-width: var(--max-width);
+    margin: 0 auto;
+    padding-left: 24px;
+    padding-right: 24px;
+  }
+
+  #ProbioticsFaqAccordion-{{ section.id }} .probiotics-faq-accordion__heading {
+    margin: 0 0 34px;
+    text-align: center;
+    font-family: Roboto, sans-serif;
+    font-size: 32px;
+    line-height: 1.2;
+    font-weight: 700;
+    text-transform: none;
+    color: var(--text-color);
+  }
+
+  #ProbioticsFaqAccordion-{{ section.id }} .probiotics-faq-accordion__list {
+    max-width: 1160px;
+    margin: 0 auto;
+  }
+
+  #ProbioticsFaqAccordion-{{ section.id }} .probiotics-faq-accordion__item + .probiotics-faq-accordion__item {
+    margin-top: var(--faq-gap);
+  }
+
+  #ProbioticsFaqAccordion-{{ section.id }} .probiotics-faq-accordion__item {
+    background: var(--faq-bg);
+    border: 1px solid var(--faq-border-color);
+    border-radius: var(--faq-radius);
+    overflow: hidden;
+  }
+
+  #ProbioticsFaqAccordion-{{ section.id }} .probiotics-faq-accordion__trigger {
+    width: 100%;
+    background: transparent;
+    border: 0;
+    padding: 20px 22px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    text-align: left;
+    cursor: pointer;
+  }
+
+  #ProbioticsFaqAccordion-{{ section.id }} .probiotics-faq-accordion__question {
+    font-family: Roboto, sans-serif;
+    font-size: var(--question-size);
+    line-height: 1.3;
+    font-weight: 700;
+    text-transform: none;
+    color: var(--text-color);
+  }
+
+  #ProbioticsFaqAccordion-{{ section.id }} .probiotics-faq-accordion__icon {
+    position: relative;
+    width: 18px;
+    height: 18px;
+    flex: 0 0 18px;
+  }
+
+  #ProbioticsFaqAccordion-{{ section.id }} .probiotics-faq-accordion__icon::before,
+  #ProbioticsFaqAccordion-{{ section.id }} .probiotics-faq-accordion__icon::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 14px;
+    height: 2px;
+    background: var(--icon-color);
+    border-radius: 999px;
+    transform: translate(-50%, -50%);
+    transition: transform 0.2s ease, opacity 0.2s ease;
+  }
+
+  #ProbioticsFaqAccordion-{{ section.id }} .probiotics-faq-accordion__icon::after {
+    transform: translate(-50%, -50%) rotate(90deg);
+  }
+
+  #ProbioticsFaqAccordion-{{ section.id }} .probiotics-faq-accordion__item.is-open .probiotics-faq-accordion__icon::after {
+    opacity: 0;
+    transform: translate(-50%, -50%) rotate(90deg) scale(0.4);
+  }
+
+  #ProbioticsFaqAccordion-{{ section.id }} .probiotics-faq-accordion__panel {
+    padding: 0 22px 22px;
+  }
+
+  #ProbioticsFaqAccordion-{{ section.id }} .probiotics-faq-accordion__answer,
+  #ProbioticsFaqAccordion-{{ section.id }} .probiotics-faq-accordion__answer p,
+  #ProbioticsFaqAccordion-{{ section.id }} .probiotics-faq-accordion__answer li {
+    font-family: Roboto, sans-serif;
+    font-size: var(--answer-size);
+    line-height: 1.6;
+    font-weight: 400;
+    text-transform: none;
+    color: var(--text-color);
+  }
+
+  #ProbioticsFaqAccordion-{{ section.id }} .probiotics-faq-accordion__answer > *:first-child {
+    margin-top: 0;
+  }
+
+  #ProbioticsFaqAccordion-{{ section.id }} .probiotics-faq-accordion__answer > *:last-child {
+    margin-bottom: 0;
+  }
+
+  #ProbioticsFaqAccordion-{{ section.id }} .probiotics-faq-accordion__answer p {
+    margin: 0 0 12px;
+  }
+
+  #ProbioticsFaqAccordion-{{ section.id }} .probiotics-faq-accordion__answer ul,
+  #ProbioticsFaqAccordion-{{ section.id }} .probiotics-faq-accordion__answer ol {
+    margin: 0 0 12px 20px;
+    padding: 0;
+  }
+
+  #ProbioticsFaqAccordion-{{ section.id }} .probiotics-faq-accordion__cta {
+    margin-top: 36px;
+    text-align: center;
+  }
+
+  #ProbioticsFaqAccordion-{{ section.id }} .probiotics-faq-accordion__button {
+    min-width: 430px;
+    min-height: 56px;
+    padding: 16px 34px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    border-radius: 999px;
+    background: var(--button-bg);
+    color: var(--button-text);
+    font-family: Roboto, sans-serif;
+    font-size: 18px;
+    line-height: 1;
+    font-weight: 700;
+    text-transform: none;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.14);
+    transition: transform 0.2s ease, opacity 0.2s ease;
+  }
+
+  #ProbioticsFaqAccordion-{{ section.id }} .probiotics-faq-accordion__button:hover {
+    transform: translateY(-1px);
+    opacity: 0.92;
+  }
+
+  #ProbioticsFaqAccordion-{{ section.id }} .probiotics-faq-accordion__guarantee {
+    margin-top: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    font-family: Roboto, sans-serif;
+    font-size: 16px;
+    line-height: 1.4;
+    font-weight: 400;
+    text-transform: none;
+    color: var(--text-color);
+    text-align: center;
+  }
+
+  #ProbioticsFaqAccordion-{{ section.id }} .probiotics-faq-accordion__guarantee-icon {
+    width: 18px;
+    height: 18px;
+    display: block;
+    flex: 0 0 18px;
+  }
+
+  #ProbioticsFaqAccordion-{{ section.id }} .probiotics-faq-accordion__guarantee-icon--svg {
+    color: #0d5960;
+  }
+
+  @media screen and (max-width: 749px) {
+    #ProbioticsFaqAccordion-{{ section.id }} .probiotics-faq-accordion__inner {
+      padding-left: 16px;
+      padding-right: 16px;
+    }
+
+    #ProbioticsFaqAccordion-{{ section.id }} .probiotics-faq-accordion__heading {
+      font-size: 28px;
+      margin-bottom: 26px;
+    }
+
+    #ProbioticsFaqAccordion-{{ section.id }} .probiotics-faq-accordion__trigger {
+      padding: 18px 16px;
+      gap: 14px;
+    }
+
+    #ProbioticsFaqAccordion-{{ section.id }} .probiotics-faq-accordion__panel {
+      padding: 0 16px 18px;
+    }
+
+    #ProbioticsFaqAccordion-{{ section.id }} .probiotics-faq-accordion__button {
+      width: 100%;
+      min-width: 0;
+      min-height: 54px;
+      font-size: 16px;
+      padding-left: 20px;
+      padding-right: 20px;
+    }
+
+    #ProbioticsFaqAccordion-{{ section.id }} .probiotics-faq-accordion__guarantee {
+      font-size: 14px;
+    }
+  }
+</style>
+
+<script>
+  (function() {
+    const section = document.getElementById('ProbioticsFaqAccordion-{{ section.id }}');
+    if (!section) return;
+
+    const items = section.querySelectorAll('.probiotics-faq-accordion__item');
+
+    items.forEach((item) => {
+      const trigger = item.querySelector('.probiotics-faq-accordion__trigger');
+      const panel = item.querySelector('.probiotics-faq-accordion__panel');
+
+      if (!trigger || !panel) return;
+
+      trigger.addEventListener('click', () => {
+        const isOpen = item.classList.contains('is-open');
+
+        item.classList.toggle('is-open', !isOpen);
+        trigger.setAttribute('aria-expanded', String(!isOpen));
+
+        if (isOpen) {
+          panel.hidden = true;
+        } else {
+          panel.hidden = false;
+        }
+      });
+    });
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "Probiotics FAQ",
+  "tag": "section",
+  "class": "section section-probiotics-faq-accordion",
+  "settings": [
+    {
+      "type": "text",
+      "id": "section_heading",
+      "label": "Section heading",
+      "default": "Got Questions? We've Got Answers"
+    },
+    {
+      "type": "select",
+      "id": "bg_mode",
+      "label": "Background type",
+      "default": "solid",
+      "options": [
+        { "value": "solid", "label": "Solid color" },
+        { "value": "gradient", "label": "Gradient" }
+      ]
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Background color",
+      "default": "#F5F5F5"
+    },
+    {
+      "type": "color",
+      "id": "gradient_color_1",
+      "label": "Gradient color 1",
+      "default": "#F5F5F5"
+    },
+    {
+      "type": "color",
+      "id": "gradient_color_2",
+      "label": "Gradient color 2",
+      "default": "#ECECEC"
+    },
+    {
+      "type": "range",
+      "id": "gradient_angle",
+      "label": "Gradient angle",
+      "min": 0,
+      "max": 360,
+      "step": 5,
+      "unit": "deg",
+      "default": 180
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text color",
+      "default": "#111111"
+    },
+    {
+      "type": "range",
+      "id": "max_width",
+      "label": "Section max width",
+      "min": 1000,
+      "max": 1800,
+      "step": 20,
+      "unit": "px",
+      "default": 1440
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Padding top",
+      "min": 0,
+      "max": 220,
+      "step": 4,
+      "unit": "px",
+      "default": 48
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Padding bottom",
+      "min": 0,
+      "max": 220,
+      "step": 4,
+      "unit": "px",
+      "default": 56
+    },
+    {
+      "type": "range",
+      "id": "faq_gap",
+      "label": "Gap between FAQ items",
+      "min": 8,
+      "max": 32,
+      "step": 2,
+      "unit": "px",
+      "default": 16
+    },
+    {
+      "type": "color",
+      "id": "faq_bg",
+      "label": "FAQ item background",
+      "default": "#DDEBDD"
+    },
+    {
+      "type": "color",
+      "id": "faq_border_color",
+      "label": "FAQ border color",
+      "default": "#0D5960"
+    },
+    {
+      "type": "range",
+      "id": "faq_radius",
+      "label": "FAQ border radius",
+      "min": 0,
+      "max": 24,
+      "step": 1,
+      "unit": "px",
+      "default": 8
+    },
+    {
+      "type": "range",
+      "id": "question_size",
+      "label": "Question font size",
+      "min": 14,
+      "max": 30,
+      "step": 1,
+      "unit": "px",
+      "default": 18
+    },
+    {
+      "type": "range",
+      "id": "answer_size",
+      "label": "Answer font size",
+      "min": 14,
+      "max": 24,
+      "step": 1,
+      "unit": "px",
+      "default": 16
+    },
+    {
+      "type": "color",
+      "id": "icon_color",
+      "label": "Accordion icon color",
+      "default": "#111111"
+    },
+    {
+      "type": "checkbox",
+      "id": "first_open",
+      "label": "Open first item by default",
+      "default": false
+    },
+    {
+      "type": "header",
+      "content": "Button"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button label",
+      "default": "SHOP NOW"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Button link"
+    },
+    {
+      "type": "color",
+      "id": "button_bg",
+      "label": "Button background",
+      "default": "#0D5960"
+    },
+    {
+      "type": "color",
+      "id": "button_text",
+      "label": "Button text color",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "header",
+      "content": "Money back guarantee"
+    },
+    {
+      "type": "image_picker",
+      "id": "money_back_icon",
+      "label": "Guarantee icon"
+    },
+    {
+      "type": "text",
+      "id": "money_back_text",
+      "label": "Guarantee text",
+      "default": "60-Day Money Back Guarantee"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "faq_item",
+      "name": "FAQ item",
+      "settings": [
+        {
+          "type": "text",
+          "id": "question",
+          "label": "Question",
+          "default": "How often should I take PuurSmile?"
+        },
+        {
+          "type": "richtext",
+          "id": "answer",
+          "label": "Answer",
+          "default": "<p>Take the recommended serving daily, ideally as part of your nightly oral care routine, unless directed otherwise by your healthcare provider.</p>"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Probiotics FAQ",
+      "blocks": [
+        { "type": "faq_item", "settings": { "question": "How often should I take PuurSmile?" } },
+        { "type": "faq_item", "settings": { "question": "How many servings are in each container?" } },
+        { "type": "faq_item", "settings": { "question": "What ingredients are in PuurSmile?" } },
+        { "type": "faq_item", "settings": { "question": "What is the total CFU per day?" } },
+        { "type": "faq_item", "settings": { "question": "When should I take it?" } },
+        { "type": "faq_item", "settings": { "question": "How long until I notice results?" } },
+        { "type": "faq_item", "settings": { "question": "Does this replace brushing or flossing?" } },
+        { "type": "faq_item", "settings": { "question": "Is it safe with medications?" } },
+        { "type": "faq_item", "settings": { "question": "What if it doesn’t work for me?" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,28 @@
+{{ 'nw-lp-announcement-bar.css' | asset_url | stylesheet_tag }}
+
+{% if section.settings.text != blank %}
+<div class="nw-lp-announcement-bar">
+    <div class="nw-lp-announcement-bar__text">
+        {{ section.settings.text }}
+    </div>
+</div>
+{% endif %}
+
+{% schema %}
+{
+  "name": "NW LP Announcement Bar",
+  "class": "nw-lp-announcement-bar-main",
+  "settings": [
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "Announcement Text"
+    }
+  ],
+  "presets": [
+    {
+      "name": "NW LP Announcement Bar"
+    }
+  ]
+}
+{% endschema %}

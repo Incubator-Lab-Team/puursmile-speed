@@ -1,0 +1,48 @@
+<div class="Product-page-video">
+  {% if section.settings.section-heading != blank %} <h2 class="section-hds">{{ section.settings.section-heading }}</h2>   {% endif %} 
+
+  <video loop autoplay muted  id="media-video" {% if section.settings.vdo_p != blank %}poster="{{ section.settings.vdo_p | img_url: 'master' }}" {% endif %}>
+    <source src="{{ section.settings.vdo }}" type="video/mp4">
+  </video>
+<!--   <button id="play-pause-button" ><svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512"><path fill="white" d="m96 448l320-192L96 64v384z"/></svg></button> -->
+
+
+</div>
+
+<script>
+$('#play-pause-button').click(function () {
+   var mediaVideo = $("#media-video").get(0);
+   if (mediaVideo.paused) {
+       mediaVideo.play();
+       document.getElementById('play-pause-button').innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" width="50" height="50" viewBox="0 0 24 24"><path fill="white" d="M14 19V5h4v14h-4Zm-8 0V5h4v14H6Z"/></svg>';
+
+   } else {
+       mediaVideo.pause();
+           document.getElementById('play-pause-button').innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512"><path fill="white" d="m96 448l320-192L96 64v384z"/></svg>';
+  }
+});
+</script>
+
+{% schema %}
+  {
+    "name": "Single Video section",
+    "settings": [
+      {
+        "type": "text",
+        "id": "section-heading",
+        "label": "Header"
+      },
+      {
+          "type": "text",
+          "id": "vdo",
+          "label": "Video URL"
+      },
+      {
+          "type": "image_picker",
+          "id": "vdo_p",
+          "label": "Video Poster"
+      }
+    ]
+  }
+{% endschema %}
+

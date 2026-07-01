@@ -1,0 +1,773 @@
+{% liquid
+  assign section_id = 'probiotics-cost-comparison-v4-' | append: section.id
+%}
+
+<section
+  id="{{ section_id }}"
+  class="probiotics-cost-comparison-v4"
+  style="
+    --pccv4-bg: {{ section.settings.background_color }};
+    --pccv4-heading-color: {{ section.settings.heading_color }};
+    --pccv4-heading-accent-color: {{ section.settings.heading_accent_color }};
+    --pccv4-text-color: {{ section.settings.text_color }};
+    --pccv4-muted-color: {{ section.settings.muted_color }};
+    --pccv4-negative-color: {{ section.settings.negative_color }};
+    --pccv4-positive-color: {{ section.settings.positive_color }};
+    --pccv4-card-bg: {{ section.settings.card_background }};
+    --pccv4-card-border: {{ section.settings.card_border_color }};
+    --pccv4-featured-bg: {{ section.settings.featured_card_background }};
+    --pccv4-featured-border: {{ section.settings.featured_card_border_color }};
+    --pccv4-badge-bg: {{ section.settings.badge_background }};
+    --pccv4-badge-text: {{ section.settings.badge_text_color }};
+    --pccv4-divider-color: {{ section.settings.divider_color }};
+    --pccv4-container-width: {{ section.settings.container_width }}px;
+    --pccv4-heading-size-desktop: {{ section.settings.heading_size_desktop }}px;
+    --pccv4-heading-size-mobile: {{ section.settings.heading_size_mobile }}px;
+    --pccv4-subtext-size-desktop: {{ section.settings.subtext_size_desktop }}px;
+    --pccv4-subtext-size-mobile: {{ section.settings.subtext_size_mobile }}px;
+    --pccv4-card-title-size-desktop: {{ section.settings.card_title_size_desktop }}px;
+    --pccv4-card-title-size-mobile: {{ section.settings.card_title_size_mobile }}px;
+    --pccv4-price-size-desktop: {{ section.settings.price_size_desktop }}px;
+    --pccv4-price-size-mobile: {{ section.settings.price_size_mobile }}px;
+    --pccv4-list-size-desktop: {{ section.settings.list_size_desktop }}px;
+    --pccv4-list-size-mobile: {{ section.settings.list_size_mobile }}px;
+    --pccv4-padding-top-desktop: {{ section.settings.padding_top_desktop }}px;
+    --pccv4-padding-bottom-desktop: {{ section.settings.padding_bottom_desktop }}px;
+    --pccv4-padding-top-mobile: {{ section.settings.padding_top_mobile }}px;
+    --pccv4-padding-bottom-mobile: {{ section.settings.padding_bottom_mobile }}px;
+    --pccv4-card-radius: {{ section.settings.card_radius }}px;
+    --pccv4-grid-gap: {{ section.settings.grid_gap }}px;
+    --pccv4-card-padding-desktop: {{ section.settings.card_padding_desktop }}px;
+    --pccv4-card-padding-mobile: {{ section.settings.card_padding_mobile }}px;
+  "
+>
+  <div class="probiotics-cost-comparison-v4__inner page-width">
+    <div class="probiotics-cost-comparison-v4__container">
+      {% if section.settings.heading != blank %}
+        <h2 class="probiotics-cost-comparison-v4__heading">
+          {% if section.settings.heading_prefix != blank %}
+            <span>{{ section.settings.heading_prefix }}</span>
+          {% endif %}
+          {% if section.settings.heading_highlight != blank %}
+            <span class="probiotics-cost-comparison-v4__heading-highlight">{{ section.settings.heading_highlight }}</span>
+          {% endif %}
+          {% if section.settings.heading_suffix != blank %}
+            <span>{{ section.settings.heading_suffix }}</span>
+          {% endif %}
+          {% if section.settings.heading_prefix == blank and section.settings.heading_highlight == blank and section.settings.heading_suffix == blank %}
+            {{ section.settings.heading }}
+          {% endif %}
+        </h2>
+      {% endif %}
+
+      {% if section.settings.subtext != blank %}
+        <div class="probiotics-cost-comparison-v4__subtext rte">
+          {{ section.settings.subtext }}
+        </div>
+      {% endif %}
+
+      <div class="probiotics-cost-comparison-v4__grid">
+        {% for block in section.blocks %}
+          {% if block.type == 'comparison_card' %}
+            <article
+              class="probiotics-cost-comparison-v4__card{% if block.settings.is_featured %} is-featured{% endif %}"
+              {{ block.shopify_attributes }}
+            >
+              {% if block.settings.is_featured and block.settings.badge_text != blank %}
+                <div class="probiotics-cost-comparison-v4__badge">
+                  {{ block.settings.badge_text }}
+                </div>
+              {% endif %}
+
+              <div class="probiotics-cost-comparison-v4__card-inner">
+                {% if block.settings.title != blank %}
+                  <h3 class="probiotics-cost-comparison-v4__card-title{% if block.settings.is_featured %} is-featured{% endif %}">
+                    {{ block.settings.title }}
+                  </h3>
+                {% endif %}
+
+                {% if block.settings.price_text != blank %}
+                  <div class="probiotics-cost-comparison-v4__price{% if block.settings.is_featured %} is-featured{% endif %}">
+                    {{ block.settings.price_text }}
+                  </div>
+                {% endif %}
+
+                <div class="probiotics-cost-comparison-v4__list">
+                  {% if block.settings.item_1 != blank %}
+                    <div class="probiotics-cost-comparison-v4__list-item">
+                      <span class="probiotics-cost-comparison-v4__icon{% if block.settings.is_featured %} is-positive{% else %} is-negative{% endif %}" aria-hidden="true">
+                        {% if block.settings.is_featured %}✓{% else %}✕{% endif %}
+                      </span>
+                      <span class="probiotics-cost-comparison-v4__list-text">{{ block.settings.item_1 }}</span>
+                    </div>
+                  {% endif %}
+
+                  {% if block.settings.item_2 != blank %}
+                    <div class="probiotics-cost-comparison-v4__list-item">
+                      <span class="probiotics-cost-comparison-v4__icon{% if block.settings.is_featured %} is-positive{% else %} is-negative{% endif %}" aria-hidden="true">
+                        {% if block.settings.is_featured %}✓{% else %}✕{% endif %}
+                      </span>
+                      <span class="probiotics-cost-comparison-v4__list-text">{{ block.settings.item_2 }}</span>
+                    </div>
+                  {% endif %}
+
+                  {% if block.settings.item_3 != blank %}
+                    <div class="probiotics-cost-comparison-v4__list-item">
+                      <span class="probiotics-cost-comparison-v4__icon{% if block.settings.is_featured %} is-positive{% else %} is-negative{% endif %}" aria-hidden="true">
+                        {% if block.settings.is_featured %}✓{% else %}✕{% endif %}
+                      </span>
+                      <span class="probiotics-cost-comparison-v4__list-text">{{ block.settings.item_3 }}</span>
+                    </div>
+                  {% endif %}
+
+                  {% if block.settings.item_4 != blank %}
+                    <div class="probiotics-cost-comparison-v4__list-item">
+                      <span class="probiotics-cost-comparison-v4__icon{% if block.settings.is_featured %} is-positive{% else %} is-negative{% endif %}" aria-hidden="true">
+                        {% if block.settings.is_featured %}✓{% else %}✕{% endif %}
+                      </span>
+                      <span class="probiotics-cost-comparison-v4__list-text">{{ block.settings.item_4 }}</span>
+                    </div>
+                  {% endif %}
+                </div>
+              </div>
+            </article>
+          {% endif %}
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  #{{ section_id }} {
+    background: var(--pccv4-bg);
+  }
+
+  #{{ section_id }} .probiotics-cost-comparison-v4__inner {
+    padding-top: var(--pccv4-padding-top-desktop);
+    padding-bottom: var(--pccv4-padding-bottom-desktop);
+  }
+
+  #{{ section_id }} .probiotics-cost-comparison-v4__container {
+    max-width: var(--pccv4-container-width);
+    margin: 0 auto;
+  }
+
+  #{{ section_id }} .probiotics-cost-comparison-v4__heading {
+    margin: 0;
+    font-family: "Barlow Condensed", sans-serif;
+    font-size: var(--pccv4-heading-size-desktop);
+    line-height: 1.08;
+    font-weight: 900;
+    color: var(--pccv4-heading-color);
+    text-align: center;
+    text-transform: none;
+  }
+
+  #{{ section_id }} .probiotics-cost-comparison-v4__heading-highlight {
+    color: var(--pccv4-heading-accent-color);
+  }
+
+  #{{ section_id }} .probiotics-cost-comparison-v4__subtext {
+    max-width: 760px;
+    margin: 14px auto 0;
+    font-family: "Barlow", sans-serif;
+    font-size: var(--pccv4-subtext-size-desktop);
+    line-height: 1.6;
+    font-weight: 400;
+    color: var(--pccv4-muted-color);
+    text-align: center;
+    text-transform: none;
+  }
+
+  #{{ section_id }} .probiotics-cost-comparison-v4__subtext p {
+    margin: 0;
+  }
+
+  #{{ section_id }} .probiotics-cost-comparison-v4__grid {
+    margin-top: 38px;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--pccv4-grid-gap);
+    align-items: stretch;
+  }
+
+  #{{ section_id }} .probiotics-cost-comparison-v4__card {
+    position: relative;
+    border: 1px solid var(--pccv4-card-border);
+    border-radius: var(--pccv4-card-radius);
+    background: var(--pccv4-card-bg);
+    min-height: 100%;
+  }
+
+  #{{ section_id }} .probiotics-cost-comparison-v4__card.is-featured {
+    border-color: var(--pccv4-featured-border);
+    background: var(--pccv4-featured-bg);
+  }
+
+  #{{ section_id }} .probiotics-cost-comparison-v4__badge {
+    position: absolute;
+    top: -16px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 32px;
+    padding: 6px 14px;
+    border-radius: 999px;
+    background: var(--pccv4-badge-bg);
+    color: var(--pccv4-badge-text);
+    font-family: "Barlow", sans-serif;
+    font-size: 14px;
+    line-height: 1;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  #{{ section_id }} .probiotics-cost-comparison-v4__card-inner {
+    padding: var(--pccv4-card-padding-desktop);
+  }
+
+  #{{ section_id }} .probiotics-cost-comparison-v4__card-title {
+    margin: 0;
+    font-family: "Barlow", sans-serif;
+    font-size: var(--pccv4-card-title-size-desktop);
+    line-height: 1.2;
+    font-weight: 900;
+    color: var(--pccv4-negative-color);
+    text-transform: none;
+  }
+
+  #{{ section_id }} .probiotics-cost-comparison-v4__card-title.is-featured {
+    color: var(--pccv4-positive-color);
+  }
+
+  #{{ section_id }} .probiotics-cost-comparison-v4__price {
+    margin-top: 14px;
+    font-family: "Barlow", sans-serif;
+    font-size: var(--pccv4-price-size-desktop);
+    line-height: 1.05;
+    font-weight: 900;
+    color: var(--pccv4-negative-color);
+    text-transform: none;
+  }
+
+  #{{ section_id }} .probiotics-cost-comparison-v4__price.is-featured {
+    color: var(--pccv4-heading-color);
+  }
+
+  #{{ section_id }} .probiotics-cost-comparison-v4__list {
+    margin-top: 28px;
+  }
+
+  #{{ section_id }} .probiotics-cost-comparison-v4__list-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 14px 0;
+    border-top: 1px solid var(--pccv4-divider-color);
+  }
+
+  #{{ section_id }} .probiotics-cost-comparison-v4__list-item:first-child {
+    border-top: 0;
+    padding-top: 0;
+  }
+
+  #{{ section_id }} .probiotics-cost-comparison-v4__icon {
+    flex: 0 0 auto;
+    width: 18px;
+    text-align: center;
+    font-family: "Barlow", sans-serif;
+    font-size: 16px;
+    line-height: 1.4;
+    font-weight: 700;
+  }
+
+  #{{ section_id }} .probiotics-cost-comparison-v4__icon.is-negative {
+    color: var(--pccv4-negative-color);
+  }
+
+  #{{ section_id }} .probiotics-cost-comparison-v4__icon.is-positive {
+    color: var(--pccv4-positive-color);
+  }
+
+  #{{ section_id }} .probiotics-cost-comparison-v4__list-text {
+    font-family: "Barlow", sans-serif;
+    font-size: var(--pccv4-list-size-desktop);
+    line-height: 1.55;
+    font-weight: 400;
+    color: var(--pccv4-text-color);
+    text-transform: none;
+  }
+
+  @media screen and (max-width: 989px) {
+    #{{ section_id }} .probiotics-cost-comparison-v4__grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media screen and (max-width: 749px) {
+    #{{ section_id }} .probiotics-cost-comparison-v4__inner {
+      padding-top: var(--pccv4-padding-top-mobile);
+      padding-bottom: var(--pccv4-padding-bottom-mobile);
+    }
+
+    #{{ section_id }} .probiotics-cost-comparison-v4__heading {
+      font-size: var(--pccv4-heading-size-mobile);
+    }
+
+    #{{ section_id }} .probiotics-cost-comparison-v4__subtext {
+      margin-top: 12px;
+      font-size: var(--pccv4-subtext-size-mobile);
+      line-height: 1.55;
+    }
+
+    #{{ section_id }} .probiotics-cost-comparison-v4__grid {
+      margin-top: 28px;
+    }
+
+    #{{ section_id }} .probiotics-cost-comparison-v4__badge {
+      font-size: 13px;
+      min-height: 30px;
+      padding: 6px 12px;
+    }
+
+    #{{ section_id }} .probiotics-cost-comparison-v4__card-inner {
+      padding: var(--pccv4-card-padding-mobile);
+    }
+
+    #{{ section_id }} .probiotics-cost-comparison-v4__card-title {
+      font-size: var(--pccv4-card-title-size-mobile);
+    }
+
+    #{{ section_id }} .probiotics-cost-comparison-v4__price {
+      margin-top: 12px;
+      font-size: var(--pccv4-price-size-mobile);
+    }
+
+    #{{ section_id }} .probiotics-cost-comparison-v4__list {
+      margin-top: 22px;
+    }
+
+    #{{ section_id }} .probiotics-cost-comparison-v4__list-item {
+      gap: 10px;
+      padding: 12px 0;
+    }
+
+    #{{ section_id }} .probiotics-cost-comparison-v4__list-text {
+      font-size: var(--pccv4-list-size-mobile);
+    }
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Probiotics Comparison v4",
+  "tag": "section",
+  "class": "section section-probiotics-cost-comparison-v4",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Fallback heading",
+      "default": "The Real Cost of Trying to Fix It The Wrong Way"
+    },
+    {
+      "type": "text",
+      "id": "heading_prefix",
+      "label": "Heading prefix",
+      "default": "The Real Cost of Trying to Fix It The Wrong Way"
+    },
+    {
+      "type": "text",
+      "id": "heading_highlight",
+      "label": "Heading highlighted text",
+      "default": "Text"
+    },
+    {
+      "type": "text",
+      "id": "heading_suffix",
+      "label": "Heading suffix",
+      "default": "Text"
+    },
+    {
+      "type": "richtext",
+      "id": "subtext",
+      "label": "Subtext",
+      "default": "<p>Every day you wait, the bacterial imbalance gets worse. Here is what the alternatives actually cost you.</p>"
+    },
+    {
+      "type": "range",
+      "id": "container_width",
+      "label": "Container width",
+      "min": 800,
+      "max": 1600,
+      "step": 20,
+      "unit": "px",
+      "default": 1260
+    },
+    {
+      "type": "range",
+      "id": "card_radius",
+      "label": "Card radius",
+      "min": 0,
+      "max": 40,
+      "step": 2,
+      "unit": "px",
+      "default": 24
+    },
+    {
+      "type": "range",
+      "id": "grid_gap",
+      "label": "Grid gap",
+      "min": 8,
+      "max": 40,
+      "step": 2,
+      "unit": "px",
+      "default": 28
+    },
+    {
+      "type": "range",
+      "id": "card_padding_desktop",
+      "label": "Card padding desktop",
+      "min": 20,
+      "max": 48,
+      "step": 2,
+      "unit": "px",
+      "default": 30
+    },
+    {
+      "type": "range",
+      "id": "card_padding_mobile",
+      "label": "Card padding mobile",
+      "min": 16,
+      "max": 36,
+      "step": 2,
+      "unit": "px",
+      "default": 22
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Section background",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "heading_color",
+      "label": "Heading color",
+      "default": "#1A252C"
+    },
+    {
+      "type": "color",
+      "id": "heading_accent_color",
+      "label": "Heading accent color",
+      "default": "#1e8e88"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text color",
+      "default": "#1A252C"
+    },
+    {
+      "type": "color",
+      "id": "muted_color",
+      "label": "Subtext color",
+      "default": "#6F838D"
+    },
+    {
+      "type": "color",
+      "id": "negative_color",
+      "label": "Negative color",
+      "default": "#e63946"
+    },
+    {
+      "type": "color",
+      "id": "positive_color",
+      "label": "Positive color",
+      "default": "#1e8e88"
+    },
+    {
+      "type": "color",
+      "id": "card_background",
+      "label": "Card background",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "card_border_color",
+      "label": "Card border color",
+      "default": "#D9DDDB"
+    },
+    {
+      "type": "color",
+      "id": "featured_card_background",
+      "label": "Featured card background",
+      "default": "#E7F1F0"
+    },
+    {
+      "type": "color",
+      "id": "featured_card_border_color",
+      "label": "Featured card border color",
+      "default": "#1e8e88"
+    },
+    {
+      "type": "color",
+      "id": "badge_background",
+      "label": "Badge background",
+      "default": "#1e8e88"
+    },
+    {
+      "type": "color",
+      "id": "badge_text_color",
+      "label": "Badge text color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "divider_color",
+      "label": "Divider color",
+      "default": "#E2E8E7"
+    },
+    {
+      "type": "range",
+      "id": "heading_size_desktop",
+      "label": "Heading size desktop",
+      "min": 24,
+      "max": 70,
+      "step": 2,
+      "unit": "px",
+      "default": 34
+    },
+    {
+      "type": "range",
+      "id": "heading_size_mobile",
+      "label": "Heading size mobile",
+      "min": 22,
+      "max": 52,
+      "step": 2,
+      "unit": "px",
+      "default": 30
+    },
+    {
+      "type": "range",
+      "id": "subtext_size_desktop",
+      "label": "Subtext size desktop",
+      "min": 12,
+      "max": 24,
+      "step": 1,
+      "unit": "px",
+      "default": 16
+    },
+    {
+      "type": "range",
+      "id": "subtext_size_mobile",
+      "label": "Subtext size mobile",
+      "min": 12,
+      "max": 22,
+      "step": 1,
+      "unit": "px",
+      "default": 16
+    },
+    {
+      "type": "range",
+      "id": "card_title_size_desktop",
+      "label": "Card title size desktop",
+      "min": 16,
+      "max": 28,
+      "step": 1,
+      "unit": "px",
+      "default": 18
+    },
+    {
+      "type": "range",
+      "id": "card_title_size_mobile",
+      "label": "Card title size mobile",
+      "min": 15,
+      "max": 24,
+      "step": 1,
+      "unit": "px",
+      "default": 17
+    },
+    {
+      "type": "range",
+      "id": "price_size_desktop",
+      "label": "Price size desktop",
+      "min": 28,
+      "max": 56,
+      "step": 1,
+      "unit": "px",
+      "default": 36
+    },
+    {
+      "type": "range",
+      "id": "price_size_mobile",
+      "label": "Price size mobile",
+      "min": 24,
+      "max": 46,
+      "step": 1,
+      "unit": "px",
+      "default": 32
+    },
+    {
+      "type": "range",
+      "id": "list_size_desktop",
+      "label": "List text size desktop",
+      "min": 13,
+      "max": 22,
+      "step": 1,
+      "unit": "px",
+      "default": 16
+    },
+    {
+      "type": "range",
+      "id": "list_size_mobile",
+      "label": "List text size mobile",
+      "min": 13,
+      "max": 20,
+      "step": 1,
+      "unit": "px",
+      "default": 15
+    },
+    {
+      "type": "range",
+      "id": "padding_top_desktop",
+      "label": "Padding top desktop",
+      "min": 20,
+      "max": 180,
+      "step": 4,
+      "unit": "px",
+      "default": 68
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_desktop",
+      "label": "Padding bottom desktop",
+      "min": 20,
+      "max": 180,
+      "step": 4,
+      "unit": "px",
+      "default": 68
+    },
+    {
+      "type": "range",
+      "id": "padding_top_mobile",
+      "label": "Padding top mobile",
+      "min": 16,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_mobile",
+      "label": "Padding bottom mobile",
+      "min": 16,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "default": 40
+    }
+  ],
+  "blocks": [
+    {
+      "type": "comparison_card",
+      "name": "Comparison card",
+      "settings": [
+        {
+          "type": "checkbox",
+          "id": "is_featured",
+          "label": "Featured card",
+          "default": false
+        },
+        {
+          "type": "text",
+          "id": "badge_text",
+          "label": "Badge text",
+          "default": "BEST CHOICE"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Deep Cleanings"
+        },
+        {
+          "type": "text",
+          "id": "price_text",
+          "label": "Price text",
+          "default": "$800+/visit"
+        },
+        {
+          "type": "text",
+          "id": "item_1",
+          "label": "Item 1",
+          "default": "Painful scraping below the gumline"
+        },
+        {
+          "type": "text",
+          "id": "item_2",
+          "label": "Item 2",
+          "default": "Requires local anesthesia"
+        },
+        {
+          "type": "text",
+          "id": "item_3",
+          "label": "Item 3",
+          "default": "Doesn't fix the bacterial imbalance"
+        },
+        {
+          "type": "text",
+          "id": "item_4",
+          "label": "Item 4",
+          "default": "Text"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Probiotics Comparison v4",
+      "blocks": [
+        {
+          "type": "comparison_card",
+          "settings": {
+            "title": "Deep Cleanings",
+            "price_text": "$800+/visit",
+            "item_1": "Painful scraping below the gumline",
+            "item_2": "Requires local anesthesia",
+            "item_3": "Doesn't fix the bacterial imbalance"
+          }
+        },
+        {
+          "type": "comparison_card",
+          "settings": {
+            "title": "Prescription Mouthwash",
+            "price_text": "$120+/year",
+            "item_1": "Can permanently stain teeth brown",
+            "item_2": "Alters your sense of taste",
+            "item_3": "Kills the good bacteria completely"
+          }
+        },
+        {
+          "type": "comparison_card",
+          "settings": {
+            "is_featured": true,
+            "badge_text": "BEST CHOICE",
+            "title": "PuurSmile Lozenges",
+            "price_text": "$0.50/day",
+            "item_1": "Rebuilds natural biological defenses",
+            "item_2": "No pain, no scraping, no chemicals",
+            "item_3": "Stops bad breath at the source"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

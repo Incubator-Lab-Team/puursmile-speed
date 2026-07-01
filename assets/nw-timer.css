@@ -1,0 +1,66 @@
+.nwtimer-main {
+    padding: 20px 20px;
+    background-color: #212121;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.nwtimer-container {
+    max-width: 800px;
+    width: 100%;
+    text-align: center;
+}
+
+.nwtimer-heading {
+    font-size: 20px;
+    font-weight: 700;
+    color: #ffffff;
+    margin-bottom: 20px;
+    line-height: 1.3;
+}
+.nwtimer-heading a {
+    color: #049df7;
+}
+.nwtimer-countdown {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.nwtimer-time-unit {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.nwtimer-number {
+    padding: 15px 10px;
+    border-radius: 3px;
+    border: 2px solid rgba(0, 0, 0, .2);
+    background: #000;
+    margin-bottom: 10px;
+    color: #fff;
+    display: inline-block;
+    font-weight: 400;
+    text-align: center;
+    font-size: 30px;
+    min-width: 76px;
+}
+
+.nwtimer-label {
+    color: #ffffff;
+    font-size: 10px;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+
+@media (max-width: 480px) {
+    .nwtimer-number {
+        font-size: 20px;
+        min-width: 60px;
+    }
+}

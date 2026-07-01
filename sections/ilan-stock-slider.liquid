@@ -1,0 +1,208 @@
+<style>
+  .stock-text{
+    width: 55%;
+    margin: 0 auto;
+    font-size: 22px;
+    font-weight: 600;
+    text-align: center;
+    margin-bottom: 40px;
+  }
+  .t-stock {
+    background: #EBECF0;
+    text-align: center;
+    margin: 15px;
+    width: 31%;
+  }
+  .stock-section{
+    display: flex;
+    align-items: flex-start;
+  }
+  .travel-stock span p{
+    font-size: 18px;
+  }
+  .travel-stock{
+    padding: 15px;
+  }
+  .my-stock img {
+    width: 100% ;  
+  }
+  .stock-text-1{
+    margin-bottom: 15px;
+  }
+  .stock-text-3{
+    margin-bottom: 36px;
+  }
+  .stock-section .slick-prev {
+    left: 5%;
+    z-index: 999;
+    width: 40px;
+    height: 40px;
+  }
+  .stock-section .slick-next {
+    right: 5%;
+    width: 40px;
+    height: 40px;
+  }
+  .stock-section .slick-prev:before, .stock-section .slick-next:before{
+    font-size: 40px;
+    color: #928989;
+  }
+  @media only screen and (max-width: 768px){
+    .stock-section{
+      flex-direction: column;
+      align-items: center;
+    }
+    .t-stock{
+      width: 100%;
+      margin: 5px;
+    }
+    .stock-section .slick-prev{
+      left: 5%;
+    }
+    .stock-section .slick-next{
+      right: 5%;
+    }
+    .stock-text {
+      width: 90%;
+      margin-bottom: 10px;
+    }
+  }
+</style>
+
+<div class="page-width custom__page-width">
+  <p class="stock-text">{{ section.settings.para1 }}</p>
+  <div class="stock-section ">
+    
+    <div class="t-stock my-stock">
+      <div class="travel-stock">
+        <span>{{ section.settings.para2 }}</span>
+        <p class="stock-text-1">{{ section.settings.para3 }}</p>
+      </div>
+      <img src = {{ section.settings.Img1 | img_url: 'master' }}>
+    </div>
+    
+      <div class="t-stock">
+        <div class="travel-stock">
+          <span>{{ section.settings.para4 }}</span>
+          <p class="stock-text-2">{{ section.settings.para5 }}</p>
+        </div>
+        <div class="my_stock_slide">
+          {% for block in section.blocks %}
+            <img src = {{ block.settings.Img2 | img_url: 'master' }}>
+          {% endfor %}
+        </div>
+      </div>
+    
+    <div class="t-stock my-stock">
+      <div class="travel-stock">
+        <span>{{ section.settings.para6 }}</span>
+        <p class="stock-text-3">{{ section.settings.para7 }}</p>
+      </div>
+      <img src = {{ section.settings.Img3 | img_url: 'master' }}>
+    </div>
+    
+  </div>
+</div>
+
+<script>
+    $('.my_stock_slide').slick({
+     
+      centerPadding: '60px',
+      slidesToShow: 1,
+      slidesToScroll: 1,
+      arrows: true,
+      dots: false,
+      centerMode: false,
+      // autoplay: true,
+      // autoplaySpeed: 1500,
+    responsive: [
+      {
+        breakpoint: 540,
+        settings: {
+          centerPadding: '40px',
+          slidesToShow: 1
+        }
+      }
+    ]
+  });
+</script>
+
+
+{% schema %}
+  {
+    "name": "Ilan stock slider",
+    "settings": [
+      {
+        "type": "text",
+        "id": "para1",
+        "label": "Headline",
+      },
+      {
+        "type": "richtext",
+        "id": "para2",
+        "label": "Gift",
+      },
+       {
+        "type": "text",
+        "id": "para3",
+        "label": "Text",
+      },
+       {
+         "type": "image_picker",
+         "id": "Img1",
+         "label": "Select Image"
+       },
+      {
+        "type": "richtext",
+        "id": "para4",
+        "label": "Gift",
+      },
+       {
+        "type": "text",
+        "id": "para5",
+        "label": "Text",
+      },
+       {
+         "type": "image_picker",
+         "id": "Img2",
+         "label": "Select Image"
+       },
+      {
+        "type": "richtext",
+        "id": "para6",
+        "label": "Gift",
+      },
+       {
+        "type": "text",
+        "id": "para7",
+        "label": "Text",
+      },
+       {
+         "type": "image_picker",
+         "id": "Img3",
+         "label": "Select Image"
+       }
+    ],
+    "blocks": [
+       {
+         "type": "slider",
+         "name": "image",
+         "settings": [
+           {
+             "type": "image_picker",
+             "id": "Img2",
+             "label": "Select Image"
+           }
+         ]
+       }
+     ],
+    "presets": [
+      {
+        "name": "Ilan stock slider",
+        "blocks": [
+   
+      ]
+      }
+    ]
+  }
+{% endschema %}

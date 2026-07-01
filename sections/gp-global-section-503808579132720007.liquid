@@ -1,0 +1,1380 @@
+
+  {% render 'gp-head', isThemeSection: true %}
+  
+      <style>
+        @font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/inter/v13/UcCO3FwrK3iLTeHuS_fvQtMwCp50KnMw2boKoduKmMEVuLyfAZ9hjg.woff) format('woff');
+}
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/inter/v13/UcCO3FwrK3iLTeHuS_fvQtMwCp50KnMw2boKoduKmMEVuFuYAZ9hjg.woff) format('woff');
+}
+/* cyrillic-ext */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/inter/v13/UcC73FwrK3iLTeHuS_fvQtMwCp50KnMa2JL7W0Q5n-wU.woff2) format('woff2');
+  unicode-range: U+0460-052F, U+1C80-1C88, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+/* cyrillic */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/inter/v13/UcC73FwrK3iLTeHuS_fvQtMwCp50KnMa0ZL7W0Q5n-wU.woff2) format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+/* greek-ext */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/inter/v13/UcC73FwrK3iLTeHuS_fvQtMwCp50KnMa2ZL7W0Q5n-wU.woff2) format('woff2');
+  unicode-range: U+1F00-1FFF;
+}
+/* greek */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/inter/v13/UcC73FwrK3iLTeHuS_fvQtMwCp50KnMa1pL7W0Q5n-wU.woff2) format('woff2');
+  unicode-range: U+0370-0377, U+037A-037F, U+0384-038A, U+038C, U+038E-03A1, U+03A3-03FF;
+}
+/* vietnamese */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/inter/v13/UcC73FwrK3iLTeHuS_fvQtMwCp50KnMa2pL7W0Q5n-wU.woff2) format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/inter/v13/UcC73FwrK3iLTeHuS_fvQtMwCp50KnMa25L7W0Q5n-wU.woff2) format('woff2');
+  unicode-range: U+0100-02AF, U+0304, U+0308, U+0329, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/inter/v13/UcC73FwrK3iLTeHuS_fvQtMwCp50KnMa1ZL7W0Q5nw.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* cyrillic-ext */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/inter/v13/UcC73FwrK3iLTeHuS_fvQtMwCp50KnMa2JL7W0Q5n-wU.woff2) format('woff2');
+  unicode-range: U+0460-052F, U+1C80-1C88, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+/* cyrillic */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/inter/v13/UcC73FwrK3iLTeHuS_fvQtMwCp50KnMa0ZL7W0Q5n-wU.woff2) format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+/* greek-ext */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/inter/v13/UcC73FwrK3iLTeHuS_fvQtMwCp50KnMa2ZL7W0Q5n-wU.woff2) format('woff2');
+  unicode-range: U+1F00-1FFF;
+}
+/* greek */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/inter/v13/UcC73FwrK3iLTeHuS_fvQtMwCp50KnMa1pL7W0Q5n-wU.woff2) format('woff2');
+  unicode-range: U+0370-0377, U+037A-037F, U+0384-038A, U+038C, U+038E-03A1, U+03A3-03FF;
+}
+/* vietnamese */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/inter/v13/UcC73FwrK3iLTeHuS_fvQtMwCp50KnMa2pL7W0Q5n-wU.woff2) format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/inter/v13/UcC73FwrK3iLTeHuS_fvQtMwCp50KnMa25L7W0Q5n-wU.woff2) format('woff2');
+  unicode-range: U+0100-02AF, U+0304, U+0308, U+0329, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/inter/v13/UcC73FwrK3iLTeHuS_fvQtMwCp50KnMa1ZL7W0Q5nw.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+      </style>
+    
+  <style>
+    .gps-503808579132720007 .-rotate-90,.gps-503808579132720007 .rotate-180,.gps-503808579132720007 .rotate-90,.gps-503808579132720007 .transform{--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1}.gps-503808579132720007 .invisible{visibility:hidden}.gps-503808579132720007 .absolute{position:absolute}.gps-503808579132720007 .relative{position:relative}.gps-503808579132720007 .z-1{z-index:1}.gps-503808579132720007 .mx-auto{margin-left:auto;margin-right:auto}.gps-503808579132720007 .mb-0{margin-bottom:0}.gps-503808579132720007 .block{display:block}.gps-503808579132720007 .flex{display:flex}.gps-503808579132720007 .inline-flex{display:inline-flex}.gps-503808579132720007 .grid{display:grid}.gps-503808579132720007 .hidden{display:none}.gps-503808579132720007 .h-5{height:20px}.gps-503808579132720007 .h-full{height:100%}.gps-503808579132720007 .min-h-0{min-height:0}.gps-503808579132720007 .w-5{width:20px}.gps-503808579132720007 .w-full{width:100%}.gps-503808579132720007 .max-w-full{max-width:100%}.gps-503808579132720007 .-rotate-90{--tw-rotate:-90deg}.gps-503808579132720007 .-rotate-90,.gps-503808579132720007 .rotate-180{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.gps-503808579132720007 .rotate-180{--tw-rotate:180deg}.gps-503808579132720007 .rotate-90{--tw-rotate:90deg}.gps-503808579132720007 .rotate-90,.gps-503808579132720007 .transform{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}@keyframes spin{to{transform:rotate(1turn)}}.gps-503808579132720007 .animate-spin{animation:spin 1s linear infinite}.gps-503808579132720007 .cursor-pointer{cursor:pointer}.gps-503808579132720007 .flex-col{flex-direction:column}.gps-503808579132720007 .items-center{align-items:center}.gps-503808579132720007 .justify-center{justify-content:center}.gps-503808579132720007 .gap-y-0{row-gap:0}.gps-503808579132720007 .overflow-hidden{overflow:hidden}.gps-503808579132720007 .overflow-clip{overflow:clip}.gps-503808579132720007 .break-words{overflow-wrap:break-word}.gps-503808579132720007 .rounded-none{border-radius:0}.gps-503808579132720007 .border{border-width:1px}.gps-503808579132720007 .bg-g-brand{background-color:var(--g-c-brand)}.gps-503808579132720007 .text-g-text-3{color:var(--g-c-text-3)}.gps-503808579132720007 .no-underline{text-decoration-line:none}.gps-503808579132720007 .opacity-25{opacity:.25}.gps-503808579132720007 .opacity-75{opacity:.75}.gps-503808579132720007 .transition-all{transition-duration:.15s;transition-property:all;transition-timing-function:cubic-bezier(.4,0,.2,1)}.gps-503808579132720007 .transition-colors{transition-duration:.15s;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke;transition-timing-function:cubic-bezier(.4,0,.2,1)}.gps-503808579132720007 .duration-200{transition-duration:.2s}.gps-503808579132720007 .duration-300{transition-duration:.3s}.gps-503808579132720007 .duration-500{transition-duration:.5s}.gps-503808579132720007 .ease-in-out{transition-timing-function:cubic-bezier(.4,0,.2,1)}.gps-503808579132720007 .disabled\:btn-disabled:disabled{cursor:default}@media (hover:hover) and (pointer:fine){.gps-503808579132720007 .hover\:bg-g-highlight:hover{background-color:var(--g-c-highlight)}}.gps-503808579132720007 .disabled\:pointer-events-none:disabled{pointer-events:none}.gps-503808579132720007 .disabled\:opacity-30:disabled{opacity:.3}.gps-503808579132720007 .group[data-state=loading] .group-data-\[state\=loading\]\:visible{visibility:visible}.gps-503808579132720007 .group[data-state=loading] .group-data-\[state\=loading\]\:invisible{visibility:hidden}.gps-503808579132720007 .\[\&\>svg\]\:\!h-\[var\(--height-iconCollapseSize\)\]>svg{height:var(--height-iconCollapseSize)!important}.gps-503808579132720007 .\[\&\>svg\]\:\!w-auto>svg{width:auto!important}.gps-503808579132720007 .\[\&_\*\]\:max-w-full *{max-width:100%}.gps-503808579132720007 .\[\&_p\]\:inline p{display:inline}.gps-503808579132720007 .\[\&_p\]\:whitespace-pre-line p{white-space:pre-line}.gps-503808579132720007 .\[\&_p\]\:after\:whitespace-pre-wrap p:after{content:var(--tw-content);white-space:pre-wrap}.gps-503808579132720007 .\[\&_p\]\:after\:content-\[\'\\A\'\] p:after{--tw-content:"\A";content:var(--tw-content)}
+  </style>
+  
+      
+      
+            <section
+              class="mx-auto max-w-full"
+              style="--w:calc(var(--g-ct-w, 1200px) + 2 * var(--g-ct-p, 15px));--w-tablet:calc(var(--g-ct-w, 100%) + 2 * var(--g-ct-p, 15px));--w-mobile:calc(var(--g-ct-w, 100%) + 2 * var(--g-ct-p, 15px));--pl:var(--g-ct-p, 15px);--pl-tablet:var(--g-ct-p, 15px);--pl-mobile:var(--g-ct-p, 15px);--pr:var(--g-ct-p, 15px);--pr-tablet:var(--g-ct-p, 15px);--pr-mobile:var(--g-ct-p, 15px)"
+            >
+              
+    <div
+      pageContext id="gKmZOJOufX"
+        style="--pt:var(--g-s-2xl);--pb:var(--g-s-2xl);--d:grid;--d-tablet:grid;--d-mobile:grid;--b:solid;--bc:#121212;--bw:0px;--radius:var(--g-radius-none);--shadow:none;--op:100%;--animation:[object Object];--cg:32px;--pc:start;--gtc:minmax(0, 12fr);--w:var(--g-ct-w, 1200px);--w-tablet:var(--g-ct-w, 100%);--w-mobile:var(--g-ct-w, 100%);--bgc:transparent;--bgi:url();--bgp:50% 50%;--bgs:cover;--bgr:no-repeat;--bga:scroll"
+        class="gKmZOJOufX mx-auto mb-0 grid max-w-full gap-y-0 transition-colors duration-200 ease-in-out [&_*]:max-w-full"
+    >
+    <div
+      pageContext tag="Col" label="Block" type="component"
+      style="--jc:start"
+      class="gBMnIKwTC6 relative flex flex-col"
+    >
+      
+    <div
+      pageContext parentTag="Col"
+        class="g6juFu64fx "
+        style="--ta:left;--mb:var(--g-s-l);--d:none;--d-tablet:none;--d-mobile:block;--b:solid;--bc:#121212;--bw:0px;--radius:var(--g-radius-none);--shadow:none;--op:100%;--animation:[object Object]"
+      >
+      <div class="flex" style="--jc:left">
+        <h2
+          data-gp-text
+          class="[&_p]:inline [&_p]:after:whitespace-pre-wrap [&_p]:after:content-['\A'] gp-text"
+          style="--w:100%;--w-tablet:100%;--w-mobile:100%;--ta:center;--ff:var(--g-font-Inter, 'Inter');--weight:400;--lh:130%;--size:46px;--size-tablet:46px;--size-mobile:32px;--c:var(--g-c-text-2, text-2);word-break:break-word;--bgc:transparent;--bgi:url();--bgp:50% 50%;--bgs:cover;--bgr:no-repeat;--bga:scroll;overflow:hidden"
+        >
+        <p><span style="background-color:rgb(255,255,255);color:rgb(0,0,0);font-size:32px;"><strong>Got Questions?&nbsp;</strong></span></p><p><span style="background-color:rgb(255,255,255);color:rgb(0,0,0);font-size:32px;"><strong>We’ve Got Answers</strong></span></p>
+        </h2>
+      </div>
+    </div>
+    <div
+      pageContext parentTag="Col"
+        class="g5YKZ5NY-p "
+        style="--ta:left;--mb:var(--g-s-l);--d:block;--d-tablet:block;--d-mobile:none;--b:solid;--bc:#121212;--bw:0px;--radius:var(--g-radius-none);--shadow:none;--op:100%;--animation:[object Object]"
+      >
+      <div class="flex" style="--jc:left">
+        <h2
+          data-gp-text
+          class="[&_p]:inline [&_p]:after:whitespace-pre-wrap [&_p]:after:content-['\A'] gp-text"
+          style="--w:100%;--w-tablet:100%;--w-mobile:100%;--ta:center;--ff:var(--g-font-Inter, 'Inter');--weight:400;--lh:130%;--size:46px;--size-tablet:46px;--size-mobile:32px;--c:var(--g-c-text-2, text-2);word-break:break-word;--bgc:transparent;--bgi:url();--bgp:50% 50%;--bgs:cover;--bgr:no-repeat;--bga:scroll;overflow:hidden"
+        >
+        <p><span style="background-color:rgb(255,255,255);color:rgb(0,0,0);font-size:32px;"><strong>Got Questions? We’ve Got Answers</strong></span></p>
+        </h2>
+      </div>
+    </div><div style="--mb:var(--g-s-l);--d:block;--d-tablet:block;--d-mobile:block;--b:solid;--bc:#121212;--bw:0px;--radius:var(--g-radius-none);--shadow:none;--op:100%;--animation:[object Object]" class="g7mX6YHH20 ">
+      
+    <gp-accordion
+     uid="g7mX6YHH20"
+      class="flex w-full flex-col "
+      style="--gg:16px;--bgr:function repeat() { [native code] }"
+      gp-data='{"setting":{"iconSvg":"<svg width=\"17\" height=\"16\" viewBox=\"0 0 17 16\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\">\n                  <path d=\"M5.64645 2.64645C5.84171 2.45118 6.15829 2.45118 6.35355 2.64645L11.3536 7.64645C11.5488 7.84171 11.5488 8.15829 11.3536 8.35355L6.35355 13.3536C6.15829 13.5488 5.84171 13.5488 5.64645 13.3536C5.45118 13.1583 5.45118 12.8417 5.64645 12.6464L10.2929 8L5.64645 3.35355C5.45118 3.15829 5.45118 2.84171 5.64645 2.64645Z\" fill=\"currentColor\"/>\n                  </svg>","isIconPlus":false,"activeKey":"1","expanded":true,"expandItem":true,"iconPosition":"right","iconGlobalSize":{"desktop":{"gap":"16px"}},"iconCollapse":"<svg data-id=\"501791464301265798\" xmlns=\"http://www.w3.org/2000/svg\" width=\"28\" height=\"28\" viewBox=\"0 0 28 28\" fill=\"none\">\n<circle cx=\"14\" cy=\"14\" r=\"11\" transform=\"rotate(90 14 14)\" fill=\"#0CB1A9\" stroke=\"#0CB1A9\" stroke-width=\"2\"/>\n<path d=\"M9 14H19\" stroke=\"white\" stroke-width=\"2\"/>\n<path d=\"M14 9L14 19\" stroke=\"white\" stroke-width=\"2\"/>\n</svg>","iconExpand":"<svg data-id=\"501791495875986310\" xmlns=\"http://www.w3.org/2000/svg\" width=\"28\" height=\"28\" viewBox=\"0 0 28 28\" fill=\"none\">\n<circle cx=\"14\" cy=\"14\" r=\"11\" transform=\"rotate(90 14 14)\" fill=\"#0CB1A9\" stroke=\"#0CB1A9\" stroke-width=\"2\"/>\n<path d=\"M9 14H19\" stroke=\"white\" stroke-width=\"2\"/>\n</svg>","iconCollapseSize":25,"layoutHeader":"text-only","expandedMode":"multiple","configIconSize":16,"parentUid":"g7mX6YHH20","childListNumber":["0"],"chidlrenUid":["gv4Tvilbis","g_HDuz27Tl","g1G3tguNzx","gW1L8yEJ9A","g8BWKjCX1R","g6n3lsJK1Z","gsqVWS5Zhd","gFzixkCrwM","gbwaL7kq2m","g0JYkEDMUo"]},"styles":{"bgColor":{"normal":"transparent","hover":"transparent","active":"transparent"},"color":{"normal":"#121212","hover":"#121212","active":"#121212"},"headerBorder":{"normal":{"border":"solid","width":"0px 0px 1px 0px","position":"bottom","color":"#BBBBBB","isCustom":true,"borderWidth":"Mixed"},"hover":{"border":"solid","width":"0px 0px 1px 0px","position":"bottom","color":"#BBBBBB","isCustom":true,"borderWidth":"Mixed"},"active":{"border":"solid","width":"0px 0px 1px 0px","position":"bottom","color":"#BBBBBB","isCustom":true,"borderWidth":"Mixed"}},"textColor":{"normal":"#121212","hover":"#121212","active":"#121212"},"iconColor":{"normal":"#121212","hover":"#121212","active":"#121212"},"contentSizePadding":{"desktop":{"padding":{"type":"medium","top":"8px","left":"24px","bottom":"8px","right":"24px"},"gap":"16px"}},"headerContentPadding":{"desktop":{"padding":{"type":"medium","top":"8px","left":"24px","bottom":"8px","right":"24px"}}},"widthHeightSize":{"desktop":{"height":"auto","width":"100%"}}},"uid":"g7mX6YHH20"}'
+    >
+    <div class="hidden rotate-90 -rotate-90 rotate-180"></div>
+    <div
+                class="flex"
+                style="--jc:center"
+              >
+                
+  <div class="overflow-clip" style="--w:100%;--w-tablet:100%;--w-mobile:100%;--height-iconCollapseSize:25px;--height-configIconSize:16px;--bs:none;--bw:1px 1px 1px 1px;--bc:#000000;--bg:transparent;--shadow:none">
+    <div
+      data-index="0"
+      class="g7mX6YHH20 gp-accordion-item overflow-hidden"
+      style="scrollBehavior:smooth"
+    >
+      <div
+        aria-hidden
+        uid="gv4Tvilbis"
+        id="gv4Tvilbis"
+        data-index="0"
+        class="g7mX6YHH20 gp-accordion-item-g7mX6YHH20-0 flex items-center gp-accordion-item_header cursor-pointer"
+        style="--pl:24px;--pr:24px;--pt:8px;--pb:8px;--h:auto;--h-tablet:auto;--h-mobile:auto;--fd:row-reverse;--jc:space-between;gap:16px;--bgc:transparent;--bs:solid;--bw:0px 0px 1px 0px;--bc:#BBBBBB;--c:#121212"
+      >
+       <style class="accordion-style">.gp-accordion-item-g7mX6YHH20-0:hover { 
+              .gp-collapsible-icon { 
+                  color: #121212 
+              }
+
+              .gp-icon { 
+                  color: #121212 
+              }
+          }</style>
+        <div class="inline-flex">
+        <span
+            style="--c:#121212;width:25px;height:25px"
+            data-index="0"
+            class="g7mX6YHH20 gp-accordion-item_icon gp-collapsible-icon inline-flex items-center justify-center overflow-hidden transition-all duration-200 [&>svg]:!h-[var(--height-iconCollapseSize)] [&>svg]:!w-auto"
+          ><svg data-id="501791495875986310" xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 28 28" fill="none">
+<circle cx="14" cy="14" r="11" transform="rotate(90 14 14)" fill="#0CB1A9" stroke="#0CB1A9" stroke-width="2"/>
+<path d="M9 14H19" stroke="white" stroke-width="2"/>
+</svg></span>
+          
+        </div>
+      <div class="flex items-center w-full" style="--gg:16px;--jc:left">
+        
+        
+    <div
+      
+        class=" "
+        style=""
+      >
+      <div class="" style="">
+        <span
+          data-gp-text
+          class="[&_p]:inline [&_p]:after:whitespace-pre-wrap [&_p]:after:content-['\A'] overflow-hidden"
+          style="--w:100%;--ff:var(--g-font-Inter, 'Inter');--lh:180%;--size:17px;--size-tablet:16px;--size-mobile:14px;--weight:bold;word-break:break-word;overflow:hidden"
+        >
+        <p>What is PuurSmile and how does it work?</p>
+        </span>
+      </div>
+    </div>
+        
+      </div>
+      </div>
+      <div
+        uid="gv4Tvilbis"
+        data-index="0"
+        class="g7mX6YHH20 gp-accordion-item_body transition-all grid duration-500 overflow-hidden"
+        style="grid-template-rows:1fr;grid-template-columns:minmax(auto, 100%)"
+      >
+        <div
+        uid="gv4Tvilbis"
+        data-index="0"
+        class="g7mX6YHH20 gp-accordion-item_body-inner min-h-0 transition-all duration-500"  style="--pl:24px;--pr:24px;--pt:8px;--pb:8px" >
+            <div
+      pageContext tag="Col" label="Block" type="component"
+      style=""
+      class="gdOYh5TDir relative flex flex-col"
+    >
+      
+    <div
+      pageContext parentTag="Col"
+        class="gDENs-jUs4 "
+        style="--ta:left;--mb:0px;--d:block;--d-tablet:block;--d-mobile:block;--b:solid;--bc:#121212;--bw:0px;--radius:var(--g-radius-none);--shadow:none;--op:100%;--animation:[object Object]"
+      >
+      <div class="flex" style="--jc:left">
+        <div
+          data-gp-text
+          class="[&_p]:inline [&_p]:after:whitespace-pre-wrap [&_p]:after:content-['\A'] gp-text"
+          style="--w:100%;--w-tablet:100%;--w-mobile:100%;--ta:left;--line-clamp:unset;--line-clamp-tablet:unset;--line-clamp-mobile:unset;--ff:var(--g-font-Inter, 'Inter');--weight:400;--lh:180%;--size:16px;--size-tablet:16px;--size-mobile:14px;--c:#171A21;word-break:break-word;--bgc:transparent;--bgi:url();--bgp:50% 50%;--bgs:cover;--bgr:no-repeat;--bga:scroll;overflow:hidden"
+        >
+        <p>PuurSmile is a cutting-edge water flosser designed to enhance oral hygiene. It utilizes precision water jets to remove plaque and debris between teeth and gums, providing a comprehensive clean.</p>
+        </div>
+      </div>
+    </div>
+    </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+              </div>
+            <div
+                class="flex"
+                style="--jc:center"
+              >
+                
+  <div class="overflow-clip" style="--w:100%;--w-tablet:100%;--w-mobile:100%;--height-iconCollapseSize:25px;--height-configIconSize:16px;--bs:none;--bw:1px 1px 1px 1px;--bc:#000000;--bg:transparent;--shadow:none">
+    <div
+      data-index="1"
+      class="g7mX6YHH20 gp-accordion-item overflow-hidden"
+      style="scrollBehavior:smooth"
+    >
+      <div
+        aria-hidden
+        uid="g_HDuz27Tl"
+        id="g_HDuz27Tl"
+        data-index="1"
+        class="g7mX6YHH20 gp-accordion-item-g7mX6YHH20-1 flex items-center gp-accordion-item_header cursor-pointer"
+        style="--pl:24px;--pr:24px;--pt:8px;--pb:8px;--h:auto;--h-tablet:auto;--h-mobile:auto;--fd:row-reverse;--jc:space-between;gap:16px;--bgc:transparent;--hvr-bgc:transparent;--c:#121212;--hvr-c:#121212;--bs:solid;--hvr-bs:solid;--bw:0px 0px 1px 0px;--hvr-bw:0px 0px 1px 0px;--bc:#BBBBBB;--hvr-bc:#BBBBBB"
+      >
+       <style class="accordion-style">.gp-accordion-item-g7mX6YHH20-1:hover { 
+              .gp-collapsible-icon { 
+                  color: #121212 
+              }
+
+              .gp-icon { 
+                  color: #121212 
+              }
+          }</style>
+        <div class="inline-flex">
+        <span
+            style="--c:#121212;--hvr-c:#121212;width:25px;height:25px"
+            data-index="1"
+            class="g7mX6YHH20 gp-accordion-item_icon gp-collapsible-icon inline-flex items-center justify-center overflow-hidden transition-all duration-200 [&>svg]:!h-[var(--height-iconCollapseSize)] [&>svg]:!w-auto"
+          ><svg data-id="501791464301265798" xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 28 28" fill="none">
+<circle cx="14" cy="14" r="11" transform="rotate(90 14 14)" fill="#0CB1A9" stroke="#0CB1A9" stroke-width="2"/>
+<path d="M9 14H19" stroke="white" stroke-width="2"/>
+<path d="M14 9L14 19" stroke="white" stroke-width="2"/>
+</svg></span>
+          
+        </div>
+      <div class="flex items-center w-full" style="--gg:16px;--jc:left">
+        
+        
+    <div
+      
+        class=" "
+        style=""
+      >
+      <div class="" style="">
+        <span
+          data-gp-text
+          class="[&_p]:inline [&_p]:after:whitespace-pre-wrap [&_p]:after:content-['\A'] overflow-hidden"
+          style="--w:100%;--ff:var(--g-font-Inter, 'Inter');--lh:180%;--size:17px;--size-tablet:16px;--size-mobile:14px;--weight:bold;word-break:break-word;overflow:hidden"
+        >
+        <p>Is PuurSmile suitable for all ages?</p>
+        </span>
+      </div>
+    </div>
+        
+      </div>
+      </div>
+      <div
+        uid="g_HDuz27Tl"
+        data-index="1"
+        class="g7mX6YHH20 gp-accordion-item_body transition-all grid duration-500 overflow-hidden"
+        style="grid-template-rows:0fr;grid-template-columns:minmax(auto, 100%)"
+      >
+        <div
+        uid="g_HDuz27Tl"
+        data-index="1"
+        class="g7mX6YHH20 gp-accordion-item_body-inner min-h-0 transition-all duration-500"  style="--pl:24px;--pr:24px" >
+            <div
+      pageContext tag="Col" type="component"
+      style="--ai:normal;--jc:normal;--o:0"
+      class="g5C-69cPsU relative flex flex-col"
+    >
+      
+    <div
+      pageContext parentTag="Col"
+        class="glW0G7uMb8 "
+        style="--ta:left;--mb:0px;--d:block;--d-tablet:block;--d-mobile:block;--b:solid;--bc:#121212;--bw:0px;--radius:var(--g-radius-none);--shadow:none;--op:100%;--animation:[object Object]"
+      >
+      <div class="flex" style="--jc:left">
+        <div
+          data-gp-text
+          class="[&_p]:inline [&_p]:after:whitespace-pre-wrap [&_p]:after:content-['\A'] gp-text"
+          style="--w:100%;--w-tablet:100%;--w-mobile:100%;--ta:left;--line-clamp:unset;--line-clamp-tablet:unset;--line-clamp-mobile:unset;--ff:var(--g-font-Inter, 'Inter');--weight:400;--lh:180%;--size:16px;--size-tablet:16px;--size-mobile:14px;--c:#171A21;word-break:break-word;--bgc:transparent;--bgi:url();--bgp:50% 50%;--bgs:cover;--bgr:no-repeat;--bga:scroll;overflow:hidden"
+        >
+        <p>Yes, PuurSmile is family-friendly and suitable for individuals of all ages. Its adjustable settings make it adaptable for children, adults, and seniors alike.</p>
+        </div>
+      </div>
+    </div>
+    </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+              </div>
+            <div
+                class="flex"
+                style="--jc:center"
+              >
+                
+  <div class="overflow-clip" style="--w:100%;--w-tablet:100%;--w-mobile:100%;--height-iconCollapseSize:25px;--height-configIconSize:16px;--bs:none;--bw:1px 1px 1px 1px;--bc:#000000;--bg:transparent;--shadow:none">
+    <div
+      data-index="2"
+      class="g7mX6YHH20 gp-accordion-item overflow-hidden"
+      style="scrollBehavior:smooth"
+    >
+      <div
+        aria-hidden
+        uid="g1G3tguNzx"
+        id="g1G3tguNzx"
+        data-index="2"
+        class="g7mX6YHH20 gp-accordion-item-g7mX6YHH20-2 flex items-center gp-accordion-item_header cursor-pointer"
+        style="--pl:24px;--pr:24px;--pt:8px;--pb:8px;--h:auto;--h-tablet:auto;--h-mobile:auto;--fd:row-reverse;--jc:space-between;gap:16px;--bgc:transparent;--hvr-bgc:transparent;--c:#121212;--hvr-c:#121212;--bs:solid;--hvr-bs:solid;--bw:0px 0px 1px 0px;--hvr-bw:0px 0px 1px 0px;--bc:#BBBBBB;--hvr-bc:#BBBBBB"
+      >
+       <style class="accordion-style">.gp-accordion-item-g7mX6YHH20-2:hover { 
+              .gp-collapsible-icon { 
+                  color: #121212 
+              }
+
+              .gp-icon { 
+                  color: #121212 
+              }
+          }</style>
+        <div class="inline-flex">
+        <span
+            style="--c:#121212;--hvr-c:#121212;width:25px;height:25px"
+            data-index="2"
+            class="g7mX6YHH20 gp-accordion-item_icon gp-collapsible-icon inline-flex items-center justify-center overflow-hidden transition-all duration-200 [&>svg]:!h-[var(--height-iconCollapseSize)] [&>svg]:!w-auto"
+          ><svg data-id="501791464301265798" xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 28 28" fill="none">
+<circle cx="14" cy="14" r="11" transform="rotate(90 14 14)" fill="#0CB1A9" stroke="#0CB1A9" stroke-width="2"/>
+<path d="M9 14H19" stroke="white" stroke-width="2"/>
+<path d="M14 9L14 19" stroke="white" stroke-width="2"/>
+</svg></span>
+          
+        </div>
+      <div class="flex items-center w-full" style="--gg:16px;--jc:left">
+        
+        
+    <div
+      
+        class=" "
+        style=""
+      >
+      <div class="" style="">
+        <span
+          data-gp-text
+          class="[&_p]:inline [&_p]:after:whitespace-pre-wrap [&_p]:after:content-['\A'] overflow-hidden"
+          style="--w:100%;--ff:var(--g-font-Inter, 'Inter');--lh:180%;--size:17px;--size-tablet:16px;--size-mobile:14px;--weight:bold;word-break:break-word;overflow:hidden"
+        >
+        <p>How often should I use PuurSmile for optimal results?</p>
+        </span>
+      </div>
+    </div>
+        
+      </div>
+      </div>
+      <div
+        uid="g1G3tguNzx"
+        data-index="2"
+        class="g7mX6YHH20 gp-accordion-item_body transition-all grid duration-500 overflow-hidden"
+        style="grid-template-rows:0fr;grid-template-columns:minmax(auto, 100%)"
+      >
+        <div
+        uid="g1G3tguNzx"
+        data-index="2"
+        class="g7mX6YHH20 gp-accordion-item_body-inner min-h-0 transition-all duration-500"  style="--pl:24px;--pr:24px" >
+            <div
+      pageContext tag="Col" type="component"
+      style="--ai:normal;--jc:normal;--o:0"
+      class="gTPccmy55U relative flex flex-col"
+    >
+      
+    <div
+      pageContext parentTag="Col"
+        class="gzX9fnzWK_ "
+        style="--ta:left;--mb:0px;--d:block;--d-tablet:block;--d-mobile:block;--b:solid;--bc:#121212;--bw:0px;--radius:var(--g-radius-none);--shadow:none;--op:100%;--animation:[object Object]"
+      >
+      <div class="flex" style="--jc:left">
+        <div
+          data-gp-text
+          class="[&_p]:inline [&_p]:after:whitespace-pre-wrap [&_p]:after:content-['\A'] gp-text"
+          style="--w:100%;--w-tablet:100%;--w-mobile:100%;--ta:left;--line-clamp:unset;--line-clamp-tablet:unset;--line-clamp-mobile:unset;--ff:var(--g-font-Inter, 'Inter');--weight:400;--lh:180%;--size:16px;--size-tablet:16px;--size-mobile:14px;--c:#171A21;word-break:break-word;--bgc:transparent;--bgi:url();--bgp:50% 50%;--bgs:cover;--bgr:no-repeat;--bga:scroll;overflow:hidden"
+        >
+        <p>For optimal results, we recommend using PuurSmile at least once a day. Consistency is key to achieving a healthier smile.</p>
+        </div>
+      </div>
+    </div>
+    </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+              </div>
+            <div
+                class="flex"
+                style="--jc:center"
+              >
+                
+  <div class="overflow-clip" style="--w:100%;--w-tablet:100%;--w-mobile:100%;--height-iconCollapseSize:25px;--height-configIconSize:16px;--bs:none;--bw:1px 1px 1px 1px;--bc:#000000;--bg:transparent;--shadow:none">
+    <div
+      data-index="3"
+      class="g7mX6YHH20 gp-accordion-item overflow-hidden"
+      style="scrollBehavior:smooth"
+    >
+      <div
+        aria-hidden
+        uid="gW1L8yEJ9A"
+        id="gW1L8yEJ9A"
+        data-index="3"
+        class="g7mX6YHH20 gp-accordion-item-g7mX6YHH20-3 flex items-center gp-accordion-item_header cursor-pointer"
+        style="--pl:24px;--pr:24px;--pt:8px;--pb:8px;--h:auto;--h-tablet:auto;--h-mobile:auto;--fd:row-reverse;--jc:space-between;gap:16px;--bgc:transparent;--hvr-bgc:transparent;--c:#121212;--hvr-c:#121212;--bs:solid;--hvr-bs:solid;--bw:0px 0px 1px 0px;--hvr-bw:0px 0px 1px 0px;--bc:#BBBBBB;--hvr-bc:#BBBBBB"
+      >
+       <style class="accordion-style">.gp-accordion-item-g7mX6YHH20-3:hover { 
+              .gp-collapsible-icon { 
+                  color: #121212 
+              }
+
+              .gp-icon { 
+                  color: #121212 
+              }
+          }</style>
+        <div class="inline-flex">
+        <span
+            style="--c:#121212;--hvr-c:#121212;width:25px;height:25px"
+            data-index="3"
+            class="g7mX6YHH20 gp-accordion-item_icon gp-collapsible-icon inline-flex items-center justify-center overflow-hidden transition-all duration-200 [&>svg]:!h-[var(--height-iconCollapseSize)] [&>svg]:!w-auto"
+          ><svg data-id="501791464301265798" xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 28 28" fill="none">
+<circle cx="14" cy="14" r="11" transform="rotate(90 14 14)" fill="#0CB1A9" stroke="#0CB1A9" stroke-width="2"/>
+<path d="M9 14H19" stroke="white" stroke-width="2"/>
+<path d="M14 9L14 19" stroke="white" stroke-width="2"/>
+</svg></span>
+          
+        </div>
+      <div class="flex items-center w-full" style="--gg:16px;--jc:left">
+        
+        
+    <div
+      
+        class=" "
+        style=""
+      >
+      <div class="" style="">
+        <span
+          data-gp-text
+          class="[&_p]:inline [&_p]:after:whitespace-pre-wrap [&_p]:after:content-['\A'] overflow-hidden"
+          style="--w:100%;--ff:var(--g-font-Inter, 'Inter');--lh:180%;--size:17px;--size-tablet:16px;--size-mobile:14px;--weight:bold;word-break:break-word;overflow:hidden"
+        >
+        <p>Can PuurSmile replace traditional flossing?</p>
+        </span>
+      </div>
+    </div>
+        
+      </div>
+      </div>
+      <div
+        uid="gW1L8yEJ9A"
+        data-index="3"
+        class="g7mX6YHH20 gp-accordion-item_body transition-all grid duration-500 overflow-hidden"
+        style="grid-template-rows:0fr;grid-template-columns:minmax(auto, 100%)"
+      >
+        <div
+        uid="gW1L8yEJ9A"
+        data-index="3"
+        class="g7mX6YHH20 gp-accordion-item_body-inner min-h-0 transition-all duration-500"  style="--pl:24px;--pr:24px" >
+            <div
+      pageContext tag="Col" type="component"
+      style="--ai:normal;--jc:normal;--o:0"
+      class="g9IMQrwMe_ relative flex flex-col"
+    >
+      
+    <div
+      pageContext parentTag="Col"
+        class="geOJap-9Cg "
+        style="--ta:left;--mb:0px;--d:block;--d-tablet:block;--d-mobile:block;--b:solid;--bc:#121212;--bw:0px;--radius:var(--g-radius-none);--shadow:none;--op:100%;--animation:[object Object]"
+      >
+      <div class="flex" style="--jc:left">
+        <div
+          data-gp-text
+          class="[&_p]:inline [&_p]:after:whitespace-pre-wrap [&_p]:after:content-['\A'] gp-text"
+          style="--w:100%;--w-tablet:100%;--w-mobile:100%;--ta:left;--line-clamp:unset;--line-clamp-tablet:unset;--line-clamp-mobile:unset;--ff:var(--g-font-Inter, 'Inter');--weight:400;--lh:180%;--size:16px;--size-tablet:16px;--size-mobile:14px;--c:#171A21;word-break:break-word;--bgc:transparent;--bgi:url();--bgp:50% 50%;--bgs:cover;--bgr:no-repeat;--bga:scroll;overflow:hidden"
+        >
+        <p>PuurSmile is an effective alternative to traditional flossing, offering a more convenient and thorough way to clean between teeth and along the gumline.</p>
+        </div>
+      </div>
+    </div>
+    </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+              </div>
+            <div
+                class="flex"
+                style="--jc:center"
+              >
+                
+  <div class="overflow-clip" style="--w:100%;--w-tablet:100%;--w-mobile:100%;--height-iconCollapseSize:25px;--height-configIconSize:16px;--bs:none;--bw:1px 1px 1px 1px;--bc:#000000;--bg:transparent;--shadow:none">
+    <div
+      data-index="4"
+      class="g7mX6YHH20 gp-accordion-item overflow-hidden"
+      style="scrollBehavior:smooth"
+    >
+      <div
+        aria-hidden
+        uid="g8BWKjCX1R"
+        id="g8BWKjCX1R"
+        data-index="4"
+        class="g7mX6YHH20 gp-accordion-item-g7mX6YHH20-4 flex items-center gp-accordion-item_header cursor-pointer"
+        style="--pl:24px;--pr:24px;--pt:8px;--pb:8px;--h:auto;--h-tablet:auto;--h-mobile:auto;--fd:row-reverse;--jc:space-between;gap:16px;--bgc:transparent;--hvr-bgc:transparent;--c:#121212;--hvr-c:#121212;--bs:solid;--hvr-bs:solid;--bw:0px 0px 1px 0px;--hvr-bw:0px 0px 1px 0px;--bc:#BBBBBB;--hvr-bc:#BBBBBB"
+      >
+       <style class="accordion-style">.gp-accordion-item-g7mX6YHH20-4:hover { 
+              .gp-collapsible-icon { 
+                  color: #121212 
+              }
+
+              .gp-icon { 
+                  color: #121212 
+              }
+          }</style>
+        <div class="inline-flex">
+        <span
+            style="--c:#121212;--hvr-c:#121212;width:25px;height:25px"
+            data-index="4"
+            class="g7mX6YHH20 gp-accordion-item_icon gp-collapsible-icon inline-flex items-center justify-center overflow-hidden transition-all duration-200 [&>svg]:!h-[var(--height-iconCollapseSize)] [&>svg]:!w-auto"
+          ><svg data-id="501791464301265798" xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 28 28" fill="none">
+<circle cx="14" cy="14" r="11" transform="rotate(90 14 14)" fill="#0CB1A9" stroke="#0CB1A9" stroke-width="2"/>
+<path d="M9 14H19" stroke="white" stroke-width="2"/>
+<path d="M14 9L14 19" stroke="white" stroke-width="2"/>
+</svg></span>
+          
+        </div>
+      <div class="flex items-center w-full" style="--gg:16px;--jc:left">
+        
+        
+    <div
+      
+        class=" "
+        style=""
+      >
+      <div class="" style="">
+        <span
+          data-gp-text
+          class="[&_p]:inline [&_p]:after:whitespace-pre-wrap [&_p]:after:content-['\A'] overflow-hidden"
+          style="--w:100%;--ff:var(--g-font-Inter, 'Inter');--lh:180%;--size:17px;--size-tablet:16px;--size-mobile:14px;--weight:bold;word-break:break-word;overflow:hidden"
+        >
+        <p>Is PuurSmile safe to use?</p>
+        </span>
+      </div>
+    </div>
+        
+      </div>
+      </div>
+      <div
+        uid="g8BWKjCX1R"
+        data-index="4"
+        class="g7mX6YHH20 gp-accordion-item_body transition-all grid duration-500 overflow-hidden"
+        style="grid-template-rows:0fr;grid-template-columns:minmax(auto, 100%)"
+      >
+        <div
+        uid="g8BWKjCX1R"
+        data-index="4"
+        class="g7mX6YHH20 gp-accordion-item_body-inner min-h-0 transition-all duration-500"  style="--pl:24px;--pr:24px" >
+            <div
+      pageContext tag="Col" type="component"
+      style="--ai:normal;--jc:normal;--o:0"
+      class="gjVp43SNpi relative flex flex-col"
+    >
+      
+    <div
+      pageContext parentTag="Col"
+        class="gY5dpxPeEh "
+        style="--ta:left;--mb:0px;--d:block;--d-tablet:block;--d-mobile:block;--b:solid;--bc:#121212;--bw:0px;--radius:var(--g-radius-none);--shadow:none;--op:100%;--animation:[object Object]"
+      >
+      <div class="flex" style="--jc:left">
+        <div
+          data-gp-text
+          class="[&_p]:inline [&_p]:after:whitespace-pre-wrap [&_p]:after:content-['\A'] gp-text"
+          style="--w:100%;--w-tablet:100%;--w-mobile:100%;--ta:left;--line-clamp:unset;--line-clamp-tablet:unset;--line-clamp-mobile:unset;--ff:var(--g-font-Inter, 'Inter');--weight:400;--lh:180%;--size:16px;--size-tablet:16px;--size-mobile:14px;--c:#171A21;word-break:break-word;--bgc:transparent;--bgi:url();--bgp:50% 50%;--bgs:cover;--bgr:no-repeat;--bga:scroll;overflow:hidden"
+        >
+        <p>Yes, PuurSmile is safe to use and has been designed with user comfort and safety in mind. Follow the user manual for proper usage instructions.</p>
+        </div>
+      </div>
+    </div>
+    </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+              </div>
+            <div
+                class="flex"
+                style="--jc:center"
+              >
+                
+  <div class="overflow-clip" style="--w:100%;--w-tablet:100%;--w-mobile:100%;--height-iconCollapseSize:25px;--height-configIconSize:16px;--bs:none;--bw:1px 1px 1px 1px;--bc:#000000;--bg:transparent;--shadow:none">
+    <div
+      data-index="5"
+      class="g7mX6YHH20 gp-accordion-item overflow-hidden"
+      style="scrollBehavior:smooth"
+    >
+      <div
+        aria-hidden
+        uid="g6n3lsJK1Z"
+        id="g6n3lsJK1Z"
+        data-index="5"
+        class="g7mX6YHH20 gp-accordion-item-g7mX6YHH20-5 flex items-center gp-accordion-item_header cursor-pointer"
+        style="--pl:24px;--pr:24px;--pt:8px;--pb:8px;--h:auto;--h-tablet:auto;--h-mobile:auto;--fd:row-reverse;--jc:space-between;gap:16px;--bgc:transparent;--hvr-bgc:transparent;--c:#121212;--hvr-c:#121212;--bs:solid;--hvr-bs:solid;--bw:0px 0px 1px 0px;--hvr-bw:0px 0px 1px 0px;--bc:#BBBBBB;--hvr-bc:#BBBBBB"
+      >
+       <style class="accordion-style">.gp-accordion-item-g7mX6YHH20-5:hover { 
+              .gp-collapsible-icon { 
+                  color: #121212 
+              }
+
+              .gp-icon { 
+                  color: #121212 
+              }
+          }</style>
+        <div class="inline-flex">
+        <span
+            style="--c:#121212;--hvr-c:#121212;width:25px;height:25px"
+            data-index="5"
+            class="g7mX6YHH20 gp-accordion-item_icon gp-collapsible-icon inline-flex items-center justify-center overflow-hidden transition-all duration-200 [&>svg]:!h-[var(--height-iconCollapseSize)] [&>svg]:!w-auto"
+          ><svg data-id="501791464301265798" xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 28 28" fill="none">
+<circle cx="14" cy="14" r="11" transform="rotate(90 14 14)" fill="#0CB1A9" stroke="#0CB1A9" stroke-width="2"/>
+<path d="M9 14H19" stroke="white" stroke-width="2"/>
+<path d="M14 9L14 19" stroke="white" stroke-width="2"/>
+</svg></span>
+          
+        </div>
+      <div class="flex items-center w-full" style="--gg:16px;--jc:left">
+        
+        
+    <div
+      
+        class=" "
+        style=""
+      >
+      <div class="" style="">
+        <span
+          data-gp-text
+          class="[&_p]:inline [&_p]:after:whitespace-pre-wrap [&_p]:after:content-['\A'] overflow-hidden"
+          style="--w:100%;--ff:var(--g-font-Inter, 'Inter');--lh:180%;--size:17px;--size-tablet:16px;--size-mobile:14px;--weight:bold;word-break:break-word;overflow:hidden"
+        >
+        <p>How long does a full PuurSmile session take?</p>
+        </span>
+      </div>
+    </div>
+        
+      </div>
+      </div>
+      <div
+        uid="g6n3lsJK1Z"
+        data-index="5"
+        class="g7mX6YHH20 gp-accordion-item_body transition-all grid duration-500 overflow-hidden"
+        style="grid-template-rows:0fr;grid-template-columns:minmax(auto, 100%)"
+      >
+        <div
+        uid="g6n3lsJK1Z"
+        data-index="5"
+        class="g7mX6YHH20 gp-accordion-item_body-inner min-h-0 transition-all duration-500"  style="--pl:24px;--pr:24px" >
+            <div
+      pageContext tag="Col" type="component"
+      style="--ai:normal;--jc:normal;--o:0"
+      class="gV8ppdqmSx relative flex flex-col"
+    >
+      
+    <div
+      pageContext parentTag="Col"
+        class="g_EbXoZrW4 "
+        style="--ta:left;--mb:0px;--d:block;--d-tablet:block;--d-mobile:block;--b:solid;--bc:#121212;--bw:0px;--radius:var(--g-radius-none);--shadow:none;--op:100%;--animation:[object Object]"
+      >
+      <div class="flex" style="--jc:left">
+        <div
+          data-gp-text
+          class="[&_p]:inline [&_p]:after:whitespace-pre-wrap [&_p]:after:content-['\A'] gp-text"
+          style="--w:100%;--w-tablet:100%;--w-mobile:100%;--ta:left;--line-clamp:unset;--line-clamp-tablet:unset;--line-clamp-mobile:unset;--ff:var(--g-font-Inter, 'Inter');--weight:400;--lh:180%;--size:16px;--size-tablet:16px;--size-mobile:14px;--c:#171A21;word-break:break-word;--bgc:transparent;--bgi:url();--bgp:50% 50%;--bgs:cover;--bgr:no-repeat;--bga:scroll;overflow:hidden"
+        >
+        <p>A full PuurSmile session takes approximately 5 minutes, making it an efficient addition to your daily oral care routine.</p>
+        </div>
+      </div>
+    </div>
+    </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+              </div>
+            <div
+                class="flex"
+                style="--jc:center"
+              >
+                
+  <div class="overflow-clip" style="--w:100%;--w-tablet:100%;--w-mobile:100%;--height-iconCollapseSize:25px;--height-configIconSize:16px;--bs:none;--bw:1px 1px 1px 1px;--bc:#000000;--bg:transparent;--shadow:none">
+    <div
+      data-index="6"
+      class="g7mX6YHH20 gp-accordion-item overflow-hidden"
+      style="scrollBehavior:smooth"
+    >
+      <div
+        aria-hidden
+        uid="gsqVWS5Zhd"
+        id="gsqVWS5Zhd"
+        data-index="6"
+        class="g7mX6YHH20 gp-accordion-item-g7mX6YHH20-6 flex items-center gp-accordion-item_header cursor-pointer"
+        style="--pl:24px;--pr:24px;--pt:8px;--pb:8px;--h:auto;--h-tablet:auto;--h-mobile:auto;--fd:row-reverse;--jc:space-between;gap:16px;--bgc:transparent;--hvr-bgc:transparent;--c:#121212;--hvr-c:#121212;--bs:solid;--hvr-bs:solid;--bw:0px 0px 1px 0px;--hvr-bw:0px 0px 1px 0px;--bc:#BBBBBB;--hvr-bc:#BBBBBB"
+      >
+       <style class="accordion-style">.gp-accordion-item-g7mX6YHH20-6:hover { 
+              .gp-collapsible-icon { 
+                  color: #121212 
+              }
+
+              .gp-icon { 
+                  color: #121212 
+              }
+          }</style>
+        <div class="inline-flex">
+        <span
+            style="--c:#121212;--hvr-c:#121212;width:25px;height:25px"
+            data-index="6"
+            class="g7mX6YHH20 gp-accordion-item_icon gp-collapsible-icon inline-flex items-center justify-center overflow-hidden transition-all duration-200 [&>svg]:!h-[var(--height-iconCollapseSize)] [&>svg]:!w-auto"
+          ><svg data-id="501791464301265798" xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 28 28" fill="none">
+<circle cx="14" cy="14" r="11" transform="rotate(90 14 14)" fill="#0CB1A9" stroke="#0CB1A9" stroke-width="2"/>
+<path d="M9 14H19" stroke="white" stroke-width="2"/>
+<path d="M14 9L14 19" stroke="white" stroke-width="2"/>
+</svg></span>
+          
+        </div>
+      <div class="flex items-center w-full" style="--gg:16px;--jc:left">
+        
+        
+    <div
+      
+        class=" "
+        style=""
+      >
+      <div class="" style="">
+        <span
+          data-gp-text
+          class="[&_p]:inline [&_p]:after:whitespace-pre-wrap [&_p]:after:content-['\A'] overflow-hidden"
+          style="--w:100%;--ff:var(--g-font-Inter, 'Inter');--lh:180%;--size:17px;--size-tablet:16px;--size-mobile:14px;--weight:bold;word-break:break-word;overflow:hidden"
+        >
+        <p>Can PuurSmile help with gum health?</p>
+        </span>
+      </div>
+    </div>
+        
+      </div>
+      </div>
+      <div
+        uid="gsqVWS5Zhd"
+        data-index="6"
+        class="g7mX6YHH20 gp-accordion-item_body transition-all grid duration-500 overflow-hidden"
+        style="grid-template-rows:0fr;grid-template-columns:minmax(auto, 100%)"
+      >
+        <div
+        uid="gsqVWS5Zhd"
+        data-index="6"
+        class="g7mX6YHH20 gp-accordion-item_body-inner min-h-0 transition-all duration-500"  style="--pl:24px;--pr:24px" >
+            <div
+      pageContext tag="Col" type="component"
+      style="--ai:normal;--jc:normal;--o:0"
+      class="g0wb_T4xOe relative flex flex-col"
+    >
+      
+    <div
+      pageContext parentTag="Col"
+        class="g87ynueXB0 "
+        style="--ta:left;--mb:0px;--d:block;--d-tablet:block;--d-mobile:block;--b:solid;--bc:#121212;--bw:0px;--radius:var(--g-radius-none);--shadow:none;--op:100%;--animation:[object Object]"
+      >
+      <div class="flex" style="--jc:left">
+        <div
+          data-gp-text
+          class="[&_p]:inline [&_p]:after:whitespace-pre-wrap [&_p]:after:content-['\A'] gp-text"
+          style="--w:100%;--w-tablet:100%;--w-mobile:100%;--ta:left;--line-clamp:unset;--line-clamp-tablet:unset;--line-clamp-mobile:unset;--ff:var(--g-font-Inter, 'Inter');--weight:400;--lh:180%;--size:16px;--size-tablet:16px;--size-mobile:14px;--c:#171A21;word-break:break-word;--bgc:transparent;--bgi:url();--bgp:50% 50%;--bgs:cover;--bgr:no-repeat;--bga:scroll;overflow:hidden"
+        >
+        <p>Absolutely. PuurSmile's precision water jets target gum areas, contributing to healthier gums and reduced gum sensitivity.</p>
+        </div>
+      </div>
+    </div>
+    </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+              </div>
+            <div
+                class="flex"
+                style="--jc:center"
+              >
+                
+  <div class="overflow-clip" style="--w:100%;--w-tablet:100%;--w-mobile:100%;--height-iconCollapseSize:25px;--height-configIconSize:16px;--bs:none;--bw:1px 1px 1px 1px;--bc:#000000;--bg:transparent;--shadow:none">
+    <div
+      data-index="7"
+      class="g7mX6YHH20 gp-accordion-item overflow-hidden"
+      style="scrollBehavior:smooth"
+    >
+      <div
+        aria-hidden
+        uid="gFzixkCrwM"
+        id="gFzixkCrwM"
+        data-index="7"
+        class="g7mX6YHH20 gp-accordion-item-g7mX6YHH20-7 flex items-center gp-accordion-item_header cursor-pointer"
+        style="--pl:24px;--pr:24px;--pt:8px;--pb:8px;--h:auto;--h-tablet:auto;--h-mobile:auto;--fd:row-reverse;--jc:space-between;gap:16px;--bgc:transparent;--hvr-bgc:transparent;--c:#121212;--hvr-c:#121212;--bs:solid;--hvr-bs:solid;--bw:0px 0px 1px 0px;--hvr-bw:0px 0px 1px 0px;--bc:#BBBBBB;--hvr-bc:#BBBBBB"
+      >
+       <style class="accordion-style">.gp-accordion-item-g7mX6YHH20-7:hover { 
+              .gp-collapsible-icon { 
+                  color: #121212 
+              }
+
+              .gp-icon { 
+                  color: #121212 
+              }
+          }</style>
+        <div class="inline-flex">
+        <span
+            style="--c:#121212;--hvr-c:#121212;width:25px;height:25px"
+            data-index="7"
+            class="g7mX6YHH20 gp-accordion-item_icon gp-collapsible-icon inline-flex items-center justify-center overflow-hidden transition-all duration-200 [&>svg]:!h-[var(--height-iconCollapseSize)] [&>svg]:!w-auto"
+          ><svg data-id="501791464301265798" xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 28 28" fill="none">
+<circle cx="14" cy="14" r="11" transform="rotate(90 14 14)" fill="#0CB1A9" stroke="#0CB1A9" stroke-width="2"/>
+<path d="M9 14H19" stroke="white" stroke-width="2"/>
+<path d="M14 9L14 19" stroke="white" stroke-width="2"/>
+</svg></span>
+          
+        </div>
+      <div class="flex items-center w-full" style="--gg:16px;--jc:left">
+        
+        
+    <div
+      
+        class=" "
+        style=""
+      >
+      <div class="" style="">
+        <span
+          data-gp-text
+          class="[&_p]:inline [&_p]:after:whitespace-pre-wrap [&_p]:after:content-['\A'] overflow-hidden"
+          style="--w:100%;--ff:var(--g-font-Inter, 'Inter');--lh:180%;--size:17px;--size-tablet:16px;--size-mobile:14px;--weight:bold;word-break:break-word;overflow:hidden"
+        >
+        <p>Is PuurSmile portable for travel purposes?</p>
+        </span>
+      </div>
+    </div>
+        
+      </div>
+      </div>
+      <div
+        uid="gFzixkCrwM"
+        data-index="7"
+        class="g7mX6YHH20 gp-accordion-item_body transition-all grid duration-500 overflow-hidden"
+        style="grid-template-rows:0fr;grid-template-columns:minmax(auto, 100%)"
+      >
+        <div
+        uid="gFzixkCrwM"
+        data-index="7"
+        class="g7mX6YHH20 gp-accordion-item_body-inner min-h-0 transition-all duration-500"  style="--pl:24px;--pr:24px" >
+            <div
+      pageContext tag="Col" type="component"
+      style="--ai:normal;--jc:normal;--o:0"
+      class="ghgT8RchBY relative flex flex-col"
+    >
+      
+    <div
+      pageContext parentTag="Col"
+        class="gK-jkWfkTU "
+        style="--ta:left;--mb:0px;--d:block;--d-tablet:block;--d-mobile:block;--b:solid;--bc:#121212;--bw:0px;--radius:var(--g-radius-none);--shadow:none;--op:100%;--animation:[object Object]"
+      >
+      <div class="flex" style="--jc:left">
+        <div
+          data-gp-text
+          class="[&_p]:inline [&_p]:after:whitespace-pre-wrap [&_p]:after:content-['\A'] gp-text"
+          style="--w:100%;--w-tablet:100%;--w-mobile:100%;--ta:left;--line-clamp:unset;--line-clamp-tablet:unset;--line-clamp-mobile:unset;--ff:var(--g-font-Inter, 'Inter');--weight:400;--lh:180%;--size:16px;--size-tablet:16px;--size-mobile:14px;--c:#171A21;word-break:break-word;--bgc:transparent;--bgi:url();--bgp:50% 50%;--bgs:cover;--bgr:no-repeat;--bga:scroll;overflow:hidden"
+        >
+        <p>Yes, PuurSmile's compact design and travel case make it convenient to take with you wherever you go, ensuring continuous oral care.</p>
+        </div>
+      </div>
+    </div>
+    </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+              </div>
+            <div
+                class="flex"
+                style="--jc:center"
+              >
+                
+  <div class="overflow-clip" style="--w:100%;--w-tablet:100%;--w-mobile:100%;--height-iconCollapseSize:25px;--height-configIconSize:16px;--bs:none;--bw:1px 1px 1px 1px;--bc:#000000;--bg:transparent;--shadow:none">
+    <div
+      data-index="8"
+      class="g7mX6YHH20 gp-accordion-item overflow-hidden"
+      style="scrollBehavior:smooth"
+    >
+      <div
+        aria-hidden
+        uid="gbwaL7kq2m"
+        id="gbwaL7kq2m"
+        data-index="8"
+        class="g7mX6YHH20 gp-accordion-item-g7mX6YHH20-8 flex items-center gp-accordion-item_header cursor-pointer"
+        style="--pl:24px;--pr:24px;--pt:8px;--pb:8px;--h:auto;--h-tablet:auto;--h-mobile:auto;--fd:row-reverse;--jc:space-between;gap:16px;--bgc:transparent;--hvr-bgc:transparent;--c:#121212;--hvr-c:#121212;--bs:solid;--hvr-bs:solid;--bw:0px 0px 1px 0px;--hvr-bw:0px 0px 1px 0px;--bc:#BBBBBB;--hvr-bc:#BBBBBB"
+      >
+       <style class="accordion-style">.gp-accordion-item-g7mX6YHH20-8:hover { 
+              .gp-collapsible-icon { 
+                  color: #121212 
+              }
+
+              .gp-icon { 
+                  color: #121212 
+              }
+          }</style>
+        <div class="inline-flex">
+        <span
+            style="--c:#121212;--hvr-c:#121212;width:25px;height:25px"
+            data-index="8"
+            class="g7mX6YHH20 gp-accordion-item_icon gp-collapsible-icon inline-flex items-center justify-center overflow-hidden transition-all duration-200 [&>svg]:!h-[var(--height-iconCollapseSize)] [&>svg]:!w-auto"
+          ><svg data-id="501791464301265798" xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 28 28" fill="none">
+<circle cx="14" cy="14" r="11" transform="rotate(90 14 14)" fill="#0CB1A9" stroke="#0CB1A9" stroke-width="2"/>
+<path d="M9 14H19" stroke="white" stroke-width="2"/>
+<path d="M14 9L14 19" stroke="white" stroke-width="2"/>
+</svg></span>
+          
+        </div>
+      <div class="flex items-center w-full" style="--gg:16px;--jc:left">
+        
+        
+    <div
+      
+        class=" "
+        style=""
+      >
+      <div class="" style="">
+        <span
+          data-gp-text
+          class="[&_p]:inline [&_p]:after:whitespace-pre-wrap [&_p]:after:content-['\A'] overflow-hidden"
+          style="--w:100%;--ff:var(--g-font-Inter, 'Inter');--lh:180%;--size:17px;--size-tablet:16px;--size-mobile:14px;--weight:bold;word-break:break-word;overflow:hidden"
+        >
+        <p>What sets PuurSmile apart from other water flossers?</p>
+        </span>
+      </div>
+    </div>
+        
+      </div>
+      </div>
+      <div
+        uid="gbwaL7kq2m"
+        data-index="8"
+        class="g7mX6YHH20 gp-accordion-item_body transition-all grid duration-500 overflow-hidden"
+        style="grid-template-rows:0fr;grid-template-columns:minmax(auto, 100%)"
+      >
+        <div
+        uid="gbwaL7kq2m"
+        data-index="8"
+        class="g7mX6YHH20 gp-accordion-item_body-inner min-h-0 transition-all duration-500"  style="--pl:24px;--pr:24px" >
+            <div
+      pageContext tag="Col" type="component"
+      style="--ai:normal;--jc:normal;--o:0"
+      class="gKGU0JiojL relative flex flex-col"
+    >
+      
+    <div
+      pageContext parentTag="Col"
+        class="gL01ZeMi_f "
+        style="--ta:left;--mb:0px;--d:block;--d-tablet:block;--d-mobile:block;--b:solid;--bc:#121212;--bw:0px;--radius:var(--g-radius-none);--shadow:none;--op:100%;--animation:[object Object]"
+      >
+      <div class="flex" style="--jc:left">
+        <div
+          data-gp-text
+          class="[&_p]:inline [&_p]:after:whitespace-pre-wrap [&_p]:after:content-['\A'] gp-text"
+          style="--w:100%;--w-tablet:100%;--w-mobile:100%;--ta:left;--line-clamp:unset;--line-clamp-tablet:unset;--line-clamp-mobile:unset;--ff:var(--g-font-Inter, 'Inter');--weight:400;--lh:180%;--size:16px;--size-tablet:16px;--size-mobile:14px;--c:#171A21;word-break:break-word;--bgc:transparent;--bgi:url();--bgp:50% 50%;--bgs:cover;--bgr:no-repeat;--bga:scroll;overflow:hidden"
+        >
+        <p>PuurSmile's industry-leading plaque reduction, intuitive design, and advanced features make it stand out, offering superior value for oral care enthusiasts.</p>
+        </div>
+      </div>
+    </div>
+    </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+              </div>
+            <div
+                class="flex"
+                style="--jc:center"
+              >
+                
+  <div class="overflow-clip" style="--w:100%;--w-tablet:100%;--w-mobile:100%;--height-iconCollapseSize:25px;--height-configIconSize:16px;--bs:none;--bw:1px 1px 1px 1px;--bc:#000000;--bg:transparent;--shadow:none">
+    <div
+      data-index="9"
+      class="g7mX6YHH20 gp-accordion-item overflow-hidden"
+      style="scrollBehavior:smooth"
+    >
+      <div
+        aria-hidden
+        uid="g0JYkEDMUo"
+        id="g0JYkEDMUo"
+        data-index="9"
+        class="g7mX6YHH20 gp-accordion-item-g7mX6YHH20-9 flex items-center gp-accordion-item_header cursor-pointer"
+        style="--pl:24px;--pr:24px;--pt:8px;--pb:8px;--h:auto;--h-tablet:auto;--h-mobile:auto;--fd:row-reverse;--jc:space-between;gap:16px;--bgc:transparent;--hvr-bgc:transparent;--c:#121212;--hvr-c:#121212;--bs:solid;--hvr-bs:solid;--bw:0px 0px 1px 0px;--hvr-bw:0px 0px 1px 0px;--bc:#BBBBBB;--hvr-bc:#BBBBBB"
+      >
+       <style class="accordion-style">.gp-accordion-item-g7mX6YHH20-9:hover { 
+              .gp-collapsible-icon { 
+                  color: #121212 
+              }
+
+              .gp-icon { 
+                  color: #121212 
+              }
+          }</style>
+        <div class="inline-flex">
+        <span
+            style="--c:#121212;--hvr-c:#121212;width:25px;height:25px"
+            data-index="9"
+            class="g7mX6YHH20 gp-accordion-item_icon gp-collapsible-icon inline-flex items-center justify-center overflow-hidden transition-all duration-200 [&>svg]:!h-[var(--height-iconCollapseSize)] [&>svg]:!w-auto"
+          ><svg data-id="501791464301265798" xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 28 28" fill="none">
+<circle cx="14" cy="14" r="11" transform="rotate(90 14 14)" fill="#0CB1A9" stroke="#0CB1A9" stroke-width="2"/>
+<path d="M9 14H19" stroke="white" stroke-width="2"/>
+<path d="M14 9L14 19" stroke="white" stroke-width="2"/>
+</svg></span>
+          
+        </div>
+      <div class="flex items-center w-full" style="--gg:16px;--jc:left">
+        
+        
+    <div
+      
+        class=" "
+        style=""
+      >
+      <div class="" style="">
+        <span
+          data-gp-text
+          class="[&_p]:inline [&_p]:after:whitespace-pre-wrap [&_p]:after:content-['\A'] overflow-hidden"
+          style="--w:100%;--ff:var(--g-font-Inter, 'Inter');--lh:180%;--size:17px;--size-tablet:16px;--size-mobile:14px;--weight:bold;word-break:break-word;overflow:hidden"
+        >
+        <p>How can I order PuurSmile and experience its benefits?</p>
+        </span>
+      </div>
+    </div>
+        
+      </div>
+      </div>
+      <div
+        uid="g0JYkEDMUo"
+        data-index="9"
+        class="g7mX6YHH20 gp-accordion-item_body transition-all grid duration-500 overflow-hidden"
+        style="grid-template-rows:0fr;grid-template-columns:minmax(auto, 100%)"
+      >
+        <div
+        uid="g0JYkEDMUo"
+        data-index="9"
+        class="g7mX6YHH20 gp-accordion-item_body-inner min-h-0 transition-all duration-500"  style="--pl:24px;--pr:24px" >
+            <div
+      pageContext tag="Col" type="component"
+      style="--ai:normal;--jc:normal;--o:0"
+      class="gzeh2XcY6d relative flex flex-col"
+    >
+      
+    <div
+      pageContext parentTag="Col"
+        class="gFAaOExFeM "
+        style="--ta:left;--mb:0px;--d:block;--d-tablet:block;--d-mobile:block;--b:solid;--bc:#121212;--bw:0px;--radius:var(--g-radius-none);--shadow:none;--op:100%;--animation:[object Object]"
+      >
+      <div class="flex" style="--jc:left">
+        <div
+          data-gp-text
+          class="[&_p]:inline [&_p]:after:whitespace-pre-wrap [&_p]:after:content-['\A'] gp-text"
+          style="--w:100%;--w-tablet:100%;--w-mobile:100%;--ta:left;--line-clamp:unset;--line-clamp-tablet:unset;--line-clamp-mobile:unset;--ff:var(--g-font-Inter, 'Inter');--weight:400;--lh:180%;--size:16px;--size-tablet:16px;--size-mobile:14px;--c:#171A21;word-break:break-word;--bgc:transparent;--bgi:url();--bgp:50% 50%;--bgs:cover;--bgr:no-repeat;--bga:scroll;overflow:hidden"
+        >
+        <p>Ordering PuurSmile is easy – simply visit our official website to place your order and unlock a new level of oral hygiene excellence.</p>
+        </div>
+      </div>
+    </div>
+    </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+              </div>
+            
+    </gp-accordion>
+    <script src="https://d2ls1pfffhvy22.cloudfront.net/assets-v2/gp-accordion.js?v={{ shop.metafields.GEMPAGES.ASSETS_VERSION }}" defer="defer"></script>
+  
+      </div>
+  <script src="https://d2ls1pfffhvy22.cloudfront.net/assets-v2/gp-button.js?v={{ shop.metafields.GEMPAGES.ASSETS_VERSION }}" defer="defer"></script>
+  <gp-button gp-data='{"setting":{"label":"See Family Deals","btnLink":{"link":"#gHSirC-EFS","target":"_self"},"iconVisible":false,"iconSvg":"<svg style=\"width: 100%; height: 100%\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 512 512\" fill=\"currentColor\"> <path fill=\"currentColor\" strokeLinecap=\"round\" strokeLinejoin=\"round\" fill=\"currentColor\" d=\"M115.584 494.176c-12.352 6.336 -26.368 -4.768 -23.872 -18.944l26.56 -151.36L5.536 216.48c-10.528 -10.048 -5.056 -28.416 9.056 -30.4l156.736 -22.272L241.216 25.344c6.304 -12.48 23.36 -12.48 29.664 0l69.888 138.464 156.736 22.272c14.112 1.984 19.584 20.352 9.024 30.4l-112.704 107.392 26.56 151.36c2.496 14.176 -11.52 25.28 -23.872 18.944L256 421.984l-140.448 72.192z\" /></svg>","iconAlign":"left","htmlType":"button","disabled":false,"shouldClearSpace":false}}' style="">
+  <div
+    
+    style="--mt:var(--g-s-2xl);--mb:var(--g-s-l);--d:none;--d-tablet:none;--d-mobile:block;--b:solid;--bc:#121212;--bw:0px;--radius:var(--g-radius-none);--shadow:none;--op:100%;--animation:[object Object];--ta:center"
+    class=""
+  >
+    <style>
+    .gysypsNiAO.gp-button-base::before {
+      content: "";
+      height: 100%;
+      width: 100%;
+      position: absolute;
+      pointer-events: none;
+      border-style: none;
+  border-width: 1px 1px 1px 1px;
+  
+  
+      
+      border-bottom-left-radius: 8px;
+      border-bottom-right-radius: 8px;
+      border-top-left-radius: 8px;
+      border-top-right-radius: 8px;
+      
+    }
+
+    .gysypsNiAO:hover::before {
+      
+      
+    }
+  </style>
+    <a
+      href="#gHSirC-EFS" target="_self" data-id="gysypsNiAO" aria-label="See Family Deals"
+      data-state="idle"
+      class="gysypsNiAO gp-button-base rounded-none max-w-full relative group inline-flex items-center justify-center no-underline transition-colors duration-300 disabled:btn-disabled disabled:opacity-30 disabled:pointer-events-none bg-g-brand hover:bg-g-highlight text-g-text-3"
+      style="--bg:var(--g-c-brand, brand);--hvr-bg:var(--g-c-highlight, highlight);--bblr:8px;--bbrr:8px;--btlr:8px;--btrr:8px;--shadow:none;--c:var(--g-c-text-3, text-3);--w:250px;--w-tablet:250px;--w-mobile:75%;--h:Auto;--h-tablet:Auto;--h-mobile:55px;--pl:24px;--pr:24px;--pt:8px;--pb:8px;--pl-mobile:24px;--pr-mobile:24px;--pt-mobile:8px;--pb-mobile:8px;--tt:default;--ff:var(--g-font-Inter, 'Inter');--lh:200%;--size:16px;--size-tablet:16px;--size-mobile:18px;--weight:bold"
+    >
+        <svg
+          class="invisible absolute h-5 w-5 animate-spin group-data-[state=loading]:visible"
+          xmlns="http://www.w3.org/2000/svg"
+          fill="none"
+          viewBox="0 0 24 24"
+        >
+          <circle
+            class="opacity-25"
+            cx="12"
+            cy="12"
+            r="10"
+            stroke="currentColor"
+            stroke-width="4"
+          ></circle>
+          <path
+            class="opacity-75"
+            fill="currentColor"
+            d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
+          ></path>
+        </svg>
+
+    
+      <span
+        class="break-words group-data-[state=loading]:invisible [&_p]:whitespace-pre-line z-1 h-full flex items-center overflow-hidden "
+        style="--tt:default"
+      >
+        See Family Deals
+      </span>
+    </a>
+  </div>
+  </gp-button>
+  
+      <style
+        id="custom-css-gysypsNiAO"
+      >.gysypsNiAO {
+ background: linear-gradient(273.93deg, #00F736 -21.23%, #00A6FF 112.32%) !important;
+
+}</style>
+    
+  <script src="https://d2ls1pfffhvy22.cloudfront.net/assets-v2/gp-button.js?v={{ shop.metafields.GEMPAGES.ASSETS_VERSION }}" defer="defer"></script>
+  <gp-button gp-data='{"setting":{"label":"See Family Deals","btnLink":{"link":"#gwdRn7XRJw","target":"_self"},"iconVisible":false,"iconSvg":"<svg style=\"width: 100%; height: 100%\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 512 512\" fill=\"currentColor\"> <path fill=\"currentColor\" strokeLinecap=\"round\" strokeLinejoin=\"round\" fill=\"currentColor\" d=\"M115.584 494.176c-12.352 6.336 -26.368 -4.768 -23.872 -18.944l26.56 -151.36L5.536 216.48c-10.528 -10.048 -5.056 -28.416 9.056 -30.4l156.736 -22.272L241.216 25.344c6.304 -12.48 23.36 -12.48 29.664 0l69.888 138.464 156.736 22.272c14.112 1.984 19.584 20.352 9.024 30.4l-112.704 107.392 26.56 151.36c2.496 14.176 -11.52 25.28 -23.872 18.944L256 421.984l-140.448 72.192z\" /></svg>","iconAlign":"left","htmlType":"button","disabled":false,"shouldClearSpace":false}}' style="">
+  <div
+    
+    style="--mt:var(--g-s-2xl);--mb:var(--g-s-l);--d:block;--d-tablet:block;--d-mobile:none;--b:solid;--bc:#121212;--bw:0px;--radius:var(--g-radius-none);--shadow:none;--op:100%;--animation:[object Object];--ta:center"
+    class=""
+  >
+    <style>
+    .gLrrBZQ7-0.gp-button-base::before {
+      content: "";
+      height: 100%;
+      width: 100%;
+      position: absolute;
+      pointer-events: none;
+      border-style: none;
+  border-width: 1px 1px 1px 1px;
+  
+  
+      
+      border-bottom-left-radius: 8px;
+      border-bottom-right-radius: 8px;
+      border-top-left-radius: 8px;
+      border-top-right-radius: 8px;
+      
+    }
+
+    .gLrrBZQ7-0:hover::before {
+      
+      
+    }
+  </style>
+    <a
+      href="#gwdRn7XRJw" target="_self" data-id="gLrrBZQ7-0" aria-label="See Family Deals"
+      data-state="idle"
+      class="gLrrBZQ7-0 gp-button-base rounded-none max-w-full relative group inline-flex items-center justify-center no-underline transition-colors duration-300 disabled:btn-disabled disabled:opacity-30 disabled:pointer-events-none bg-g-brand hover:bg-g-highlight text-g-text-3"
+      style="--bg:var(--g-c-brand, brand);--hvr-bg:var(--g-c-highlight, highlight);--bblr:8px;--bbrr:8px;--btlr:8px;--btrr:8px;--shadow:none;--c:var(--g-c-text-3, text-3);--w:250px;--w-tablet:250px;--w-mobile:75%;--h:Auto;--h-tablet:Auto;--h-mobile:55px;--pl:24px;--pr:24px;--pt:8px;--pb:8px;--pl-mobile:24px;--pr-mobile:24px;--pt-mobile:8px;--pb-mobile:8px;--tt:default;--ff:var(--g-font-Inter, 'Inter');--lh:200%;--size:16px;--size-tablet:16px;--size-mobile:18px;--weight:bold"
+    >
+        <svg
+          class="invisible absolute h-5 w-5 animate-spin group-data-[state=loading]:visible"
+          xmlns="http://www.w3.org/2000/svg"
+          fill="none"
+          viewBox="0 0 24 24"
+        >
+          <circle
+            class="opacity-25"
+            cx="12"
+            cy="12"
+            r="10"
+            stroke="currentColor"
+            stroke-width="4"
+          ></circle>
+          <path
+            class="opacity-75"
+            fill="currentColor"
+            d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
+          ></path>
+        </svg>
+
+    
+      <span
+        class="break-words group-data-[state=loading]:invisible [&_p]:whitespace-pre-line z-1 h-full flex items-center overflow-hidden "
+        style="--tt:default"
+      >
+        See Family Deals
+      </span>
+    </a>
+  </div>
+  </gp-button>
+  
+      <style
+        id="custom-css-gLrrBZQ7-0"
+      >.gLrrBZQ7-0 {
+ background: linear-gradient(273.93deg, #00F736 -21.23%, #00A6FF 112.32%) !important;
+
+}</style>
+    
+    </div>
+    </div>
+  
+            </section>
+          
+    
+{% schema %}
+  {
+    
+    "presets": [
+      {
+        "name": "FAQs"
+      }
+    ],
+    
+    "name": "FAQs",
+    "tag": "section",
+    "class": "gps-503808579132720007 gps gpsi",
+    "settings": [
+      {
+        "type": "paragraph",
+        "content": "Section design by GemPages. [Click here to start design](https://admin.shopify.com/store/water-flosserstore/apps/bold/app/shopify/edit?pageType=THEME_SECTION&editorId=503808579132720007)"
+      }
+    ],
+    "blocks": [{"type": "@app"}]
+  }
+{% endschema %}

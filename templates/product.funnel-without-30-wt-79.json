@@ -1,0 +1,488 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "advanced_content_EEWkBT": {
+      "type": "advanced-content",
+      "blocks": {
+        "liquid_mRwEVa": {
+          "type": "liquid",
+          "settings": {
+            "code": "<style>\n.announcement-bar {\n    display: none;\n}\n.bf-banner{\nbackground-color: #000;\nfont-size: 11.6px;\ncolor: #ffffff;\npadding: 10px 5px 5px 20px;\n}\n.rte:last-child {\n    margin-bottom: 2px;\n}\n@media screen and (max-width: 768px) {\n    .fri-soon center {\n        margin-bottom: 30px;\n        padding: 10px 25px;\n    }\n}\n</style>\n<div class=\"bf-banner\">   <span class=\"bf-title\">INDEPENDENCE DAY SPECIAL</span>   <span class=\"bf-sub\"> - 55% OFF + FREE GIFTS (WORTH $150+)</span> </div><style> @media(max-width: 600px) {   .bf-title {  font-size: 13px;  } .white-text { font-size: 12px;}  .bf-banner {   color: #fff;   font-family: 'Arial', sans-serif;    font-weight: 700;    text-align: center;   }  .bf-title {   background: linear-gradient(180deg, #f2d58a 0%, #d4a33c 60%, #b8872f 100%);   -webkit-background-clip: text;   -webkit-text-fill-color: transparent;   background-clip: text; }  .white-text {   color: #ffffff; }  .dash {   margin: 0 0px; }</style>",
+            "width": "100%",
+            "alignment": "center"
+          }
+        }
+      },
+      "block_order": [
+        "liquid_mRwEVa"
+      ],
+      "custom_css": [
+        ".custom__item.one-whole.align--center {margin: 0px !important; padding: 0px !important;}",
+        ".index-section {padding: 0px !important;}"
+      ],
+      "settings": {
+        "full_width": true,
+        "space_around": true
+      }
+    },
+    "main": {
+      "type": "main-product-clean",
+      "blocks": {
+        "loox-rating": {
+          "type": "shopify://apps/loox-reviews/blocks/loox-rating/5c3b337f-fd14-4df5-b1d6-80ec13e6e28e",
+          "disabled": true,
+          "settings": {
+            "contentSize": 16,
+            "pattern": "",
+            "hideText": false,
+            "alignment": "",
+            "layout": "",
+            "textColor": "",
+            "starColor": "",
+            "showAllReviews": false,
+            "looxOpenFloatingWidget": false,
+            "emptyRatingWidget": false
+          }
+        },
+        "5ec483ec-ebac-4e76-a4af-db25e3ec6cd4": {
+          "type": "trust_badge",
+          "settings": {
+            "trust_image": "shopify://shop_images/Screenshot_2023-07-10_at_2.09.33_PM.png"
+          }
+        },
+        "offer_timer_tEXrUi": {
+          "type": "offer_timer",
+          "settings": {
+            "discount_percent_1": "55%",
+            "discount_percent_2": "70%",
+            "discount_percent_3": "73%",
+            "label": "offer ends in:",
+            "message": "Sale Ending Soon! Order Now & Get",
+            "countdown_minutes": 60
+          }
+        },
+        "ea430068-684e-4f37-8399-2fca0a02a1ee": {
+          "type": "text",
+          "settings": {
+            "text": "\"#1 Rated Water Flosser of 2026\""
+          }
+        },
+        "price": {
+          "type": "price",
+          "settings": {}
+        },
+        "21a845ce-0f0a-4810-a57e-c5da985e022f": {
+          "type": "variant_picker",
+          "disabled": true,
+          "settings": {
+            "variant_labels": true,
+            "picker_type": "dropdown",
+            "product_dynamic_variants_enable": true,
+            "color_swatches": false
+          }
+        },
+        "offer_image_QfbeGj": {
+          "type": "offer_image",
+          "settings": {
+            "image_1_device": "shopify://shop_images/12-12-stacks1_868938c3-b027-426b-b297-21a86e8c494f.webp",
+            "image_2_devices": "shopify://shop_images/12-12-stacks2_09be3edf-347f-4ac2-96c2-93e629b3afd4.webp",
+            "image_3_devices": "shopify://shop_images/12-12-stacks3_2d45dbe8-fc61-42cb-9be7-9ce405b60c70.webp",
+            "alt": ""
+          }
+        },
+        "9e0e8ec9-e538-445a-a5d9-d2e212110967": {
+          "type": "shopify://apps/recharge-subscriptions/blocks/subscription-widget/371eed76-0b44-4869-9813-730372ea378e",
+          "settings": {
+            "product": "{{product}}"
+          }
+        },
+        "quantity_selector_YfQCyR": {
+          "type": "quantity_selector",
+          "settings": {}
+        },
+        "offer_image_Viht8Q": {
+          "type": "offer_image",
+          "settings": {
+            "alt": ""
+          }
+        },
+        "buy_buttons": {
+          "type": "buy_buttons",
+          "settings": {
+            "show_dynamic_checkout": true,
+            "surface_pickup_enable": true
+          }
+        },
+        "subscription_disclosure_Pgac8x": {
+          "type": "subscription_disclosure",
+          "settings": {
+            "text": "<p>FlossDrops, Whitening Strips, Cleaning Tabs, & Backup attachments renew at $25/ea every 30 days for easy refills, at the lowest cost. Pause or cancel anytime</p>"
+          }
+        },
+        "58aefb36-e6f9-47aa-85af-066f169be2a8": {
+          "type": "product_description",
+          "settings": {
+            "description_title": "",
+            "description_body": "<ul><li><strong>Powerful and efficient cleaning: </strong>With a 110 psi power, Puur Smile™ advanced 3D Pro patented technology removes debris and plaque effectively, providing a thorough and deep cleaning experience for your teeth and gums.</li><li><strong>Large water tank and functional modes: </strong>The water flosser comes with a large <strong>300ml</strong> water tank and six functional modes, making it suitable for people of all ages, including kids, and allowing for customizable and convenient flossing.</li><li><strong>Fast charging and long-lasting battery: </strong>Puur Smile's portable water flosser features a higher battery capacity (300mAh) that is fast-charge enabled, providing an efficient and reliable power source for your flossing needs.</li><li><strong>IPX7 water-proof and travel-friendly: </strong>With an IPX7 water-proof rating, Puur Smile's water flosser is safe and durable to use in wet environments, such as the shower, and comes with four replacement tips and a travel bag for easy and convenient storage and transportation.</li><li><strong>30-day money-back guarantee and expert-approved:</strong> Based in Florida, USA, Puur Smile™ offers a 30-day money-back guarantee and has received high ratings and reviews from both experts and users, making it a reliable and trustworthy option for your dental health needs.</li></ul>"
+          }
+        },
+        "accordition_NdXzU4": {
+          "type": "accordition",
+          "settings": {
+            "question_1": "What's in the box",
+            "answer_1": "<ul><li><strong>Water Flosser</strong></li><li><strong>1x Flosser Brush Tips</strong> - to floss and brush at the same time so you never miss a session</li><li><strong>1x Classic Orthodontic Tip</strong> - the basic water flosser tip to clean in between teeth and braces</li><li><strong>1x Jet Tip</strong> - strongest tip for blasting away the toughest of plaque</li><li><strong>1x Hook Tip</strong> - designed to get the tough to reach plaque hiding behind your teeth</li><li><strong>1x Gumline Tip</strong> - softer tip designed for cleaning the gum lining and preventing gum disease</li><li><strong>1x Tongue Tip</strong> - to clean out your tongue and eliminate bad breath</li><li><strong>1x FREE FlossDrop Serum</strong> - Turn water into a delicious, minty, bacteria fighting serum!</li><li><strong>1x FREE Cleaning Tabs</strong> - Naturally kill bacteria in your water tank with one quick drop, shake, and pour!</li><li><strong>1x FREE Travel Bag + Pouch</strong> - Bring your Puur Smile anywhere with the included sleek travel bag and protective pouch</li><li><strong>1x FREE Travel Bag</strong> - Bring your Puur smile anywhere with the included travel bag</li><li><strong>1x Gift Box</strong> - beautiful package to store the product or gift it</li></ul>",
+            "question_2": "How FlossDrop Serum Works:",
+            "answer_2": "<p>Turn your Water Flosser’s water into a delicious, minty, bacteria fighting serum!<br/>You simply add 3-5 drops into your water tank, shake, and use your water flosser as normal to get all of the following benefits:</p><ul><li><strong>Tastes Amazing!</strong> - Turn your water flosser’s water into a delicious mixture with many flavors to choose from!</li><li><strong>Reverse Cavities</strong> - Floss Drop Serum uses xylitol, which is an ingredient proven to be able to reverse cavities according to over 117 clinical studies</li><li><strong>Healthier Gums</strong>: Specially formulated to support gum health, our vegan mouthwash contains mint, clove and monk fruit that helps prevent oral issues, ensuring stronger gums and a more radiant smile.</li><li><strong>Versatile and Convenient</strong>: Use Floss Drop Serum with your water flosser or dilute it as a mouthwash for the same benefits</li><li><strong>All Natural Ingredients</strong>: Crafted with natural ingredients, including fruits extracts, Floss Drop Serum offers a gentle yet powerful solution for maintaining optimal oral health.</li><li><strong>Fast & Easy</strong>: You get all the benefits of mouthwash at the same time as you floss!</li><li><strong>Save Money</strong>: Never buy big bottles of mouthwash again!</li></ul><p><br/><strong>FlossDrop Label:</strong></p>",
+            "cont-img_2": "shopify://shop_images/flossdrop-label.png",
+            "question_3": "HOW CLEANING TABS WORKS:",
+            "answer_3": "<p><strong>Effortlessly keep your Water Flosser tank clean, fresh, and bacteria-free — the all-natural way!</strong><br/>Just drop one tablet into your water tank, fill with water, shake, and pour out. That’s it! Your tank is now clean, safe, and ready for use.</p><ul><li><strong>Kills Bacteria Naturally:</strong> Made with powerful plant-based ingredients, our Cleaning Tabs eliminate bacteria buildup without harsh chemicals — keeping your tank sparkling clean and your water safe.</li><li><strong>Odor-Free & Fresh:</strong> No more weird smells from leftover water. These tabs keep your tank odor-free and fresh with every clean.</li><li><strong>Protects Your Health:</strong> Regular use prevents hidden mold and bacteria growth in your tank — so you're always flossing with fresh, clean water.</li><li><strong>Use Just 1–2x Per Week:</strong> Designed for effortless maintenance, a single tab cleans the whole tank. We recommend using them 1–2 times a week to stop bacteria before it starts.</li><li><strong>Safe & Eco-Friendly:</strong> 100% biodegradable and made with all-natural ingredients — safe for you and the environment.</li><li><strong>Fast & Easy:</strong> Drop. Fill. Shake. Pour. Done in under a minute.</li><li><strong>Bonus Gift:</strong> A free pack of Cleaning Tabs is included with your Puur Smile purchase!</li></ul><p><br/><strong>Cleaning Tabs Label:</strong></p>",
+            "cont-img_3": "shopify://shop_images/Screenshot_41.jpg",
+            "question_4": "HOW TEETH WHITENING STRIPS WORK",
+            "answer_4": "<p>Effortlessly whiten your teeth anytime, anywhere — for a brighter, more confident smile in days!<br/>Simply apply the strips to your upper and lower teeth, leave them on for 30 minutes, and reveal your radiant, stain-free smile. No mess, no sensitivity, just brilliant results.<br/>✨ Benefits You’ll Love</p><ul><li><strong>Whitens Fast!</strong> – See visible results after just a few uses — years of stains from coffee, wine, and tea vanish before your eyes.</li><li><strong>Professional Results at Home:</strong> Get dentist-level whitening without the expensive visits or harsh bleaching treatments.</li><li><strong>No Sensitivity Formula:</strong> Our gentle, enamel-safe formula brightens without causing pain or discomfort, even for sensitive teeth.</li><li><strong>Long-Lasting Brightness:</strong> Maintain your white smile for weeks — each strip seals in results for a lasting glow.</li><li><strong>Easy & Convenient:</strong> Just peel, apply, and smile — perfect for busy mornings or while you get ready for the day.</li><li><strong>All-Natural Ingredients:</strong> Infused with soothing coconut oil and mint for a fresh taste and healthy enamel protection.</li><li><strong>Portable Whitening:</strong> Compact and travel-friendly — whiten your smile anywhere, anytime.</li><li><strong>Confidence Boost:</strong> A whiter smile means a stronger first impression — shine bright in every photo, meeting, and moment.</li></ul>",
+            "question_5": "Shipping information",
+            "answer_5": "<p>Please allow 3 - 5 business days for delivery in the United States, and 5 - 7 business days for delivery in Canada. Please allow 9 - 15 business days for delivery in all other regions.</p>",
+            "question_6": "",
+            "answer_6": "",
+            "question_7": "",
+            "answer_7": ""
+          }
+        }
+      },
+      "block_order": [
+        "loox-rating",
+        "5ec483ec-ebac-4e76-a4af-db25e3ec6cd4",
+        "offer_timer_tEXrUi",
+        "ea430068-684e-4f37-8399-2fca0a02a1ee",
+        "price",
+        "21a845ce-0f0a-4810-a57e-c5da985e022f",
+        "offer_image_QfbeGj",
+        "9e0e8ec9-e538-445a-a5d9-d2e212110967",
+        "quantity_selector_YfQCyR",
+        "offer_image_Viht8Q",
+        "buy_buttons",
+        "subscription_disclosure_Pgac8x",
+        "58aefb36-e6f9-47aa-85af-066f169be2a8",
+        "accordition_NdXzU4"
+      ],
+      "settings": {
+        "sku_enable": false,
+        "enable_skip_cart": true,
+        "enable_dialcare_optin": true,
+        "image_position": "left",
+        "image_size": "small",
+        "product_zoom_enable": true,
+        "thumbnail_position": "below",
+        "thumbnail_height": "flexible",
+        "thumbnail_arrows": false,
+        "mobile_layout": "full",
+        "enable_video_looping": true,
+        "product_video_style": "muted"
+      }
+    },
+    "puursmile_comparison_table_7LQKwJ": {
+      "type": "puursmile-comparison-table",
+      "blocks": {
+        "row_G8dQ9w": {
+          "type": "row",
+          "settings": {
+            "feature_label": "PSI Pressure",
+            "brand_value_type": "text",
+            "brand_value": "140 PSI",
+            "is_price_row": false,
+            "price_badge": "55% OFF",
+            "col1_value_type": "text",
+            "col1_value": "90 PSI",
+            "col2_value_type": "x",
+            "col2_value": "-"
+          }
+        },
+        "row_qxtJeX": {
+          "type": "row",
+          "settings": {
+            "feature_label": "Attachments",
+            "brand_value_type": "text",
+            "brand_value": "6 heads",
+            "is_price_row": false,
+            "price_badge": "55% OFF",
+            "col1_value_type": "text",
+            "col1_value": "3 heads",
+            "col2_value_type": "x",
+            "col2_value": "-"
+          }
+        },
+        "row_YhUqRB": {
+          "type": "row",
+          "settings": {
+            "feature_label": "Free refills",
+            "brand_value_type": "check",
+            "brand_value": "-",
+            "is_price_row": false,
+            "price_badge": "55% OFF",
+            "col1_value_type": "x",
+            "col1_value": "-",
+            "col2_value_type": "x",
+            "col2_value": "-"
+          }
+        },
+        "row_4qfgrQ": {
+          "type": "row",
+          "settings": {
+            "feature_label": "90-Day guarantee",
+            "brand_value_type": "check",
+            "brand_value": "-",
+            "is_price_row": false,
+            "price_badge": "55% OFF",
+            "col1_value_type": "x",
+            "col1_value": "-",
+            "col2_value_type": "x",
+            "col2_value": "-"
+          }
+        },
+        "row_NgPWWp": {
+          "type": "row",
+          "settings": {
+            "feature_label": "Travel-ready",
+            "brand_value_type": "check",
+            "brand_value": "-",
+            "is_price_row": false,
+            "price_badge": "55% OFF",
+            "col1_value_type": "x",
+            "col1_value": "-",
+            "col2_value_type": "check",
+            "col2_value": "-"
+          }
+        },
+        "row_QfnaEd": {
+          "type": "row",
+          "settings": {
+            "feature_label": "Price",
+            "brand_value_type": "text",
+            "brand_value": "$89",
+            "is_price_row": true,
+            "price_badge": "55% OFF",
+            "col1_value_type": "text",
+            "col1_value": "$59-$99",
+            "col2_value_type": "text",
+            "col2_value": "$3/month"
+          }
+        }
+      },
+      "block_order": [
+        "row_G8dQ9w",
+        "row_qxtJeX",
+        "row_YhUqRB",
+        "row_4qfgrQ",
+        "row_NgPWWp",
+        "row_QfnaEd"
+      ],
+      "name": "Comparison Table",
+      "settings": {
+        "heading": "Why PuurSmile Beats the Rest",
+        "heading_color": "#000000",
+        "bg_color": "#ffffff",
+        "container_width": 820,
+        "padding_top": 60,
+        "padding_bottom": 64,
+        "brand_name": "PuurSmile",
+        "brand_logo": "shopify://shop_images/Puur-Smile-black.webp",
+        "brand_col_bg": "#ebf4ff",
+        "col_feature_label": "Feature",
+        "col1_label": "Waterpik",
+        "col2_label": "String floss",
+        "badge_bg_color": "#ef4444",
+        "badge_text_color": "#ffffff"
+      }
+    },
+    "water_flossing_journey_jnHViX": {
+      "type": "water-flossing-journey",
+      "blocks": {
+        "item_FkpAcw": {
+          "type": "item",
+          "settings": {
+            "tag": "Immediate Results",
+            "title": "instant fresh clean feeling",
+            "description": "<p>Feel the difference from your very first use with immediate plaque film removal and enhanced oral freshness</p>"
+          }
+        },
+        "item_pxLPiP": {
+          "type": "item",
+          "settings": {
+            "tag": "2-3 Weeks",
+            "title": "Healing & Recovery Phase",
+            "description": "<p>Your gums begin their healing journey with reduced bleeding, sensitivity, and enhanced blood circulation for optimal oral health</p>"
+          }
+        },
+        "item_QAXFaJ": {
+          "type": "item",
+          "settings": {
+            "tag": "1 Month",
+            "title": "Complete Transformation Begins",
+            "description": "<p>Experience full gingivitis healing, maximum whitening effects, and a significant boost in social confidence from your radiant smile</p>"
+          }
+        },
+        "item_jRac3B": {
+          "type": "item",
+          "settings": {
+            "tag": "2–3 Months",
+            "title": "Deep Structural Improvements",
+            "description": "<p>Achieve hard plaque removal, cavity remineralization, and systemic health benefits that extend beyond your mouth to your entire body</p>"
+          }
+        },
+        "item_np8Th8": {
+          "type": "item",
+          "settings": {
+            "tag": "6+ Months",
+            "title": "Lifetime Oral Health Mastery",
+            "description": "<p>Enjoy sustained long-term benefits including reduced dental costs, stronger enamel, balanced microbiome, and heightened confidence that lasts</p>"
+          }
+        }
+      },
+      "block_order": [
+        "item_FkpAcw",
+        "item_pxLPiP",
+        "item_QAXFaJ",
+        "item_jRac3B",
+        "item_np8Th8"
+      ],
+      "custom_css": [
+        ".NW-water-flossing-journey {margin-bottom: 50px;}"
+      ],
+      "name": "NW - Water Flossing Journey",
+      "settings": {
+        "title": "Transform your oral health journey",
+        "description": "<p>Experience the progressive benefits of professional water floss</p>"
+      }
+    },
+    "custom_liquid_z7MpLV": {
+      "type": "custom-liquid",
+      "custom_css": [
+        ".custom-html {padding: 25px;}"
+      ],
+      "name": "Custom Liquid",
+      "settings": {
+        "full_width": true,
+        "show_space": true,
+        "code": "<div class=\"guarantee-section\">\n  <div class=\"guarantee-container\">\n    <div class=\"guarantee-badge\">\n      <img src=\"https://cdn.shopify.com/s/files/1/0735/4672/7723/files/guarantee.png?v=1753817708\" alt=\"90 Day Money Back Guarantee Badge\">\n<h2>30-DAY MONEY-BACK\nGUARANTEE</h2>    \n</div>\n    <div class=\"guarantee-text\">\n      <h2>30-Day Money-Back Guarantee</h2>\n      <p>Try your waterflosser risk-free for 90 days. If you're not completely satisfied with your oral health results, simply return it for a full refund.</p>\n      <p>No questions asked. No hassle.</p>\n      <p><i>We're confident you'll love the difference, but if you don't, we'll make it right.</i></p>\n    </div>\n  </div>\n</div>\n\n<style>\n.guarantee-section {\n  background-color: #e1f0ee;\n  border: 2px solid #96c6bf;\n  border-radius: 20px;\n  padding: 30px;\n  max-width: 1100px;\n  margin: 30px auto;\n}\n\n.guarantee-container {\n  display: flex;\n  align-items: center;\n  gap: 40px;\n  flex-wrap: wrap;\n}\n\n.guarantee-badge img {\n  max-width: 220px;\n  width: 100%;\n  height: auto;\n  display: block;\n}\n\n.guarantee-text {\n  flex: 1;\n  min-width: 250px;\n}\n\n.guarantee-text h2 {\n  font-size: 24px;\n  font-weight: 700;\n  color: #222;\n  margin-bottom: 15px;\n  line-height: 1.4;\n}\n\n.guarantee-text p {\n  font-size: 16px;\n  color: #333;\n  line-height: 1.6;\n  margin-bottom: 10px;\n}\n\n.desktop-only {\n  display: inline;\n}\n\n@media (max-width: 768px) {\n  .guarantee-container {\n    flex-direction: column;\n    text-align: center;\n  }\n\n  .guarantee-text h2 {\n    font-size: 20px;\n  }\n\n  .guarantee-text p {\n    font-size: 15px;\n  }\n\n  .desktop-only {\n    display: none;\n  }\n}\n@media(min-width: 769px){\n.guarantee-badge h2 {\ndisplay:none;\n}\n.guarantee-text p {\n    \n}\n}\n@media(max-width: 768px){\n\n.guarantee-badge h2 {\n        font-size: 16px;\n        font-weight: 400;\n        font-family: var(--typeBasePrimary), var(--typeBaseFallback);\n    }\n.custom-html {\n    padding: 0 20px;\n}\n.guarantee-badge {\n    display: flex;\n    align-items: center;\n    text-align: left;\n    gap: 20px;\n}\n\n.guarantee-badge img {\n    max-width: 110px;\n}\n\n.guarantee-text h2 {\n    display: none;\n}\n\n.guarantee-text {\n    text-align: left;\n}\n\n.guarantee-container {\n    gap: 20px;\n}\n\n.guarantee-text p {\n    margin: 0;\n}\n}\n\n</style>\n\n\n\n{% if product.id!=10039972561195 or product.id !=10049705148715 %}\n  <style>\n    \n  </style>\n   {% else %}\n   <style>\n    .rich__text_body .enlarge-text{\n      display:none;\n    }\n.p10039972561195{\ndisplay:none;\n}\n.p10039972561195 hr{\ndisplay:none;\n}\n  </style>\n\n  {% endif %}"
+      }
+    },
+    "d92228ad-85fc-44e6-8417-60ad2ec7f770": {
+      "type": "rich-text-with-divider",
+      "blocks": {
+        "template--16665187254503__d92228ad-85fc-44e6-8417-60ad2ec7f770-1671744101360fe606-0": {
+          "type": "heading",
+          "settings": {
+            "title": "Try it at Home for 90 Days"
+          }
+        },
+        "template--16665187254503__d92228ad-85fc-44e6-8417-60ad2ec7f770-1671744101360fe606-1": {
+          "type": "text",
+          "settings": {
+            "enlarge_text": true,
+            "text": "<p>We are processing all the orders within 24 hours.<br/>Please allow 3 - 5 business days for delivery in the United States, and 5 - 7 business days for delivery in Canada. Please allow 9 - 15 business days for delivery in all other regions.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "template--16665187254503__d92228ad-85fc-44e6-8417-60ad2ec7f770-1671744101360fe606-0",
+        "template--16665187254503__d92228ad-85fc-44e6-8417-60ad2ec7f770-1671744101360fe606-1"
+      ],
+      "disabled": true,
+      "custom_css": [],
+      "settings": {
+        "align_text": "center",
+        "narrow_column": true,
+        "divider": false
+      }
+    },
+    "sub": {
+      "type": "product-full-width",
+      "disabled": true,
+      "settings": {
+        "max_width": true
+      }
+    },
+    "product-recommendations": {
+      "type": "product-recommendations",
+      "disabled": true,
+      "settings": {
+        "show_product_recommendations": true,
+        "product_recommendations_heading": "You may also like",
+        "related_count": 5
+      }
+    },
+    "recently-viewed": {
+      "type": "recently-viewed",
+      "disabled": true,
+      "settings": {
+        "recent_count": 5
+      }
+    },
+    "collection-return": {
+      "type": "collection-return",
+      "disabled": true,
+      "settings": {}
+    },
+    "areviews_codes_new_8hDYWL": {
+      "type": "AreviewsCodes-New",
+      "settings": {
+        "hide_areviews_title_rating": false,
+        "areviews_theme_font": "inherit",
+        "areviews_stars_colors": "#f3c621",
+        "areviews_write_reviews_botton_color": "#373737"
+      }
+    },
+    "1629746450643786911": {
+      "type": "areviews-section",
+      "settings": {
+        "hide_areviews_title_rating": false,
+        "areviews_theme_font": "inherit",
+        "areviews_stars_colors": "#f3c621",
+        "areviews_write_reviews_botton_color": "#373737"
+      }
+    },
+    "areviews_1768897078_39a2b6": {
+      "type": "apps",
+      "blocks": {
+        "areviews_reviews_importer_areviews_display_reviews_22A779": {
+          "type": "shopify://apps/areviews-reviews-importer/blocks/AreviewsDisplayReviews/ab0ec5fe-c95b-4fd6-bfb8-db2a30d0756f",
+          "settings": {
+            "hide_areviews_title_rating": false,
+            "areviews_theme_font": "inherit",
+            "areviews_stars_colors": "#f3c621",
+            "areviews_write_reviews_botton_color": "#373737"
+          }
+        }
+      },
+      "block_order": [
+        "areviews_reviews_importer_areviews_display_reviews_22A779"
+      ],
+      "settings": {
+        "full_width": false,
+        "space_around": true
+      }
+    }
+  },
+  "order": [
+    "advanced_content_EEWkBT",
+    "main",
+    "puursmile_comparison_table_7LQKwJ",
+    "water_flossing_journey_jnHViX",
+    "custom_liquid_z7MpLV",
+    "d92228ad-85fc-44e6-8417-60ad2ec7f770",
+    "sub",
+    "product-recommendations",
+    "recently-viewed",
+    "collection-return",
+    "areviews_codes_new_8hDYWL",
+    "1629746450643786911",
+    "areviews_1768897078_39a2b6"
+  ]
+}

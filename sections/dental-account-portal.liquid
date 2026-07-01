@@ -1,0 +1,1138 @@
+{%- assign has_dental_plan = false -%}
+{%- for order in customer.orders -%}
+  {%- for line_item in order.line_items -%}
+    {%- for prop in line_item.properties -%}
+      {%- if prop.first == 'Dental VIP Access' and prop.last != '' -%}
+        {%- assign has_dental_plan = true -%}
+      {%- endif -%}
+    {%- endfor -%}
+  {%- endfor -%}
+{%- endfor -%}
+<section class="dental-portal" data-dental-portal>
+  <div class="dental-portal__frame">
+
+    <div class="dental-portal__header">
+      <div class="dental-portal__brand">
+        <div class="dental-portal__logo-mark">
+          <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 2C8.5 2 6 4.5 6 7c0 1.5.5 2.8 1.3 3.8C6.5 12 6 13.5 6 15c0 3.3 2.7 6 6 6s6-2.7 6-6c0-1.5-.5-3-1.3-4.2C17.5 9.8 18 8.5 18 7c0-2.5-2.5-5-6-5z" fill="white"/></svg>
+        </div>
+        Puur Smile &mdash; Member Portal
+      </div>
+      <div class="dental-portal__user">
+        <div class="dental-portal__avatar">
+          {{ customer.first_name | slice: 0 }}{{ customer.last_name | slice: 0 }}
+        </div>
+        <span>{{ customer.first_name }} {{ customer.last_name | slice: 0 }}.</span>
+        <a href="{{ routes.account_logout_url }}" class="dental-portal__logout">Log out</a>
+      </div>
+    </div>
+
+    <div class="dental-portal__nav">
+  <span class="dental-portal__nav-label">View:</span>
+  <button type="button" class="dental-portal__tab is-active" data-portal-tab="dashboard">Dashboard</button>
+  <button type="button" class="dental-portal__tab" data-portal-tab="order-history">Order History</button>
+  <button type="button" class="dental-portal__tab" data-portal-tab="addresses">Addresses</button>
+  <a href="https://puursmile.com/tools/recurring/login" class="dental-portal__tab">Manage Subscriptions</a>
+  {%- if has_dental_plan -%}
+  <button type="button" class="dental-portal__tab" data-portal-tab="manage">Manage Dental Plan</button>
+  <button type="button" class="dental-portal__tab" data-portal-tab="profile">Dental Profile</button>
+  <button type="button" class="dental-portal__tab" data-portal-tab="dependents">Dependents</button>
+  <button type="button" class="dental-portal__tab cancel-tab" data-portal-tab="cancel-reason">Cancel Plan</button>
+  {%- endif -%}
+</div>
+
+    <!-- DASHBOARD -->
+    <div class="dental-portal__panel is-active" data-portal-panel="dashboard">
+      <h1>My Account</h1>
+      <p class="dental-portal__subhead">Manage your PuurSmile products, subscriptions, and Dental VIP membership.</p>
+
+      {%- if has_dental_plan -%}
+      <div class="dental-portal__banner">
+        <div class="dental-portal__banner-icon">
+          <svg viewBox="0 0 24 24"><path d="M12 2L2 22h20L12 2zm0 3.5L19.5 21h-15L12 5.5zM11 10v5h2v-5h-2zm0 7v2h2v-2h-2z"/></svg>
+        </div>
+        <span>Your Dental VIP profile is incomplete. <a data-portal-tab="profile">Complete your profile</a> to activate your DialCare membership.</span>
+      </div>
+      {%- endif -%}
+
+      <div class="dental-portal__section">
+        <div class="dental-portal__section-label">Active subscriptions</div>
+        <div class="dental-portal__card">
+          {%- for order in customer.orders limit: 1 -%}
+            {%- for line_item in order.line_items -%}
+              <div class="dental-portal__row">
+                <div>
+                  <div class="dental-portal__row-title">{{ line_item.title }}</div>
+                  <div class="dental-portal__row-meta">Order {{ order.name }} &middot; {{ order.created_at | date: '%b %d, %Y' }}</div>
+                </div>
+                <div class="dental-portal__row-price">{{ line_item.price | money }}<span>per order</span></div>
+              </div>
+            {%- endfor -%}
+          {%- else -%}
+            <div class="dental-portal__row">
+              <div>
+                <div class="dental-portal__row-title">No active subscriptions</div>
+                <div class="dental-portal__row-meta">Place an order to get started</div>
+              </div>
+            </div>
+          {%- endfor -%}
+          {%- if has_dental_plan -%}
+          <div class="dental-portal__row">
+            <div>
+              <div class="dental-portal__row-title">Puur Smile Dental <span class="dental-portal__pill dental-portal__pill--green">Active</span></div>
+              <div class="dental-portal__row-meta">Powered by DialCare &middot; Free through May 18, 2027 &middot; then $9.99/mo</div>
+            </div>
+            <div class="dental-portal__row-price">$0.00<span>until renewal</span></div>
+          </div>
+          {%- endif -%}
+        </div>
+      </div>
+
+      <div class="dental-portal__section">
+        <div class="dental-portal__section-label">Quick actions</div>
+        <div class="dental-portal__action-grid">
+          <div class="dental-portal__action-card" data-portal-tab="order-history" role="button" tabindex="0">
+            <div class="dental-portal__action-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+            </div>
+            <div class="dental-portal__action-title">Order History</div>
+            <div class="dental-portal__action-meta">Track shipments and past orders</div>
+          </div>
+          <div class="dental-portal__action-card" data-portal-tab="addresses" role="button" tabindex="0">
+  <div class="dental-portal__action-icon">
+    <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg>
+  </div>
+  <div class="dental-portal__action-title">Addresses</div>
+  <div class="dental-portal__action-meta">View and manage saved addresses</div>
+</div>
+<a href="https://puursmile.com/tools/recurring/login" class="dental-portal__action-card" style="text-decoration:none">
+  <div class="dental-portal__action-icon">
+    <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+  </div>
+  <div class="dental-portal__action-title">Manage Subscriptions</div>
+  <div class="dental-portal__action-meta">View and manage your Recharge subscriptions</div>
+</a>
+
+          {%- if has_dental_plan -%}
+          <div class="dental-portal__action-card" data-portal-tab="manage" role="button" tabindex="0">
+            <div class="dental-portal__action-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2C8.5 2 6 4.5 6 7c0 1.5.5 2.8 1.3 3.8C6.5 12 6 13.5 6 15c0 3.3 2.7 6 6 6s6-2.7 6-6c0-1.5-.5-3-1.3-4.2C17.5 9.8 18 8.5 18 7c0-2.5-2.5-5-6-5z"/></svg>
+            </div>
+            <div class="dental-portal__action-title">Manage Dental Plan</div>
+            <div class="dental-portal__action-meta">Benefits, group code, and cancel</div>
+          </div>
+          <div class="dental-portal__action-card" data-portal-tab="profile" role="button" tabindex="0">
+            <div class="dental-portal__action-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+            </div>
+            <div class="dental-portal__action-title">Dental Profile</div>
+            <div class="dental-portal__action-meta">Add DOB and eligibility info</div>
+          </div>
+          <div class="dental-portal__action-card" data-portal-tab="dependents" role="button" tabindex="0">
+            <div class="dental-portal__action-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="7" r="3"/><path d="M3 19c0-3 2.7-5 6-5"/><circle cx="16" cy="8" r="3"/><path d="M10 19c0-3 2.7-5 6-5s6 2 6 5"/></svg>
+            </div>
+            <div class="dental-portal__action-title">Manage Dependents</div>
+            <div class="dental-portal__action-meta">Add spouse and children</div>
+          </div>
+          {%- endif -%}
+        </div>
+      </div>
+    </div>
+
+    <!-- ORDER HISTORY -->
+<div class="dental-portal__panel" data-portal-panel="order-history">
+  <h1>Order History</h1>
+  <p class="dental-portal__subhead">Your recent orders and shipments.</p>
+  <div class="dental-portal__card">
+    {%- if customer.orders.size > 0 -%}
+    <table class="dental-portal__order-table">
+      <thead>
+        <tr>
+          <th>Order</th>
+          <th>Date</th>
+          <th>Payment</th>
+          <th>Fulfillment</th>
+          <th>Total</th>
+        </tr>
+      </thead>
+      <tbody>
+        {%- for order in customer.orders -%}
+        <tr>
+          <td>
+            <button type="button" class="dental-portal__order-link" data-portal-tab="order-detail" data-order-id="{{ order.id }}" data-order-url="{{ order.customer_url }}">
+              {{ order.name }}
+            </button>
+          </td>
+          <td>{{ order.created_at | date: '%b %d, %Y' }}</td>
+          <td>{{ order.financial_status_label }}</td>
+          <td><span class="dental-portal__pill dental-portal__pill--green">{{ order.fulfillment_status_label }}</span></td>
+          <td style="font-weight:600;color:var(--dp-text-dark)">{{ order.total_price | money }}</td>
+        </tr>
+        {%- endfor -%}
+      </tbody>
+    </table>
+    {%- else -%}
+    <p style="font-size:13px;color:var(--dp-text-muted);padding:12px 0">No orders yet.</p>
+    {%- endif -%}
+  </div>
+  <div class="dental-portal__cta">
+    <button type="button" class="dental-portal__btn dental-portal__btn--secondary" data-portal-tab="dashboard">Back to dashboard</button>
+  </div>
+</div>
+
+<!-- ADDRESSES -->
+<div class="dental-portal__panel" data-portal-panel="addresses">
+  <h1>Addresses</h1>
+  <p class="dental-portal__subhead">Your saved shipping and billing addresses.</p>
+
+  <div class="dental-portal__cta" style="margin-top:0;margin-bottom:18px">
+    <a href="{{ routes.account_addresses_url }}" class="dental-portal__btn dental-portal__btn--primary">+ Add address</a>
+  </div>
+
+  {%- if customer.addresses.size > 0 -%}
+    {%- for address in customer.addresses -%}
+    <div class="dental-portal__card" style="margin-bottom:12px">
+      <div class="dental-portal__row" style="padding-top:0">
+        <div>
+          {%- if address == customer.default_address -%}
+            <span class="dental-portal__pill dental-portal__pill--green" style="margin-left:0;margin-bottom:8px;display:inline-block">Default</span>
+          {%- endif -%}
+          <div class="dental-portal__row-title">{{ address.name }}</div>
+          <div class="dental-portal__row-meta">
+            {{ address.address1 }}{%- if address.address2 != blank -%}, {{ address.address2 }}{%- endif -%}<br>
+            {{ address.city }} {{ address.province_code }} {{ address.zip }}<br>
+            {{ address.country }}<br>
+            {%- if address.phone != blank -%}{{ address.phone }}{%- endif -%}
+          </div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:8px;flex-shrink:0">
+          <a href="{{ routes.account_addresses_url }}/{{ address.id }}" class="dental-portal__btn dental-portal__btn--secondary" style="font-size:12px;padding:6px 14px;text-align:center;text-decoration:none">Edit</a>
+        </div>
+      </div>
+    </div>
+    {%- endfor -%}
+  {%- else -%}
+    <div class="dental-portal__card">
+      <p style="font-size:13px;color:var(--dp-text-muted);padding:12px 0">No addresses saved yet.</p>
+    </div>
+  {%- endif -%}
+
+  <div class="dental-portal__cta">
+    <button type="button" class="dental-portal__btn dental-portal__btn--secondary" data-portal-tab="dashboard">Back to dashboard</button>
+  </div>
+</div>
+<!-- ORDER DETAIL -->
+<div class="dental-portal__panel" data-portal-panel="order-detail">
+  <div style="display:flex;align-items:center;gap:12px;margin-bottom:4px">
+    <button type="button" class="dental-portal__btn dental-portal__btn--secondary" data-portal-tab="order-history" style="padding:6px 12px;font-size:12px">&larr; Back to orders</button>
+    <h1 style="margin:0" id="dp_order_name">Order</h1>
+  </div>
+  <p class="dental-portal__subhead" id="dp_order_date"></p>
+
+  {%- comment -%} Cancellation notice {%- endcomment -%}
+  <div id="dp_order_cancelled_notice" style="display:none;background:var(--dp-red-light);border:1px solid rgba(192,57,43,.2);border-radius:var(--dp-radius-md);padding:12px 16px;margin-bottom:18px;font-size:13px;color:var(--dp-red)"></div>
+
+  <div style="display:grid;grid-template-columns:1fr 300px;gap:16px;align-items:start">
+
+    <div>
+      <div class="dental-portal__section-label" style="margin-bottom:10px">Items</div>
+      <div class="dental-portal__card">
+        <table class="dental-portal__order-table" id="dp_order_items">
+          <thead>
+            <tr>
+              <th>Product</th>
+              <th>SKU</th>
+              <th>Price</th>
+              <th>Qty</th>
+              <th>Total</th>
+            </tr>
+          </thead>
+          <tbody id="dp_order_items_body"></tbody>
+        </table>
+        <div class="dental-portal__divider"></div>
+        <div id="dp_order_totals" style="display:grid;gap:6px"></div>
+      </div>
+    </div>
+
+    <div style="display:flex;flex-direction:column;gap:14px">
+      <div>
+        <div class="dental-portal__section-label" style="margin-bottom:10px">Billing address</div>
+        <div class="dental-portal__card">
+          <div style="font-size:12px;font-weight:500;color:var(--dp-text-muted);margin-bottom:6px;text-transform:uppercase;letter-spacing:.5px" id="dp_payment_status"></div>
+          <div style="font-size:13px;color:var(--dp-text-mid);line-height:1.7" id="dp_billing_address"></div>
+        </div>
+      </div>
+      <div>
+        <div class="dental-portal__section-label" style="margin-bottom:10px">Shipping address</div>
+        <div class="dental-portal__card">
+          <div style="font-size:12px;font-weight:500;color:var(--dp-text-muted);margin-bottom:6px;text-transform:uppercase;letter-spacing:.5px" id="dp_fulfillment_status"></div>
+          <div style="font-size:13px;color:var(--dp-text-mid);line-height:1.7" id="dp_shipping_address"></div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+      {%- if has_dental_plan -%}
+    <!-- MANAGE DENTAL PLAN -->
+    <div class="dental-portal__panel" data-portal-panel="manage">
+      <h1>Manage Dental Plan</h1>
+      <p class="dental-portal__subhead">Puur Smile Dental is free through May 18, 2027. Renews at $145/year.</p>
+
+      <div class="dental-portal__section">
+        <div class="dental-portal__section-label">Your benefits</div>
+        <div class="dental-portal__card">
+          <ul class="dental-portal__benefit-list">
+            <li>20&ndash;60% savings at 100,000+ dentists nationwide</li>
+            <li>Unlimited teledentistry consultations &mdash; 24/7 access</li>
+            <li>No waiting periods or claim forms</li>
+            <li>Prescription savings on dental medications</li>
+            <li>Cancel anytime &mdash; no commitment</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="dental-portal__section">
+        <div class="dental-portal__section-label">Membership information</div>
+        <div class="dental-portal__card">
+          <div class="dental-portal__info-grid">
+            <div>
+              <div class="dental-portal__info-label">Status</div>
+              <div class="dental-portal__info-value"><span class="dental-portal__status-badge dental-portal__status--active">Active</span></div>
+            </div>
+            <div>
+              <div class="dental-portal__info-label">Group Code</div>
+              <div class="dental-portal__info-value">PUURDC</div>
+            </div>
+            <div>
+              <div class="dental-portal__info-label">Coverage</div>
+              <div class="dental-portal__info-value">Member Only</div>
+            </div>
+            <div>
+              <div class="dental-portal__info-label">Renewal Date</div>
+              <div class="dental-portal__info-value">May 18, 2027</div>
+            </div>
+            <div>
+              <div class="dental-portal__info-label">Provider</div>
+              <div class="dental-portal__info-value">DialCare / Careington</div>
+            </div>
+            <div>
+              <div class="dental-portal__info-label">Plan</div>
+              <div class="dental-portal__info-value">PUURDC20</div>
+            </div>
+          </div>
+          <div class="dental-portal__divider"></div>
+          <div class="dental-portal__cta">
+            <button type="button" class="dental-portal__btn dental-portal__btn--danger" data-portal-tab="cancel-reason">Cancel membership</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- DENTAL PROFILE -->
+<div class="dental-portal__panel" data-portal-panel="profile">
+  <h1>Dental Profile</h1>
+  <p class="dental-portal__subhead">Fields marked <span class="dental-portal__req">*</span> are required to activate your DialCare membership. Address information is pulled from your default address — update it in the <a data-portal-tab="addresses" style="color:var(--dp-teal);cursor:pointer;font-weight:600">Addresses tab</a>.</p>
+
+  <div class="dental-portal__card">
+    <div class="dental-portal__section-label" style="margin-bottom:16px">Personal information</div>
+    <div class="dental-portal__form-grid">
+
+      <div class="dental-portal__field">
+        <label>First name</label>
+        <input type="text" value="{{ customer.first_name }}" disabled style="opacity:.6;cursor:not-allowed">
+      </div>
+
+      <div class="dental-portal__field">
+        <label>Last name</label>
+        <input type="text" value="{{ customer.last_name }}" disabled style="opacity:.6;cursor:not-allowed">
+      </div>
+
+      <div class="dental-portal__field">
+        <label for="dp_dob">Date of birth <span class="dental-portal__req">*</span></label>
+        <input type="date" id="dp_dob" value="{{ customer.metafields.custom.dental_dob.value }}">
+      </div>
+
+      <div class="dental-portal__field">
+        <label for="dp_gender">Gender <span class="dental-portal__req">*</span></label>
+        <select id="dp_gender">
+          <option value="">Select...</option>
+          <option value="M" {% if customer.metafields.custom.dental_gender.value == 'M' %}selected{% endif %}>Male</option>
+          <option value="F" {% if customer.metafields.custom.dental_gender.value == 'F' %}selected{% endif %}>Female</option>
+          <option value="" {% if customer.metafields.custom.dental_gender.value == '' or customer.metafields.custom.dental_gender.value == blank %}{% endif %}>Prefer not to say</option>
+        </select>
+      </div>
+
+      <div class="dental-portal__field">
+        <label>Email address</label>
+        <input type="email" value="{{ customer.email }}" disabled style="opacity:.6;cursor:not-allowed">
+      </div>
+
+      <div class="dental-portal__field">
+        <label>Phone number</label>
+        <input type="tel" value="{{ customer.default_address.phone }}" disabled style="opacity:.6;cursor:not-allowed">
+      </div>
+
+    </div>
+
+    <div class="dental-portal__divider"></div>
+    <div class="dental-portal__section-label" style="margin-bottom:16px">Address <span style="font-size:10px;color:var(--dp-text-muted);text-transform:none;letter-spacing:0;font-weight:400">&mdash; from your default address</span></div>
+
+    <div class="dental-portal__form-grid">
+      <div class="dental-portal__field dental-portal__field--full">
+        <label>Address line 1</label>
+        <input type="text" value="{{ customer.default_address.address1 }}" disabled style="opacity:.6;cursor:not-allowed">
+      </div>
+      <div class="dental-portal__field dental-portal__field--full">
+        <label>Address line 2</label>
+        <input type="text" value="{{ customer.default_address.address2 }}" disabled style="opacity:.6;cursor:not-allowed">
+      </div>
+      <div class="dental-portal__field">
+        <label>City</label>
+        <input type="text" value="{{ customer.default_address.city }}" disabled style="opacity:.6;cursor:not-allowed">
+      </div>
+      <div class="dental-portal__field">
+        <label>State</label>
+        <input type="text" value="{{ customer.default_address.province_code }}" disabled style="opacity:.6;cursor:not-allowed">
+      </div>
+      <div class="dental-portal__field">
+        <label>Zip code</label>
+        <input type="text" value="{{ customer.default_address.zip }}" disabled style="opacity:.6;cursor:not-allowed">
+      </div>
+    </div>
+
+    <div class="dental-portal__cta">
+      <button type="button" class="dental-portal__btn dental-portal__btn--primary" id="dp_save_profile">Save profile</button>
+      <a data-portal-tab="addresses" class="dental-portal__btn dental-portal__btn--secondary" style="cursor:pointer">Update address</a>
+    </div>
+    <p id="dp_save_status" style="font-size:12px;margin-top:10px;display:none"></p>
+  </div>
+</div>
+
+    <!-- DEPENDENTS -->
+    <div class="dental-portal__panel" data-portal-panel="dependents">
+      <h1>Dependents</h1>
+      <p class="dental-portal__subhead">Add family members to your Dental VIP membership under group code PUURDC.</p>
+      <div class="dental-portal__dependent-card">
+        <div class="dental-portal__dep-header">
+          <span class="dental-portal__dep-title">Dependent 1</span>
+          <button type="button" class="dental-portal__dep-remove">Remove</button>
+        </div>
+        <div class="dental-portal__form-grid">
+          <div class="dental-portal__field">
+            <label>First name <span class="dental-portal__req">*</span></label>
+            <input type="text" placeholder="John">
+          </div>
+          <div class="dental-portal__field">
+            <label>Last name <span class="dental-portal__req">*</span></label>
+            <input type="text" placeholder="Doe">
+          </div>
+          <div class="dental-portal__field">
+            <label>Date of birth <span class="dental-portal__req">*</span></label>
+            <input type="date">
+          </div>
+          <div class="dental-portal__field">
+            <label>Relationship <span class="dental-portal__req">*</span></label>
+            <select>
+              <option value="child">Child</option>
+              <option value="spouse">Spouse</option>
+              <option value="other">Other</option>
+            </select>
+          </div>
+        </div>
+      </div>
+      <div class="dental-portal__cta">
+        <button type="button" class="dental-portal__btn dental-portal__btn--secondary">+ Add dependent</button>
+        <button type="button" class="dental-portal__btn dental-portal__btn--primary">Save dependents</button>
+      </div>
+    </div>
+
+    <!-- CANCEL REASON -->
+    <div class="dental-portal__panel" data-portal-panel="cancel-reason">
+      <h1>Cancel Dental Plan</h1>
+      <p class="dental-portal__subhead">Please let us know why you are cancelling. Your feedback helps us improve.</p>
+      <div class="dental-portal__card">
+        <div class="dental-portal__radio-group">
+          <label><input type="radio" name="cancel_reason"> I did not use the benefits</label>
+          <label><input type="radio" name="cancel_reason"> I signed up by mistake</label>
+          <label><input type="radio" name="cancel_reason"> I found another dental plan</label>
+          <label><input type="radio" name="cancel_reason"> The price is not worth it after the free period</label>
+          <label><input type="radio" name="cancel_reason"> Other</label>
+        </div>
+        <div class="dental-portal__cta">
+          <button type="button" class="dental-portal__btn dental-portal__btn--primary" data-portal-tab="cancel-confirm">Continue</button>
+          <button type="button" class="dental-portal__btn dental-portal__btn--secondary" data-portal-tab="manage">Go back</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- CANCEL CONFIRM -->
+    <div class="dental-portal__panel" data-portal-panel="cancel-confirm">
+      <h1>Confirm Cancellation</h1>
+      <p class="dental-portal__subhead">You will retain full access until May 18, 2027. After that date your membership ends.</p>
+      <div class="dental-portal__card">
+        <div class="dental-portal__row">
+          <div>
+            <div class="dental-portal__row-title">Puur Smile Dental</div>
+            <div class="dental-portal__row-meta">Access ends May 18, 2027</div>
+          </div>
+          <div class="dental-portal__row-price">$0.00<span>remaining</span></div>
+        </div>
+        <div class="dental-portal__cta">
+          <button type="button" class="dental-portal__btn dental-portal__btn--danger" data-portal-tab="cancelled">Confirm cancellation</button>
+          <button type="button" class="dental-portal__btn dental-portal__btn--secondary" data-portal-tab="manage">Keep membership</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- CANCELLED -->
+    <div class="dental-portal__panel" data-portal-panel="cancelled">
+      <h1>Membership Cancelled</h1>
+      <p class="dental-portal__subhead">Your membership ends May 18, 2027. You may rejoin at any time from your dashboard.</p>
+      <div class="dental-portal__card">
+        <div class="dental-portal__row">
+          <div>
+            <div class="dental-portal__row-title">Puur Smile Dental <span class="dental-portal__pill dental-portal__pill--red">Cancelled</span></div>
+            <div class="dental-portal__row-meta">Access until May 18, 2027</div>
+          </div>
+        </div>
+        <div class="dental-portal__cta">
+          <button type="button" class="dental-portal__btn dental-portal__btn--primary" data-portal-tab="dashboard">Back to dashboard</button>
+        </div>
+      </div>
+    </div>
+
+    {%- endif -%}
+
+  </div>
+</section>
+
+<style>
+  .dental-portal {
+    background: #f4f6f8;
+    padding: 32px 16px 64px;
+    font-family: 'Inter', 'Roboto', sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  :root {
+    --dp-bg-page: #f4f6f8;
+    --dp-bg-frame: #ffffff;
+    --dp-bg-card: #f8f9fb;
+    --dp-border: #e2e7ed;
+    --dp-teal: #00a882;
+    --dp-teal-light: #e6f7f3;
+    --dp-teal-mid: rgba(0,168,130,0.12);
+    --dp-teal-dark: #007d61;
+    --dp-text-dark: #0f1f1a;
+    --dp-text-mid: #4a5e58;
+    --dp-text-muted: #8a9ea0;
+    --dp-red: #c0392b;
+    --dp-red-light: #fdf1f0;
+    --dp-amber: #b45309;
+    --dp-amber-light: #fef9ee;
+    --dp-shadow-frame: 0 4px 24px rgba(15,31,26,0.08), 0 1px 4px rgba(15,31,26,0.04);
+    --dp-shadow-card: 0 1px 3px rgba(15,31,26,0.06);
+    --dp-radius-lg: 14px;
+    --dp-radius-md: 8px;
+    --dp-radius-sm: 5px;
+    --dp-radius-pill: 999px;
+  }
+
+  .dental-portal__frame {
+    max-width: 1040px;
+    margin: 0 auto;
+    background: var(--dp-bg-frame);
+    border-radius: var(--dp-radius-lg);
+    border: 1px solid var(--dp-border);
+    overflow: hidden;
+    box-shadow: var(--dp-shadow-frame);
+  }
+
+  /* HEADER */
+  .dental-portal__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 28px;
+    border-bottom: 1px solid var(--dp-border);
+    background: #fff;
+  }
+  .dental-portal__brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-family: 'Oswald', 'Roboto', sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--dp-text-dark);
+  }
+  .dental-portal__logo-mark {
+    width: 30px;
+    height: 30px;
+    border-radius: 6px;
+    background: var(--dp-teal);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .dental-portal__logo-mark svg { width: 16px; height: 16px; fill: #fff; }
+  .dental-portal__user {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 13px;
+    color: var(--dp-text-mid);
+  }
+  .dental-portal__avatar {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: var(--dp-teal-light);
+    border: 1.5px solid var(--dp-teal);
+    color: var(--dp-teal-dark);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Oswald', sans-serif;
+    font-weight: 700;
+    font-size: 12px;
+    letter-spacing: 1px;
+  }
+  .dental-portal__logout {
+    font-size: 11px;
+    color: var(--dp-text-muted);
+    text-decoration: none;
+    border: 1px solid var(--dp-border);
+    padding: 4px 10px;
+    border-radius: var(--dp-radius-pill);
+    transition: all .15s;
+  }
+  .dental-portal__logout:hover { border-color: var(--dp-red); color: var(--dp-red); }
+
+  /* NAV */
+  .dental-portal__nav {
+    padding: 12px 28px;
+    border-bottom: 1px solid var(--dp-border);
+    background: #fafbfc;
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+  .dental-portal__nav-label {
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--dp-text-muted);
+    margin-right: 4px;
+    font-family: 'Oswald', sans-serif;
+  }
+  .dental-portal__tab {
+    border: 1px solid var(--dp-border);
+    background: #fff;
+    color: var(--dp-text-mid);
+    padding: 5px 14px;
+    border-radius: var(--dp-radius-pill);
+    font-size: 12px;
+    cursor: pointer;
+    transition: all .15s;
+    font-family: 'Inter', 'Roboto', sans-serif;
+  }
+  .dental-portal__tab:hover { border-color: var(--dp-teal); color: var(--dp-teal); }
+  .dental-portal__tab.is-active { background: var(--dp-teal); border-color: var(--dp-teal); color: #fff; font-weight: 500; }
+  .dental-portal__tab.cancel-tab { border-color: rgba(192,57,43,.2); color: var(--dp-red); display: none; }
+  .dental-portal__tab.cancel-tab.show { display: inline-block; }
+
+  /* PANELS */
+  .dental-portal__panel { display: none; padding: 28px; }
+  .dental-portal__panel.is-active { display: block; }
+
+  /* TYPOGRAPHY */
+  .dental-portal__panel h1 {
+    font-family: 'Oswald', 'Roboto', sans-serif;
+    font-size: 26px;
+    font-weight: 400;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--dp-text-dark);
+    margin-bottom: 4px;
+  }
+  .dental-portal__subhead { font-size: 13px; color: var(--dp-text-mid); margin-bottom: 24px; line-height: 1.6; }
+  .dental-portal__section-label {
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: var(--dp-teal);
+    font-family: 'Oswald', sans-serif;
+    font-weight: 600;
+    margin-bottom: 10px;
+  }
+  .dental-portal__section { margin-bottom: 22px; }
+
+  /* CARD */
+  .dental-portal__card {
+    background: #fff;
+    border: 1px solid var(--dp-border);
+    border-radius: var(--dp-radius-lg);
+    padding: 20px;
+    box-shadow: var(--dp-shadow-card);
+  }
+  .dental-portal__card + .dental-portal__card { margin-top: 12px; }
+
+  /* ROW */
+  .dental-portal__row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--dp-border);
+  }
+  .dental-portal__row:last-child { border-bottom: none; padding-bottom: 0; }
+  .dental-portal__row:first-child { padding-top: 0; }
+  .dental-portal__row-title {
+    font-weight: 600;
+    font-size: 13px;
+    font-family: 'Oswald', sans-serif;
+    letter-spacing: .5px;
+    text-transform: uppercase;
+    color: var(--dp-text-dark);
+  }
+  .dental-portal__row-meta { font-size: 12px; color: var(--dp-text-muted); margin-top: 3px; line-height: 1.5; }
+  .dental-portal__row-price { text-align: right; font-size: 15px; font-weight: 700; color: var(--dp-text-dark); white-space: nowrap; }
+  .dental-portal__row-price span { display: block; font-size: 11px; font-weight: 400; color: var(--dp-text-muted); }
+
+  /* PILL */
+  .dental-portal__pill {
+    display: inline-block;
+    font-size: 10px;
+    padding: 2px 8px;
+    border-radius: var(--dp-radius-pill);
+    margin-left: 6px;
+    font-weight: 600;
+    letter-spacing: .3px;
+  }
+  .dental-portal__pill--green { background: var(--dp-teal-light); color: var(--dp-teal-dark); border: 1px solid rgba(0,168,130,.2); }
+  .dental-portal__pill--red { background: var(--dp-red-light); color: var(--dp-red); border: 1px solid rgba(192,57,43,.2); }
+
+  /* ACTION GRID */
+  .dental-portal__action-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px; }
+  .dental-portal__action-card {
+    background: var(--dp-bg-card);
+    border: 1px solid var(--dp-border);
+    border-radius: var(--dp-radius-md);
+    padding: 16px;
+    cursor: pointer;
+    transition: border-color .15s, box-shadow .15s, background .15s;
+  }
+  .dental-portal__action-card:hover { border-color: var(--dp-teal); background: var(--dp-teal-light); box-shadow: 0 2px 12px rgba(0,168,130,.08); }
+  .dental-portal__action-icon {
+    width: 32px;
+    height: 32px;
+    border-radius: 6px;
+    background: var(--dp-teal-light);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 10px;
+  }
+  .dental-portal__action-icon svg { width: 16px; height: 16px; stroke: var(--dp-teal); fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .dental-portal__action-title { font-weight: 600; font-size: 13px; font-family: 'Oswald', sans-serif; letter-spacing: .3px; text-transform: uppercase; color: var(--dp-text-dark); margin-bottom: 3px; }
+  .dental-portal__action-meta { font-size: 11px; color: var(--dp-text-muted); }
+
+  /* BUTTONS */
+  .dental-portal__btn {
+    display: inline-block;
+    border: none;
+    padding: 9px 18px;
+    border-radius: var(--dp-radius-sm);
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    font-family: 'Inter', 'Roboto', sans-serif;
+    transition: all .15s;
+  }
+  .dental-portal__btn--primary { background: var(--dp-teal); color: #fff; }
+  .dental-portal__btn--primary:hover { background: var(--dp-teal-dark); }
+  .dental-portal__btn--secondary { background: var(--dp-bg-card); color: var(--dp-text-mid); border: 1px solid var(--dp-border); }
+  .dental-portal__btn--secondary:hover { border-color: var(--dp-teal); color: var(--dp-teal); }
+  .dental-portal__btn--danger { background: var(--dp-red-light); color: var(--dp-red); border: 1px solid rgba(192,57,43,.2); }
+  .dental-portal__btn--danger:hover { background: var(--dp-red); color: #fff; }
+  .dental-portal__cta { margin-top: 18px; display: flex; flex-wrap: wrap; gap: 8px; }
+
+  /* FORM */
+  .dental-portal__form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 14px; }
+  .dental-portal__field { display: flex; flex-direction: column; gap: 5px; }
+  .dental-portal__field--full { grid-column: 1 / -1; }
+  .dental-portal__field label { font-size: 10px; text-transform: uppercase; letter-spacing: .8px; color: var(--dp-text-muted); font-family: 'Oswald', sans-serif; }
+  .dental-portal__req { color: var(--dp-teal); }
+  .dental-portal__field input,
+  .dental-portal__field select,
+  .dental-portal__field textarea {
+    border: 1px solid var(--dp-border);
+    border-radius: var(--dp-radius-sm);
+    padding: 9px 11px;
+    font-size: 13px;
+    font-family: 'Inter', 'Roboto', sans-serif;
+    color: var(--dp-text-dark);
+    background: #fff;
+    outline: none;
+    transition: border-color .15s, box-shadow .15s;
+  }
+  .dental-portal__field input:focus,
+  .dental-portal__field select:focus { border-color: var(--dp-teal); box-shadow: 0 0 0 3px var(--dp-teal-mid); }
+
+  /* DIVIDER */
+  .dental-portal__divider { height: 1px; background: var(--dp-border); margin: 18px 0; }
+
+  /* BENEFIT LIST */
+  .dental-portal__benefit-list { list-style: none; display: grid; gap: 10px; margin-top: 4px; }
+  .dental-portal__benefit-list li { display: flex; align-items: flex-start; gap: 10px; font-size: 13px; color: var(--dp-text-mid); }
+  .dental-portal__benefit-list li::before {
+    content: "";
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: var(--dp-teal-light);
+    border: 1.5px solid var(--dp-teal);
+    flex-shrink: 0;
+    margin-top: 1px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300a882' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='20 6 9 17 4 12'/%3E%3C/svg%3E");
+    background-size: 10px;
+    background-position: center;
+    background-repeat: no-repeat;
+  }
+
+  /* INFO GRID */
+  .dental-portal__info-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 4px; }
+  .dental-portal__info-label { font-size: 10px; text-transform: uppercase; letter-spacing: .8px; color: var(--dp-text-muted); margin-bottom: 3px; font-family: 'Oswald', sans-serif; }
+  .dental-portal__info-value { font-size: 14px; font-weight: 600; color: var(--dp-text-dark); }
+
+  /* STATUS BADGE */
+  .dental-portal__status-badge { display: inline-flex; align-items: center; gap: 5px; font-size: 11px; font-weight: 600; padding: 3px 10px; border-radius: var(--dp-radius-pill); }
+  .dental-portal__status-badge::before { content: ""; width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0; }
+  .dental-portal__status--active { background: var(--dp-teal-light); color: var(--dp-teal-dark); }
+  .dental-portal__status--active::before { background: var(--dp-teal); }
+  .dental-portal__status--cancelled { background: var(--dp-red-light); color: var(--dp-red); }
+  .dental-portal__status--cancelled::before { background: var(--dp-red); }
+
+  /* RADIO */
+  .dental-portal__radio-group { display: grid; gap: 8px; }
+  .dental-portal__radio-group label {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 13px;
+    color: var(--dp-text-mid);
+    cursor: pointer;
+    padding: 11px 14px;
+    border-radius: var(--dp-radius-md);
+    border: 1px solid var(--dp-border);
+    transition: border-color .15s, background .15s;
+  }
+  .dental-portal__radio-group label:hover { border-color: var(--dp-teal); background: var(--dp-teal-light); }
+  .dental-portal__radio-group input[type="radio"] { accent-color: var(--dp-teal); }
+
+  /* DEPENDENT CARD */
+  .dental-portal__dependent-card { border: 1px solid var(--dp-border); border-radius: var(--dp-radius-md); padding: 16px; background: var(--dp-bg-card); margin-bottom: 10px; }
+  .dental-portal__dep-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+  .dental-portal__dep-title { font-size: 11px; font-family: 'Oswald', sans-serif; letter-spacing: 1px; text-transform: uppercase; color: var(--dp-text-muted); }
+  .dental-portal__dep-remove { font-size: 11px; color: var(--dp-red); cursor: pointer; background: none; border: none; padding: 0; transition: opacity .15s; }
+  .dental-portal__dep-remove:hover { opacity: .7; }
+
+  /* ORDER TABLE */
+  .dental-portal__order-table { width: 100%; border-collapse: collapse; }
+  .dental-portal__order-table th { font-size: 10px; text-transform: uppercase; letter-spacing: 1px; color: var(--dp-text-muted); text-align: left; padding: 8px 0; border-bottom: 1px solid var(--dp-border); font-family: 'Oswald', sans-serif; }
+  .dental-portal__order-table td { font-size: 13px; padding: 13px 0; border-bottom: 1px solid var(--dp-bg-card); color: var(--dp-text-mid); vertical-align: middle; }
+  .dental-portal__order-table tr:last-child td { border-bottom: none; }
+  .dental-portal__order-link { color: var(--dp-teal); text-decoration: none; font-weight: 600; }
+
+  /* BANNER */
+  .dental-portal__banner {
+    background: var(--dp-amber-light);
+    border: 1px solid rgba(180,83,9,.15);
+    border-radius: var(--dp-radius-md);
+    padding: 12px 16px;
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 22px;
+    font-size: 13px;
+    color: var(--dp-amber);
+  }
+  .dental-portal__banner-icon { width: 18px; height: 18px; border-radius: 50%; background: rgba(180,83,9,.12); display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 1px; }
+  .dental-portal__banner-icon svg { width: 10px; height: 10px; fill: var(--dp-amber); }
+  .dental-portal__banner a { color: var(--dp-teal); font-weight: 600; text-decoration: none; cursor: pointer; }
+  .dental-portal__banner a:hover { text-decoration: underline; }
+
+  @media (max-width: 640px) {
+    .dental-portal__panel { padding: 18px; }
+    .dental-portal__action-grid { grid-template-columns: 1fr 1fr; }
+    .dental-portal__info-grid { grid-template-columns: 1fr 1fr; }
+    .dental-portal__form-grid { grid-template-columns: 1fr; }
+    .dental-portal__row { flex-direction: column; }
+    .dental-portal__row-price { text-align: left; }
+    .dental-portal__header { gap: 8px; }
+  }
+  /* ORDER DETAIL */
+.dental-portal__order-table tbody td { color: var(--dp-text-mid); }
+.dental-portal__order-cancelled { color: var(--dp-red); font-size: 11px; font-weight: 600; }
+.dp-total-row { display: flex; justify-content: space-between; font-size: 13px; color: var(--dp-text-mid); padding: 3px 0; }
+.dp-total-row.dp-total-grand { font-size: 15px; font-weight: 700; color: var(--dp-text-dark); border-top: 1px solid var(--dp-border); padding-top: 10px; margin-top: 4px; }
+.dp-total-discount { color: var(--dp-red); }
+@media (max-width: 700px) {
+  #panel-order-detail > div:last-child { grid-template-columns: 1fr !important; }
+}
+</style>
+
+<script>
+  (function () {
+    var root = document.querySelector('[data-dental-portal]');
+    if (!root) return;
+
+    var tabs = root.querySelectorAll('.dental-portal__tab[data-portal-tab]');
+    var actions = root.querySelectorAll('[data-portal-tab]');
+    var panels = root.querySelectorAll('[data-portal-panel]');
+
+    function revealCancelTabs() {
+      tabs.forEach(function (tab) {
+        if ((tab.getAttribute('data-portal-tab') || '').indexOf('cancel') === 0) {
+          tab.classList.add('show');
+        }
+      });
+    }
+
+    function hideCancelTabs() {
+      tabs.forEach(function (tab) {
+        if ((tab.getAttribute('data-portal-tab') || '').indexOf('cancel') === 0) {
+          tab.classList.remove('show', 'is-active');
+        }
+      });
+    }
+
+    function setActive(key) {
+      tabs.forEach(function (tab) {
+        tab.classList.toggle('is-active', tab.getAttribute('data-portal-tab') === key);
+      });
+      panels.forEach(function (panel) {
+        panel.classList.toggle('is-active', panel.getAttribute('data-portal-panel') === key);
+      });
+    }
+
+    actions.forEach(function (action) {
+      action.addEventListener('click', function () {
+        var key = action.getAttribute('data-portal-tab');
+        if (!key) return;
+        if (key.indexOf('cancel') === 0) {
+          revealCancelTabs();
+        } else if (['dashboard', 'order-history', 'addresses', 'order-detail', 'manage', 'profile', 'dependents'].indexOf(key) !== -1) {
+          hideCancelTabs();
+        }
+        setActive(key);
+      });
+      action.addEventListener('keydown', function (e) {
+        if (e.key !== 'Enter' && e.key !== ' ') return;
+        e.preventDefault();
+        action.click();
+      });
+    });
+
+    // Handle ?tab= URL param for post-purchase redirect
+    var params = new URLSearchParams(window.location.search);
+    var tabParam = params.get('tab');
+    if (tabParam) {
+      setActive(tabParam);
+    } else {
+      setActive('dashboard');
+    }
+
+    // Order detail — inline panel via Liquid order data
+var orderData = {};
+{%- for order in customer.orders -%}
+  orderData['{{ order.id }}'] = {
+    name: {{ order.name | json }},
+    date: {{ order.created_at | date: '%B %d, %Y at %l:%M %p' | json }},
+    cancelled: {{ order.cancelled | json }},
+    cancel_reason: {{ order.cancel_reason | default: '' | json }},
+    cancelled_at: {{ order.cancelled_at | date: '%B %d, %Y at %l:%M %p' | default: '' | json }},
+    financial_status: {{ order.financial_status_label | json }},
+    fulfillment_status: {{ order.fulfillment_status_label | json }},
+    billing_address: {{ order.billing_address | format_address | strip_html | strip | json }},
+    shipping_address: {{ order.shipping_address | format_address | strip_html | strip | json }},
+    subtotal: {{ order.subtotal_price | money | json }},
+    total: {{ order.total_price | money | json }},
+    line_items: [
+      {%- for line_item in order.line_items -%}
+      {
+        title: {{ line_item.title | json }},
+        sku: {{ line_item.sku | default: '—' | json }},
+        price: {{ line_item.price | money | json }},
+        quantity: {{ line_item.quantity | json }},
+        total: {{ line_item.line_price | money | json }},
+        properties: [
+          {%- for prop in line_item.properties -%}
+            {%- unless prop.last == blank -%}
+            { key: {{ prop.first | json }}, value: {{ prop.last | json }} }{%- unless forloop.last -%},{%- endunless -%}
+            {%- endunless -%}
+          {%- endfor -%}
+        ]
+      }{%- unless forloop.last -%},{%- endunless -%}
+      {%- endfor -%}
+    ],
+    discounts: [
+      {%- for discount in order.discounts -%}
+      { title: {{ discount.title | json }}, amount: {{ discount.amount | money | json }} }{%- unless forloop.last -%},{%- endunless -%}
+      {%- endfor -%}
+    ],
+    shipping_price: {{ order.shipping_price | money | json }}
+  };
+{%- endfor -%}
+
+function renderOrderDetail(orderId) {
+  var o = orderData[orderId];
+  if (!o) return;
+
+  document.getElementById('dp_order_name').textContent = o.name;
+  document.getElementById('dp_order_date').textContent = 'Placed on ' + o.date;
+
+  // Cancellation notice
+  var notice = document.getElementById('dp_order_cancelled_notice');
+  if (o.cancelled) {
+    notice.style.display = 'block';
+    notice.textContent = 'Order cancelled on ' + o.cancelled_at + (o.cancel_reason ? ' — Reason: ' + o.cancel_reason : '');
+  } else {
+    notice.style.display = 'none';
+  }
+
+  // Line items
+  var tbody = document.getElementById('dp_order_items_body');
+  tbody.innerHTML = '';
+  o.line_items.forEach(function (item) {
+    var props = item.properties.map(function (p) {
+      return '<br><span style="font-size:11px;color:var(--dp-text-muted)">' + p.key + ': ' + p.value + '</span>';
+    }).join('');
+    var tr = document.createElement('tr');
+    tr.innerHTML =
+      '<td style="padding:12px 0">' + item.title + props + '</td>' +
+      '<td style="font-size:11px;color:var(--dp-text-muted)">' + item.sku + '</td>' +
+      '<td>' + item.price + '</td>' +
+      '<td>' + item.quantity + '</td>' +
+      '<td style="font-weight:600;color:var(--dp-text-dark)">' + item.total + '</td>';
+    tbody.appendChild(tr);
+  });
+
+  // Totals
+  var totalsEl = document.getElementById('dp_order_totals');
+  var totalsHTML = '<div class="dp-total-row"><span>Subtotal</span><span>' + o.subtotal + '</span></div>';
+  o.discounts.forEach(function (d) {
+    totalsHTML += '<div class="dp-total-row"><span>' + d.title + '</span><span class="dp-total-discount">-' + d.amount + '</span></div>';
+  });
+  if (o.shipping_price) {
+    totalsHTML += '<div class="dp-total-row"><span>Shipping</span><span>' + o.shipping_price + '</span></div>';
+  }
+  totalsHTML += '<div class="dp-total-row dp-total-grand"><span>Total</span><span>' + o.total + '</span></div>';
+  totalsEl.innerHTML = totalsHTML;
+
+  // Addresses
+  document.getElementById('dp_payment_status').textContent = 'Payment status: ' + o.financial_status;
+  document.getElementById('dp_billing_address').innerHTML = o.billing_address.replace(/\n/g, '<br>');
+  document.getElementById('dp_fulfillment_status').textContent = 'Fulfillment status: ' + o.fulfillment_status;
+  document.getElementById('dp_shipping_address').innerHTML = o.shipping_address.replace(/\n/g, '<br>');
+}
+
+// Wire up order row clicks
+root.querySelectorAll('[data-order-id]').forEach(function (btn) {
+  btn.addEventListener('click', function () {
+    var orderId = btn.getAttribute('data-order-id');
+    renderOrderDetail(orderId);
+    hideCancelTabs();
+    setActive('order-detail');
+  });
+});
+
+var saveBtn = document.getElementById('dp_save_profile');
+if (saveBtn) {
+  saveBtn.addEventListener('click', function () {
+    var dob = document.getElementById('dp_dob').value;
+    var gender = document.getElementById('dp_gender').value;
+    var status = document.getElementById('dp_save_status');
+
+    if (!dob) {
+      status.textContent = 'Date of birth is required.';
+      status.style.color = 'var(--dp-red)';
+      status.style.display = 'block';
+      return;
+    }
+
+    saveBtn.disabled = true;
+    saveBtn.textContent = 'Saving...';
+
+    fetch('/apps/dental/metafields/customer', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ dental_dob: dob, dental_gender: gender })
+    })
+      .then(function (r) { return r.json(); })
+      .then(function (data) {
+        status.textContent = data.success ? 'Profile saved.' : (data.error || 'Could not save.');
+        status.style.color = data.success ? 'var(--dp-teal)' : 'var(--dp-red)';
+        status.style.display = 'block';
+      })
+      .catch(function () {
+        status.textContent = 'Network error. Please try again.';
+        status.style.color = 'var(--dp-red)';
+        status.style.display = 'block';
+      })
+      .finally(function () {
+        saveBtn.disabled = false;
+        saveBtn.textContent = 'Save profile';
+      });
+  });
+}
+
+
+function saveViaProxy(dob, gender, status, saveBtn) {
+  // Use Shopify's native /account/update route as fallback
+  var formData = new FormData();
+  formData.append('form_type', 'customer');
+  formData.append('utf8', '✓');
+  formData.append('customer[metafields][dental_dob]', dob);
+  formData.append('customer[metafields][dental_gender]', gender);
+
+  fetch('/account', {
+    method: 'POST',
+    headers: { 'Accept': 'application/json' },
+    body: formData
+  })
+  .then(function(res) {
+    status.textContent = res.ok
+      ? 'Profile saved successfully.'
+      : 'Unable to save. Please contact support.';
+    status.style.color = res.ok ? 'var(--dp-teal)' : 'var(--dp-red)';
+    status.style.display = 'block';
+    saveBtn.disabled = false;
+    saveBtn.textContent = 'Save profile';
+  })
+  .catch(function() {
+    status.textContent = 'Unable to save. Please contact support.';
+    status.style.color = 'var(--dp-red)';
+    status.style.display = 'block';
+    saveBtn.disabled = false;
+    saveBtn.textContent = 'Save profile';
+  });
+}
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "Dental account portal",
+  "settings": []
+}
+{% endschema %}

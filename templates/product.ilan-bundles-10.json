@@ -1,0 +1,633 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "ilan_banner_EeMfXN": {
+      "type": "ilan-banner",
+      "settings": {
+        "desktop_image": "shopify://shop_images/25-01-02-pdp-images-01-top-dsktp.jpg",
+        "mobile_image": "shopify://shop_images/25-01-02-pdp-images-01-top-mobile-1200x2400_copy.jpg",
+        "richtext": "<p>Transform Your Smile in Just 7 Days:<br/> <strong>Cleaner, Whiter, and Healthier<br/>Teeth Without the Hassle!</strong></p>",
+        "sub1": "<p>The Ultimate All-in-One Water Flossing System<br/>That Makes Oral Care Effortless.</p>",
+        "link_text": "BUY NOW",
+        "link_url": "#ilan-bundle"
+      }
+    },
+    "main": {
+      "type": "main-product",
+      "blocks": {
+        "5ec483ec-ebac-4e76-a4af-db25e3ec6cd4": {
+          "type": "trust_badge",
+          "settings": {
+            "trust_image": "shopify://shop_images/Screenshot_2023-07-10_at_2.09.33_PM.png"
+          }
+        },
+        "ea430068-684e-4f37-8399-2fca0a02a1ee": {
+          "type": "text",
+          "settings": {
+            "text": "\"#1 Rated Water Flosser of 2026\"<br><b>FREE Gifts included with EACH additional Device!</b>"
+          }
+        },
+        "price": {
+          "type": "price",
+          "settings": {}
+        },
+        "21a845ce-0f0a-4810-a57e-c5da985e022f": {
+          "type": "variant_picker",
+          "disabled": true,
+          "settings": {
+            "variant_labels": true,
+            "picker_type": "dropdown",
+            "product_dynamic_variants_enable": true,
+            "color_swatches": false
+          }
+        },
+        "9e0e8ec9-e538-445a-a5d9-d2e212110967": {
+          "type": "shopify://apps/recharge-subscriptions/blocks/subscription-widget/371eed76-0b44-4869-9813-730372ea378e",
+          "disabled": true,
+          "settings": {
+            "product": "{{product}}"
+          }
+        },
+        "quantity_selector_YfQCyR": {
+          "type": "quantity_selector",
+          "settings": {}
+        },
+        "buy_buttons": {
+          "type": "buy_buttons",
+          "settings": {
+            "show_dynamic_checkout": true,
+            "surface_pickup_enable": true
+          }
+        },
+        "custom_Cp8yaW": {
+          "type": "custom",
+          "settings": {
+            "code": "<style>\n.hard-text span{\nfont-size: 11px;\n}\n.hard-text {\n    line-height: 1.0;\n}\n</style>\n<div class=\"hard-text\">\n<span>FlossDrop & Backup attachments renew at $19.99/ea every 30 days for easy refills, at the lowest cost. Pause or cancel anytime.</span>\n</div>"
+          }
+        },
+        "309239f2-3cc5-4e34-9855-59b99c5dd7be": {
+          "type": "custom",
+          "settings": {
+            "code": "<style>\n.icons-flex {\n    display: flex\n;\n    justify-content: center;\n    align-items: baseline;\n    gap: 10px;\n    text-align: center;\n}\n.offer-icon--container {\n    width: 100%;\n}\n.offer-icon--text {\n    font-size: 12px;\n    line-height: 1.3;\n    letter-spacing: 0;\nmargin-bottom: 0!important;\nfont-weight: 700;\ncolor: #A6A6A6;\nmargin-top: 5px;\n}\n@media only screen and (max-width: 768px){\n.icons-flex{\ngap: 5px;\n}\n.offer-icon--text{\nfont-size: 11px;\n}\n.offer-icon--container img{\nmax-width: 30px !important;\n}\n}\n</style>\n<div class=\"icons-flex hidden--mobile\">\n    <div class=\"offer-icon--container\">\n        <img class=\"\" src=\"https://cdn.shopify.com/s/files/1/0735/4672/7723/files/approved.svg?v=1736274769\" style=\"max-width:25px\">\n        <p class=\"offer-icon--text mt0 mb0\">Dentist<br>Approved</p>\n    </div>\n    <div class=\"offer-icon--container\">\n        <img class=\"\" src=\"https://cdn.shopify.com/s/files/1/0735/4672/7723/files/guarantee.svg?v=1736274844\" style=\"max-width:28px\">\n        <p class=\"offer-icon--text mt0 mb0\">30 Day \"Love It\" Guarantee</p>\n    </div>\n    <div class=\"offer-icon--container\">\n        <img class=\"\" src=\"https://cdn.shopify.com/s/files/1/0735/4672/7723/files/checkout.svg?v=1736274844\" style=\"max-width:25px\">\n        <p class=\"offer-icon--text mt0 mb0\">Fast &amp; Secure Checkout</p>\n    </div>\n    <div class=\"offer-icon--container\">\n        <img class=\"\" src=\"https://cdn.shopify.com/s/files/1/0735/4672/7723/files/sold.svg?v=1736274844\" style=\"max-width:30px\">\n        <p class=\"offer-icon--text mt0 mb0\">Over 1 Million Sold</p>\n    </div>\n</div>"
+          }
+        },
+        "custom_GzyemR": {
+          "type": "custom",
+          "disabled": true,
+          "settings": {
+            "code": "<style>\n  .as-seen {\n    text-align: center;\n    font-weight: 500;\n    color: #757575;\n    margin-top: 20px;\n}\n  .seen-badge{\n    display: flex;\n    align-items: center;\n    justify-content: space-between;\n  }\n  .seen-badge img{\n    width: 70px;\n  }\n  @media only screen and (max-width: 768px){\n.seen-badge img{\n    width: 53px;\n  }\n}\n</style>\n\n<div class=\"ilan-seen\">\n  <p class=\"as-seen\">As seen on</p>\n  <div class=\"seen-badge\">\n    <img class=\"\" src=\"https://cdn.shopify.com/s/files/1/0735/4672/7723/files/Today_750x_38042829-5003-4b2c-a6ce-0a7e0b7cc806.png?v=1735745037\">\n    <img class=\"\" src=\"https://cdn.shopify.com/s/files/1/0735/4672/7723/files/People_750x_9f4ec95e-6ea2-49c0-907a-6eb964ee9cbb.png?v=1735745036\">\n    <img class=\"\" src=\"https://cdn.shopify.com/s/files/1/0735/4672/7723/files/Allure_750x_a1383fdc-b078-4277-9ae7-741633a53611.png?v=1735745036\">\n    <img class=\"\" src=\"https://cdn.shopify.com/s/files/1/0735/4672/7723/files/Vogue_750x_27f44729-cb25-45eb-aad1-711f05fe9c40.png?v=1735745036\">\n    <img class=\"\" src=\"https://cdn.shopify.com/s/files/1/0735/4672/7723/files/Rolling_Stone_750x_7cbf760c-3568-4c31-bd3d-7f46311dae0b.png?v=1735745036\">\n  </div>\n</div>"
+          }
+        },
+        "58aefb36-e6f9-47aa-85af-066f169be2a8": {
+          "type": "product_description",
+          "settings": {
+            "description_title": "",
+            "description_body": "<ul><li><strong>Powerful and efficient cleaning: </strong>With a 110 psi power, Puur Smile™ advanced 3D Pro patented technology removes debris and plaque effectively, providing a thorough and deep cleaning experience for your teeth and gums.</li><li><strong>Large water tank and functional modes: </strong>The water flosser comes with a large <strong>300ml</strong> water tank and six functional modes, making it suitable for people of all ages, including kids, and allowing for customizable and convenient flossing.</li><li><strong>Fast charging and long-lasting battery: </strong>Puur Smile's portable water flosser features a higher battery capacity (300mAh) that is fast-charge enabled, providing an efficient and reliable power source for your flossing needs.</li><li><strong>IPX7 water-proof and travel-friendly: </strong>With an IPX7 water-proof rating, Puur Smile's water flosser is safe and durable to use in wet environments, such as the shower, and comes with four replacement tips and a travel bag for easy and convenient storage and transportation.</li><li><strong>30-day money-back guarantee and expert-approved:</strong> Based in Florida, USA, Puur Smile™ offers a 30-day money-back guarantee and has received high ratings and reviews from both experts and users, making it a reliable and trustworthy option for your dental health needs.</li></ul>"
+          }
+        },
+        "50b2e22c-1738-465e-bca6-56f8c54e56dd": {
+          "type": "tab",
+          "settings": {
+            "title": "Whats in the box?",
+            "content": "<ul><li><strong>1x Flosser Brush Tips -</strong> to floss and brush at the same time so you never miss a session</li><li><strong>1x Classic Orthodontic Tip -</strong> the basic water flosser tip to clean in between teeth and braces</li><li><strong>1x Jet Tip -</strong> strongest tip for blasting away the toughest of plaque</li><li><strong>1x Hook Tip -</strong> designed to get the tough to reach plaque hiding behind your teeth</li><li><strong>1x Gumline Tip -</strong> softer tip designed for cleaning the gum lining and preventing gum disease</li><li><strong>1x Tongue Tip -</strong> to clean out your tongue and eliminate bad breath</li><li><strong>1x Travel Bag -</strong> Bring your Puur smile anywhere with the included travel bag</li><li><strong>1x Gift Box -</strong> beautiful package to store the product or gift it</li></ul>",
+            "page": ""
+          }
+        },
+        "e9056230-9282-4465-82e8-92c52c343287": {
+          "type": "tab",
+          "settings": {
+            "title": "Shipping information",
+            "content": "<p>Please allow 3 - 5 business days for delivery in the United States, and 5 - 7 business days for delivery in Canada. Please allow 9 - 15 business days for delivery in all other regions.</p>",
+            "page": ""
+          }
+        },
+        "4e170d98-d965-49f2-9627-509a84caee43": {
+          "type": "tab",
+          "disabled": true,
+          "settings": {
+            "title": "Shipping information",
+            "content": "<p>We offer free tracked shipping on all orders.</p><p>Available 24/7 for any questions at support@silklyteeth.co</p><p>Domestic US - 5-10 business days</p><p>International - 10-15 business days</p>",
+            "page": ""
+          }
+        },
+        "495c5158-06b7-4113-9045-28030d897bdd": {
+          "type": "text",
+          "disabled": true,
+          "settings": {
+            "text": "Text block"
+          }
+        },
+        "aa47faf3-82e9-44c8-b9a9-46f62909dfea": {
+          "type": "text",
+          "disabled": true,
+          "settings": {
+            "text": "Text block"
+          }
+        },
+        "4af05eb7-f99e-45d3-873e-b5004a19a438": {
+          "type": "size_chart",
+          "disabled": true,
+          "settings": {
+            "size_chart": ""
+          }
+        }
+      },
+      "block_order": [
+        "5ec483ec-ebac-4e76-a4af-db25e3ec6cd4",
+        "ea430068-684e-4f37-8399-2fca0a02a1ee",
+        "price",
+        "21a845ce-0f0a-4810-a57e-c5da985e022f",
+        "9e0e8ec9-e538-445a-a5d9-d2e212110967",
+        "quantity_selector_YfQCyR",
+        "buy_buttons",
+        "custom_Cp8yaW",
+        "309239f2-3cc5-4e34-9855-59b99c5dd7be",
+        "custom_GzyemR",
+        "58aefb36-e6f9-47aa-85af-066f169be2a8",
+        "50b2e22c-1738-465e-bca6-56f8c54e56dd",
+        "e9056230-9282-4465-82e8-92c52c343287",
+        "4e170d98-d965-49f2-9627-509a84caee43",
+        "495c5158-06b7-4113-9045-28030d897bdd",
+        "aa47faf3-82e9-44c8-b9a9-46f62909dfea",
+        "4af05eb7-f99e-45d3-873e-b5004a19a438"
+      ],
+      "settings": {
+        "sku_enable": false,
+        "enable_skip_cart": true,
+        "image_position": "left",
+        "image_size": "small",
+        "product_zoom_enable": true,
+        "thumbnail_position": "below",
+        "thumbnail_height": "flexible",
+        "thumbnail_arrows": false,
+        "mobile_layout": "full",
+        "enable_video_looping": true,
+        "product_video_style": "muted"
+      }
+    },
+    "ilan_badge_Miz49K": {
+      "type": "ilan-badge",
+      "settings": {
+        "para1": "As seen on",
+        "Img1": "shopify://shop_images/byrdie.svg",
+        "Img2": "shopify://shop_images/womenshealth.svg",
+        "Img3": "shopify://shop_images/people.svg",
+        "Img4": "shopify://shop_images/good-housekeeping.svg"
+      }
+    },
+    "ilan_floss_slider_pndbnx": {
+      "type": "ilan-floss-slider",
+      "blocks": {
+        "slider_b6icXE": {
+          "type": "slider",
+          "settings": {
+            "Img1": "shopify://shop_images/GIF-ALL-IN-ONEDENTALCLEANINGDEVICE3V2-ezgif.com-optimize.gif"
+          }
+        },
+        "slider_im7aTb": {
+          "type": "slider",
+          "settings": {
+            "Img1": "shopify://shop_images/GIF-ALL-IN-ONEDENTALCLEANINGDEVICE6V2-ezgif.com-optimize.gif"
+          }
+        },
+        "slider_6dtRnM": {
+          "type": "slider",
+          "settings": {
+            "Img1": "shopify://shop_images/GIF-ALL-IN-ONEDENTALCLEANINGDEVICE4V2-ezgif.com-optimize.gif"
+          }
+        },
+        "slider_cifVrG": {
+          "type": "slider",
+          "settings": {
+            "Img1": "shopify://shop_images/ONEDENTALCLEA.gif"
+          }
+        },
+        "slider_KzMjh9": {
+          "type": "slider",
+          "settings": {
+            "Img1": "shopify://shop_images/GIF-ALL-IN-ONEDENTALCLEANINGDEVICE5V2-ezgif.com-optimize.gif"
+          }
+        },
+        "slider_LhikQX": {
+          "type": "slider",
+          "settings": {
+            "Img1": "shopify://shop_images/GIF-ALL-IN-ONEDENTALCLEANINGDEVICE1V2-ezgif.com-optimize.gif"
+          }
+        },
+        "slider_qUGEwn": {
+          "type": "slider",
+          "settings": {
+            "Img1": "shopify://shop_images/GIF-ALL-IN-ONEDENTALCLEANINGDEVICE7V2-ezgif.com-optimize.gif"
+          }
+        }
+      },
+      "block_order": [
+        "slider_b6icXE",
+        "slider_im7aTb",
+        "slider_6dtRnM",
+        "slider_cifVrG",
+        "slider_KzMjh9",
+        "slider_LhikQX",
+        "slider_qUGEwn"
+      ],
+      "settings": {
+        "para1": "All-In-One Aental Cleaning Device",
+        "para2": "Remove Hard Plaque, Eliminate Bad Breath, And Whiten Your Teeth"
+      }
+    },
+    "ilan_real_result_i3FRhD": {
+      "type": "ilan-real-result",
+      "settings": {
+        "para1": "Real People Real Results",
+        "Img1": "shopify://shop_images/25-01-02-pdp-images-before-after-2.jpg",
+        "Img2": "shopify://shop_images/25-01-02-pdp-images-before-after-3.jpg",
+        "Img3": "shopify://shop_images/25-01-02-pdp-images-before-after_2a9d4a58-150c-4bd9-8785-1cec429d8ce0.jpg",
+        "Img4": "shopify://shop_images/25-01-02-pdp-images-before-after-4.jpg"
+      }
+    },
+    "ilan_benefits_ey7fkQ": {
+      "type": "ilan-benefits",
+      "blocks": {
+        "slider_4YLH4C": {
+          "type": "slider",
+          "settings": {
+            "Img1": "shopify://shop_images/GIF-Benefitssection-flosserbrushhead-ezgif.com-optimize.gif",
+            "para2": "Flosser Brush Head",
+            "para3": "Combines electric brushing and powerful water flossing for a complete clean."
+          }
+        },
+        "slider_yxGfmH": {
+          "type": "slider",
+          "settings": {
+            "Img1": "shopify://shop_images/GIF-Benefitssection-adjustablepressure-ezgif.com-optimize.gif",
+            "para2": "Adjustable Water Pressure",
+            "para3": "Gentle yet powerful cleaning tailored to your gums."
+          }
+        },
+        "slider_GMDFRz": {
+          "type": "slider",
+          "settings": {
+            "Img1": "shopify://shop_images/GIF-Benefitssection-Detachable300mlTank-ezgif.com-optimize.gif",
+            "para2": "Detachable 300ml Tank",
+            "para3": "Clean longer without constant refills. Easy to detach and clean."
+          }
+        },
+        "slider_fKCMtH": {
+          "type": "slider",
+          "settings": {
+            "Img1": "shopify://shop_images/GIF-Benefitssection-portableandwaterproof-ezgif.com-optimize.gif",
+            "para2": "Portable & Waterproof",
+            "para3": "Take it anywhere with 40-day battery life and IPX7 waterproofing."
+          }
+        },
+        "slider_6H6RwW": {
+          "type": "slider",
+          "settings": {
+            "Img1": "shopify://shop_images/GIF-Benefitssection-flossdroptechnology-ezgif.com-optimize.gif",
+            "para2": "FlossDrops Technology",
+            "para3": "Natural cleaning infused with xylitol and essential oils."
+          }
+        }
+      },
+      "block_order": [
+        "slider_4YLH4C",
+        "slider_yxGfmH",
+        "slider_GMDFRz",
+        "slider_fKCMtH",
+        "slider_6H6RwW"
+      ],
+      "settings": {
+        "para1": "5 Reasons Why Millions Are Switching to Puur Smile"
+      }
+    },
+    "ilan_table_QNJw6z": {
+      "type": "ilan-table",
+      "blocks": {
+        "block_LX3QyQ": {
+          "type": "block",
+          "disabled": true,
+          "settings": {
+            "feature-1": "Feature",
+            "store-1": "Puur Smile Flosser",
+            "store-2": "Other Flossers",
+            "store-3": "Traditional Floss"
+          }
+        },
+        "block_nh9aDL": {
+          "type": "block",
+          "settings": {
+            "feature-1": "Water Pressure Modes",
+            "store-1": "5 adjustable settings",
+            "store-2": "1-2 basic settings",
+            "store-3": "N/A"
+          }
+        },
+        "block_VUf7BJ": {
+          "type": "block",
+          "settings": {
+            "feature-1": "Combined Brush + Flosser",
+            "store-1": "Yes",
+            "store-2": "No",
+            "store-3": "No"
+          }
+        },
+        "block_tPKQ3y": {
+          "type": "block",
+          "settings": {
+            "feature-1": "FlossDrop Technology",
+            "store-1": "Yes",
+            "store-2": "No",
+            "store-3": "No"
+          }
+        },
+        "block_HdCEqk": {
+          "type": "block",
+          "settings": {
+            "feature-1": "Portable with Long Battery",
+            "store-1": "Yes (40 days)",
+            "store-2": "No",
+            "store-3": "N/A"
+          }
+        },
+        "block_Xp7dNa": {
+          "type": "block",
+          "settings": {
+            "feature-1": "Multiple Attachments",
+            "store-1": "Yes (6 attachments)",
+            "store-2": "No",
+            "store-3": "No"
+          }
+        },
+        "block_N3arfK": {
+          "type": "block",
+          "settings": {
+            "feature-1": "",
+            "store-1": "",
+            "store-2": "",
+            "store-3": ""
+          }
+        }
+      },
+      "block_order": [
+        "block_LX3QyQ",
+        "block_nh9aDL",
+        "block_VUf7BJ",
+        "block_tPKQ3y",
+        "block_HdCEqk",
+        "block_Xp7dNa",
+        "block_N3arfK"
+      ],
+      "settings": {
+        "sub1": "Why Puur Smile Outshines Traditional Flossers",
+        "feature-11": "Feature",
+        "img-1": "shopify://shop_images/comparison-01.png",
+        "store-11": "Puur Smile",
+        "img-2": "shopify://shop_images/comparison-2.png",
+        "store-21": "Other Flossers",
+        "img-3": "shopify://shop_images/comparison-3.png",
+        "store-31": "Traditional Floss"
+      }
+    },
+    "ilan_stock_slider_TJBz66": {
+      "type": "ilan-stock-slider",
+      "blocks": {
+        "slider_CVycUL": {
+          "type": "slider",
+          "settings": {
+            "Img2": "shopify://shop_images/25-01-02-pdp-images-gift-02a.jpg"
+          }
+        },
+        "slider_ifrnF8": {
+          "type": "slider",
+          "settings": {
+            "Img2": "shopify://shop_images/25-01-02-pdp-images-gift-02b.jpg"
+          }
+        },
+        "slider_CViTWQ": {
+          "type": "slider",
+          "settings": {
+            "Img2": "shopify://shop_images/25-01-02-pdp-images-gift-02c.jpg"
+          }
+        },
+        "slider_XjNRgC": {
+          "type": "slider",
+          "settings": {
+            "Img2": "shopify://shop_images/25-01-02-pdp-images-gift-02d.jpg"
+          }
+        },
+        "slider_aNJqRz": {
+          "type": "slider",
+          "settings": {
+            "Img2": "shopify://shop_images/25-01-02-pdp-images-gift-02e.jpg"
+          }
+        },
+        "slider_AQHBFF": {
+          "type": "slider",
+          "settings": {
+            "Img2": "shopify://shop_images/25-01-02-pdp-images-gift-02f.jpg"
+          }
+        },
+        "slider_CwHB3a": {
+          "type": "slider",
+          "settings": {
+            "Img2": "shopify://shop_images/25-01-02-pdp-images-gift-02g.jpg"
+          }
+        }
+      },
+      "block_order": [
+        "slider_CVycUL",
+        "slider_ifrnF8",
+        "slider_CViTWQ",
+        "slider_XjNRgC",
+        "slider_aNJqRz",
+        "slider_AQHBFF",
+        "slider_CwHB3a"
+      ],
+      "settings": {
+        "para1": "An Offer You Can’t Refuse – Valued at Over $320 and Gets Better the More You Bundle",
+        "para2": "<p><strong>Gift 1: FlossDrops<br/></strong>(Value: $50)<strong><br/>FREE</strong></p>",
+        "para3": "Enhance your cleaning experience with our FlossDrops, packed with xylitol and essential oils for natural freshness.",
+        "Img1": "shopify://shop_images/25-01-02-pdp-images-gift-01.jpg",
+        "para4": "<p><strong>Gift 2: 6 Attachment<br/>Heads </strong>(Value: $40)<strong><br/>FREE</strong></p>",
+        "para5": "Tackle every cleaning need with attachments for brushing, flossing, tongue scraping, and even nasal care.",
+        "Img2": "shopify://shop_images/25-01-02-pdp-images-gift-02a.jpg",
+        "para6": "<p><strong>Gift 3:Travel Bag<br/></strong>(Value: $30)<strong><br/>FREE</strong></p>",
+        "para7": "Your portable oral care companion. Compact, stylish, and durable.",
+        "Img3": "shopify://shop_images/25-01-02-pdp-images-gift-03.jpg"
+      }
+    },
+    "ilan_complete_value_NnxUaP": {
+      "type": "ilan-complete-value",
+      "settings": {
+        "para1": "",
+        "Img1": "shopify://shop_images/25-01-02-pdp-ux-valentineall_today.jpg"
+      }
+    },
+    "ilan_bundle_10_9Ge7Lg": {
+      "type": "ilan-bundle-10",
+      "settings": {
+        "sub1": "Bundle and Save – Exclusive Discounts for Today Only!"
+      }
+    },
+    "ilan_bundle_9_hjRQPM": {
+      "type": "ilan-bundle-9",
+      "disabled": true,
+      "settings": {
+        "sub1": "Bundle and Save – Exclusive Discounts for Today Only!"
+      }
+    },
+    "faq_zTk4TK": {
+      "type": "faq",
+      "blocks": {
+        "question_hCnKEi": {
+          "type": "question",
+          "settings": {
+            "title": "1. Is PuurSmile suitable for all ages?",
+            "text": "<p>Yes, PuurSmile is family-friendly and suitable for individuals of all ages. Its adjustable settings make it adaptable for children, adults, and seniors alike.</p>"
+          }
+        },
+        "question_HdHMgk": {
+          "type": "question",
+          "settings": {
+            "title": "2. Can PuurSmile replace traditional flossing?",
+            "text": "<p>PuurSmile is an effective alternative to traditional flossing, offering a more convenient and thorough way to clean between teeth and along the gumline.</p>"
+          }
+        },
+        "question_VH9amX": {
+          "type": "question",
+          "settings": {
+            "title": "3. How long does a full PuurSmile session take?",
+            "text": "<p>A full PuurSmile session takes approximately 3 minutes, making it an efficient addition to your daily oral care routine.</p>"
+          }
+        },
+        "question_fVMm86": {
+          "type": "question",
+          "settings": {
+            "title": "4. One of my attachments broke, what should I do?",
+            "text": "<p>In the event one or more of your attachments do not function please see our warranty page on how to get your free replacements.</p>"
+          }
+        },
+        "question_gr9BFj": {
+          "type": "question",
+          "settings": {
+            "title": "5. What sets PuurSmile apart from other water flossers",
+            "text": "<p>PuurSmile's industry-leading plaque reduction, intuitive design, and advanced features make it stand out, offering superior value for oral care enthusiasts.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "question_hCnKEi",
+        "question_HdHMgk",
+        "question_VH9amX",
+        "question_fVMm86",
+        "question_gr9BFj"
+      ],
+      "settings": {
+        "title": "FAQ"
+      }
+    },
+    "d92228ad-85fc-44e6-8417-60ad2ec7f770": {
+      "type": "rich-text-with-divider",
+      "blocks": {
+        "template--16665187254503__d92228ad-85fc-44e6-8417-60ad2ec7f770-1671744101360fe606-0": {
+          "type": "heading",
+          "settings": {
+            "title": "Try it at Home for 90 Days"
+          }
+        },
+        "template--16665187254503__d92228ad-85fc-44e6-8417-60ad2ec7f770-1671744101360fe606-1": {
+          "type": "text",
+          "settings": {
+            "enlarge_text": true,
+            "text": "<p>We are processing all the orders within 24 hours.<br/>Please allow 3 - 5 business days for delivery in the United States, and 5 - 10 business days for delivery in Canada. Please allow 7 - 14 business days for delivery in all other regions.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "template--16665187254503__d92228ad-85fc-44e6-8417-60ad2ec7f770-1671744101360fe606-0",
+        "template--16665187254503__d92228ad-85fc-44e6-8417-60ad2ec7f770-1671744101360fe606-1"
+      ],
+      "disabled": true,
+      "settings": {
+        "align_text": "center",
+        "narrow_column": true,
+        "divider": false
+      }
+    },
+    "sub": {
+      "type": "product-full-width",
+      "disabled": true,
+      "settings": {
+        "max_width": true
+      }
+    },
+    "product-recommendations": {
+      "type": "product-recommendations",
+      "disabled": true,
+      "settings": {
+        "show_product_recommendations": true,
+        "product_recommendations_heading": "You may also like",
+        "related_count": 5
+      }
+    },
+    "recently-viewed": {
+      "type": "recently-viewed",
+      "disabled": true,
+      "settings": {
+        "recent_count": 5
+      }
+    },
+    "collection-return": {
+      "type": "collection-return",
+      "disabled": true,
+      "settings": {}
+    },
+    "areviews_codes_new_i7gi4G": {
+      "type": "AreviewsCodes-New",
+      "settings": {
+        "hide_areviews_title_rating": false,
+        "areviews_theme_font": "inherit",
+        "areviews_stars_colors": "#f3c621",
+        "areviews_write_reviews_botton_color": "#373737"
+      }
+    },
+    "1629746450643786911": {
+      "type": "areviews-section",
+      "settings": {
+        "hide_areviews_title_rating": false,
+        "areviews_theme_font": "inherit",
+        "areviews_stars_colors": "#f3c621",
+        "areviews_write_reviews_botton_color": "#373737"
+      }
+    }
+  },
+  "order": [
+    "ilan_banner_EeMfXN",
+    "main",
+    "ilan_badge_Miz49K",
+    "ilan_floss_slider_pndbnx",
+    "ilan_real_result_i3FRhD",
+    "ilan_benefits_ey7fkQ",
+    "ilan_table_QNJw6z",
+    "ilan_stock_slider_TJBz66",
+    "ilan_complete_value_NnxUaP",
+    "ilan_bundle_10_9Ge7Lg",
+    "ilan_bundle_9_hjRQPM",
+    "faq_zTk4TK",
+    "d92228ad-85fc-44e6-8417-60ad2ec7f770",
+    "sub",
+    "product-recommendations",
+    "recently-viewed",
+    "collection-return",
+    "areviews_codes_new_i7gi4G",
+    "1629746450643786911"
+  ]
+}

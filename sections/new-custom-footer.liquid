@@ -1,0 +1,171 @@
+<footer class="custom-footer">
+  <div class="custom-footer__inner page-width">
+
+    <div class="custom-footer__logo">
+      {% if section.settings.footer_logo != blank %}
+        {{
+          section.settings.footer_logo
+          | image_url: width: 220
+          | image_tag:
+            loading: 'lazy',
+            alt: shop.name
+        }}
+      {% else %}
+        <img
+          src="{{ 'footer-Logo_697f4634-6ab8-45e9-ac55-1751bbb3dbec.png' | file_url }}"
+          alt="{{ shop.name }}"
+          loading="lazy"
+        >
+      {% endif %}
+    </div>
+
+    <div class="custom-footer__text">
+      <p>
+        At Puur Smile, we are committed to revolutionizing your oral care
+        routine. Our goal is to provide you with easy, effective, and
+        enjoyable solutions for a healthier and more beautiful smile. We
+        pour our heart and soul into every product and innovation,
+        ensuring that you experience the best in oral hygiene with
+        unmatched convenience.
+      </p>
+    </div>
+
+    <div class="custom-footer__links">
+      <a href="/policies/privacy-policy">Privacy Policy</a>
+      <a href="/policies/shipping-policy">Shipping Policy</a>
+    </div>
+
+    <div class="custom-footer__bottom">
+      <p>
+        ©2026 - Puursmile. All rights reserved.
+        <a href="/pages/terms-and-conditions">Terms and conditions</a>.
+        <a href="/policies/privacy-policy">Privacy policy</a>.
+      </p>
+    </div>
+
+  </div>
+</footer>
+
+<style>
+.custom-footer {
+  background: #0061A8;
+  color: #fff;
+  padding: 36px 20px 150px;
+  text-align: center;
+  margin-top: 30px;
+}
+
+.custom-footer__inner {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.custom-footer__logo {
+  margin-bottom: 28px;
+  height: 120px;
+}
+
+.custom-footer__logo img {
+  width: 120px;
+  max-width: 100%;
+  display: block;
+  margin: 0 auto;
+  height: 120px;
+}
+
+.custom-footer__text {
+  max-width: 500px;
+  margin: 0 auto 28px;
+}
+
+.custom-footer__text p {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.8;
+  color: rgba(255,255,255,0.92);
+  font-weight: 400;
+}
+
+.custom-footer__links {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 18px;
+  flex-wrap: wrap;
+  margin-bottom: 40px;
+}
+
+.custom-footer__links a {
+  color: rgba(255,255,255,0.92);
+  font-size: 13px;
+  text-decoration: underline;
+  transition: opacity 0.25s ease;
+}
+
+.custom-footer__links a:hover {
+  opacity: 0.8;
+}
+
+.custom-footer__bottom {
+  border-top: 1px solid rgba(255,255,255,0.35);
+  padding-top: 18px;
+}
+
+.custom-footer__bottom p {
+  margin: 0;
+  font-size: 11px;
+  color: rgba(255,255,255,0.75);
+  line-height: 1.6;
+}
+
+.custom-footer__bottom a {
+  color: rgba(255,255,255,0.75);
+  text-decoration: none;
+}
+
+.custom-footer__bottom a:hover {
+  text-decoration: underline;
+}
+
+@media screen and (max-width: 768px) {
+  .custom-footer {
+    padding: 30px 20px 200px;
+  }
+
+  .custom-footer__logo img {
+    width: 90px;
+  }
+
+  .custom-footer__text p {
+    font-size: 12px;
+    line-height: 1.7;
+  }
+
+  .custom-footer__links {
+    gap: 12px;
+    margin-bottom: 32px;
+  }
+
+  .custom-footer__bottom p {
+    font-size: 10px;
+  }
+}
+</style>
+
+{% schema %}
+{
+  "name": "Custom Footer",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "footer_logo",
+      "label": "Footer Logo"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Custom Footer"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,82 @@
+
+  
+    <div
+      
+      style="--bs:solid;--bw:0px 0px 0px 0px;--bc:#EFEFEF;--shadow:none;--d:none;--d-mobile:block;--d-tablet:none;--op:100%;--bblr:16px;--bbrr:16px;--btlr:16px;--btrr:16px;--bgc:transparent;--bgc-mobile:#ffffff;--bgi:url();--bgi-mobile:url();--bgp:50% 50%;--bgp-mobile:50% 50%;--bgs:cover;--bgs-mobile:cover;--bgr:no-repeat;--bgr-mobile:no-repeat;--bga:scroll;--bga-mobile:scroll;--ta:left;--ta-mobile:left"
+      data-keep-class="true"
+      class="gwKnU2e72V "
+    ><div><div class="product-description-1">
+   <span class="tab-data-mobile-1">
+      <img id="tab-img-mobile-1" src="https://cdn.shopify.com/s/files/1/0735/4672/7723/files/Frame_1214135611_7.png?v=1708726229" alt="">
+      <p><span class="bold-mobile-1">Flosser Brush (2x)</span></br>Get your teeth silky clean in just 2 minutes!</br></p>
+    </span></br>
+    <img id="myImg-mobile" src="https://cdn.shopify.com/s/files/1/0735/4672/7723/files/Tooth-Brush-ezgif.com-video-to-gif-converter.gif?v=1709674194" alt="">
+</div>
+<button onclick="mytoggleDescription()" id="mytoggleDescriptionBtn">See Image</button></div></div>
+  
+      <style id="custom-css-gwKnU2e72V">
+        .gwKnU2e72V{
+    width: 90%;
+    position: relative;
+    left: 4.5%;
+}
+.product-description-1 {
+    max-height: 95px;
+    overflow: hidden;
+    transition: max-height 0.5s ease;
+  }
+.product-description-1 p{
+    font-size: 16px;
+    font-family: 'Inter';
+    /*font-weight: 600;*/
+    color: #171A21;
+    /*padding: 20px;*/
+}
+#mytoggleDescriptionBtn{
+    font-size: 16px;
+    color: #0CB1A9;
+    font-weight: 600;
+    text-decoration: underline;
+    padding: 10px 20px 20px 95px;
+}
+ .tab-data-mobile-1{
+    display: flex;
+    column-gap: 20px;
+    padding: 20px 20px 10px 20px;
+  }
+ .tab-data-mobile-1 img{
+    width: 56px;
+    height: 56px;
+}
+span.bold-mobile-1 {
+    font-size: 18px;
+    font-weight: 700;
+    font-family: 'Inter';
+}
+      </style>
+    
+      <script id="custom-js-gwKnU2e72V">
+        try {
+          document.addEventListener("DOMContentLoaded", function() {
+    var description = document.querySelector('.product-description-1');
+    var btn = document.getElementById('mytoggleDescriptionBtn');
+    
+    description.style.maxHeight = description.scrollHeight + 'px';
+    btn.textContent = 'Close Image';
+});
+
+function mytoggleDescription() {
+    var description = document.querySelector('.product-description-1');
+    var btn = document.getElementById('mytoggleDescriptionBtn');
+    
+    if (description.style.maxHeight) {
+      description.style.maxHeight = null;
+      btn.textContent = 'See Image';
+    } else {
+      description.style.maxHeight = description.scrollHeight + 'px';
+      btn.textContent = 'Close Image';
+    }
+}
+        } catch(err){}
+      </script>
+    

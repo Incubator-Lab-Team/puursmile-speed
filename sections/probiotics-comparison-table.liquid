@@ -1,0 +1,815 @@
+{% liquid
+  assign bg_mode = section.settings.bg_mode
+  assign bg_color = section.settings.bg_color
+  assign gradient_color_1 = section.settings.gradient_color_1
+  assign gradient_color_2 = section.settings.gradient_color_2
+  assign gradient_angle = section.settings.gradient_angle
+  assign text_color = section.settings.text_color
+  assign max_width = section.settings.max_width
+  assign padding_top = section.settings.padding_top
+  assign padding_bottom = section.settings.padding_bottom
+  assign section_heading = section.settings.section_heading
+
+  assign left_card_bg = section.settings.left_card_bg
+  assign right_card_bg = section.settings.right_card_bg
+  assign left_title = section.settings.left_title
+  assign right_title = section.settings.right_title
+  assign left_image = section.settings.left_image
+  assign right_image = section.settings.right_image
+
+  assign card_radius = section.settings.card_radius
+  assign card_gap = section.settings.card_gap
+  assign row_padding_y = section.settings.row_padding_y
+  assign divider_color = section.settings.divider_color
+
+  assign check_bg = section.settings.check_bg
+  assign check_color = section.settings.check_color
+  assign cross_bg = section.settings.cross_bg
+  assign cross_color = section.settings.cross_color
+
+  assign button_label = section.settings.button_label
+  assign button_link = section.settings.button_link
+  assign button_bg = section.settings.button_bg
+  assign button_text = section.settings.button_text
+
+  assign money_back_text = section.settings.money_back_text
+  assign money_back_icon = section.settings.money_back_icon
+%}
+
+<section
+  id="ProbioticsComparisonTable-{{ section.id }}"
+  class="probiotics-comparison-table"
+  style="
+    --text-color: {{ text_color }};
+    --max-width: {{ max_width }}px;
+    --pt: {{ padding_top }}px;
+    --pb: {{ padding_bottom }}px;
+    --left-card-bg: {{ left_card_bg }};
+    --right-card-bg: {{ right_card_bg }};
+    --card-radius: {{ card_radius }}px;
+    --card-gap: {{ card_gap }}px;
+    --row-padding-y: {{ row_padding_y }}px;
+    --divider-color: {{ divider_color }};
+    --check-bg: {{ check_bg }};
+    --check-color: {{ check_color }};
+    --cross-bg: {{ cross_bg }};
+    --cross-color: {{ cross_color }};
+    --button-bg: {{ button_bg }};
+    --button-text: {{ button_text }};
+    {% if bg_mode == 'gradient' %}
+      --section-bg: linear-gradient({{ gradient_angle }}deg, {{ gradient_color_1 }}, {{ gradient_color_2 }});
+    {% else %}
+      --section-bg: {{ bg_color }};
+    {% endif %}
+  "
+>
+  <div class="probiotics-comparison-table__inner">
+    {% if section_heading != blank %}
+      <h2 class="probiotics-comparison-table__heading">{{ section_heading }}</h2>
+    {% endif %}
+
+    <div class="probiotics-comparison-table__grid">
+      <div class="probiotics-comparison-table__card probiotics-comparison-table__card--left">
+        <div class="probiotics-comparison-table__card-head">
+          {% if left_image != blank %}
+            <div class="probiotics-comparison-table__card-image-wrap">
+              {{
+                left_image
+                | image_url: width: 700
+                | image_tag:
+                  loading: 'lazy',
+                  widths: '180, 260, 360, 500, 700',
+                  sizes: '(min-width: 990px) 240px, 170px',
+                  class: 'probiotics-comparison-table__card-image',
+                  alt: left_title
+              }}
+            </div>
+          {% endif %}
+
+          {% if left_title != blank %}
+            <div class="probiotics-comparison-table__card-title">{{ left_title }}</div>
+          {% endif %}
+        </div>
+
+        <div class="probiotics-comparison-table__rows">
+          {% for block in section.blocks %}
+            {% liquid
+              assign left_text = block.settings.left_text | strip
+              assign left_status = block.settings.left_status
+            %}
+
+            {% if left_text != blank %}
+              <div class="probiotics-comparison-table__row" {{ block.shopify_attributes }}>
+                <div class="probiotics-comparison-table__status probiotics-comparison-table__status--{{ left_status }}">
+                  {% if left_status == 'check' %}
+                    <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                      <path d="M8.3 13.6L4.9 10.2L3.8 11.3L8.3 15.8L16.2 7.9L15.1 6.8L8.3 13.6Z" fill="currentColor"></path>
+                    </svg>
+                  {% else %}
+                    <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                      <path d="M6.2 6.2L13.8 13.8M13.8 6.2L6.2 13.8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path>
+                    </svg>
+                  {% endif %}
+                </div>
+
+                <div class="probiotics-comparison-table__row-text">{{ left_text }}</div>
+              </div>
+            {% endif %}
+          {% endfor %}
+        </div>
+      </div>
+
+      <div class="probiotics-comparison-table__card probiotics-comparison-table__card--right">
+        <div class="probiotics-comparison-table__card-head">
+          {% if right_image != blank %}
+            <div class="probiotics-comparison-table__card-image-wrap">
+              {{
+                right_image
+                | image_url: width: 700
+                | image_tag:
+                  loading: 'lazy',
+                  widths: '180, 260, 360, 500, 700',
+                  sizes: '(min-width: 990px) 240px, 170px',
+                  class: 'probiotics-comparison-table__card-image',
+                  alt: right_title
+              }}
+            </div>
+          {% endif %}
+
+          {% if right_title != blank %}
+            <div class="probiotics-comparison-table__card-title">{{ right_title }}</div>
+          {% endif %}
+        </div>
+
+        <div class="probiotics-comparison-table__rows">
+          {% for block in section.blocks %}
+            {% liquid
+              assign right_text = block.settings.right_text | strip
+              assign right_status = block.settings.right_status
+            %}
+
+            {% if right_text != blank %}
+              <div class="probiotics-comparison-table__row">
+                <div class="probiotics-comparison-table__status probiotics-comparison-table__status--{{ right_status }}">
+                  {% if right_status == 'check' %}
+                    <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                      <path d="M8.3 13.6L4.9 10.2L3.8 11.3L8.3 15.8L16.2 7.9L15.1 6.8L8.3 13.6Z" fill="currentColor"></path>
+                    </svg>
+                  {% else %}
+                    <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                      <path d="M6.2 6.2L13.8 13.8M13.8 6.2L6.2 13.8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path>
+                    </svg>
+                  {% endif %}
+                </div>
+
+                <div class="probiotics-comparison-table__row-text">{{ right_text }}</div>
+              </div>
+            {% endif %}
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+
+    {% if button_label != blank and button_link != blank %}
+      <div class="probiotics-comparison-table__cta">
+        <a href="{{ button_link }}" class="probiotics-comparison-table__button">
+          {{ button_label }}
+        </a>
+      </div>
+    {% endif %}
+
+    {% if money_back_text != blank %}
+      <div class="probiotics-comparison-table__guarantee">
+        {% if money_back_icon != blank %}
+          {{
+            money_back_icon
+            | image_url: width: 40
+            | image_tag:
+              loading: 'lazy',
+              widths: '20, 40, 60',
+              sizes: '20px',
+              class: 'probiotics-comparison-table__guarantee-icon'
+          }}
+        {% else %}
+          <svg class="probiotics-comparison-table__guarantee-icon probiotics-comparison-table__guarantee-icon--svg" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path d="M10 1.5L16.5 4V9.2C16.5 13.2 13.95 16.75 10 18.5C6.05 16.75 3.5 13.2 3.5 9.2V4L10 1.5Z" fill="currentColor"></path>
+            <path d="M8.7 11.9L6.7 9.95L5.7 10.95L8.7 13.95L14.3 8.35L13.3 7.35L8.7 11.9Z" fill="white"></path>
+          </svg>
+        {% endif %}
+        <span>{{ money_back_text }}</span>
+      </div>
+    {% endif %}
+  </div>
+</section>
+
+<style>
+  #ProbioticsComparisonTable-{{ section.id }} {
+    background: var(--section-bg);
+    color: var(--text-color);
+    padding-top: var(--pt);
+    padding-bottom: var(--pb);
+  }
+
+  #ProbioticsComparisonTable-{{ section.id }} .probiotics-comparison-table__inner {
+    max-width: var(--max-width);
+    margin: 0 auto;
+    padding-left: 24px;
+    padding-right: 24px;
+  }
+
+  #ProbioticsComparisonTable-{{ section.id }} .probiotics-comparison-table__heading {
+    margin: 0 0 56px;
+    text-align: center;
+    font-family: Roboto, sans-serif;
+    font-size: 32px;
+    line-height: 1.2;
+    font-weight: 700;
+    text-transform: none;
+    color: #ffffff;
+    max-width: 760px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  #ProbioticsComparisonTable-{{ section.id }} .probiotics-comparison-table__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: var(--card-gap);
+    max-width: 860px;
+    margin: 50px auto 0;
+    align-items: start;
+  }
+
+  #ProbioticsComparisonTable-{{ section.id }} .probiotics-comparison-table__card {
+    overflow: visible;
+    border-radius: var(--card-radius);
+  }
+
+  #ProbioticsComparisonTable-{{ section.id }} .probiotics-comparison-table__card--left {
+    background: var(--left-card-bg);
+  }
+
+  #ProbioticsComparisonTable-{{ section.id }} .probiotics-comparison-table__card--right {
+    background: var(--right-card-bg);
+  }
+
+  #ProbioticsComparisonTable-{{ section.id }} .probiotics-comparison-table__card-head {
+    padding: 0 24px;
+    text-align: center;
+    min-height: 188px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: center;
+    position: relative;
+    margin-top: -40px;
+  }
+
+  #ProbioticsComparisonTable-{{ section.id }} .probiotics-comparison-table__card-image-wrap {
+    margin-top: -44px;
+    margin-bottom: 10px;
+    position: relative;
+    z-index: 2;
+  }
+
+  #ProbioticsComparisonTable-{{ section.id }} .probiotics-comparison-table__card-image {
+    width: auto;
+    max-width: 200px;
+    max-height: 150px;
+    display: block;
+    object-fit: contain;
+  }
+
+  #ProbioticsComparisonTable-{{ section.id }} .probiotics-comparison-table__card-title {
+    font-family: Roboto, sans-serif;
+    font-size: 18px;
+    line-height: 1.25;
+    font-weight: 700;
+    text-transform: none;
+    color: #2b2b2b;
+    max-width: 220px;
+  }
+
+  #ProbioticsComparisonTable-{{ section.id }} .probiotics-comparison-table__row {
+    min-height: 74px;
+    padding: var(--row-padding-y) 18px;
+    border-bottom: 1px solid var(--divider-color);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    text-align: center;
+  }
+
+  #ProbioticsComparisonTable-{{ section.id }} .probiotics-comparison-table__status {
+    width: 20px;
+    height: 20px;
+    border-radius: 999px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 20px;
+  }
+
+  #ProbioticsComparisonTable-{{ section.id }} .probiotics-comparison-table__status svg {
+    width: 12px;
+    height: 12px;
+    display: block;
+  }
+
+  #ProbioticsComparisonTable-{{ section.id }} .probiotics-comparison-table__status--check {
+    background: var(--check-bg);
+    color: var(--check-color);
+  }
+
+  #ProbioticsComparisonTable-{{ section.id }} .probiotics-comparison-table__status--cross {
+    background: var(--cross-bg);
+    color: var(--cross-color);
+  }
+
+  #ProbioticsComparisonTable-{{ section.id }} .probiotics-comparison-table__row-text {
+    font-family: Roboto, sans-serif;
+    font-size: 14px;
+    line-height: 1.35;
+    font-weight: 400;
+    text-transform: none;
+    color: #1b1b1b;
+    max-width: 260px;
+  }
+
+  #ProbioticsComparisonTable-{{ section.id }} .probiotics-comparison-table__cta {
+    margin-top: 36px;
+    text-align: center;
+  }
+
+  #ProbioticsComparisonTable-{{ section.id }} .probiotics-comparison-table__button {
+    min-width: 430px;
+    min-height: 56px;
+    padding: 16px 34px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    border-radius: 999px;
+    background: var(--button-bg);
+    color: var(--button-text);
+    font-family: Roboto, sans-serif;
+    font-size: 18px;
+    line-height: 1;
+    font-weight: 700;
+    text-transform: none;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.14);
+    transition: transform 0.2s ease, opacity 0.2s ease;
+  }
+
+  #ProbioticsComparisonTable-{{ section.id }} .probiotics-comparison-table__button:hover {
+    transform: translateY(-1px);
+    opacity: 0.92;
+  }
+
+  #ProbioticsComparisonTable-{{ section.id }} .probiotics-comparison-table__guarantee {
+    margin-top: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    font-family: Roboto, sans-serif;
+    font-size: 16px;
+    line-height: 1.4;
+    font-weight: 400;
+    color: #ffffff;
+    text-transform: none;
+    text-align: center;
+  }
+
+  #ProbioticsComparisonTable-{{ section.id }} .probiotics-comparison-table__guarantee-icon {
+    width: 18px;
+    height: 18px;
+    display: block;
+    flex: 0 0 18px;
+  }
+
+  #ProbioticsComparisonTable-{{ section.id }} .probiotics-comparison-table__guarantee-icon--svg {
+    color: #e7f2ea;
+  }
+
+  @media screen and (max-width: 989px) {
+    #ProbioticsComparisonTable-{{ section.id }} .probiotics-comparison-table__grid {
+      max-width: none;
+      gap: 10px;
+    }
+
+    #ProbioticsComparisonTable-{{ section.id }} .probiotics-comparison-table__card-image {
+      max-width: 145px;
+      max-height: 112px;
+    }
+
+    #ProbioticsComparisonTable-{{ section.id }} .probiotics-comparison-table__card-head {
+      min-height: 172px;
+    }
+  }
+
+  @media screen and (max-width: 749px) {
+    #ProbioticsComparisonTable-{{ section.id }} .probiotics-comparison-table__inner {
+      padding-left: 16px;
+      padding-right: 16px;
+    }
+
+    #ProbioticsComparisonTable-{{ section.id }} .probiotics-comparison-table__heading {
+      font-size: 28px;
+      margin-bottom: 42px;
+    }
+
+    #ProbioticsComparisonTable-{{ section.id }} .probiotics-comparison-table__grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 0;
+        max-width: 100%;
+        margin-top: 100px;
+    }
+
+    #ProbioticsComparisonTable-{{ section.id }} .probiotics-comparison-table__card-head {
+      min-height: 168px;
+      padding-left: 16px;
+      padding-right: 16px;
+        margin-top: -80px;
+    }
+
+    #ProbioticsComparisonTable-{{ section.id }} .probiotics-comparison-table__card-image-wrap {
+      margin-top: -36px;
+      margin-bottom: 10px;
+    }
+
+    #ProbioticsComparisonTable-{{ section.id }} .probiotics-comparison-table__card-image {
+      max-width: 200px;
+      max-height: 120px;
+    }
+
+    #ProbioticsComparisonTable-{{ section.id }} .probiotics-comparison-table__row {
+      min-height: 68px;
+      padding-left: 14px;
+      padding-right: 14px;
+    }
+
+    #ProbioticsComparisonTable-{{ section.id }} .probiotics-comparison-table__button {
+      width: 100%;
+      min-width: 0;
+      min-height: 54px;
+      font-size: 16px;
+      padding-left: 20px;
+      padding-right: 20px;
+    }
+
+    #ProbioticsComparisonTable-{{ section.id }} .probiotics-comparison-table__guarantee {
+      font-size: 14px;
+    }
+    
+  #ProbioticsComparisonTable-{{ section.id }} .probiotics-comparison-table__row-text {
+    max-width: 150px;
+  }
+  }
+
+  @media screen and (max-width: 510px) {
+  #ProbioticsComparisonTable-{{ section.id }} .probiotics-comparison-table__row-text {
+        max-width: 70%;
+  }
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Probiotics Comparison",
+  "tag": "section",
+  "class": "section section-probiotics-comparison-table",
+  "settings": [
+    {
+      "type": "text",
+      "id": "section_heading",
+      "label": "Section heading",
+      "default": "Why PuurSmile Outperforms Traditional Oral Care"
+    },
+    {
+      "type": "select",
+      "id": "bg_mode",
+      "label": "Background type",
+      "default": "gradient",
+      "options": [
+        { "value": "solid", "label": "Solid color" },
+        { "value": "gradient", "label": "Gradient" }
+      ]
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Background color",
+      "default": "#0B545C"
+    },
+    {
+      "type": "color",
+      "id": "gradient_color_1",
+      "label": "Gradient color 1",
+      "default": "#0B545C"
+    },
+    {
+      "type": "color",
+      "id": "gradient_color_2",
+      "label": "Gradient color 2",
+      "default": "#17B28F"
+    },
+    {
+      "type": "range",
+      "id": "gradient_angle",
+      "label": "Gradient angle",
+      "min": 0,
+      "max": 360,
+      "step": 5,
+      "unit": "deg",
+      "default": 135
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Base text color",
+      "default": "#111111"
+    },
+    {
+      "type": "range",
+      "id": "max_width",
+      "label": "Section max width",
+      "min": 1000,
+      "max": 1800,
+      "step": 20,
+      "unit": "px",
+      "default": 1440
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Padding top",
+      "min": 0,
+      "max": 220,
+      "step": 4,
+      "unit": "px",
+      "default": 68
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Padding bottom",
+      "min": 0,
+      "max": 220,
+      "step": 4,
+      "unit": "px",
+      "default": 64
+    },
+    {
+      "type": "header",
+      "content": "Left card"
+    },
+    {
+      "type": "image_picker",
+      "id": "left_image",
+      "label": "Left product image"
+    },
+    {
+      "type": "text",
+      "id": "left_title",
+      "label": "Left title",
+      "default": "PuurSmile"
+    },
+    {
+      "type": "color",
+      "id": "left_card_bg",
+      "label": "Left card background",
+      "default": "#E4EFE3"
+    },
+    {
+      "type": "header",
+      "content": "Right card"
+    },
+    {
+      "type": "image_picker",
+      "id": "right_image",
+      "label": "Right product image"
+    },
+    {
+      "type": "text",
+      "id": "right_title",
+      "label": "Right title",
+      "default": "Traditional Oral Products"
+    },
+    {
+      "type": "color",
+      "id": "right_card_bg",
+      "label": "Right card background",
+      "default": "#F5F5F5"
+    },
+    {
+      "type": "header",
+      "content": "Layout"
+    },
+    {
+      "type": "range",
+      "id": "card_gap",
+      "label": "Gap between cards",
+      "min": 8,
+      "max": 40,
+      "step": 2,
+      "unit": "px",
+      "default": 8
+    },
+    {
+      "type": "range",
+      "id": "card_radius",
+      "label": "Card radius",
+      "min": 0,
+      "max": 24,
+      "step": 1,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "row_padding_y",
+      "label": "Row vertical padding",
+      "min": 8,
+      "max": 24,
+      "step": 1,
+      "unit": "px",
+      "default": 11
+    },
+    {
+      "type": "color",
+      "id": "divider_color",
+      "label": "Row divider color",
+      "default": "#CFCFCF"
+    },
+    {
+      "type": "header",
+      "content": "Icons"
+    },
+    {
+      "type": "color",
+      "id": "check_bg",
+      "label": "Check icon background",
+      "default": "#67C4B7"
+    },
+    {
+      "type": "color",
+      "id": "check_color",
+      "label": "Check icon color",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "color",
+      "id": "cross_bg",
+      "label": "Cross icon background",
+      "default": "#717A82"
+    },
+    {
+      "type": "color",
+      "id": "cross_color",
+      "label": "Cross icon color",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "header",
+      "content": "Button"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button label",
+      "default": "SHOP NOW"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Button link"
+    },
+    {
+      "type": "color",
+      "id": "button_bg",
+      "label": "Button background",
+      "default": "#DDEBDD"
+    },
+    {
+      "type": "color",
+      "id": "button_text",
+      "label": "Button text color",
+      "default": "#0D5960"
+    },
+    {
+      "type": "header",
+      "content": "Money back guarantee"
+    },
+    {
+      "type": "image_picker",
+      "id": "money_back_icon",
+      "label": "Guarantee icon"
+    },
+    {
+      "type": "text",
+      "id": "money_back_text",
+      "label": "Guarantee text",
+      "default": "60-Day Money Back Guarantee"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "comparison_row",
+      "name": "Comparison row",
+      "settings": [
+        {
+          "type": "select",
+          "id": "left_status",
+          "label": "Left status",
+          "default": "check",
+          "options": [
+            { "value": "check", "label": "Check" },
+            { "value": "cross", "label": "Cross" }
+          ]
+        },
+        {
+          "type": "text",
+          "id": "left_text",
+          "label": "Left text",
+          "default": "Restores Oral Microbiome"
+        },
+        {
+          "type": "select",
+          "id": "right_status",
+          "label": "Right status",
+          "default": "cross",
+          "options": [
+            { "value": "check", "label": "Check" },
+            { "value": "cross", "label": "Cross" }
+          ]
+        },
+        {
+          "type": "text",
+          "id": "right_text",
+          "label": "Right text",
+          "default": "Focus on Eliminating Bacteria"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Probiotics Comparison",
+      "blocks": [
+        {
+          "type": "comparison_row",
+          "settings": {
+            "left_text": "Restores Oral Microbiome",
+            "right_text": "Focus on Eliminating Bacteria"
+          }
+        },
+        {
+          "type": "comparison_row",
+          "settings": {
+            "left_text": "Balance After Cleaning",
+            "right_text": "Designed to Kill 99.9% of Germs"
+          }
+        },
+        {
+          "type": "comparison_row",
+          "settings": {
+            "left_text": "Supports Beneficial Oral Bacteria",
+            "right_text": "Alcohol or Antiseptic Rinse"
+          }
+        },
+        {
+          "type": "comparison_row",
+          "settings": {
+            "left_text": "Activates in Saliva",
+            "right_text": "Short-Term Freshness"
+          }
+        },
+        {
+          "type": "comparison_row",
+          "settings": {
+            "left_text": "Built for Nightly Stability",
+            "right_text": "Stops at Cleaning"
+          }
+        },
+        {
+          "type": "comparison_row",
+          "settings": {
+            "left_text": "Completes the Routine",
+            "right_text": "Often Harsh or Drying"
+          }
+        },
+        {
+          "type": "comparison_row",
+          "settings": {
+            "left_text": "Gentle, Non-Burning Experience",
+            "right_text": ""
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

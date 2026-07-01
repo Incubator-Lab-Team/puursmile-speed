@@ -1,0 +1,127 @@
+<style>
+  .banner-section{
+    position: relative;
+  }
+  .banner-section .ilan-text{
+    position: absolute; 
+    bottom: 50%;
+    left: 10%;
+  }
+  .ilan-ban-mobile{
+    display: none;
+  }
+  .ban-text p{
+    margin-bottom: 6px;
+    line-height: normal;
+    font-size: 18px;
+  }
+  .ilan-ban-desktop{
+    width: 100%;
+    height: 100vh;
+    object-fit: cover; 
+  }
+  .ban-head P{
+    font-size: 22px; 
+  }
+  .ban-btn{
+    border: 1px solid #5FB0AA;
+    border-radius: 6px;
+    padding: 11px 10px;
+    width: 65%;
+    margin-top: 13px !important;
+    display: block;
+    text-align: center;
+    background: #5FB0AA;
+    color: #ffffff;
+    font-size: 18px;
+  }
+  .ban-btn:hover{
+    color: #ffffff;
+  }
+  @media only screen and (max-width: 768px){
+    .ilan-ban-desktop{
+      display: none;
+    }
+    .ilan-ban-mobile{
+      display: block;
+    }
+    .banner-section .ilan-text{
+      width: 100%;
+      bottom: 3%;
+      left: 0%;
+      padding: 10px;
+      text-align: center;
+      color: #ffffff;
+    }
+    .ban-btn{
+      width: 100%;
+      padding: 15px 10px;
+    }
+    .ban-head P{
+      font-size: 19px; 
+    }
+    .ban-text p{
+      font-size: 16px;
+      color: #5FB0AA;
+    }
+  }
+</style>
+
+<div class="banner-section">
+  
+  <div calss="ilan-ban-img">
+    <img class="ilan-ban-desktop" src = {{ section.settings.desktop_image | img_url: 'master' }}>
+    <img class="ilan-ban-mobile" src = {{ section.settings.mobile_image | img_url: 'master' }}>
+  </div>
+
+  <div class="ilan-text">
+    <span class="ban-head">{{ section.settings.richtext }}</span>
+    <span class="ban-text">{{ section.settings.sub1 }}</span>
+    <a class='ban-btn' href='{{ section.settings.link_url }}'>{{ section.settings.link_text }}</a>
+  </div>
+  
+</div>
+
+{% schema %}
+  {
+  "name": "ilan banner",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "desktop_image",
+      "label": "Desktop Image"
+    },
+    {
+      "type": "image_picker",
+      "id": "mobile_image",
+      "label": "Mobile Image"
+    },
+    {
+      "type": "richtext",
+      "id": "richtext",
+      "label": "Heading"
+    },
+    {
+      "type": "richtext",
+      "id": "sub1",
+      "label": "Subheading"
+    },
+    {
+      "type": "text",
+      "id": "link_text",
+      "label": "Button Lable",
+      "default": "BUY NOW"
+    },
+    {
+      "type": "url",
+      "id": "link_url",
+      "label": "Button link"
+    }
+  ],
+  "presets": [
+    {
+      "name": "ilan banner"
+    }
+  ]
+}  
+{% endschema %}

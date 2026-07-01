@@ -1,0 +1,662 @@
+{% comment %}
+  PuurSmile Comparison Table Section
+  - Fully editable via Shopify theme editor
+  - Supports up to 3 competitors + PuurSmile column
+  - Each row is configurable: label, value type (text/checkmark/x)
+  - Price row has special "badge" field for discount label
+{% endcomment %}
+
+<section
+  id="comparison-table-{{ section.id }}"
+  class="puursmile-comparison"
+  style="
+    background-color: {{ section.settings.bg_color }};
+    padding-top: {{ section.settings.padding_top }}px;
+    padding-bottom: {{ section.settings.padding_bottom }}px;
+  "
+>
+  <div class="puursmile-comparison__container">
+
+    {%- if section.settings.heading != blank -%}
+      <h2 class="puursmile-comparison__heading">{{ section.settings.heading }}</h2>
+    {%- endif -%}
+
+    <div class="puursmile-comparison__table-wrap">
+      <table class="puursmile-comparison__table">
+
+        <!-- HEADER ROW -->
+        <thead>
+          <tr>
+            <th class="puursmile-comparison__th puursmile-comparison__th--feature">
+              {{ section.settings.col_feature_label | default: 'Feature' }}
+            </th>
+
+            <!-- PuurSmile Column (highlighted) -->
+            <th class="puursmile-comparison__th puursmile-comparison__th--brand">
+              {%- if section.settings.brand_logo != blank -%}
+                <img
+                  src="{{ section.settings.brand_logo | img_url: '160x' }}"
+                  alt="{{ section.settings.brand_name }}"
+                  class="puursmile-comparison__brand-logo"
+                  width="80"
+                  height="auto"
+                  loading="lazy"
+                >
+              {%- else -%}
+                <span class="puursmile-comparison__brand-name">{{ section.settings.brand_name | default: 'PuurSmile' }}</span>
+              {%- endif -%}
+            </th>
+
+            <!-- Competitor 1 -->
+            {%- if section.settings.col1_label != blank -%}
+              <th class="puursmile-comparison__th puursmile-comparison__th--competitor">
+                {{ section.settings.col1_label }}
+              </th>
+            {%- endif -%}
+
+            <!-- Competitor 2 -->
+            {%- if section.settings.col2_label != blank -%}
+              <th class="puursmile-comparison__th puursmile-comparison__th--competitor">
+                {{ section.settings.col2_label }}
+              </th>
+            {%- endif -%}
+          </tr>
+        </thead>
+
+        <!-- DATA ROWS -->
+        <tbody>
+          {%- for block in section.blocks -%}
+            {%- if block.type == 'row' -%}
+              <tr class="puursmile-comparison__row" {{ block.shopify_attributes }}>
+
+                <!-- Feature Label -->
+                <td class="puursmile-comparison__td puursmile-comparison__td--label">
+                  {{ block.settings.feature_label }}
+                </td>
+
+                <!-- PuurSmile Value -->
+                <td class="puursmile-comparison__td puursmile-comparison__td--brand">
+                  {%- if block.settings.is_price_row -%}
+                    <span class="puursmile-comparison__price">{{ block.settings.brand_value }}</span>
+                    {%- if block.settings.price_badge != blank -%}
+                      <span class="puursmile-comparison__badge">{{ block.settings.price_badge }}</span>
+                    {%- endif -%}
+                  {%- elsif block.settings.brand_value_type == 'check' -%}
+                    <span class="puursmile-comparison__icon puursmile-comparison__icon--check" aria-label="Yes">
+                      {%- render 'puursmile-icon-check' -%}
+                    </span>
+                  {%- elsif block.settings.brand_value_type == 'x' -%}
+                    <span class="puursmile-comparison__icon puursmile-comparison__icon--x" aria-label="No">
+                      {%- render 'puursmile-icon-x' -%}
+                    </span>
+                  {%- else -%}
+                    <strong>{{ block.settings.brand_value }}</strong>
+                  {%- endif -%}
+                </td>
+
+                <!-- Competitor 1 Value -->
+                {%- if section.settings.col1_label != blank -%}
+                  <td class="puursmile-comparison__td puursmile-comparison__td--competitor">
+                    {%- if block.settings.col1_value_type == 'check' -%}
+                      <span class="puursmile-comparison__icon puursmile-comparison__icon--check" aria-label="Yes">
+                        {%- render 'puursmile-icon-check' -%}
+                      </span>
+                    {%- elsif block.settings.col1_value_type == 'x' -%}
+                      <span class="puursmile-comparison__icon puursmile-comparison__icon--x" aria-label="No">
+                        {%- render 'puursmile-icon-x' -%}
+                      </span>
+                    {%- else -%}
+                      {{ block.settings.col1_value }}
+                    {%- endif -%}
+                  </td>
+                {%- endif -%}
+
+                <!-- Competitor 2 Value -->
+                {%- if section.settings.col2_label != blank -%}
+                  <td class="puursmile-comparison__td puursmile-comparison__td--competitor">
+                    {%- if block.settings.col2_value_type == 'check' -%}
+                      <span class="puursmile-comparison__icon puursmile-comparison__icon--check" aria-label="Yes">
+                        {%- render 'puursmile-icon-check' -%}
+                      </span>
+                    {%- elsif block.settings.col2_value_type == 'x' -%}
+                      <span class="puursmile-comparison__icon puursmile-comparison__icon--x" aria-label="No">
+                        {%- render 'puursmile-icon-x' -%}
+                      </span>
+                    {%- else -%}
+                      {{ block.settings.col2_value }}
+                    {%- endif -%}
+                  </td>
+                {%- endif -%}
+
+              </tr>
+            {%- endif -%}
+          {%- endfor -%}
+        </tbody>
+
+      </table>
+    </div><!-- /.table-wrap -->
+
+  </div><!-- /.container -->
+</section>
+
+
+<!-- ============================================================
+     INLINE SVG ICONS (avoids snippet dependency if preferred)
+     You can move these to snippets/puursmile-icon-check.liquid
+     and snippets/puursmile-icon-x.liquid if you prefer.
+     ============================================================ -->
+<script>
+  // Inject SVG icons via JS so we avoid needing separate snippet files
+  document.querySelectorAll('#comparison-table-{{ section.id }} .puursmile-comparison__icon--check').forEach(function(el) {
+    el.innerHTML = '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="12" fill="#3B82F6"/><path d="M7 12.5L10.5 16L17 9" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  });
+  document.querySelectorAll('#comparison-table-{{ section.id }} .puursmile-comparison__icon--x').forEach(function(el) {
+    el.innerHTML = '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="12" fill="#EF4444"/><path d="M8 8L16 16M16 8L8 16" stroke="white" stroke-width="2.2" stroke-linecap="round"/></svg>';
+  });
+</script>
+
+
+<!-- ============================================================
+     STYLES
+     ============================================================ -->
+<style>
+  .puursmile-comparison {
+    font-family: inherit;
+  }
+
+  .puursmile-comparison__container {
+    max-width: {{ section.settings.container_width }}px;
+    margin: 0 auto;
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  .puursmile-comparison__heading {
+    text-align: center;
+    color: #2D2D2D;
+    text-align: center;
+    font-family: "Roboto";
+    font-size: 24px;
+    font-style: normal;
+    font-weight: 700;
+    line-height: 23.8px; /* 99.167% */
+    letter-spacing: 0.4px;
+    margin-bottom: 32px;
+  }
+
+  /* Table wrapper for horizontal scroll on mobile */
+  .puursmile-comparison__table-wrap {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    border-radius: 8px;
+    border: 1px solid #D9D9D9;
+    box-shadow: 0 4px 10px 0 rgba(0, 0, 0, 0.10);
+  }
+
+  .puursmile-comparison__table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 420px;
+    background: #fff;
+    border-radius: 12px;
+    overflow: hidden;
+  }
+
+  /* ---- Header ---- */
+  .puursmile-comparison__th {
+    padding: 24px;
+    font-size: 14px;
+    font-weight: 700;
+    text-align: center;
+    color: #1F2937;
+    border-bottom: 1px solid #D9D9D9;
+    white-space: nowrap;
+    background-color: #F6F6F6;
+  }
+
+  .puursmile-comparison__th--feature {
+    color: #000;
+    font-family: Roboto;
+    font-size: 18px;
+    font-style: normal;
+    font-weight: 700;
+    line-height: 16px; /* 88.889% */
+    letter-spacing: 0.4px;
+    text-align: left;
+  }
+
+  /* PuurSmile highlighted column */
+  .puursmile-comparison__th--brand {
+    background: {{ section.settings.brand_col_bg }};
+    color: #1F2937;
+  }
+
+  .puursmile-comparison__th--competitor {
+    color: #000;
+    font-family: Roboto;
+    font-size: 18px;
+    font-style: normal;
+    font-weight: 700;
+    line-height: 16px; /* 88.889% */
+    letter-spacing: 0.4px;
+  }
+
+  .puursmile-comparison__brand-logo {
+    max-width: 100px;
+    display: block;
+    margin: 0 auto;
+    width: 97.745px;
+    height: 24px;
+  }
+
+  .puursmile-comparison__brand-name {
+    font-size: 15px;
+    font-weight: 800;
+    color: #1F2937;
+  }
+
+  /* ---- Rows ---- */
+  .puursmile-comparison__row:not(:last-child) {
+    border-bottom: 1px solid #D9D9D9;
+  }
+
+  .puursmile-comparison__td {
+    padding: 24px;
+    text-align: center;
+    font-size: 16px;
+    color: #000;
+    vertical-align: middle;
+  }
+
+  .puursmile-comparison__td--label {
+    font-family: Roboto;
+    font-size: 18px;
+    font-style: normal;
+    font-weight: 700;
+    line-height: 20px; /* 88.889% */
+    letter-spacing: 0.4px;
+    color: #000;
+    text-align: left;
+    width: 190px;
+  }
+
+  .puursmile-comparison__td--brand {
+    background: {{ section.settings.brand_col_bg }};
+    font-weight: 700;
+  }
+
+  .puursmile-comparison__td--competitor {
+    background: #fff;
+    color: #000;
+    font-family: Roboto;
+    font-size: 16px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 16px;
+    letter-spacing: 0.4px;
+  }
+
+  /* ---- Icons ---- */
+  .puursmile-comparison__icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 0;
+  }
+
+  .puursmile-comparison__icon svg {
+    width: 20px;
+    height: 20px;
+  }
+
+  /* ---- Price row ---- */
+  .puursmile-comparison__price {
+    font-size: 16px;
+    font-weight: 800;
+    color: #1F2937;
+    margin-right: 6px;
+  }
+
+  .puursmile-comparison__badge {
+    display: inline-block;
+    background: {{ section.settings.badge_bg_color }};
+    color: {{ section.settings.badge_text_color }};
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 7px;
+    border-radius: 4px;
+    letter-spacing: 0.3px;
+    text-transform: uppercase;
+    vertical-align: middle;
+  }
+
+  /* ---- Responsive ---- */
+  @media (max-width: 480px) {
+    .puursmile-comparison__td,
+    .puursmile-comparison__th {
+      padding: 16px 8px;
+      width: 89.5px;
+    }
+    .puursmile-comparison__price {
+      font-size: 15px;
+    }
+    .puursmile-comparison__heading {
+      font-size: 18px;
+    }
+    .puursmile-comparison__th--feature {
+      font-size: 14px;
+    }
+    .puursmile-comparison__td--label {
+      font-size: 12px;
+    }
+    .puursmile-comparison__brand-logo {
+      width: 65.164px;
+      height: 16px;
+    }
+    .puursmile-comparison__td, .puursmile-comparison__th--competitor {
+      font-size: 12px;
+    }
+    .puursmile-comparison__table {
+    min-width: auto;
+    }
+  }
+</style>
+
+
+{% schema %}
+{
+  "name": "Comparison Table",
+  "tag": "section",
+  "class": "section-comparison-table",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Section"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Why PuurSmile Beats the Rest"
+    },
+    {
+      "type": "color",
+      "id": "heading_color",
+      "label": "Heading color",
+      "default": "#1F2937"
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Section background color",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "range",
+      "id": "container_width",
+      "label": "Container max-width (px)",
+      "min": 600,
+      "max": 1400,
+      "step": 20,
+      "default": 820
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Padding top (px)",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "default": 60
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Padding bottom (px)",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "default": 60
+    },
+    {
+      "type": "header",
+      "content": "Brand Column (PuurSmile)"
+    },
+    {
+      "type": "text",
+      "id": "brand_name",
+      "label": "Brand name (fallback if no logo)",
+      "default": "PuurSmile"
+    },
+    {
+      "type": "image_picker",
+      "id": "brand_logo",
+      "label": "Brand logo"
+    },
+    {
+      "type": "color",
+      "id": "brand_col_bg",
+      "label": "Brand column background",
+      "default": "#EFF6FF"
+    },
+    {
+      "type": "header",
+      "content": "Competitor Columns"
+    },
+    {
+      "type": "text",
+      "id": "col_feature_label",
+      "label": "Feature column header",
+      "default": "Feature"
+    },
+    {
+      "type": "text",
+      "id": "col1_label",
+      "label": "Competitor 1 name",
+      "default": "Waterpik"
+    },
+    {
+      "type": "text",
+      "id": "col2_label",
+      "label": "Competitor 2 name (leave blank to hide)",
+      "default": "String floss"
+    },
+    {
+      "type": "header",
+      "content": "Price Badge"
+    },
+    {
+      "type": "color",
+      "id": "badge_bg_color",
+      "label": "Badge background",
+      "default": "#EF4444"
+    },
+    {
+      "type": "color",
+      "id": "badge_text_color",
+      "label": "Badge text color",
+      "default": "#FFFFFF"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "row",
+      "name": "Table Row",
+      "settings": [
+        {
+          "type": "text",
+          "id": "feature_label",
+          "label": "Feature label",
+          "default": "Feature"
+        },
+        {
+          "type": "header",
+          "content": "PuurSmile column"
+        },
+        {
+          "type": "select",
+          "id": "brand_value_type",
+          "label": "Value type",
+          "options": [
+            { "value": "text", "label": "Text" },
+            { "value": "check", "label": "✅ Checkmark" },
+            { "value": "x", "label": "❌ X mark" }
+          ],
+          "default": "text"
+        },
+        {
+          "type": "text",
+          "id": "brand_value",
+          "label": "Text value (if type is Text)",
+          "default": "-"
+        },
+        {
+          "type": "checkbox",
+          "id": "is_price_row",
+          "label": "Is this the price row?",
+          "default": false
+        },
+        {
+          "type": "text",
+          "id": "price_badge",
+          "label": "Price badge text (e.g. 55% OFF)",
+          "default": "55% OFF"
+        },
+        {
+          "type": "header",
+          "content": "Competitor 1 column"
+        },
+        {
+          "type": "select",
+          "id": "col1_value_type",
+          "label": "Value type",
+          "options": [
+            { "value": "text", "label": "Text" },
+            { "value": "check", "label": "✅ Checkmark" },
+            { "value": "x", "label": "❌ X mark" }
+          ],
+          "default": "text"
+        },
+        {
+          "type": "text",
+          "id": "col1_value",
+          "label": "Text value (if type is Text)",
+          "default": "-"
+        },
+        {
+          "type": "header",
+          "content": "Competitor 2 column"
+        },
+        {
+          "type": "select",
+          "id": "col2_value_type",
+          "label": "Value type",
+          "options": [
+            { "value": "text", "label": "Text" },
+            { "value": "check", "label": "✅ Checkmark" },
+            { "value": "x", "label": "❌ X mark" }
+          ],
+          "default": "text"
+        },
+        {
+          "type": "text",
+          "id": "col2_value",
+          "label": "Text value (if type is Text)",
+          "default": "-"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Comparison Table",
+      "blocks": [
+        {
+          "type": "row",
+          "settings": {
+            "feature_label": "PSI Pressure",
+            "brand_value_type": "text",
+            "brand_value": "140 PSI",
+            "is_price_row": false,
+            "price_badge": "",
+            "col1_value_type": "text",
+            "col1_value": "90 PSI",
+            "col2_value_type": "x",
+            "col2_value": ""
+          }
+        },
+        {
+          "type": "row",
+          "settings": {
+            "feature_label": "Attachments",
+            "brand_value_type": "text",
+            "brand_value": "6 heads",
+            "is_price_row": false,
+            "price_badge": "",
+            "col1_value_type": "text",
+            "col1_value": "3 heads",
+            "col2_value_type": "x",
+            "col2_value": ""
+          }
+        },
+        {
+          "type": "row",
+          "settings": {
+            "feature_label": "Free refills",
+            "brand_value_type": "check",
+            "brand_value": "",
+            "is_price_row": false,
+            "price_badge": "",
+            "col1_value_type": "x",
+            "col1_value": "",
+            "col2_value_type": "x",
+            "col2_value": ""
+          }
+        },
+        {
+          "type": "row",
+          "settings": {
+            "feature_label": "90-Day guarantee",
+            "brand_value_type": "check",
+            "brand_value": "",
+            "is_price_row": false,
+            "price_badge": "",
+            "col1_value_type": "x",
+            "col1_value": "",
+            "col2_value_type": "x",
+            "col2_value": ""
+          }
+        },
+        {
+          "type": "row",
+          "settings": {
+            "feature_label": "Travel-ready",
+            "brand_value_type": "check",
+            "brand_value": "",
+            "is_price_row": false,
+            "price_badge": "",
+            "col1_value_type": "x",
+            "col1_value": "",
+            "col2_value_type": "check",
+            "col2_value": ""
+          }
+        },
+        {
+          "type": "row",
+          "settings": {
+            "feature_label": "Price",
+            "brand_value_type": "text",
+            "brand_value": "$89",
+            "is_price_row": true,
+            "price_badge": "55% OFF",
+            "col1_value_type": "text",
+            "col1_value": "$59-$99",
+            "col2_value_type": "text",
+            "col2_value": "$3/month"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

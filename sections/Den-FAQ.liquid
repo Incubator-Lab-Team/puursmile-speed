@@ -1,0 +1,51 @@
+<div class="Product-page-FAQ">
+{% if section.settings.section-heading != blank %} <h2 class="section-hds">{{ section.settings.section-heading }}</h2>   {% endif %}
+  <div class="FAQS">
+    <ul>
+      {% for block in section.blocks %}
+     {% if block.settings.image != blank %} 
+      <li>
+        <img src="{{ block.settings.image  | img_url: 'master' }}">
+        <div class="Faq-content">{{ block.settings.text }}</div>
+      </li>
+      {% endif %}
+      {% endfor %}
+    </ul>
+  </div>
+</div>
+
+{% schema %}
+{
+"name": "Product page FAQ",
+    "settings": [ 
+      {
+        "type": "text",
+        "id": "section-heading",
+        "label": "Header",
+		"default": "Current product listing"
+      }
+],
+"name": "FAQ",
+"blocks": [
+          {
+              "type": "image",
+              "name": "FAQ",
+              "settings": [
+                  {
+                      "type": "image_picker",
+                      "id": "image",
+                      "label": "Icon Image"
+                  },
+                  {
+                      "type": "richtext",
+                      "id": "text",
+                      "label": "Deatils"
+                  }
+              ]
+          }
+		]
+  
+		
+	}
+
+{% endschema %}

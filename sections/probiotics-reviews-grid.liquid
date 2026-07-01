@@ -1,0 +1,938 @@
+{% liquid
+  assign bg_mode = section.settings.bg_mode
+  assign bg_color = section.settings.bg_color
+  assign gradient_color_1 = section.settings.gradient_color_1
+  assign gradient_color_2 = section.settings.gradient_color_2
+  assign gradient_angle = section.settings.gradient_angle
+  assign text_color = section.settings.text_color
+  assign max_width = section.settings.max_width
+  assign padding_top = section.settings.padding_top
+  assign padding_bottom = section.settings.padding_bottom
+
+  assign section_heading = section.settings.section_heading
+  assign average_rating = section.settings.average_rating
+  assign total_reviews = section.settings.total_reviews
+  assign summary_label = section.settings.summary_label
+
+  assign five_count = section.settings.five_count
+  assign four_count = section.settings.four_count
+  assign three_count = section.settings.three_count
+  assign two_count = section.settings.two_count
+  assign one_count = section.settings.one_count
+
+  assign card_bg = section.settings.card_bg
+  assign card_border = section.settings.card_border
+  assign star_color = section.settings.star_color
+  assign accent_color = section.settings.accent_color
+  assign muted_color = section.settings.muted_color
+  assign verified_text = section.settings.verified_text
+  assign read_more_text = section.settings.read_more_text
+
+  assign show_pagination = section.settings.show_pagination
+  assign pagination_current = section.settings.pagination_current
+  assign pagination_total = section.settings.pagination_total
+  assign pagination_current_num = pagination_current | plus: 0
+assign pagination_total_num = pagination_total | plus: 0
+assign five_count_num = five_count | plus: 0
+assign four_count_num = four_count | plus: 0
+assign three_count_num = three_count | plus: 0
+assign two_count_num = two_count | plus: 0
+assign one_count_num = one_count | plus: 0
+
+assign total_rating_count = five_count_num | plus: four_count_num | plus: three_count_num | plus: two_count_num | plus: one_count_num
+if total_rating_count == 0
+  assign total_rating_count = 1
+endif
+%}
+
+<section
+  id="ProbioticsReviewsGrid-{{ section.id }}"
+  class="probiotics-reviews-grid"
+  style="
+    --text-color: {{ text_color }};
+    --max-width: {{ max_width }}px;
+    --pt: {{ padding_top }}px;
+    --pb: {{ padding_bottom }}px;
+    --card-bg: {{ card_bg }};
+    --card-border: {{ card_border }};
+    --star-color: {{ star_color }};
+    --accent-color: {{ accent_color }};
+    --muted-color: {{ muted_color }};
+    {% if bg_mode == 'gradient' %}
+      --section-bg: linear-gradient({{ gradient_angle }}deg, {{ gradient_color_1 }}, {{ gradient_color_2 }});
+    {% else %}
+      --section-bg: {{ bg_color }};
+    {% endif %}
+  "
+>
+  <div class="probiotics-reviews-grid__inner">
+    {% if section_heading != blank %}
+      <h2 class="probiotics-reviews-grid__heading">{{ section_heading }}</h2>
+    {% endif %}
+
+    <div class="probiotics-reviews-grid__summary-wrap">
+      <div class="probiotics-reviews-grid__summary-left">
+        <div class="probiotics-reviews-grid__rating-line">
+          <span class="probiotics-reviews-grid__rating-number">{{ average_rating }}</span>
+          <span class="probiotics-reviews-grid__rating-outof">/5</span>
+        </div>
+
+        <div class="probiotics-reviews-grid__stars" aria-label="{{ average_rating }} out of 5">
+  {% assign rating_floor = average_rating | floor %}
+  {% assign rating_decimal = average_rating | minus: rating_floor %}
+  {% assign next_star = rating_floor | plus: 1 %}
+
+  {% for i in (1..5) %}
+    {% if i <= rating_floor %}
+      <span>★</span>
+    {% elsif rating_decimal >= 0.5 and i == next_star %}
+      <span>★</span>
+    {% else %}
+      <span class="is-empty">★</span>
+    {% endif %}
+  {% endfor %}
+</div>
+
+        <div class="probiotics-reviews-grid__summary-label">
+          {{ summary_label | default: 'From' }} {{ total_reviews }} reviews
+        </div>
+      </div>
+
+      <div class="probiotics-reviews-grid__summary-right">
+        {% assign ratings = '5,4,3,2,1' | split: ',' %}
+        {% for item in ratings %}
+          {% liquid
+            assign label_num = item | plus: 0
+            assign count_val = 0
+            case label_num
+  when 5
+    assign count_val = five_count_num
+  when 4
+    assign count_val = four_count_num
+  when 3
+    assign count_val = three_count_num
+  when 2
+    assign count_val = two_count_num
+  when 1
+    assign count_val = one_count_num
+endcase
+
+            assign percent = count_val | times: 100.0 | divided_by: total_rating_count
+          %}
+          <div class="probiotics-reviews-grid__bar-row">
+            <div class="probiotics-reviews-grid__bar-label">{{ label_num }} <span>★</span></div>
+            <div class="probiotics-reviews-grid__bar-track">
+              <div class="probiotics-reviews-grid__bar-fill" style="width: {{ percent }}%;"></div>
+            </div>
+            <div class="probiotics-reviews-grid__bar-count">{{ count_val }}</div>
+          </div>
+        {% endfor %}
+      </div>
+    </div>
+
+    <div class="probiotics-reviews-grid__cards">
+      {% for block in section.blocks %}
+        {% if block.type == 'review' %}
+          {% liquid
+            assign name = block.settings.name
+            assign verified = block.settings.verified
+            assign review_rating = block.settings.rating
+            assign review_text = block.settings.review_text
+            assign review_link = block.settings.review_link
+          %}
+          <article class="probiotics-reviews-grid__card" {{ block.shopify_attributes }}>
+            <div class="probiotics-reviews-grid__card-top">
+              <div class="probiotics-reviews-grid__name">{{ name }}</div>
+              {% if verified %}
+                <div class="probiotics-reviews-grid__verified">
+                  <span>{{ verified_text }}</span>
+                  <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                    <path d="M10 1.5L16.5 4V9.2C16.5 13.2 13.95 16.75 10 18.5C6.05 16.75 3.5 13.2 3.5 9.2V4L10 1.5Z" fill="currentColor"></path>
+                    <path d="M8.7 11.9L6.7 9.95L5.7 10.95L8.7 13.95L14.3 8.35L13.3 7.35L8.7 11.9Z" fill="white"></path>
+                  </svg>
+                </div>
+              {% endif %}
+            </div>
+
+            <div class="probiotics-reviews-grid__card-stars" aria-label="{{ review_rating }} out of 5">
+              {% for i in (1..5) %}
+                {% if i <= review_rating %}
+                  <span>★</span>
+                {% else %}
+                  <span class="is-empty">★</span>
+                {% endif %}
+              {% endfor %}
+            </div>
+
+            <div class="probiotics-reviews-grid__card-text">
+              {{ review_text }}
+            </div>
+
+            {% if review_link != blank %}
+              <a href="{{ review_link }}" class="probiotics-reviews-grid__read-more">
+                {{ read_more_text }}
+              </a>
+            {% else %}
+              <div class="probiotics-reviews-grid__read-more">
+                {{ read_more_text }}
+              </div>
+            {% endif %}
+          </article>
+        {% endif %}
+      {% endfor %}
+    </div>
+
+    {% if show_pagination %}
+  <div class="probiotics-reviews-grid__pagination">
+    <span class="probiotics-reviews-grid__page-arrow">«</span>
+
+    {% for i in (1..10) %}
+      {% if i <= pagination_total_num %}
+        <span class="probiotics-reviews-grid__page{% if i == pagination_current_num %} is-active{% endif %}">
+          {{ i }}
+        </span>
+      {% endif %}
+    {% endfor %}
+
+    {% if pagination_total_num > 10 %}
+      <span class="probiotics-reviews-grid__page-dots">...</span>
+      <span class="probiotics-reviews-grid__page">{{ pagination_total_num | minus: 1 }}</span>
+      <span class="probiotics-reviews-grid__page">{{ pagination_total_num }}</span>
+    {% endif %}
+
+    <span class="probiotics-reviews-grid__page-arrow">»</span>
+  </div>
+{% endif %}
+  </div>
+</section>
+
+<style>
+  #ProbioticsReviewsGrid-{{ section.id }} {
+    background: var(--section-bg);
+    color: var(--text-color);
+    padding-top: var(--pt);
+    padding-bottom: var(--pb);
+  }
+
+  #ProbioticsReviewsGrid-{{ section.id }} .probiotics-reviews-grid__inner {
+    max-width: var(--max-width);
+    margin: 0 auto;
+    padding-left: 24px;
+    padding-right: 24px;
+  }
+
+  #ProbioticsReviewsGrid-{{ section.id }} .probiotics-reviews-grid__heading {
+    margin: 0 0 28px;
+    text-align: center;
+    font-family: Roboto, sans-serif;
+    font-size: 32px;
+    line-height: 1.2;
+    font-weight: 700;
+    text-transform: none;
+    color: var(--text-color);
+  }
+
+  #ProbioticsReviewsGrid-{{ section.id }} .probiotics-reviews-grid__summary-wrap {
+    display: grid;
+    grid-template-columns: 320px minmax(0, 1fr);
+    gap: 48px;
+    align-items: center;
+    border-top: 1px solid #d9d9d9;
+    border-bottom: 1px solid #d9d9d9;
+    padding-top: 32px;
+    padding-bottom: 32px;
+    margin-bottom: 38px;
+  }
+
+  #ProbioticsReviewsGrid-{{ section.id }} .probiotics-reviews-grid__summary-left {
+    text-align: center;
+  }
+
+  #ProbioticsReviewsGrid-{{ section.id }} .probiotics-reviews-grid__rating-line {
+    display: inline-flex;
+    align-items: flex-start;
+    gap: 4px;
+    color: #0d5960;
+    margin-bottom: 10px;
+  }
+
+  #ProbioticsReviewsGrid-{{ section.id }} .probiotics-reviews-grid__rating-number {
+    font-family: Roboto, sans-serif;
+    font-size: 78px;
+    line-height: 0.9;
+    font-weight: 700;
+  }
+
+  #ProbioticsReviewsGrid-{{ section.id }} .probiotics-reviews-grid__rating-outof {
+    font-family: Roboto, sans-serif;
+    font-size: 22px;
+    line-height: 1;
+    font-weight: 700;
+    margin-top: 8px;
+  }
+
+  #ProbioticsReviewsGrid-{{ section.id }} .probiotics-reviews-grid__stars,
+  #ProbioticsReviewsGrid-{{ section.id }} .probiotics-reviews-grid__card-stars {
+    display: flex;
+    gap: 4px;
+    color: var(--star-color);
+  }
+
+  #ProbioticsReviewsGrid-{{ section.id }} .probiotics-reviews-grid__stars {
+    justify-content: center;
+    margin-bottom: 12px;
+    font-size: 24px;
+    line-height: 1;
+  }
+
+  #ProbioticsReviewsGrid-{{ section.id }} .probiotics-reviews-grid__card-stars {
+    margin-bottom: 14px;
+    font-size: 20px;
+    line-height: 1;
+  }
+
+  #ProbioticsReviewsGrid-{{ section.id }} .is-empty {
+    color: #cfcfcf;
+  }
+
+  #ProbioticsReviewsGrid-{{ section.id }} .probiotics-reviews-grid__summary-label {
+    font-family: Roboto, sans-serif;
+    font-size: 18px;
+    line-height: 1.4;
+    color: #4a4a4a;
+  }
+
+  #ProbioticsReviewsGrid-{{ section.id }} .probiotics-reviews-grid__summary-right {
+    display: grid;
+    gap: 14px;
+  }
+
+  #ProbioticsReviewsGrid-{{ section.id }} .probiotics-reviews-grid__bar-row {
+    display: grid;
+    grid-template-columns: 40px minmax(0, 1fr) 74px;
+    gap: 14px;
+    align-items: center;
+  }
+
+  #ProbioticsReviewsGrid-{{ section.id }} .probiotics-reviews-grid__bar-label {
+    font-family: Roboto, sans-serif;
+    font-size: 18px;
+    line-height: 1;
+    color: #2d2d2d;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  #ProbioticsReviewsGrid-{{ section.id }} .probiotics-reviews-grid__bar-label span {
+    color: var(--star-color);
+  }
+
+  #ProbioticsReviewsGrid-{{ section.id }} .probiotics-reviews-grid__bar-track {
+    height: 12px;
+    background: #d9d9d9;
+    border-radius: 999px;
+    overflow: hidden;
+  }
+
+  #ProbioticsReviewsGrid-{{ section.id }} .probiotics-reviews-grid__bar-fill {
+    height: 100%;
+    background: var(--accent-color);
+    border-radius: 999px;
+  }
+
+  #ProbioticsReviewsGrid-{{ section.id }} .probiotics-reviews-grid__bar-count {
+    min-height: 34px;
+    padding: 0 12px;
+    border: 1px solid #d8d8d8;
+    border-radius: 999px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-family: Roboto, sans-serif;
+    font-size: 18px;
+    color: #5a5a5a;
+    background: #fff;
+  }
+
+  #ProbioticsReviewsGrid-{{ section.id }} .probiotics-reviews-grid__cards {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 22px;
+  }
+
+  #ProbioticsReviewsGrid-{{ section.id }} .probiotics-reviews-grid__card {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 14px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+    padding: 18px 16px 16px;
+    min-height: 340px;
+    display: flex;
+    flex-direction: column;
+  }
+
+  #ProbioticsReviewsGrid-{{ section.id }} .probiotics-reviews-grid__card-top {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 12px;
+  }
+
+  #ProbioticsReviewsGrid-{{ section.id }} .probiotics-reviews-grid__name {
+    font-family: Roboto, sans-serif;
+    font-size: 16px;
+    line-height: 1.2;
+    font-weight: 700;
+    color: #0d5960;
+  }
+
+  #ProbioticsReviewsGrid-{{ section.id }} .probiotics-reviews-grid__verified {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-family: Roboto, sans-serif;
+    font-size: 12px;
+    line-height: 1;
+    color: #4e4e4e;
+  }
+
+  #ProbioticsReviewsGrid-{{ section.id }} .probiotics-reviews-grid__verified svg {
+    width: 14px;
+    height: 14px;
+    color: #0d5960;
+  }
+
+  #ProbioticsReviewsGrid-{{ section.id }} .probiotics-reviews-grid__card-text {
+    font-family: Roboto, sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+    color: #2a2a2a;
+    flex: 1 1 auto;
+    display: -webkit-box;
+    -webkit-line-clamp: 8;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  #ProbioticsReviewsGrid-{{ section.id }} .probiotics-reviews-grid__read-more {
+    margin-top: 14px;
+    font-family: Roboto, sans-serif;
+    font-size: 15px;
+    line-height: 1.2;
+    color: #2d2d2d;
+    text-decoration: none;
+  }
+
+  #ProbioticsReviewsGrid-{{ section.id }} .probiotics-reviews-grid__pagination {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-top: 36px;
+  }
+
+  #ProbioticsReviewsGrid-{{ section.id }} .probiotics-reviews-grid__page,
+  #ProbioticsReviewsGrid-{{ section.id }} .probiotics-reviews-grid__page-arrow,
+  #ProbioticsReviewsGrid-{{ section.id }} .probiotics-reviews-grid__page-dots {
+    min-width: 36px;
+    height: 36px;
+    padding: 0 10px;
+    border-radius: 4px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-family: Roboto, sans-serif;
+    font-size: 16px;
+    line-height: 1;
+    color: #2d2d2d;
+    background: #f3f3f3;
+  }
+
+  #ProbioticsReviewsGrid-{{ section.id }} .probiotics-reviews-grid__page.is-active {
+    background: #dff2ea;
+    color: #0d5960;
+  }
+
+  @media screen and (max-width: 1200px) {
+    #ProbioticsReviewsGrid-{{ section.id }} .probiotics-reviews-grid__cards {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  @media screen and (max-width: 989px) {
+    #ProbioticsReviewsGrid-{{ section.id }} .probiotics-reviews-grid__summary-wrap {
+      grid-template-columns: 1fr;
+      gap: 28px;
+    }
+
+    #ProbioticsReviewsGrid-{{ section.id }} .probiotics-reviews-grid__cards {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media screen and (max-width: 749px) {
+    #ProbioticsReviewsGrid-{{ section.id }} .probiotics-reviews-grid__inner {
+      padding-left: 16px;
+      padding-right: 16px;
+    }
+
+    #ProbioticsReviewsGrid-{{ section.id }} .probiotics-reviews-grid__heading {
+      font-size: 28px;
+    }
+
+    #ProbioticsReviewsGrid-{{ section.id }} .probiotics-reviews-grid__rating-number {
+      font-size: 58px;
+    }
+
+    #ProbioticsReviewsGrid-{{ section.id }} .probiotics-reviews-grid__bar-row {
+      grid-template-columns: 34px minmax(0, 1fr) 62px;
+      gap: 10px;
+    }
+
+    #ProbioticsReviewsGrid-{{ section.id }} .probiotics-reviews-grid__bar-label,
+    #ProbioticsReviewsGrid-{{ section.id }} .probiotics-reviews-grid__bar-count {
+      font-size: 14px;
+    }
+
+    #ProbioticsReviewsGrid-{{ section.id }} .probiotics-reviews-grid__cards {
+      grid-template-columns: 1fr;
+    }
+
+    #ProbioticsReviewsGrid-{{ section.id }} .probiotics-reviews-grid__card {
+      min-height: auto;
+    }
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Probiotics reviews grid",
+  "tag": "section",
+  "class": "section section-probiotics-reviews-grid",
+  "settings": [
+    {
+      "type": "text",
+      "id": "section_heading",
+      "label": "Section heading"
+    },
+    {
+      "type": "select",
+      "id": "bg_mode",
+      "label": "Background type",
+      "default": "solid",
+      "options": [
+        { "value": "solid", "label": "Solid color" },
+        { "value": "gradient", "label": "Gradient" }
+      ]
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Background color",
+      "default": "#F7F7F7"
+    },
+    {
+      "type": "color",
+      "id": "gradient_color_1",
+      "label": "Gradient color 1",
+      "default": "#F7F7F7"
+    },
+    {
+      "type": "color",
+      "id": "gradient_color_2",
+      "label": "Gradient color 2",
+      "default": "#EEEEEE"
+    },
+    {
+      "type": "range",
+      "id": "gradient_angle",
+      "label": "Gradient angle",
+      "min": 0,
+      "max": 360,
+      "step": 5,
+      "unit": "deg",
+      "default": 180
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text color",
+      "default": "#111111"
+    },
+    {
+      "type": "range",
+      "id": "max_width",
+      "label": "Section max width",
+      "min": 1000,
+      "max": 1800,
+      "step": 20,
+      "unit": "px",
+      "default": 1440
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Padding top",
+      "min": 0,
+      "max": 220,
+      "step": 4,
+      "unit": "px",
+      "default": 56
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Padding bottom",
+      "min": 0,
+      "max": 220,
+      "step": 4,
+      "unit": "px",
+      "default": 56
+    },
+    {
+      "type": "text",
+      "id": "average_rating",
+      "label": "Average rating",
+      "default": "4.6"
+    },
+    {
+      "type": "text",
+      "id": "total_reviews",
+      "label": "Total reviews",
+      "default": "1,396"
+    },
+    {
+      "type": "text",
+      "id": "summary_label",
+      "label": "Summary label",
+      "default": "From"
+    },
+    {
+  "type": "text",
+  "id": "five_count",
+  "label": "5 star count",
+  "default": "1157"
+},
+{
+  "type": "text",
+  "id": "four_count",
+  "label": "4 star count",
+  "default": "112"
+},
+{
+  "type": "text",
+  "id": "three_count",
+  "label": "3 star count",
+  "default": "49"
+},
+{
+  "type": "text",
+  "id": "two_count",
+  "label": "2 star count",
+  "default": "17"
+},
+{
+  "type": "text",
+  "id": "one_count",
+  "label": "1 star count",
+  "default": "61"
+},
+    {
+      "type": "color",
+      "id": "card_bg",
+      "label": "Review card background",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "color",
+      "id": "card_border",
+      "label": "Review card border",
+      "default": "#E4E4E4"
+    },
+    {
+      "type": "color",
+      "id": "star_color",
+      "label": "Star color",
+      "default": "#0D5960"
+    },
+    {
+      "type": "color",
+      "id": "accent_color",
+      "label": "Bar fill color",
+      "default": "#0D5960"
+    },
+    {
+      "type": "color",
+      "id": "muted_color",
+      "label": "Muted color",
+      "default": "#D9D9D9"
+    },
+    {
+      "type": "text",
+      "id": "verified_text",
+      "label": "Verified label",
+      "default": "Verified"
+    },
+    {
+      "type": "text",
+      "id": "read_more_text",
+      "label": "Read more text",
+      "default": "Read More"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_pagination",
+      "label": "Show pagination",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "pagination_current",
+      "label": "Current page",
+      "min": 1,
+      "max": 50,
+      "step": 1,
+      "default": 1
+    },
+    {
+      "type": "range",
+      "id": "pagination_total",
+      "label": "Total pages",
+      "min": 1,
+      "max": 101,
+      "step": 1,
+      "default": 50
+    }
+  ],
+  "blocks": [
+    {
+      "type": "review",
+      "name": "Review card",
+      "settings": [
+        {
+          "type": "text",
+          "id": "name",
+          "label": "Reviewer name",
+          "default": "Emily Saunders"
+        },
+        {
+          "type": "checkbox",
+          "id": "verified",
+          "label": "Verified reviewer",
+          "default": true
+        },
+        {
+          "type": "range",
+          "id": "rating",
+          "label": "Rating",
+          "min": 1,
+          "max": 5,
+          "step": 1,
+          "default": 5
+        },
+        {
+          "type": "textarea",
+          "id": "review_text",
+          "label": "Review text",
+          "default": "I've been using the Puur Smile product for a few weeks now and have noticed a real difference."
+        },
+        {
+          "type": "url",
+          "id": "review_link",
+          "label": "Read more link"
+        }
+      ]
+    }
+  ],
+  "presets": [
+  {
+    "name": "Probiotics reviews grid",
+    "blocks": [
+      {
+        "type": "review",
+        "settings": {
+          "name": "Susan M.",
+          "verified": true,
+          "rating": 5,
+          "review_text": "I’ve been using this for a couple weeks and my mouth just feels… healthier overall. My gums don’t bleed like they used to and my breath stays fresh way longer."
+        }
+      },
+      {
+        "type": "review",
+        "settings": {
+          "name": "David R.",
+          "verified": true,
+          "rating": 5,
+          "review_text": "I already brush and floss every day, but this made a noticeable difference I wasn’t expecting. My mouth feels more balanced instead of just “clean.”"
+        }
+      },
+      {
+        "type": "review",
+        "settings": {
+          "name": "Karen L.",
+          "verified": true,
+          "rating": 5,
+          "review_text": "Within about 10 days I noticed my gums weren’t as sensitive. It honestly feels like something is finally fixing the root of the problem."
+        }
+      },
+      {
+        "type": "review",
+        "settings": {
+          "name": "Michael T.",
+          "verified": true,
+          "rating": 5,
+          "review_text": "I used to deal with bad morning breath no matter what I did. This is the first thing that actually kept it under control."
+        }
+      },
+      {
+        "type": "review",
+        "settings": {
+          "name": "Linda G.",
+          "verified": true,
+          "rating": 5,
+          "review_text": "My dentist even commented that my gums looked better at my last visit. That’s when I knew this was actually working."
+        }
+      },
+      {
+        "type": "review",
+        "settings": {
+          "name": "Robert H.",
+          "verified": true,
+          "rating": 5,
+          "review_text": "I like that it’s super easy to use after brushing. It just melts and feels like it completes my routine."
+        }
+      },
+      {
+        "type": "review",
+        "settings": {
+          "name": "Patricia W.",
+          "verified": true,
+          "rating": 5,
+          "review_text": "I’ve spent years trying different mouthwashes and nothing really helped long term. This feels totally different in a good way."
+        }
+      },
+      {
+        "type": "review",
+        "settings": {
+          "name": "James C.",
+          "verified": true,
+          "rating": 5,
+          "review_text": "My gums used to bleed almost every time I brushed. Now there’s barely any, which honestly shocked me."
+        }
+      },
+      {
+        "type": "review",
+        "settings": {
+          "name": "Deborah S.",
+          "verified": true,
+          "rating": 5,
+          "review_text": "I didn’t expect much at first, but after a couple weeks I could tell my mouth felt more stable. Hard to explain, but it just feels right."
+        }
+      },
+      {
+        "type": "review",
+        "settings": {
+          "name": "Thomas B.",
+          "verified": true,
+          "rating": 5,
+          "review_text": "I used to worry about my breath when talking close to people. That anxiety is pretty much gone now."
+        }
+      },
+      {
+        "type": "review",
+        "settings": {
+          "name": "Nancy K.",
+          "verified": true,
+          "rating": 5,
+          "review_text": "It’s actually kind of enjoyable to use, which makes it easy to stay consistent. Way better than harsh mouthwash."
+        }
+      },
+      {
+        "type": "review",
+        "settings": {
+          "name": "William P.",
+          "verified": true,
+          "rating": 5,
+          "review_text": "I noticed less buildup on my teeth even between cleanings. My mouth just feels cleaner for longer."
+        }
+      },
+      {
+        "type": "review",
+        "settings": {
+          "name": "Barbara D.",
+          "verified": true,
+          "rating": 5,
+          "review_text": "This helped calm down the irritation I was dealing with around my gums. Everything feels less inflamed."
+        }
+      },
+      {
+        "type": "review",
+        "settings": {
+          "name": "Charles E.",
+          "verified": true,
+          "rating": 5,
+          "review_text": "I’ve tried probiotic pills before but never noticed anything. This is the first one that actually made sense and worked."
+        }
+      },
+      {
+        "type": "review",
+        "settings": {
+          "name": "Donna F.",
+          "verified": true,
+          "rating": 5,
+          "review_text": "My mouth doesn’t feel dry anymore after my routine. It feels more natural instead of stripped."
+        }
+      },
+      {
+        "type": "review",
+        "settings": {
+          "name": "Richard N.",
+          "verified": true,
+          "rating": 5,
+          "review_text": "I was dealing with constant bad breath despite brushing a lot. This finally got to the root of it."
+        }
+      },
+      {
+        "type": "review",
+        "settings": {
+          "name": "Janet A.",
+          "verified": true,
+          "rating": 5,
+          "review_text": "I love that it doesn’t burn like mouthwash. It feels gentle but still effective."
+        }
+      },
+      {
+        "type": "review",
+        "settings": {
+          "name": "Steven J.",
+          "verified": true,
+          "rating": 5,
+          "review_text": "After a few weeks, my whole mouth just felt healthier. Even my mornings started feeling different."
+        }
+      },
+      {
+        "type": "review",
+        "settings": {
+          "name": "Carol V.",
+          "verified": true,
+          "rating": 5,
+          "review_text": "I’ve had gum issues for years and this is the first time I’ve felt like I have control over it. It’s now part of my nightly routine."
+        }
+      },
+      {
+        "type": "review",
+        "settings": {
+          "name": "Mark S.",
+          "verified": true,
+          "rating": 5,
+          "review_text": "This feels like the missing step after brushing. Once I added it in, everything just clicked."
+        }
+      }
+    ]
+  }
+]
+}
+{% endschema %}

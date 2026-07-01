@@ -1,0 +1,232 @@
+<style>
+  .feature-table{
+    background-color: #000000;
+    color: #ffffff;
+    margin: 30px 0px;
+    padding: 50px 0px;
+  }
+  
+  .table-line {
+    font-size: 20px;
+    font-weight: 600;
+    text-align: center;
+    margin-bottom: 50px;
+  }
+  .table-brd table{
+    border-spacing: 0px;
+    background: transparent;
+  }
+  .my_table p{
+    margin-bottom: 20px;
+    font-weight: 600;
+  }
+  .feature-table-1 {
+    font-weight: 600;
+  }
+  
+  .my-new-table .my-tab{
+    padding: 0px !important;
+    text-align: center;
+  }
+  tr.comp-mini {
+    display: flex;
+    align-items: flex-end;
+  }
+  .my-tab{
+    
+    border-bottom: 1px solid #eff2f2;
+    padding: 15px 15px;
+    background: #000000;
+    font-size: 18px;
+    width: 25%;
+  }
+  
+  .feature-table-2, .feature-table-21 {
+    background-color: #5BA9A1;
+    color: #000000;
+    text-align: center;
+  }
+  .feature-table-3 {
+    text-align: center;
+  }
+  .feature-table-4 {
+    /* background-color: #eff2f2; */
+    text-align: center;
+  }
+  .my-new-table img{
+    width: 20px;
+  }
+  .my_table.feature-table-4 img{
+    width: 55px;
+  }
+  .comp-mini:last-child .tbl-tab{ 
+    border: 0px ;
+  }
+  td.my-tab.my_table.feature-table-21 {
+    border-top-left-radius: 12px;
+    border-top-right-radius: 12px;
+    padding-top: 5px !important;
+  }
+  .comp-mini:last-child .tbl-tab{
+    height: 30px;
+  }
+  .comp-mini:last-child .feature-table-2{ 
+    border-bottom-left-radius: 12px;
+    border-bottom-right-radius: 12px;
+    
+  }
+  .tbl-tab{
+    display: flex; 
+    align-items: center;
+    justify-content: center;
+    height: 60px;
+  }
+  .my-comp-mini .feature-table-1{
+    justify-content: flex-start !important;
+  }
+  
+  @media only screen and (max-width: 768px){
+    .instantly-slider p{
+      padding: 0px 10px;
+    }
+    .my-tab{
+      
+      padding: 12px 2px;
+      line-height: 1.2;
+      font-size: 14px;
+    }
+    .tbl-tab{
+      justify-content: center;
+    }
+    .table-line{
+      margin-bottom: 20px;
+    }
+  }
+    @media only screen and (max-width: 500px){
+     .table-scroll{
+      overflow-x: scroll;
+    }
+    .table-brd{
+      width: 500px;
+    }
+  }
+</style>
+
+<div class="feature-table">
+  <div class="page-width custom__page-width">
+  <p class="table-line">{{ section.settings.sub1 }}</p>
+    <div class="table-scroll">
+    <div class="table-brd">
+       <table class="second-table my-new-table">
+          <tr class="comp-mini">
+            <td class="my-tab my_table feature-table-1"><p>{{ section.settings.feature-11 }}</p></td>
+            <td class="my-tab my_table feature-table-21">
+              <img class="floss-image" src = {{ section.settings.img-1 | img_url: 'master' }}>
+              <p>{{ section.settings.store-11 }}</p>
+            </td>
+            <td class="my-tab my_table feature-table-3">
+              <img class="floss-image" src = {{ section.settings.img-2 | img_url: 'master' }}>
+              <p>{{ section.settings.store-21 }}</p>
+            </td>
+            <td class="my-tab my_table feature-table-4">
+              <img class="floss-image" src = {{ section.settings.img-3 | img_url: 'master' }}>
+              <p>{{ section.settings.store-31 }}</p>
+            </td>
+          </tr>
+      </table>
+      <table class="second-table">
+        {% for block in section.blocks %}
+          <tr class="comp-mini  my-comp-mini">
+            <td class="my-ftr-{{ forloop.index }} my-tab tbl-tab feature-table-1">{{ block.settings.feature-1 }}</td>
+            <td class="my-tbl1-{{ forloop.index }} my-tab tbl-tab feature-table-2">{{ block.settings.store-1 }}</td>
+            <td class="my-tbl2-{{ forloop.index }} my-tab tbl-tab feature-table-3">{{ block.settings.store-2 }}</td>
+            <td class="my-tbl3-{{ forloop.index }} my-tab tbl-tab feature-table-4">{{ block.settings.store-3 }}</td>
+          </tr>
+        {% endfor %}
+      </table>
+    </div>
+      </div>
+  </div>
+</div>
+
+{% schema %}
+  {
+    "name": "ilan Table",
+    "settings": [
+      {
+        "type": "text",
+        "id": "sub1",
+        "label": "Headline",
+        "default": "Why Puur Smile Outshines Traditional Flossers"
+      },
+      {
+        "type": "text",
+        "id": "feature-11",
+        "label": "Feature"
+      },
+      {
+        "type": "image_picker",
+        "id": "img-1",
+        "label": "PuurSmile Image"
+      },
+      {
+        "type": "text",
+        "id": "store-11",
+        "label": "Our Store"
+      },
+      {
+        "type": "image_picker",
+        "id": "img-2",
+        "label": "Other Image"
+      },
+      {
+        "type": "text",
+        "id": "store-21",
+        "label": "Others Store"
+      },
+      {
+        "type": "image_picker",
+        "id": "img-3",
+        "label": "Other Image"
+      },
+      {
+        "type": "text",
+        "id": "store-31",
+        "label": "Others Store"
+      }
+    ],
+     "blocks": [
+      {
+        "type": "block",
+        "name": "block",
+        "settings": [
+          {
+            "type": "text",
+            "id": "feature-1",
+            "label": "Feature"
+          },
+          {
+            "type": "text",
+            "id": "store-1",
+            "label": "Our Store"
+          },
+          {
+            "type": "text",
+            "id": "store-2",
+            "label": "Others Store"
+          },
+          {
+            "type": "text",
+            "id": "store-3",
+            "label": "Others Store"
+          }
+        ]
+      }
+    ],
+    "presets": [
+      {
+        "name": "ilan Table"
+      }
+    ]
+  }
+{% endschema %}

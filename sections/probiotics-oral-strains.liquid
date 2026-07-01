@@ -1,0 +1,345 @@
+<section id="ProbioticsOralStrains-{{ section.id }}" class="probiotics-oral-strains">
+  <div class="probiotics-oral-strains__inner">
+
+    {% if section.settings.heading != blank %}
+      <h2 class="probiotics-oral-strains__heading">
+        {{ section.settings.heading }}
+      </h2>
+    {% endif %}
+
+    <div class="probiotics-oral-strains__slider">
+  <button type="button" class="probiotics-oral-strains__nav probiotics-oral-strains__nav--prev" data-strains-prev aria-label="Previous strain">
+    <span>‹</span>
+  </button>
+
+  <div class="probiotics-oral-strains__viewport" data-strains-viewport>
+    <div class="probiotics-oral-strains__grid" data-strains-track>
+      {% for block in section.blocks %}
+        {% if block.type == 'card' %}
+          <div class="probiotics-oral-strains__card" {{ block.shopify_attributes }}>
+            
+            {% if block.settings.image != blank %}
+            <div class="probiotics-oral-strains__image">
+              {{
+                block.settings.image
+                | image_url: width: 320
+                | image_tag:
+                  loading: 'lazy',
+                  decoding: 'async',
+                  widths: '160, 220, 280, 320',
+                  sizes: '(max-width: 600px) 82vw, (max-width: 989px) 50vw, 266px',
+                  class: 'probiotics-oral-strains__image-img'
+              }}
+            </div>
+          {% endif %}
+
+            {% if block.settings.title != blank %}
+              <h3 class="probiotics-oral-strains__title">
+                {{ block.settings.title }}
+              </h3>
+            {% endif %}
+
+            {% if block.settings.text != blank %}
+              <div class="probiotics-oral-strains__text">
+                {{ block.settings.text }}
+              </div>
+            {% endif %}
+
+          </div>
+        {% endif %}      
+    {% endfor %}
+    </div>
+  </div>
+
+  <button type="button" class="probiotics-oral-strains__nav probiotics-oral-strains__nav--next" data-strains-next aria-label="Next strain">
+    <span>›</span>
+  </button>
+</div>
+
+  </div>
+</section>
+
+<style>
+
+  #ProbioticsOralStrains-{{ section.id }} {
+    padding: 70px 0;
+    background: #f7f7f7;
+  }
+
+  #ProbioticsOralStrains-{{ section.id }} .probiotics-oral-strains__inner {
+    max-width: 1320px;
+    margin: 0 auto;
+    padding: 0 20px;
+  }
+
+  #ProbioticsOralStrains-{{ section.id }} .probiotics-oral-strains__heading {
+    text-align: center;
+    margin: 0 0 40px;
+    font-family: "Tenor Sans", sans-serif;
+    font-size: 34px;
+    line-height: 1.2;
+    font-weight: 400;
+    color: #111;
+    text-transform: none;
+  }
+
+  #ProbioticsOralStrains-{{ section.id }} .probiotics-oral-strains__grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 24px;
+  }
+
+  #ProbioticsOralStrains-{{ section.id }} .probiotics-oral-strains__slider {
+  position: relative;
+}
+
+#ProbioticsOralStrains-{{ section.id }} .probiotics-oral-strains__viewport {
+  overflow: hidden;
+}
+
+#ProbioticsOralStrains-{{ section.id }} .probiotics-oral-strains__nav {
+  display: none;
+}
+
+  #ProbioticsOralStrains-{{ section.id }} .probiotics-oral-strains__card {
+    background: #ffffff;
+    border-radius: 14px;
+    padding: 20px 18px 55px;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.06);
+    text-align: center;
+    height: 100%;
+  }
+
+  #ProbioticsOralStrains-{{ section.id }} .probiotics-oral-strains__image {
+    border-radius: 12px;
+    overflow: hidden;
+    margin-bottom: 16px;
+  }
+
+  #ProbioticsOralStrains-{{ section.id }} .probiotics-oral-strains__image-img {
+  width: 100%;
+  height: 246px;
+  object-fit: cover;
+  display: block;
+}
+
+  #ProbioticsOralStrains-{{ section.id }} .probiotics-oral-strains__title {
+    margin: 0 0 10px;
+    font-family: "Outfit", sans-serif;
+    font-size: 16px;
+    font-weight: 600;
+    color: #111;
+    text-transform: none;
+  }
+
+  #ProbioticsOralStrains-{{ section.id }} .probiotics-oral-strains__text {
+    font-family: "Outfit", sans-serif;
+    font-size: 14px;
+    line-height: 1.45;
+    color: #444;
+    text-transform: none;
+  }
+
+  /* MOBILE */
+  @media screen and (max-width: 989px) {
+    #ProbioticsOralStrains-{{ section.id }} .probiotics-oral-strains__grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media screen and (max-width: 600px) {
+  #ProbioticsOralStrains-{{ section.id }} {
+    padding: 50px 0;
+  }
+
+  #ProbioticsOralStrains-{{ section.id }} .probiotics-oral-strains__inner {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  #ProbioticsOralStrains-{{ section.id }} .probiotics-oral-strains__heading {
+    font-size: 26px;
+    margin-bottom: 28px;
+  }
+
+  #ProbioticsOralStrains-{{ section.id }} .probiotics-oral-strains__slider {
+    padding-bottom: 54px;
+  }
+
+  #ProbioticsOralStrains-{{ section.id }} .probiotics-oral-strains__grid {
+    display: flex;
+    gap: 16px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    scrollbar-width: none;
+  }
+
+  #ProbioticsOralStrains-{{ section.id }} .probiotics-oral-strains__grid::-webkit-scrollbar {
+    display: none;
+  }
+
+  #ProbioticsOralStrains-{{ section.id }} .probiotics-oral-strains__card {
+    flex: 0 0 82%;
+    min-width: 82%;
+    scroll-snap-align: center;
+    padding: 14px 14px 20px;
+    border-radius: 14px;
+  }
+
+  #ProbioticsOralStrains-{{ section.id }} .probiotics-oral-strains__image {
+    margin-bottom: 14px;
+  }
+
+  #ProbioticsOralStrains-{{ section.id }} .probiotics-oral-strains__image-img {
+  height: 316px;
+  border-radius: 12px;
+}
+
+  #ProbioticsOralStrains-{{ section.id }} .probiotics-oral-strains__title {
+    font-size: 16px;
+    margin-bottom: 8px;
+  }
+
+  #ProbioticsOralStrains-{{ section.id }} .probiotics-oral-strains__text {
+    font-size: 14px;
+    line-height: 1.45;
+  }
+
+  #ProbioticsOralStrains-{{ section.id }} .probiotics-oral-strains__nav {
+    position: absolute;
+    bottom: 0;
+    display: inline-flex;
+    width: 34px;
+    height: 34px;
+    border-radius: 999px;
+    border: 1px solid #cfd4d9;
+    background: #f7f7f7;
+    color: #7d848b;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    cursor: pointer;
+    font-size: 20px;
+    line-height: 1;
+  }
+  #ProbioticsOralStrains-{{ section.id }} .probiotics-oral-strains__nav span {
+
+    margin-bottom: 7px;
+}
+
+  #ProbioticsOralStrains-{{ section.id }} .probiotics-oral-strains__nav--prev {
+    left: calc(50% - 42px);
+  }
+
+  #ProbioticsOralStrains-{{ section.id }} .probiotics-oral-strains__nav--next {
+    right: calc(50% - 42px);
+  }
+}
+</style>
+<script>
+  (function() {
+    const section = document.getElementById('ProbioticsOralStrains-{{ section.id }}');
+    if (!section) return;
+
+    const track = section.querySelector('[data-strains-track]');
+    const prevBtn = section.querySelector('[data-strains-prev]');
+    const nextBtn = section.querySelector('[data-strains-next]');
+
+    if (!track || !prevBtn || !nextBtn) return;
+
+    function getScrollAmount() {
+      const card = track.querySelector('.probiotics-oral-strains__card');
+      if (!card) return 280;
+      const gap = 16;
+      return card.getBoundingClientRect().width + gap;
+    }
+
+    prevBtn.addEventListener('click', function() {
+      track.scrollBy({
+        left: -getScrollAmount(),
+        behavior: 'smooth'
+      });
+    });
+
+    nextBtn.addEventListener('click', function() {
+      track.scrollBy({
+        left: getScrollAmount(),
+        behavior: 'smooth'
+      });
+    });
+  })();
+</script>
+{% schema %}
+{
+  "name": "Probiotics Oral Strains",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "4 Targeted Oral Strains for Real Microbiome Balance"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "card",
+      "name": "Strain Card",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Strain Name"
+        },
+        {
+          "type": "textarea",
+          "id": "text",
+          "label": "Text",
+          "default": "Description"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Probiotics Oral Strains",
+      "blocks": [
+        {
+          "type": "card",
+          "settings": {
+            "title": "Streptococcus Salivarius (K12)",
+            "text": "Supports the balance of bacteria on the tongue and upper mouth — where bad breath and throat irritation often begin"
+          }
+        },
+        {
+          "type": "card",
+          "settings": {
+            "title": "Streptococcus Salivarius (M18)",
+            "text": "Helps maintain a healthy environment around teeth and gums by supporting natural plaque control"
+          }
+        },
+        {
+          "type": "card",
+          "settings": {
+            "title": "Lactobacillus Reuteri",
+            "text": "Supports gum stability and helps maintain a calm, balanced gumline"
+          }
+        },
+        {
+          "type": "card",
+          "settings": {
+            "title": "Lactobacillus Paracasei",
+            "text": "Helps support enamel-friendly conditions and oral pH balance"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

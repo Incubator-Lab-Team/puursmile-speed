@@ -1,0 +1,427 @@
+{% liquid
+  assign current_product = product
+  assign selected_variant = current_product.selected_or_first_available_variant
+%}
+<section
+  id="ProbioticsStickyAtc-{{ section.id }}"
+  class="probiotics-sticky-atc"
+  style="
+    --sticky-bg: {{ section.settings.bg_color }};
+    --sticky-text: {{ section.settings.text_color }};
+    --sticky-button-bg: {{ section.settings.button_bg }};
+    --sticky-button-color: {{ section.settings.button_color }};
+    --sticky-border: {{ section.settings.border_color }};
+  "
+  data-sticky-atc
+>
+  <div class="probiotics-sticky-atc__inner">
+    <div class="probiotics-sticky-atc__left">
+      {% if section.settings.show_product_image and current_product.featured_media.preview_image != blank %}
+        <div class="probiotics-sticky-atc__image-wrap">
+            {% if product.id == 10434289664299 %}
+              <img
+                src="//puursmile.com/cdn/shop/files/06-19-pdp-changes-03.jpg?v=1782230405&width=180"
+                srcset="
+                  //puursmile.com/cdn/shop/files/06-19-pdp-changes-03.jpg?v=1782230405&width=60 60w,
+                  //puursmile.com/cdn/shop/files/06-19-pdp-changes-03.jpg?v=1782230405&width=90 90w,
+                  //puursmile.com/cdn/shop/files/06-19-pdp-changes-03.jpg?v=1782230405&width=120 120w,
+                  //puursmile.com/cdn/shop/files/06-19-pdp-changes-03.jpg?v=1782230405&width=180 180w
+                "
+                sizes="52px"
+                loading="eager"
+                class="probiotics-sticky-atc__image"
+                alt="{{ current_product.title }}"
+              >
+            {% else %}
+              {{
+                current_product.featured_media.preview_image
+                | image_url: width: 180
+                | image_tag:
+                  loading: 'eager',
+                  widths: '60, 90, 120, 180',
+                  sizes: '52px',
+                  class: 'probiotics-sticky-atc__image',
+                  alt: current_product.title
+              }}
+            {% endif %}
+          </div>
+      {% endif %}
+
+      <div class="probiotics-sticky-atc__content">
+        <div class="probiotics-sticky-atc__title">
+          {{ section.settings.title | default: current_product.title }}
+        </div>
+
+        <div class="probiotics-sticky-atc__price-row">
+          <span
+            class="probiotics-sticky-atc__price"
+            data-sticky-price
+            data-default-price="{{ selected_variant.price }}"
+          >
+            $39.99
+          </span>
+
+          <span
+            class="probiotics-sticky-atc__compare{% if selected_variant.compare_at_price <= selected_variant.price or selected_variant.compare_at_price == blank %} is-hidden{% endif %}"
+            data-sticky-compare
+            data-default-compare="{{ selected_variant.compare_at_price | default: 0 }}"
+          >
+            {% if selected_variant.compare_at_price > selected_variant.price %}
+              {{ selected_variant.compare_at_price | money }}
+            {% endif %}
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <div class="probiotics-sticky-atc__right">
+      <a
+        class="probiotics-sticky-atc__button"
+        href="#shop-now"
+        data-sticky-atc-button
+      >
+        {{ section.settings.button_text }}
+      </a>
+    </div>
+  </div>
+</section>
+
+<style>
+  #ProbioticsStickyAtc-{{ section.id }} {
+    position: fixed;
+    inset: auto 0 0;
+    z-index: 40;
+    background: var(--sticky-bg);
+    border-top: 1px solid var(--sticky-border);
+    box-shadow: 0 -6px 20px rgba(0, 0, 0, 0.08);
+    transform: translate3d(0, 110%, 0);
+    opacity: 0;
+    visibility: hidden;
+    transition: transform .28s ease, opacity .28s ease, visibility .28s ease;
+    will-change: transform, opacity;
+  }
+
+  #ProbioticsStickyAtc-{{ section.id }}.is-visible {
+    transform: translate3d(0, 0, 0);
+    opacity: 1;
+    visibility: visible;
+  }
+
+  #ProbioticsStickyAtc-{{ section.id }} .probiotics-sticky-atc__inner {
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 12px 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+
+  #ProbioticsStickyAtc-{{ section.id }} .probiotics-sticky-atc__left {
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  #ProbioticsStickyAtc-{{ section.id }} .probiotics-sticky-atc__image-wrap {
+    width: 52px;
+    height: 52px;
+    flex: 0 0 52px;
+    border-radius: 8px;
+    overflow: hidden;
+    background: #f3f3f3;
+  }
+
+  #ProbioticsStickyAtc-{{ section.id }} .probiotics-sticky-atc__image {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+  }
+
+  #ProbioticsStickyAtc-{{ section.id }} .probiotics-sticky-atc__content {
+    min-width: 0;
+  }
+
+  #ProbioticsStickyAtc-{{ section.id }} .probiotics-sticky-atc__title {
+    margin: 0 0 4px;
+    color: var(--sticky-text);
+    font-family: "Outfit", sans-serif;
+    font-size: 14px;
+    line-height: 1.2;
+    font-weight: 600;
+    text-transform: none;
+  }
+
+  #ProbioticsStickyAtc-{{ section.id }} .probiotics-sticky-atc__price-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  #ProbioticsStickyAtc-{{ section.id }} .probiotics-sticky-atc__price {
+    color: #0A5457;
+    font-family: "Outfit", sans-serif;
+    font-size: 18px;
+    line-height: 1;
+    font-weight: 700;
+  }
+
+  #ProbioticsStickyAtc-{{ section.id }} .probiotics-sticky-atc__compare {
+    color: #7a7a7a;
+    font-family: "Outfit", sans-serif;
+    font-size: 14px;
+    line-height: 1;
+    font-weight: 400;
+    text-decoration: line-through;
+  }
+
+  #ProbioticsStickyAtc-{{ section.id }} .probiotics-sticky-atc__compare.is-hidden {
+    display: none;
+  }
+
+  #ProbioticsStickyAtc-{{ section.id }} .probiotics-sticky-atc__right {
+    flex: 0 0 auto;
+  }
+
+  #ProbioticsStickyAtc-{{ section.id }} .probiotics-sticky-atc__button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 220px;
+    min-height: 48px;
+    padding: 12px 22px;
+    border: 0;
+    border-radius: 999px;
+    background: var(--sticky-button-bg);
+    color: var(--sticky-button-color);
+    font-family: "Outfit", sans-serif;
+    font-size: 15px;
+    line-height: 1;
+    font-weight: 700;
+    text-transform: none;
+    text-decoration: none;
+    cursor: pointer;
+    transition: opacity .2s ease;
+  }
+
+  #ProbioticsStickyAtc-{{ section.id }} .probiotics-sticky-atc__button:hover {
+    opacity: .92;
+  }
+
+  @media screen and (max-width: 768px) {
+    #ProbioticsStickyAtc-{{ section.id }} .probiotics-sticky-atc__inner {
+      padding: 10px 14px;
+      gap: 15px;
+      flex-direction: column;
+      align-items: flex-end;
+    }
+
+    #ProbioticsStickyAtc-{{ section.id }} .probiotics-sticky-atc__image-wrap {
+      width: 42px;
+      height: 42px;
+      flex-basis: 42px;
+    }
+
+    #ProbioticsStickyAtc-{{ section.id }} .probiotics-sticky-atc__title {
+      font-size: 12px;
+      margin-bottom: 2px;
+    }
+
+    #ProbioticsStickyAtc-{{ section.id }} .probiotics-sticky-atc__price {
+      font-size: 16px;
+    }
+
+    #ProbioticsStickyAtc-{{ section.id }} .probiotics-sticky-atc__compare {
+      font-size: 12px;
+    }
+
+    #ProbioticsStickyAtc-{{ section.id }} .probiotics-sticky-atc__button {
+      min-width: 150px;
+      min-height: 42px;
+      padding: 10px 16px;
+      font-size: 14px;
+    }
+  }
+</style>
+
+<script>
+  (() => {
+    const sticky = document.getElementById('ProbioticsStickyAtc-{{ section.id }}');
+    const targetSection = document.querySelector('#shop-now') 
+  || document.querySelector('.probiotics-main-product-v3__variant-wrapper')
+  || document.querySelector('.probiotics-main-product-v3');
+
+    if (!sticky || !targetSection) return;
+
+    const stickyButton = sticky.querySelector('[data-sticky-atc-button]');
+    const stickyPrice = sticky.querySelector('[data-sticky-price]');
+    const stickyCompare = sticky.querySelector('[data-sticky-compare]');
+    const shopNowTarget = document.querySelector('#shop-now') || targetSection;
+    const variantSelector = '.probiotics-main-product-v3 [data-variant-radio]';
+
+    const formatMoneyFromCents = (cents) => {
+      const value = Number(cents || 0) / 100;
+      return value.toLocaleString('en-US', {
+        style: 'currency',
+        currency: '{{ cart.currency.iso_code }}'
+      });
+    };
+
+    const syncStickyPriceFromMainProduct = () => {
+      const selectedRadio = document.querySelector(`${variantSelector}:checked`);
+
+      if (!selectedRadio) {
+        const defaultPriceCents = Number(stickyPrice?.dataset.defaultPrice || 0);
+        const defaultCompare = Number(stickyCompare?.dataset.defaultCompare || 0);
+
+        if (stickyPrice && defaultPriceCents) {
+          stickyPrice.textContent = formatMoneyFromCents(defaultPriceCents);
+        }
+
+        if (stickyCompare) {
+          if (defaultCompare > defaultPriceCents) {
+            stickyCompare.textContent = formatMoneyFromCents(defaultCompare);
+            stickyCompare.classList.remove('is-hidden');
+          } else {
+            stickyCompare.textContent = '';
+            stickyCompare.classList.add('is-hidden');
+          }
+        }
+
+        return;
+      }
+
+      const variantPrice = Number(selectedRadio.getAttribute('data-variant-price') || 0);
+      const variantCompare = Number(selectedRadio.getAttribute('data-variant-compare-price') || 0);
+
+      if (stickyPrice && variantPrice) {
+        stickyPrice.textContent = formatMoneyFromCents(variantPrice);
+      }
+
+      if (stickyCompare) {
+        if (variantCompare > variantPrice) {
+          stickyCompare.textContent = formatMoneyFromCents(variantCompare);
+          stickyCompare.classList.remove('is-hidden');
+        } else {
+          stickyCompare.textContent = '';
+          stickyCompare.classList.add('is-hidden');
+        }
+      }
+    };
+
+    const handleStickyButtonClick = (event) => {
+      event.preventDefault();
+      shopNowTarget.scrollIntoView({
+        behavior: 'smooth',
+        block: 'start'
+      });
+    };
+
+    if (stickyButton) {
+      stickyButton.addEventListener('click', handleStickyButtonClick, { passive: false });
+    }
+
+    document.addEventListener('change', (event) => {
+      if (event.target && event.target.matches(variantSelector)) {
+        syncStickyPriceFromMainProduct();
+      }
+    });
+
+    const updateStickyVisibility = () => {
+
+  let triggerHeight;
+
+  if (window.innerWidth <= 768) {
+
+    // Mobile
+    triggerHeight = 1200;
+
+  } else {
+
+    // Desktop
+    triggerHeight = 900;
+
+  }
+
+  if (window.scrollY > triggerHeight) {
+    sticky.classList.add('is-visible');
+  } else {
+    sticky.classList.remove('is-visible');
+  }
+
+};
+
+window.addEventListener('scroll', updateStickyVisibility, { passive: true });
+window.addEventListener('resize', updateStickyVisibility);
+
+updateStickyVisibility();
+
+    syncStickyPriceFromMainProduct();
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "Probiotics sticky ATC",
+  "tag": "section",
+  "class": "section section-probiotics-sticky-atc",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Sticky title override",
+      "default": "Puursmile Oral Probiotic Lozenge Melt"
+    },
+    {
+      "type": "text",
+      "id": "button_text",
+      "label": "Button text",
+      "default": "Add To Cart"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_product_image",
+      "label": "Show product image",
+      "default": true
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Background color",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text color",
+      "default": "#111111"
+    },
+    {
+      "type": "color",
+      "id": "button_bg",
+      "label": "Button background",
+      "default": "#0A5457"
+    },
+    {
+      "type": "color",
+      "id": "button_color",
+      "label": "Button text color",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "color",
+      "id": "border_color",
+      "label": "Top border color",
+      "default": "#DDDDDD"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Probiotics sticky ATC"
+    }
+  ]
+}
+{% endschema %}

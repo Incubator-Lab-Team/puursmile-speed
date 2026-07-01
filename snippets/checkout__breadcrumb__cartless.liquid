@@ -1,0 +1,180 @@
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.0/css/all.min.css">
+
+{% if content_for_layout contains 'data-step="contact_information"' %}
+  <ul class="bc">
+    <li class="bc_item bc_current">INFORMATION</li>
+    <li class="bc_item">SHIPPING</li>
+    <li class="bc_item">PAYMENT</li>
+  </ul>
+
+{% elsif content_for_layout contains 'data-step="shipping_method"' %}
+  <ul class="bc">
+    <a href="/cart/checkout?step=contact_information">
+      <li class="bc_item bc_complete">INFORMATION</li>
+    </a>
+    <li class="bc_item bc_current">SHIPPING</li>
+    <li class="bc_item">PAYMENT</li>
+  </ul>
+
+{% elsif content_for_layout contains 'data-step="payment_method"' %}
+  <ul class="bc">
+    <a href="/cart/checkout?step=contact_information">
+      <li class="bc_item bc_complete">INFORMATION</li>
+    </a>
+    <a href="/cart/checkout?step=shipping_method">
+      <li class="bc_item bc_complete">SHIPPING</li>
+    </a>
+    <li class="bc_item bc_current">PAYMENT</li>
+  </ul>
+
+{% elsif content_for_layout contains 'data-step="review"' %}
+  <ul class="bc">
+    <a href="/cart/checkout?step=contact_information">
+      <li class="bc_item bc_complete">INFORMATION</li>
+    </a>
+    <a href="/cart/checkout?step=shipping_method">
+      <li class="bc_item bc_complete">SHIPPING</li>
+    </a>
+    <a href="/cart/checkout?step=payment_method">
+      <li class="bc_item bc_complete">PAYMENT</li>
+    </a>
+  </ul>
+{% endif %}
+
+<style>
+  .bc {
+    margin: 15px 0 0;
+    padding: 0px;
+    list-style-type: none;
+    width: 100%;
+    max-width: 800px;
+    counter-reset: breadcrumb;
+    position: relative;
+    margin-bottom: 20px;
+  }
+  .bc:before {
+    position: absolute;
+    top: 20px;
+    left: 8%;
+    content: "";
+    width: 86%;
+    height: 4px;
+    background: rgba(51, 51, 51, 0.3);
+  }
+  .bc .bc_item {
+    float: left;
+    padding-top: 50px;
+    width: auto;
+    text-align: center;
+    position: relative;
+    color: #3333334d;
+    font-size: 13px;
+  }
+  .bc_item.bc_current {
+    color: #000;
+  }
+
+  .bc .bc_item:after {
+    counter-increment: breadcrumb;
+    content: counter(breadcrumb);
+    position: absolute;
+    top: 0px;
+    left: calc(50% - 23px);
+    width: 35px;
+    height: 35px;
+    text-align: center;
+    border: 4px solid rgba(51, 51, 51, 0.3);
+    border-radius: 50%;
+    line-height: 35px;
+    background: #fff;
+    font-size: 18px;
+    font-weight: 700;
+    color: #3333334d;
+  }
+  .bc .bc_current:after {
+    background: #e9e9e9;
+    border-color: rgba(51, 51, 51, 1);
+    color: #333;
+  }
+
+  .bc .bc_complete:after {
+    font-family: "Font Awesome 5 Free";
+    content: "\f00c";
+    display: inline-block;
+    vertical-align: middle;
+    font-weight: 900;
+  }
+
+  ul.bc {
+    width: 100%;
+    display: grid;
+    max-width: 100%;
+    grid-template-columns: 1fr 4fr 1fr;
+    justify-items: center;
+  }
+
+  ul.bc a {
+    display: block;
+    z-index: 999;
+    width: max-content;
+  }
+
+  .bc .bc_item:first-child {
+    text-align: left;
+  }
+
+  ul.bc a:first-child li {
+    padding-left: 0px;
+  }
+  @media (min-width: 768px and max-width: 999px) {
+    ul.bc {
+      width: 100%;
+      display: grid;
+      max-width: 80%;
+      grid-template-columns: repeat(4, 1fr);
+      justify-items: center;
+      margin: 0 auto;
+      margin-top: 30px;
+    }
+    .bc:before {
+      left: 90px;
+      width: 75%;
+    }
+  }
+
+  @media (max-width: 767px) {
+    ul.bc {
+      width: 100%;
+      display: grid;
+      max-width: 100%;
+      grid-template-columns: 1fr 2fr 1fr;
+      justify-items: center;
+      margin-left: 0;
+    }
+    .bc .bc_item {
+      font-size: 12px !important;
+    }
+  }
+  @media (max-width: 545px) {
+    .bc:before {
+      left: 10%;
+      content: "";
+      width: 80%;
+    }
+  }
+
+  .bread__crumb__mobile {
+    display: none;
+  }
+  .bread__crumb__desktop {
+    display: block;
+  }
+  @media (max-width: 999px) {
+    .bread__crumb__mobile {
+      display: block;
+    }
+    .bread__crumb__desktop {
+      display: none;
+    }
+  }
+</style>

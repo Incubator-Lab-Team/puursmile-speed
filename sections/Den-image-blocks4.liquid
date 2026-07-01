@@ -1,0 +1,88 @@
+<div class="Product-page-image-text">
+{% if section.settings.section-heading != blank %} <h2 class="section-hds">{{ section.settings.section-heading }}</h2>   {% endif %} 
+  <div class="imge-text-blocks">
+    <ul>
+      {% for block in section.blocks %}
+      <li>
+        <div class="vedio_img-wrapper">
+        {% if block.settings.video != blank %}
+          {% if block.settings.video != blank %}
+            {% assign myVideo = block.settings.video %}
+            <video class="d-block" width="100%" height="100%" autoplay muted playsinline loop>
+              {% for source in myVideo.sources %}
+                <source src="{{ source.url }}" type="{{ source.mime_type }}">
+              {% endfor %}
+              Your browser does not support the video tag.
+            </video>
+          {% endif %}
+          {% else %}
+          {% if block.settings.image != blank %} 
+          <img src="{{ block.settings.image | img_url: 'master'}}">
+          {% endif %}
+          {% endif %}
+        </div>
+        {% if block.settings.text != blank %}<h4>{{ block.settings.text }}</h4>{% endif %}
+        {% if block.settings.text-sub != blank %} <p>{{ block.settings.text-sub }}</p>{% endif %}
+      </li>
+      {% endfor %}
+    </ul>
+
+    <a class="get_btn" href="{{ section.settings.d_btn_url }}">{{ section.settings.d_btn }} </a>
+  </div>
+</div>
+
+
+{% schema %}
+{
+"name": "Product How to Use",
+    "settings": [ 
+      {
+        "type": "text",
+        "id": "section-heading",
+        "label": "Header"
+      },
+      {
+        "type": "text",
+        "id": "d_btn",
+        "label": "Button Text"
+      },
+      {
+        "type": "text",
+        "id": "d_btn_url",
+        "label": "Button URL"
+      }
+],
+"name": "Product How to Use",
+"blocks": [
+          {
+              "type": "image",
+              "name": "Blocks",
+              "settings": [
+                  {
+                      "type": "image_picker",
+                      "id": "image",
+                      "label": "Icon Image"
+                  },
+                   {
+                      "type": "video",
+                      "id": "video",
+                      "label": "Vedio_link"
+                  },
+                  {
+                      "type": "text",
+                      "id": "text",
+                      "label": "Heading"
+                  },
+                {
+                      "type": "text",
+                      "id": "text-sub",
+                      "label": "Sub Heading"
+                  }
+              ]
+          }
+		]
+  
+		
+	}
+
+  {% endschema %}

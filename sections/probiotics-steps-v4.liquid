@@ -1,0 +1,591 @@
+{% liquid
+  assign section_id = 'probiotics-steps-v4-' | append: section.id
+%}
+
+<section
+  id="{{ section_id }}"
+  class="probiotics-steps-v4"
+  style="
+    --psv4-bg: {{ section.settings.background_color }};
+    --psv4-heading-color: {{ section.settings.heading_color }};
+    --psv4-heading-accent-color: {{ section.settings.heading_accent_color }};
+    --psv4-text-color: {{ section.settings.text_color }};
+    --psv4-muted-color: {{ section.settings.muted_color }};
+    --psv4-card-bg: {{ section.settings.card_background }};
+    --psv4-card-border: {{ section.settings.card_border_color }};
+    --psv4-step-circle-bg: {{ section.settings.step_circle_background }};
+    --psv4-step-circle-text: {{ section.settings.step_circle_text_color }};
+    --psv4-container-width: {{ section.settings.container_width }}px;
+    --psv4-heading-size-desktop: {{ section.settings.heading_size_desktop }}px;
+    --psv4-heading-size-mobile: {{ section.settings.heading_size_mobile }}px;
+    --psv4-subtext-size-desktop: {{ section.settings.subtext_size_desktop }}px;
+    --psv4-subtext-size-mobile: {{ section.settings.subtext_size_mobile }}px;
+    --psv4-card-title-size-desktop: {{ section.settings.card_title_size_desktop }}px;
+    --psv4-card-title-size-mobile: {{ section.settings.card_title_size_mobile }}px;
+    --psv4-card-body-size-desktop: {{ section.settings.card_body_size_desktop }}px;
+    --psv4-card-body-size-mobile: {{ section.settings.card_body_size_mobile }}px;
+    --psv4-padding-top-desktop: {{ section.settings.padding_top_desktop }}px;
+    --psv4-padding-bottom-desktop: {{ section.settings.padding_bottom_desktop }}px;
+    --psv4-padding-top-mobile: {{ section.settings.padding_top_mobile }}px;
+    --psv4-padding-bottom-mobile: {{ section.settings.padding_bottom_mobile }}px;
+    --psv4-grid-gap: {{ section.settings.grid_gap }}px;
+    --psv4-card-radius: {{ section.settings.card_radius }}px;
+    --psv4-card-padding-desktop: {{ section.settings.card_padding_desktop }}px;
+    --psv4-card-padding-mobile: {{ section.settings.card_padding_mobile }}px;
+    --psv4-step-circle-size-desktop: {{ section.settings.step_circle_size_desktop }}px;
+    --psv4-step-circle-size-mobile: {{ section.settings.step_circle_size_mobile }}px;
+  "
+>
+  <div class="probiotics-steps-v4__inner page-width">
+    <div class="probiotics-steps-v4__container">
+      {% if section.settings.heading != blank %}
+        <h2 class="probiotics-steps-v4__heading">
+          {% if section.settings.heading_prefix != blank %}
+            <span>{{ section.settings.heading_prefix }}</span>
+          {% endif %}
+          {% if section.settings.heading_highlight != blank %}
+            <span class="probiotics-steps-v4__heading-highlight">{{ section.settings.heading_highlight }}</span>
+          {% endif %}
+          {% if section.settings.heading_suffix != blank %}
+            <span>{{ section.settings.heading_suffix }}</span>
+          {% endif %}
+          {% if section.settings.heading_prefix == blank and section.settings.heading_highlight == blank and section.settings.heading_suffix == blank %}
+            {{ section.settings.heading }}
+          {% endif %}
+        </h2>
+      {% endif %}
+
+      {% if section.settings.subtext != blank %}
+        <div class="probiotics-steps-v4__subtext rte">
+          {{ section.settings.subtext }}
+        </div>
+      {% endif %}
+
+      <div class="probiotics-steps-v4__grid">
+        {% for block in section.blocks %}
+          {% if block.type == 'step_item' %}
+            <article class="probiotics-steps-v4__card" {{ block.shopify_attributes }}>
+              <div class="probiotics-steps-v4__step-circle">
+                {{ block.settings.step_number }}
+              </div>
+
+              {% if block.settings.title != blank %}
+                <h3 class="probiotics-steps-v4__card-title">
+                  {{ block.settings.title }}
+                </h3>
+              {% endif %}
+
+              {% if block.settings.text != blank %}
+                <div class="probiotics-steps-v4__card-text rte">
+                  {{ block.settings.text }}
+                </div>
+              {% endif %}
+            </article>
+          {% endif %}
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  #{{ section_id }} {
+    background: var(--psv4-bg);
+  }
+
+  #{{ section_id }} .probiotics-steps-v4__inner {
+    padding-top: var(--psv4-padding-top-desktop);
+    padding-bottom: var(--psv4-padding-bottom-desktop);
+  }
+
+  #{{ section_id }} .probiotics-steps-v4__container {
+    max-width: var(--psv4-container-width);
+    margin: 0 auto;
+  }
+
+  #{{ section_id }} .probiotics-steps-v4__heading {
+    margin: 0;
+    font-family: "Barlow Condensed", sans-serif;
+    font-size: var(--psv4-heading-size-desktop);
+    line-height: 1.08;
+    font-weight: 900;
+    color: var(--psv4-heading-color);
+    text-align: center;
+    text-transform: none;
+  }
+
+  #{{ section_id }} .probiotics-steps-v4__heading-highlight {
+    color: var(--psv4-heading-accent-color);
+  }
+
+  #{{ section_id }} .probiotics-steps-v4__subtext {
+    max-width: 760px;
+    margin: 14px auto 0;
+    font-family: "Barlow", sans-serif;
+    font-size: var(--psv4-subtext-size-desktop);
+    line-height: 1.6;
+    font-weight: 400;
+    color: var(--psv4-muted-color);
+    text-align: center;
+    text-transform: none;
+  }
+
+  #{{ section_id }} .probiotics-steps-v4__subtext p {
+    margin: 0;
+  }
+
+  #{{ section_id }} .probiotics-steps-v4__grid {
+    margin-top: 40px;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--psv4-grid-gap);
+  }
+
+  #{{ section_id }} .probiotics-steps-v4__card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    min-height: 100%;
+    padding: var(--psv4-card-padding-desktop);
+    border: 1px solid var(--psv4-card-border);
+    border-radius: var(--psv4-card-radius);
+    background: var(--psv4-card-bg);
+  }
+
+  #{{ section_id }} .probiotics-steps-v4__step-circle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: var(--psv4-step-circle-size-desktop);
+    height: var(--psv4-step-circle-size-desktop);
+    border-radius: 999px;
+    background: var(--psv4-step-circle-bg);
+    color: var(--psv4-step-circle-text);
+    font-family: "Barlow", sans-serif;
+    font-size: 22px;
+    line-height: 1;
+    font-weight: 800;
+  }
+
+  #{{ section_id }} .probiotics-steps-v4__card-title {
+    margin: 24px 0 0;
+    font-family: "Barlow", sans-serif;
+    font-size: var(--psv4-card-title-size-desktop);
+    line-height: 1.25;
+    font-weight: 800;
+    color: var(--psv4-heading-color);
+    text-transform: none;
+  }
+
+  #{{ section_id }} .probiotics-steps-v4__card-text {
+    margin-top: 14px;
+    font-family: "Barlow", sans-serif;
+    font-size: var(--psv4-card-body-size-desktop);
+    line-height: 1.65;
+    font-weight: 400;
+    color: var(--psv4-text-color);
+    text-transform: none;
+  }
+
+  #{{ section_id }} .probiotics-steps-v4__card-text > *:first-child {
+    margin-top: 0;
+  }
+
+  #{{ section_id }} .probiotics-steps-v4__card-text > *:last-child {
+    margin-bottom: 0;
+  }
+
+  #{{ section_id }} .probiotics-steps-v4__card-text p {
+    margin: 0 0 14px;
+  }
+
+  @media screen and (max-width: 989px) {
+    #{{ section_id }} .probiotics-steps-v4__grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media screen and (max-width: 749px) {
+    #{{ section_id }} .probiotics-steps-v4__inner {
+      padding-top: var(--psv4-padding-top-mobile);
+      padding-bottom: var(--psv4-padding-bottom-mobile);
+    }
+
+    #{{ section_id }} .probiotics-steps-v4__heading {
+      font-size: var(--psv4-heading-size-mobile);
+    }
+
+    #{{ section_id }} .probiotics-steps-v4__subtext {
+      margin-top: 12px;
+      font-size: var(--psv4-subtext-size-mobile);
+      line-height: 1.55;
+    }
+
+    #{{ section_id }} .probiotics-steps-v4__grid {
+      margin-top: 28px;
+    }
+
+    #{{ section_id }} .probiotics-steps-v4__card {
+      padding: var(--psv4-card-padding-mobile);
+    }
+
+    #{{ section_id }} .probiotics-steps-v4__step-circle {
+      width: var(--psv4-step-circle-size-mobile);
+      height: var(--psv4-step-circle-size-mobile);
+      font-size: 20px;
+    }
+
+    #{{ section_id }} .probiotics-steps-v4__card-title {
+      margin-top: 20px;
+      font-size: var(--psv4-card-title-size-mobile);
+    }
+
+    #{{ section_id }} .probiotics-steps-v4__card-text {
+      margin-top: 12px;
+      font-size: var(--psv4-card-body-size-mobile);
+      line-height: 1.6;
+    }
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Probiotics Steps v4",
+  "tag": "section",
+  "class": "section section-probiotics-steps-v4",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Fallback heading",
+      "default": "Simple. Powerful. 7 Seconds A Day."
+    },
+    {
+      "type": "text",
+      "id": "heading_prefix",
+      "label": "Heading prefix",
+      "default": "Simple."
+    },
+    {
+      "type": "text",
+      "id": "heading_highlight",
+      "label": "Heading highlighted text",
+      "default": "Powerful."
+    },
+    {
+      "type": "text",
+      "id": "heading_suffix",
+      "label": "Heading suffix",
+      "default": "7 Seconds A Day."
+    },
+    {
+      "type": "richtext",
+      "id": "subtext",
+      "label": "Subtext",
+      "default": "<p>No complicated protocols. Just let it dissolve before bed and let the formula do the work.</p>"
+    },
+    {
+      "type": "range",
+      "id": "container_width",
+      "label": "Container width",
+      "min": 800,
+      "max": 1600,
+      "step": 20,
+      "unit": "px",
+      "default": 1120
+    },
+    {
+      "type": "range",
+      "id": "grid_gap",
+      "label": "Grid gap",
+      "min": 8,
+      "max": 40,
+      "step": 2,
+      "unit": "px",
+      "default": 28
+    },
+    {
+      "type": "range",
+      "id": "card_radius",
+      "label": "Card radius",
+      "min": 0,
+      "max": 40,
+      "step": 2,
+      "unit": "px",
+      "default": 22
+    },
+    {
+      "type": "range",
+      "id": "card_padding_desktop",
+      "label": "Card padding desktop",
+      "min": 20,
+      "max": 56,
+      "step": 2,
+      "unit": "px",
+      "default": 30
+    },
+    {
+      "type": "range",
+      "id": "card_padding_mobile",
+      "label": "Card padding mobile",
+      "min": 18,
+      "max": 40,
+      "step": 2,
+      "unit": "px",
+      "default": 24
+    },
+    {
+      "type": "range",
+      "id": "step_circle_size_desktop",
+      "label": "Step circle size desktop",
+      "min": 44,
+      "max": 90,
+      "step": 2,
+      "unit": "px",
+      "default": 56
+    },
+    {
+      "type": "range",
+      "id": "step_circle_size_mobile",
+      "label": "Step circle size mobile",
+      "min": 40,
+      "max": 76,
+      "step": 2,
+      "unit": "px",
+      "default": 52
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Section background",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "heading_color",
+      "label": "Heading color",
+      "default": "#1A252C"
+    },
+    {
+      "type": "color",
+      "id": "heading_accent_color",
+      "label": "Heading accent color",
+      "default": "#1e8e88"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text color",
+      "default": "#5D6F78"
+    },
+    {
+      "type": "color",
+      "id": "muted_color",
+      "label": "Subtext color",
+      "default": "#6F838D"
+    },
+    {
+      "type": "color",
+      "id": "card_background",
+      "label": "Card background",
+      "default": "#F7FAF9"
+    },
+    {
+      "type": "color",
+      "id": "card_border_color",
+      "label": "Card border color",
+      "default": "#D9DDDB"
+    },
+    {
+      "type": "color",
+      "id": "step_circle_background",
+      "label": "Step circle background",
+      "default": "#1e8e88"
+    },
+    {
+      "type": "color",
+      "id": "step_circle_text_color",
+      "label": "Step circle text color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "range",
+      "id": "heading_size_desktop",
+      "label": "Heading size desktop",
+      "min": 24,
+      "max": 72,
+      "step": 2,
+      "unit": "px",
+      "default": 34
+    },
+    {
+      "type": "range",
+      "id": "heading_size_mobile",
+      "label": "Heading size mobile",
+      "min": 22,
+      "max": 52,
+      "step": 2,
+      "unit": "px",
+      "default": 30
+    },
+    {
+      "type": "range",
+      "id": "subtext_size_desktop",
+      "label": "Subtext size desktop",
+      "min": 12,
+      "max": 24,
+      "step": 1,
+      "unit": "px",
+      "default": 16
+    },
+    {
+      "type": "range",
+      "id": "subtext_size_mobile",
+      "label": "Subtext size mobile",
+      "min": 12,
+      "max": 22,
+      "step": 1,
+      "unit": "px",
+      "default": 16
+    },
+    {
+      "type": "range",
+      "id": "card_title_size_desktop",
+      "label": "Card title size desktop",
+      "min": 18,
+      "max": 34,
+      "step": 1,
+      "unit": "px",
+      "default": 20
+    },
+    {
+      "type": "range",
+      "id": "card_title_size_mobile",
+      "label": "Card title size mobile",
+      "min": 16,
+      "max": 28,
+      "step": 1,
+      "unit": "px",
+      "default": 18
+    },
+    {
+      "type": "range",
+      "id": "card_body_size_desktop",
+      "label": "Card body size desktop",
+      "min": 13,
+      "max": 22,
+      "step": 1,
+      "unit": "px",
+      "default": 16
+    },
+    {
+      "type": "range",
+      "id": "card_body_size_mobile",
+      "label": "Card body size mobile",
+      "min": 13,
+      "max": 20,
+      "step": 1,
+      "unit": "px",
+      "default": 15
+    },
+    {
+      "type": "range",
+      "id": "padding_top_desktop",
+      "label": "Padding top desktop",
+      "min": 20,
+      "max": 180,
+      "step": 4,
+      "unit": "px",
+      "default": 68
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_desktop",
+      "label": "Padding bottom desktop",
+      "min": 20,
+      "max": 180,
+      "step": 4,
+      "unit": "px",
+      "default": 68
+    },
+    {
+      "type": "range",
+      "id": "padding_top_mobile",
+      "label": "Padding top mobile",
+      "min": 16,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_mobile",
+      "label": "Padding bottom mobile",
+      "min": 16,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "default": 40
+    }
+  ],
+  "blocks": [
+    {
+      "type": "step_item",
+      "name": "Step item",
+      "settings": [
+        {
+          "type": "text",
+          "id": "step_number",
+          "label": "Step number",
+          "default": "1"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Brush Normally"
+        },
+        {
+          "type": "richtext",
+          "id": "text",
+          "label": "Text",
+          "default": "<p>Complete your normal nightly routine. Brush and floss as usual.</p>"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Probiotics Steps v4",
+      "blocks": [
+        {
+          "type": "step_item",
+          "settings": {
+            "step_number": "1",
+            "title": "Brush Normally",
+            "text": "<p>Complete your normal nightly routine. Brush and floss as usual.</p>"
+          }
+        },
+        {
+          "type": "step_item",
+          "settings": {
+            "step_number": "2",
+            "title": "Let It Dissolve",
+            "text": "<p>Place one lozenge on your tongue. It melts in 7 seconds, coating your entire mouth.</p>"
+          }
+        },
+        {
+          "type": "step_item",
+          "settings": {
+            "step_number": "3",
+            "title": "Sleep & Rebuild",
+            "text": "<p>The probiotics work overnight to crowd out the bad bacteria causing decay, bad breath, and bleeding gums.</p>"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

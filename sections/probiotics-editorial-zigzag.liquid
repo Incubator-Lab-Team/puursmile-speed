@@ -1,0 +1,480 @@
+{% liquid
+  assign bg_color = section.settings.bg_color
+  assign text_color = section.settings.text_color
+  assign max_width = section.settings.max_width
+  assign padding_top = section.settings.padding_top
+  assign padding_bottom = section.settings.padding_bottom
+%}
+
+<section
+  id="ProbioticsEditorialZigzag-{{ section.id }}"
+  class="probiotics-editorial-zigzag"
+  style="
+    --bg-color: {{ bg_color }};
+    --text-color: {{ text_color }};
+    --max-width: {{ max_width }}px;
+    --pt: {{ padding_top }}px;
+    --pb: {{ padding_bottom }}px;
+  "
+>
+  <div class="probiotics-editorial-zigzag__inner">
+    {% for block in section.blocks %}
+      {% if block.type == 'row' %}
+        {% liquid
+          assign image_position = block.settings.image_position
+          assign section_image = block.settings.image
+          assign heading = block.settings.heading
+          assign content = block.settings.content
+        %}
+
+        <div class="probiotics-editorial-zigzag__row probiotics-editorial-zigzag__row--image-{{ image_position }}" {{ block.shopify_attributes }}>
+          <div class="probiotics-editorial-zigzag__col probiotics-editorial-zigzag__col--text">
+            <div class="probiotics-editorial-zigzag__text-wrap">
+              {% if heading != blank %}
+                <h2 class="probiotics-editorial-zigzag__heading">{{ heading }}</h2>
+              {% endif %}
+
+              {% if content != blank %}
+                <div class="editorial-zigzag__content-wrap">
+  <div
+    class="editorial-zigzag__content{% if block.settings.enable_read_more %} is-collapsible{% endif %}"
+    {% if block.settings.enable_read_more %}
+      style="--collapsed-height: {{ block.settings.collapsed_height }}px;"
+      data-readmore-content
+    {% endif %}
+  >
+    {{ block.settings.content }}
+  </div>
+
+  {% if block.settings.enable_read_more %}
+    <button
+      type="button"
+      class="editorial-zigzag__read-more-button"
+      data-readmore-toggle
+      data-read-more-label="{{ block.settings.read_more_label | escape }}"
+      data-read-less-label="{{ block.settings.read_less_label | escape }}"
+      aria-expanded="false"
+    >
+      {{ block.settings.read_more_label }}
+    </button>
+  {% endif %}
+</div>
+              {% endif %}
+            </div>
+          </div>
+
+          <div class="probiotics-editorial-zigzag__col probiotics-editorial-zigzag__col--media">
+            {% if section_image != blank %}
+  <div class="probiotics-editorial-zigzag__image-wrap">
+    {{
+      section_image
+      | image_url: width: 1000
+      | image_tag:
+        loading: 'lazy',
+        decoding: 'async',
+        widths: '360, 520, 680, 840, 1000',
+        sizes: '(min-width: 990px) 44vw, 100vw',
+        class: 'probiotics-editorial-zigzag__image',
+        width: 1000
+    }}
+  </div>
+{% endif %}
+          </div>
+        </div>
+      {% endif %}
+    {% endfor %}
+  </div>
+</section>
+
+<style>
+
+  #ProbioticsEditorialZigzag-{{ section.id }} {
+    background: var(--bg-color);
+    color: var(--text-color);
+    padding-top: var(--pt);
+    padding-bottom: var(--pb);
+    font-family: "Outfit", sans-serif;
+  }
+
+  #ProbioticsEditorialZigzag-{{ section.id }} .probiotics-editorial-zigzag__inner {
+    max-width: var(--max-width);
+    margin: 0 auto;
+    padding-left: 40px;
+    padding-right: 40px;
+  }
+
+  #ProbioticsEditorialZigzag-{{ section.id }} .probiotics-editorial-zigzag__row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 0px;
+    align-items: center;
+    margin: 0 6%;
+  }
+
+  #ProbioticsEditorialZigzag-{{ section.id }} .probiotics-editorial-zigzag__row + .probiotics-editorial-zigzag__row {
+    margin-top: 90px;
+  }
+
+  #ProbioticsEditorialZigzag-{{ section.id }} .probiotics-editorial-zigzag__row--image-left .probiotics-editorial-zigzag__col--media {
+    order: 1;
+  }
+
+  #ProbioticsEditorialZigzag-{{ section.id }} .probiotics-editorial-zigzag__row--image-left .probiotics-editorial-zigzag__col--text {
+    order: 2;
+  }
+
+  #ProbioticsEditorialZigzag-{{ section.id }} .probiotics-editorial-zigzag__row--image-left .probiotics-editorial-zigzag__text-wrap {
+    padding-left: 60px;
+  }
+
+
+  #ProbioticsEditorialZigzag-{{ section.id }} .probiotics-editorial-zigzag__row--image-right .probiotics-editorial-zigzag__col--text {
+    order: 1;
+  }
+  
+  #ProbioticsEditorialZigzag-{{ section.id }} .probiotics-editorial-zigzag__row--image-right .probiotics-editorial-zigzag__text-wrap {
+    padding-right: 60px;
+  }
+
+  #ProbioticsEditorialZigzag-{{ section.id }} .probiotics-editorial-zigzag__row--image-right .probiotics-editorial-zigzag__col--media {
+    order: 2;
+  }
+
+  #ProbioticsEditorialZigzag-{{ section.id }} .probiotics-editorial-zigzag__text-wrap {
+    max-width: 550px;
+    margin: 0 auto;
+    text-align: center;
+  }
+
+  #ProbioticsEditorialZigzag-{{ section.id }} .probiotics-editorial-zigzag__heading {
+    margin: 0 0 18px;
+    font-family: "Tenor Sans", sans-serif;
+    font-size: 34px;
+    line-height: 1.12;
+    font-weight: 400;
+    letter-spacing: 0;
+    text-transform: none;
+    color: #085946;
+  }
+
+  #ProbioticsEditorialZigzag-{{ section.id }} .probiotics-editorial-zigzag__content,
+  #ProbioticsEditorialZigzag-{{ section.id }} .probiotics-editorial-zigzag__content p,
+  #ProbioticsEditorialZigzag-{{ section.id }} .probiotics-editorial-zigzag__content li,
+  #ProbioticsEditorialZigzag-{{ section.id }} .probiotics-editorial-zigzag__content strong {
+    font-family: "Outfit", sans-serif;
+    font-size: 18px;
+    line-height: 1.55;
+    color: #085946;
+    text-transform: none;
+  }
+
+  #ProbioticsEditorialZigzag-{{ section.id }} .probiotics-editorial-zigzag__content p {
+    margin: 0 0 14px;
+  }
+
+  #ProbioticsEditorialZigzag-{{ section.id }} .probiotics-editorial-zigzag__content strong {
+    font-weight: 700;
+  }
+
+  #ProbioticsEditorialZigzag-{{ section.id }} .probiotics-editorial-zigzag__content > *:last-child {
+    margin-bottom: 0;
+  }
+
+  #ProbioticsEditorialZigzag-{{ section.id }} .probiotics-editorial-zigzag__image-wrap {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+}
+
+#ProbioticsEditorialZigzag-{{ section.id }} .probiotics-editorial-zigzag__image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.editorial-zigzag__content-wrap {
+  width: 100%;
+}
+
+.editorial-zigzag__content.is-collapsible {
+  position: relative;
+  max-height: var(--collapsed-height, 180px);
+  overflow: hidden;
+  transition: max-height 0.3s ease;
+}
+
+.editorial-zigzag__content.is-collapsible::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 60px;
+  pointer-events: none;
+}
+
+.editorial-zigzag__content.is-expanded {
+  max-height: none;
+}
+
+.editorial-zigzag__content.is-expanded::after {
+  display: none;
+}
+
+.editorial-zigzag__read-more-button {
+  margin-top: 12px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font: inherit;
+  font-weight: 600;
+  color: currentColor;
+  cursor: pointer;
+  text-decoration: underline;
+  text-transform: none;
+}
+  @media screen and (max-width: 989px) {
+    #ProbioticsEditorialZigzag-{{ section.id }} .probiotics-editorial-zigzag__row {
+      gap: 42px;
+    }
+
+    #ProbioticsEditorialZigzag-{{ section.id }} .probiotics-editorial-zigzag__row + .probiotics-editorial-zigzag__row {
+      margin-top: 64px;
+    }
+
+    #ProbioticsEditorialZigzag-{{ section.id }} .probiotics-editorial-zigzag__heading {
+      font-size: 30px;
+    }
+
+    #ProbioticsEditorialZigzag-{{ section.id }} .probiotics-editorial-zigzag__content,
+    #ProbioticsEditorialZigzag-{{ section.id }} .probiotics-editorial-zigzag__content p,
+    #ProbioticsEditorialZigzag-{{ section.id }} .probiotics-editorial-zigzag__content li,
+    #ProbioticsEditorialZigzag-{{ section.id }} .probiotics-editorial-zigzag__content strong {
+      font-size: 17px;
+    }
+  }
+
+  @media screen and (max-width: 768px) {
+    #ProbioticsEditorialZigzag-{{ section.id }} .probiotics-editorial-zigzag__inner {
+      padding-left: 16px;
+      padding-right: 16px;
+    }
+
+    #ProbioticsEditorialZigzag-{{ section.id }} .probiotics-editorial-zigzag__row {
+      grid-template-columns: 1fr;
+      gap: 26px;
+      margin: 0;
+    }
+
+    #ProbioticsEditorialZigzag-{{ section.id }} .probiotics-editorial-zigzag__text-wrap {
+        padding: 0 !important;
+        max-width: 100%;
+    }
+
+    #ProbioticsEditorialZigzag-{{ section.id }} .probiotics-editorial-zigzag__row--image-left .probiotics-editorial-zigzag__col--media,
+    #ProbioticsEditorialZigzag-{{ section.id }} .probiotics-editorial-zigzag__row--image-left .probiotics-editorial-zigzag__col--text,
+    #ProbioticsEditorialZigzag-{{ section.id }} .probiotics-editorial-zigzag__row--image-right .probiotics-editorial-zigzag__col--text,
+    #ProbioticsEditorialZigzag-{{ section.id }} .probiotics-editorial-zigzag__row--image-right .probiotics-editorial-zigzag__col--media {
+      order: initial;
+    }
+
+    #ProbioticsEditorialZigzag-{{ section.id }} .probiotics-editorial-zigzag__row--image-right .probiotics-editorial-zigzag__col--text, #ProbioticsEditorialZigzag-{{ section.id }} .probiotics-editorial-zigzag__row--image-left .probiotics-editorial-zigzag__col--text  {
+    order: 2;
+}
+
+    #ProbioticsEditorialZigzag-{{ section.id }} .probiotics-editorial-zigzag__row + .probiotics-editorial-zigzag__row {
+      margin-top: 48px;
+    }
+
+    #ProbioticsEditorialZigzag-{{ section.id }} .probiotics-editorial-zigzag__heading {
+      font-size: 28px;
+      line-height: 1.15;
+    }
+
+    #ProbioticsEditorialZigzag-{{ section.id }} .probiotics-editorial-zigzag__content,
+    #ProbioticsEditorialZigzag-{{ section.id }} .probiotics-editorial-zigzag__content p,
+    #ProbioticsEditorialZigzag-{{ section.id }} .probiotics-editorial-zigzag__content li,
+    #ProbioticsEditorialZigzag-{{ section.id }} .probiotics-editorial-zigzag__content strong {
+      font-size: 16px;
+      line-height: 1.5;
+    }
+    .editorial-zigzag__content.is-collapsible {
+    max-height: none !important;
+    overflow: visible;
+  }
+
+  .editorial-zigzag__content.is-collapsible::after {
+    display: none;
+  }
+
+  .editorial-zigzag__read-more-button {
+    display: none !important;
+  }
+  }
+</style>
+<script>
+  (function() {
+    const section = document.getElementById('shopify-section-{{ section.id }}');
+    if (!section) return;
+
+    const toggles = section.querySelectorAll('[data-readmore-toggle]');
+
+    toggles.forEach((toggle) => {
+      const content = toggle.parentElement.querySelector('[data-readmore-content]');
+      if (!content) return;
+
+      const collapsedHeight = parseInt(
+        getComputedStyle(content).getPropertyValue('--collapsed-height')
+      ) || 180;
+
+      if (content.scrollHeight <= collapsedHeight + 4) {
+        toggle.style.display = 'none';
+        content.classList.remove('is-collapsible');
+        return;
+      }
+
+      toggle.addEventListener('click', function() {
+        const isExpanded = content.classList.toggle('is-expanded');
+        toggle.setAttribute('aria-expanded', isExpanded ? 'true' : 'false');
+        toggle.textContent = isExpanded
+          ? toggle.getAttribute('data-read-less-label')
+          : toggle.getAttribute('data-read-more-label');
+      });
+    });
+  })();
+</script>
+{% schema %}
+{
+  "name": "Probiotics Image Text v3",
+  "tag": "section",
+  "class": "section section-probiotics-editorial-zigzag",
+  "settings": [
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Background color",
+      "default": "#F6F6F4"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Base text color",
+      "default": "#085946"
+    },
+    {
+      "type": "range",
+      "id": "max_width",
+      "label": "Section max width",
+      "min": 1000,
+      "max": 1800,
+      "step": 20,
+      "unit": "px",
+      "default": 1560
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Padding top",
+      "min": 0,
+      "max": 220,
+      "step": 4,
+      "unit": "px",
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Padding bottom",
+      "min": 0,
+      "max": 220,
+      "step": 4,
+      "unit": "px",
+      "default": 40
+    }
+  ],
+  "blocks": [
+    {
+      "type": "row",
+      "name": "Editorial row",
+      "settings": [
+        {
+          "type": "select",
+          "id": "image_position",
+          "label": "Image position",
+          "default": "right",
+          "options": [
+            { "value": "left", "label": "Left" },
+            { "value": "right", "label": "Right" }
+          ]
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image"
+        },
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "Heading",
+          "default": "Boost Your Immunity Naturally"
+        },
+        {
+          "type": "richtext",
+          "id": "content",
+          "label": "Content",
+          "default": "<p>Our Oregano Oil with Black Seed Oil softgels are designed to <strong>supercharge your immune system</strong> using the natural power of <strong>two of the most potent oils</strong> on the planet.</p>"
+        },
+        {
+  "type": "checkbox",
+  "id": "enable_read_more",
+  "label": "Enable read more",
+  "default": false
+},
+{
+  "type": "range",
+  "id": "collapsed_height",
+  "label": "Collapsed content height",
+  "min": 60,
+  "max": 500,
+  "step": 10,
+  "unit": "px",
+  "default": 180
+},
+{
+  "type": "text",
+  "id": "read_more_label",
+  "label": "Read more label",
+  "default": "Read more"
+},
+{
+  "type": "text",
+  "id": "read_less_label",
+  "label": "Read less label",
+  "default": "Read less"
+}
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Probiotics editorial zigzag",
+      "blocks": [
+        {
+          "type": "row",
+          "settings": {
+            "image_position": "right",
+            "heading": "Boost Your Immunity Naturally"
+          }
+        },
+        {
+          "type": "row",
+          "settings": {
+            "image_position": "left",
+            "heading": "The Power of Oregano and Black Seed"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

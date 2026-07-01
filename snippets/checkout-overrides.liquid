@@ -1,0 +1,8 @@
+{%- comment -%}
+  Checkout CSS overrides dispatcher.
+
+  Keep checkout-specific CSS in assets/overrides-*.css files and load them
+  from this single snippet instead of adding inline <style> rules.
+{%- endcomment -%}
+
+{{ 'overrides-checkout-pay-button.css' | asset_url | stylesheet_tag }}

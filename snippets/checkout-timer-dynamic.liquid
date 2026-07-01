@@ -1,0 +1,58 @@
+<script>
+   window.onload = () =>{
+    var total_time = 10*60*1000;
+    function reset(){
+      window.localStorage.setItem('CheckoutTimer', (+new Date + total_time));
+    }
+    if(!window.localStorage.getItem('CheckoutTimer')){
+      reset();
+    }
+    
+    let timer_div = document.createElement("div");
+    timer_div.classList.add("show-timer");
+    timer_div.innerHTML = `<span>Items will remain in your cart for <span id="timer_min"></span><span id="timer_sec"></span> minutes</span>`;
+    document.querySelector(".alternative-payment-separator").after(timer_div);
+    var minsLeft, secsLeft;
+    var mins = document.querySelector("#timer_min");
+    var secs = document.querySelector("#timer_sec"); 
+     
+    setInterval(function(){
+      var time_remaining = window.localStorage.getItem('CheckoutTimer') - new Date;
+      var timer_value = window.localStorage.getItem('timer_value');
+      if(timer_value == 0){
+        // window.localStorage.setItem('timer_value',null);
+        // reset();
+        mins.innerHTML = 0;
+      }else{
+        if(time_remaining >= 0){
+          secsLeft = Math.floor(time_remaining / 1000);
+          minsLeft = Math.floor(secsLeft / 60);
+          mins.innerHTML = Math.floor(minsLeft)+":";
+          if(Math.floor(secsLeft % 60)<10){
+            secs.innerHTML = "0"+Math.floor(secsLeft % 60);
+          }else{
+            secs.innerHTML = Math.floor(secsLeft % 60);
+          }
+          
+        }
+        else{
+          window.localStorage.setItem('timer_value',0);
+        }
+      }
+    }, 1000);
+  }
+</script>
+<style>
+  .show-timer {
+    padding: 10px;
+    border-radius: 5px;
+    background-color: #f9e6e6;
+    font-weight: 700;
+    margin-top: 25px;
+    margin-bottom: 20px;
+    box-shadow: 0 0 3px #0003;
+    font-size: 12px;
+    text-align: center;
+    letter-spacing: 0.6px;
+}
+</style>

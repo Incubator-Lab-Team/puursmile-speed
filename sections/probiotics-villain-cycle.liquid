@@ -1,0 +1,351 @@
+{% schema %}
+{
+  "name": "Probiotics Villain Cycle",
+  "tag": "section",
+  "class": "section probiotics-villain-cycle",
+  "settings": [
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Background Color",
+      "default": "#f7f3f0"
+    },
+    {
+      "type": "color",
+      "id": "card_bg",
+      "label": "Card Background",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "accent_color",
+      "label": "Accent Color",
+      "default": "#0a5457"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "WHY MOST ORAL CARE FAILS"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "The problem isn't your effort. It's what your products are doing."
+    },
+    {
+      "type": "text",
+      "id": "top_text",
+      "label": "Top Label",
+      "default": "The wipeout cycle — repeats every day"
+    },
+    {
+      "type": "text",
+      "id": "bottom_text",
+      "label": "Bottom Label",
+      "default": "The cycle resets every day"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "cycle_card",
+      "name": "Cycle Card",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "icon",
+          "label": "Icon"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Brush with SLS"
+        },
+        {
+          "type": "textarea",
+          "id": "text",
+          "label": "Text",
+          "default": "SLS strips protective bacteria"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Probiotics Villain Cycle",
+      "blocks": [
+        {
+          "type": "cycle_card",
+          "settings": {
+            "title": "Brush with SLS",
+            "text": "SLS strips protective bacteria"
+          }
+        },
+        {
+          "type": "cycle_card",
+          "settings": {
+            "title": "Mouthwash rinse",
+            "text": "Kills everything good and bad"
+          }
+        },
+        {
+          "type": "cycle_card",
+          "settings": {
+            "title": "Bad bacteria return",
+            "text": "Twice as fast by lunchtime"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}
+
+<section
+  id="ProbioticsVillainCycle-{{ section.id }}"
+  class="probiotics-villain-cycle"
+  style="background: {{ section.settings.bg_color }};"
+>
+  <div class="probiotics-villain-cycle__inner page-width">
+
+    {% if section.settings.eyebrow != blank %}
+      <div class="probiotics-villain-cycle__eyebrow">
+        {{ section.settings.eyebrow }}
+      </div>
+    {% endif %}
+
+    {% if section.settings.heading != blank %}
+      <h2 class="probiotics-villain-cycle__heading">
+        {{ section.settings.heading }}
+      </h2>
+    {% endif %}
+
+    <div class="probiotics-villain-cycle__diagram-wrap">
+
+      <div class="probiotics-villain-cycle__top-text">
+        {{ section.settings.top_text }}
+      </div>
+
+      <div class="probiotics-villain-cycle__grid">
+
+        {% for block in section.blocks %}
+          <div class="probiotics-villain-cycle__card" {{ block.shopify_attributes }}>
+
+            <div class="probiotics-villain-cycle__card-title">
+              {{ block.settings.title }}
+            </div>
+
+            <div class="probiotics-villain-cycle__icon-wrap">
+
+              {% if block.settings.icon != blank %}
+                {{
+                  block.settings.icon
+                  | image_url: width: 220
+                  | image_tag:
+                    loading: 'lazy',
+                    class: 'probiotics-villain-cycle__icon'
+                }}
+              {% else %}
+                <div class="probiotics-villain-cycle__placeholder"></div>
+              {% endif %}
+
+            </div>
+
+            <div class="probiotics-villain-cycle__card-text">
+              {{ block.settings.text }}
+            </div>
+
+          </div>
+
+          {% unless forloop.last %}
+            <div class="probiotics-villain-cycle__arrow">
+              →
+            </div>
+          {% endunless %}
+
+        {% endfor %}
+
+      </div>
+
+      <svg class="probiotics-villain-cycle__curve" viewBox="0 0 1000 180" preserveAspectRatio="none">
+        <path
+          d="M850 40 C850 130, 180 130, 180 40"
+          fill="none"
+          stroke="{{ section.settings.accent_color }}"
+          stroke-width="2"
+          stroke-dasharray="8 8"
+        />
+      </svg>
+
+      <div class="probiotics-villain-cycle__bottom-text">
+        {{ section.settings.bottom_text }}
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+<style>
+#ProbioticsVillainCycle-{{ section.id }} {
+  padding: 72px 20px;
+}
+
+#ProbioticsVillainCycle-{{ section.id }} .probiotics-villain-cycle__inner {
+  max-width: 1320px;
+  margin: 0 auto;
+}
+
+#ProbioticsVillainCycle-{{ section.id }} .probiotics-villain-cycle__eyebrow {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #085946;
+  margin-bottom: 12px;
+  font-family: Outfit, sans-serif;
+}
+
+#ProbioticsVillainCycle-{{ section.id }} .probiotics-villain-cycle__heading {
+  font-size: 34px;
+  line-height: 1.05;
+  max-width: 760px;
+  margin: 0 0 42px;
+  color: #151515;
+  font-family: Tenor Sans, sans-serif;
+  font-weight: 400;
+  text-transform: capitalize;
+}
+
+#ProbioticsVillainCycle-{{ section.id }} .probiotics-villain-cycle__diagram-wrap {
+  position: relative;
+  border: 1px solid #0a5457;
+  border-radius: 20px;
+  padding: 42px 40px 60px;
+}
+
+#ProbioticsVillainCycle-{{ section.id }} .probiotics-villain-cycle__top-text,
+#ProbioticsVillainCycle-{{ section.id }} .probiotics-villain-cycle__bottom-text {
+  text-align: center;
+  font-size: 18px;
+  color: #333;
+  font-family: Outfit, sans-serif;
+}
+
+#ProbioticsVillainCycle-{{ section.id }} .probiotics-villain-cycle__top-text {
+  margin-bottom: 34px;
+}
+
+#ProbioticsVillainCycle-{{ section.id }} .probiotics-villain-cycle__bottom-text {
+  margin-top: 14px;
+}
+
+#ProbioticsVillainCycle-{{ section.id }} .probiotics-villain-cycle__grid {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr auto 1fr;
+  gap: 18px;
+  align-items: center;
+  position: relative;
+  z-index: 2;
+}
+
+#ProbioticsVillainCycle-{{ section.id }} .probiotics-villain-cycle__card {
+  background: {{ section.settings.card_bg }};
+  border-radius: 14px;
+  padding: 24px 18px;
+  text-align: center;
+  min-height: 250px;
+  border: 1px solid rgba(0,0,0,0.08);
+}
+
+#ProbioticsVillainCycle-{{ section.id }} .probiotics-villain-cycle__card-title {
+  font-size: 28px;
+  line-height: 1.1;
+  margin-bottom: 18px;
+  color: #161616;
+  font-family: Tenor Sans, sans-serif;
+}
+
+#ProbioticsVillainCycle-{{ section.id }} .probiotics-villain-cycle__icon-wrap {
+  height: 120px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#ProbioticsVillainCycle-{{ section.id }} .probiotics-villain-cycle__icon {
+  max-width: 120px;
+  width: 100%;
+  height: auto;
+}
+
+#ProbioticsVillainCycle-{{ section.id }} .probiotics-villain-cycle__placeholder {
+  width: 110px;
+  height: 110px;
+  border-radius: 999px;
+  background: #ece7df;
+}
+
+#ProbioticsVillainCycle-{{ section.id }} .probiotics-villain-cycle__card-text {
+  margin-top: 16px;
+  font-size: 20px;
+  line-height: 1.25;
+  color: #333;
+  font-family: Outfit, sans-serif;
+}
+
+#ProbioticsVillainCycle-{{ section.id }} .probiotics-villain-cycle__arrow {
+  font-size: 42px;
+  color: {{ section.settings.accent_color }};
+  font-weight: 700;
+  transform: translateY(-8px);
+}
+
+#ProbioticsVillainCycle-{{ section.id }} .probiotics-villain-cycle__curve {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 32px;
+  width: 100%;
+  height: 120px;
+  pointer-events: none;
+}
+
+@media screen and (max-width: 989px) {
+
+  #ProbioticsVillainCycle-{{ section.id }} .probiotics-villain-cycle__heading {
+    font-size: 38px;
+  }
+
+  #ProbioticsVillainCycle-{{ section.id }} .probiotics-villain-cycle__grid {
+    grid-template-columns: 1fr;
+  }
+
+  #ProbioticsVillainCycle-{{ section.id }} .probiotics-villain-cycle__arrow {
+    transform: rotate(90deg);
+    margin: -6px auto;
+  }
+
+  #ProbioticsVillainCycle-{{ section.id }} .probiotics-villain-cycle__curve {
+    display: none;
+  }
+
+  #ProbioticsVillainCycle-{{ section.id }} .probiotics-villain-cycle__diagram-wrap {
+    padding: 28px 20px 34px;
+  }
+
+  #ProbioticsVillainCycle-{{ section.id }} .probiotics-villain-cycle__card {
+    min-height: auto;
+  }
+
+  #ProbioticsVillainCycle-{{ section.id }} .probiotics-villain-cycle__card-title {
+    font-size: 24px;
+  }
+
+  #ProbioticsVillainCycle-{{ section.id }} .probiotics-villain-cycle__card-text {
+    font-size: 18px;
+  }
+}
+</style>

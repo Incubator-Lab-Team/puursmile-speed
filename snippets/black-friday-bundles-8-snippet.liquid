@@ -1,0 +1,390 @@
+<style>
+  /* product setting */
+  .payment-buttons {
+    flex-direction: column;
+  }
+  .styles_QuantityField__{
+pointer-events: none !important;
+}
+  button.btn.add-to-cart {
+    display: none;
+  }
+  .product-block--price{
+    display: none;
+  }
+  .stickyProductCon.stickyProductConFixed {
+    /* display: none !important; */
+  }
+  .announcement-bar{
+    display: none;
+  }
+  .product-block.ccccc {
+    margin-top: 15px;
+    font-family: 'Roboto';
+  }
+  /* end product setting */
+
+  
+  .black-price {
+    margin-bottom: 15px;
+  }
+    .black-sale-price{
+    font-size: 22px;
+    color: #c20000;
+  }
+  .black-real-price{
+    font-size: 22px;
+    color: #8c8b8b;
+    text-decoration: line-through;
+    margin-left: 10px;
+  }
+  .puur-device{
+    display: flex;
+    align-items: flex-end;
+    column-gap: 5px;
+    margin-bottom: 20px;
+  }
+  .main-drop-top{
+    margin-top: 20px;
+  }
+  .main-drop{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    gap: 5px;
+    width: 100%;
+    border: solid 1px #bbbbbb;
+    border-radius: 6px;
+    /* padding: 10px; */
+    cursor: pointer;
+    height: 96px;
+  }
+  .bg-color {
+    background: #C9FFFF;
+  }
+  .main-attach{
+    display: flex;
+    align-items: center;
+    flex-direction: column-reverse;
+    text-align: center;
+    gap: 5px;
+    width: 100%;
+    padding: 0px 10px 10px 10px;
+  }
+  .puur-device label.checkbox-label {
+    pointer-events: none;
+    display: inline-block;
+    position: relative;
+    width: 18px;
+    height: 18px;
+    margin-bottom: 0px !important;
+  }
+  input.exclusive-checkbox {
+    pointer-events: none;
+    cursor: pointer;
+    width: 18px;
+    height: 18px;
+  }
+  .puur-text {
+    margin: 0px;
+    font-size: 13px;
+    margin-bottom: -3px;
+    line-height: normal;
+    font-family: 'Roboto';
+  }
+  .add_cart_sub2, .add_cart_sub3{
+    display: none;
+  }
+  .btn-style {
+    border-radius: 6px;
+    color: #ffffff;
+    padding: 13px 30px;
+    background: linear-gradient(273.93deg, #00F736 -21.23%, #00A6FF 112.32%) !important;
+    text-align: center !important;
+    font-weight: bold !important;
+    cursor: pointer;
+    max-width: 100% !important;
+    width: 100% !important;
+    margin: 0 auto !important;
+  }
+  .fri-price-sale{
+    margin: 0px;
+    font-size: 13px;
+    font-family: 'Roboto';
+  }
+  span.friday-badge.empty-bdgr {
+    padding: 10px;
+  }
+  .friday-badge{
+    font-size: 11px;
+    text-align: center;
+    color: white;
+    padding: 3px 8px;
+    font-weight: 700;
+    display: block;
+    width: 100%;
+    margin: 0 auto;
+    position: relative;
+    border-top-left-radius: 3px;
+    border-top-right-radius: 3px;
+  }
+  .black-most{
+    background-color: #4B90E1;
+  }
+  .friday-most{
+    background-color: #000000;
+    font-weight: 700;
+  }
+  .main-fri{
+    width: 100%;
+  }
+
+  @media screen and (max-width: 1080px){
+    .grid.product__details_with_image{
+      grid-template-columns: 50% 50% !important;
+    }
+    .main-drop{
+      /* padding: 10px 5px; */
+    }
+  }
+  @media screen and (max-width: 768px){
+    .main-attach {
+      column-gap: 10px;
+    }
+    p.puur-text {
+      font-size: 13px;
+      line-height: 1.2;
+      margin-right: 10px;
+    }
+    .fri-price-sale{
+      font-size: 13px;
+    }
+    .grid.product__details_with_image {
+        grid-template-columns: 100% !important;
+    }
+    .puur-device label.checkbox-label{
+      width: 15px;
+      height: 15px;
+    }
+  }
+  @media screen and (max-width: 400px){
+    .main-drop {
+      /* padding: 10px 3px; */
+    }
+    .main-attach {
+      column-gap: 7px;
+    }
+    .friday-badge{
+      font-size: 10px;
+    }
+  }
+</style>
+
+
+
+<div class="black-price">
+  <div class="add_cart_sub1"><span class="black-sale-price">$99</span><span class="black-real-price">$200.00</span></div>
+  <div class="add_cart_sub2"><span class="black-sale-price">$199.99</span><span class="black-real-price">$600.00</span></div>
+  <div class="add_cart_sub3"><span class="black-sale-price">$299.99</span><span class="black-real-price">$1000.00</span></div>
+</div>
+
+<div class="puur-device">
+
+  <div class="main-drop click_1">
+    <span class="friday-badge empty-bdgr"></span>
+    <div class="main-attach">
+      <label class="checkbox-label"><input type="radio" class="exclusive-checkbox check-1" checked></label>
+      <div class="black-sale">
+        <p class="puur-text smile-text"><strong>1 DEVICE</strong></p>
+        <span class="fri-price-sale">$99/each</span>
+        <b><span class="fri-price-sale">50% OFF</span></b>
+      </div>
+    </div>
+  </div>
+  <div class="main-fri">
+    
+    <div class="main-drop click_2">
+      <span class="black-most friday-badge">MOST POPULAR</span>
+      <div class="main-attach">
+        <label class="checkbox-label"><input type="radio" class="exclusive-checkbox check-2" ></label>
+        <div class="black-sale">
+          <p class="puur-text smile-text"><strong>BUY 2 GET 1 FREE</strong></p>
+          <span class="fri-price-sale">$66/each</span>
+          <b><span class="fri-price-sale">67% OFF</span></b>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="main-fri">
+    
+    <div class="main-drop click_3">
+      <span class="friday-most friday-badge">BEST VALUE</span>
+      <div class="main-attach">
+        <label class="checkbox-label"><input type="radio" class="exclusive-checkbox check-3"></label>
+        <div class="black-sale">
+          <p class="puur-text smile-text"><strong>BUY 3 GET 2 FREE</strong></p>
+          <span class="fri-price-sale">$59/each</span>
+          <b><span class="fri-price-sale">70% OFF</span></b>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+</div>
+
+  <div class="bundle-1">
+    <p class="btn-style atc-btn-1 add_cart_sub1">ADD TO BAG →</p>
+    <p class="btn-style atc-btn-2 add_cart_sub2">ADD TO BAG →</p>
+    <p class="btn-style atc-btn-3 add_cart_sub3">ADD TO BAG →</p>
+  </div>
+
+<script>
+  $(document).ready(function(){
+    
+    $('.click_1').on('click', function(){
+      $('.puur-1').addClass('slick-active slick-current').css('opacity', '1');
+      $('.puur-2, .puur-3, .puur-4, .puur-5, .puur-6, .puur-7, .puur-8, .puur-9, .puur-10').removeClass('slick-active slick-current').css('opacity', '0');
+      $('.smile-1').addClass('slick-active slick-current').attr({'data-slick-index': '1', 'aria-hidden': 'false', 'tabindex': '0'});
+      $('.smile-2, .smile-3, .smile-4, .smile-5, .smile-6, .smile-7, .smile-8, .smile-9, .smile-10').removeClass('slick-current');
+    });
+
+    $('.click_2').on('click', function(){
+      $('.puur-2').addClass('slick-active slick-current').css('opacity', '1');
+      $('.puur-1, .puur-3, .puur-4, .puur-5, .puur-6, .puur-7, .puur-8, .puur-9, .puur-10').removeClass('slick-active slick-current').css('opacity', '0');
+      $('.smile-2').addClass('slick-active slick-current').attr({'data-slick-index': '1', 'aria-hidden': 'false', 'tabindex': '0'});
+      $('.smile-1, .smile-3, .smile-4, .smile-5, .smile-6, .smile-7, .smile-8, .smile-9, .smile-10').removeClass('slick-current');
+    });
+    
+    $('.click_3').on('click', function(){
+      $('.puur-3').addClass('slick-active slick-current').css('opacity', '1');
+      $('.puur-1, .puur-2, .puur-4, .puur-5, .puur-6, .puur-7, .puur-8, .puur-9, .puur-10').removeClass('slick-active slick-current').css('opacity', '0');
+      $('.smile-3').addClass('slick-active slick-current').attr({'data-slick-index': '1', 'aria-hidden': 'false', 'tabindex': '0'});
+      $('.smile-1, .smile-2, .smile-4, .smile-5, .smile-6, .smile-7, .smile-8, .smile-9, .smile-10').removeClass('slick-current');
+    });
+    
+  });
+</script>
+
+
+<script>
+   $(document).ready(function() {
+     // Function to handle checkbox clicks and add a class
+     function handleCheckboxClick(clickClass, checkClass, otherCheckClasses, bgClasses) {
+       $(clickClass).on("click", function() {
+         if (!$(checkClass).is(':checked')) {
+           $(checkClass).prop('checked', true);
+           // Uncheck other checkboxes
+           $(otherCheckClasses).prop('checked', false);
+           // Add bg-color class to the selected div and remove from the others
+           $(bgClasses).removeClass('bg-color');
+           $(clickClass).addClass('bg-color');
+         }
+       });
+     }
+
+     // Adding functionality for all three options
+     handleCheckboxClick(".click_1", ".check-1", ".check-2, .check-3", ".click_2, .click_3");
+     handleCheckboxClick(".click_2", ".check-2", ".check-1, .check-3", ".click_1, .click_3");
+     handleCheckboxClick(".click_3", ".check-3", ".check-1, .check-2", ".click_1, .click_2");
+
+     // Initial check to add bg-color to the pre-selected radio button's parent div
+     if ($(".check-1").is(':checked')) {
+       $(".click_1").addClass('bg-color');
+     } else if ($(".check-2").is(':checked')) {
+       $(".click_2").addClass('bg-color');
+     } else if ($(".check-3").is(':checked')) {
+       $(".click_3").addClass('bg-color');
+     }
+
+     // Function to handle Add to Cart button visibility
+     function handleATCButtonClick(clickClass, showButtonClass, hideButtonClasses) {
+       $(clickClass).on("click", function() {
+         $(showButtonClass).css("display", "block");
+         $(hideButtonClasses).css("display", "none");
+       });
+     }
+
+     // Adding functionality for ATC buttons
+     handleATCButtonClick(".click_1", ".add_cart_sub1", ".add_cart_sub2, .add_cart_sub3");
+     handleATCButtonClick(".click_2", ".add_cart_sub2", ".add_cart_sub1, .add_cart_sub3");
+     handleATCButtonClick(".click_3", ".add_cart_sub3", ".add_cart_sub1, .add_cart_sub2");
+   });
+
+
+  // 1st atc button
+  
+    $('.atc-btn-1').on('click',function(){
+      $.ajax({
+        type: 'POST',
+        url: '/cart/add.js',
+        data: {
+          items: [{
+            quantity: 1,
+            id: 50086664601899
+          }]
+        },
+        dataType: 'json', 
+        success: function (data) { 
+          $('#CartCount span:first').text(data.quantity);
+          console.log(data.quantity);
+          // window.location = '/checkout'
+        } 
+     });
+   });
+
+  
+  // 1st atc button
+    $('.atc-btn-2').on('click',function(){
+      $.ajax({
+        type: 'POST',
+        url: '/cart/add.js',
+        data: {
+          items: [{
+            quantity: 3,
+            id: 50086664634667
+          }]
+        },
+        dataType: 'json', 
+        success: function (data) { 
+          $('#CartCount span:first').text(data.quantity);
+          console.log(data.quantity);
+          // window.location = '/checkout'
+        } 
+     });
+   });
+  
+  // 1st atc button
+    $('.atc-btn-3').on('click',function(){
+      $.ajax({
+        type: 'POST',
+        url: '/cart/add.js',
+        data: {
+          items: [{
+            quantity: 5,
+            id: 50086664667435
+          }]
+        },
+        dataType: 'json', 
+        success: function (data) { 
+          $('#CartCount span:first').text(data.quantity);
+          console.log(data.quantity);
+          // window.location = '/checkout'
+        } 
+     });
+   });
+  
+</script>
+
+
+
+
+
+
+
+
+
+
+
+

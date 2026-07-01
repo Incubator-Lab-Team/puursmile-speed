@@ -1,0 +1,502 @@
+<section
+  id="ProbioticsFooterV2-{{ section.id }}"
+  class="probiotics-footer-v2"
+  style="
+    --footer-bg: {{ section.settings.bg_color }};
+    --footer-text: {{ section.settings.text_color }};
+    --footer-max-width: {{ section.settings.max_width }}px;
+    --footer-pt: {{ section.settings.padding_top }}px;
+    --footer-pb: {{ section.settings.padding_bottom }}px;
+    --divider-color: {{ section.settings.divider_color }};
+  "
+>
+  <div class="probiotics-footer-v2__inner">
+    <div class="probiotics-footer-v2__top">
+      <div class="probiotics-footer-v2__brand">
+          <div class="probiotics-footer-v2__logo">
+        <img src="https://puursmile.com/cdn/shop/files/footer-Logo_697f4634-6ab8-45e9-ac55-1751bbb3dbec.png?v=1770682114" width="222">
+    </div>
+      </div>
+
+      <div class="probiotics-footer-v2__newsletter">
+        {% if section.settings.newsletter_heading != blank %}
+          <h3 class="probiotics-footer-v2__newsletter-heading">{{ section.settings.newsletter_heading }}</h3>
+        {% endif %}
+
+        {% if section.settings.newsletter_text != blank %}
+          <div class="probiotics-footer-v2__newsletter-text">{{ section.settings.newsletter_text }}</div>
+        {% endif %}
+
+        <div class="probiotics-footer-v2__newsletter-form-wrap">
+          {% form 'customer', class: 'probiotics-footer-v2__newsletter-form' %}
+            <input type="hidden" name="contact[tags]" value="newsletter">
+
+            <input
+              type="email"
+              name="contact[email]"
+              class="probiotics-footer-v2__newsletter-input"
+              value="{% if form.email %}{{ form.email }}{% endif %}"
+              placeholder="{{ section.settings.email_placeholder }}"
+              autocorrect="off"
+              autocapitalize="off"
+              autocomplete="email"
+              required
+            >
+
+            <button type="submit" class="probiotics-footer-v2__newsletter-button">
+              {{ section.settings.button_text }}
+            </button>
+          {% endform %}
+        </div>
+      </div>
+
+      <div class="probiotics-footer-v2__links">
+        {% for block in section.blocks %}
+          {% if block.type == 'link' and block.settings.label != blank %}
+            <a
+              href="{{ block.settings.url | default: '#' }}"
+              class="probiotics-footer-v2__link"
+              {{ block.shopify_attributes }}
+            >
+              {{ block.settings.label }}
+            </a>
+          {% endif %}
+        {% endfor %}
+      </div>
+    </div>
+
+    {% if section.settings.disclaimer_text != blank %}
+      <div class="probiotics-footer-v2__disclaimer rte">
+        {{ section.settings.disclaimer_text }}
+      </div>
+    {% endif %}
+
+    {% if section.settings.copyright_text != blank %}
+      <div class="probiotics-footer-v2__copyright">
+        {{ section.settings.copyright_text }}
+      </div>
+    {% endif %}
+  </div>
+</section>
+
+<style>
+
+.new-footer {
+  display: none !important;
+}
+  #ProbioticsFooterV2-{{ section.id }} {
+    background: var(--footer-bg);
+    color: var(--footer-text);
+    padding-top: var(--footer-pt);
+    padding-bottom: var(--footer-pb);
+  }
+
+  #ProbioticsFooterV2-{{ section.id }} .probiotics-footer-v2__inner {
+    max-width: var(--footer-max-width);
+    margin: 0 auto;
+    padding-left: 24px;
+    padding-right: 24px;
+  }
+
+  #ProbioticsFooterV2-{{ section.id }} .probiotics-footer-v2__top {
+    display: grid;
+    grid-template-columns: 220px minmax(0, 1fr) 280px;
+    gap: 54px;
+    align-items: start;
+  }
+
+  #ProbioticsFooterV2-{{ section.id }} .probiotics-footer-v2__brand,
+  #ProbioticsFooterV2-{{ section.id }} .probiotics-footer-v2__newsletter {
+    position: relative;
+    min-height: 275px;
+  }
+
+  #ProbioticsFooterV2-{{ section.id }} .probiotics-footer-v2__brand::after,
+  #ProbioticsFooterV2-{{ section.id }} .probiotics-footer-v2__newsletter::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: -27px;
+    width: 1px;
+    height: 100%;
+    background: var(--divider-color);
+  }
+
+  #ProbioticsFooterV2-{{ section.id }} .probiotics-footer-v2__logo {
+    font-family: "Tenor Sans", sans-serif;
+    font-size: 25px;
+    line-height: 1;
+    font-weight: 400;
+    letter-spacing: 0.08em;
+    color: var(--footer-text);
+    text-transform: uppercase;
+  }
+
+  #ProbioticsFooterV2-{{ section.id }} .probiotics-footer-v2__newsletter-heading {
+    margin: 0 0 10px;
+    font-family: "Outfit", sans-serif;
+    font-size: 20px;
+    line-height: 1.2;
+    font-weight: 700;
+    color: var(--footer-text);
+    text-transform: none;
+  }
+
+  #ProbioticsFooterV2-{{ section.id }} .probiotics-footer-v2__newsletter-text {
+    margin: 0 0 34px;
+    font-family: "Outfit", sans-serif;
+    font-size: 15px;
+    line-height: 1.45;
+    font-weight: 400;
+    color: var(--footer-text);
+    text-transform: none;
+  }
+
+  #ProbioticsFooterV2-{{ section.id }} .probiotics-footer-v2__newsletter-form {
+    display: flex;
+    align-items: center;
+    border: 1px solid #ffffff;
+    border-radius: 2px;
+    overflow: hidden;
+    max-width: 455px;
+    background: transparent;
+  }
+
+  #ProbioticsFooterV2-{{ section.id }} .probiotics-footer-v2__newsletter-input {
+    flex: 1 1 auto;
+    min-width: 0;
+    height: 38px;
+    padding: 0 12px;
+    border: 0;
+    background: transparent;
+    color: #ffffff;
+    font-family: "Outfit", sans-serif;
+    font-size: 15px;
+    line-height: 1;
+    outline: none;
+  }
+
+  #ProbioticsFooterV2-{{ section.id }} .probiotics-footer-v2__newsletter-input::placeholder {
+    color: rgba(255,255,255,0.75);
+    opacity: 1;
+  }
+
+  #ProbioticsFooterV2-{{ section.id }} .probiotics-footer-v2__newsletter-button {
+    flex: 0 0 112px;
+    height: 30px;
+    margin-right: 4px;
+    border: 0;
+    border-radius: 2px;
+    background: #ffffff;
+    color: #111111;
+    font-family: "Outfit", sans-serif;
+    font-size: 14px;
+    line-height: 1;
+    font-weight: 400;
+    cursor: pointer;
+  }
+
+  #ProbioticsFooterV2-{{ section.id }} .probiotics-footer-v2__links {
+    display: grid;
+    gap: 18px;
+    justify-content: start;
+  }
+
+  #ProbioticsFooterV2-{{ section.id }} .probiotics-footer-v2__link {
+    color: var(--footer-text);
+    text-decoration: none;
+    font-family: "Outfit", sans-serif;
+    font-size: 15px;
+    line-height: 1.2;
+    font-weight: 600;
+    text-transform: none;
+  }
+
+  #ProbioticsFooterV2-{{ section.id }} .probiotics-footer-v2__link:hover {
+    opacity: 0.85;
+  }
+
+  #ProbioticsFooterV2-{{ section.id }} .probiotics-footer-v2__disclaimer {
+    max-width: 880px;
+    margin-top: 26px;
+    font-family: "Outfit", sans-serif;
+    font-size: 12px;
+    line-height: 1.65;
+    font-weight: 400;
+    color: var(--footer-text);
+    text-transform: none;
+  }
+
+  #ProbioticsFooterV2-{{ section.id }} .probiotics-footer-v2__disclaimer p {
+    margin: 0 0 4px;
+  }
+
+  #ProbioticsFooterV2-{{ section.id }} .probiotics-footer-v2__copyright {
+    margin-top: 34px;
+    text-align: center;
+    font-family: "Outfit", sans-serif;
+    font-size: 16px;
+    line-height: 1.2;
+    font-weight: 400;
+    color: var(--footer-text);
+    text-transform: none;
+  }
+
+  @media screen and (max-width: 989px) {
+    #ProbioticsFooterV2-{{ section.id }} .probiotics-footer-v2__top {
+      grid-template-columns: 1fr;
+      gap: 28px;
+    }
+
+    #ProbioticsFooterV2-{{ section.id }} .probiotics-footer-v2__brand,
+    #ProbioticsFooterV2-{{ section.id }} .probiotics-footer-v2__newsletter {
+      min-height: auto;
+      padding-bottom: 28px;
+    }
+
+    #ProbioticsFooterV2-{{ section.id }} .probiotics-footer-v2__brand::after,
+    #ProbioticsFooterV2-{{ section.id }} .probiotics-footer-v2__newsletter::after {
+      top: auto;
+      right: 0;
+      bottom: 0;
+      width: 100%;
+      height: 1px;
+    }
+
+    #ProbioticsFooterV2-{{ section.id }} .probiotics-footer-v2__links {
+      gap: 14px;
+    }
+  }
+
+  @media screen and (max-width: 768px) {
+    #ProbioticsFooterV2-{{ section.id }} .probiotics-footer-v2__inner {
+      padding-left: 16px;
+      padding-right: 16px;
+    }
+
+    #ProbioticsFooterV2-{{ section.id }} .probiotics-footer-v2__logo {
+      font-size: 22px;
+    }
+
+    #ProbioticsFooterV2-{{ section.id }} .probiotics-footer-v2__newsletter-heading {
+      font-size: 18px;
+    }
+
+    #ProbioticsFooterV2-{{ section.id }} .probiotics-footer-v2__newsletter-text {
+      font-size: 14px;
+      margin-bottom: 22px;
+    }
+
+    #ProbioticsFooterV2-{{ section.id }} .probiotics-footer-v2__newsletter-form {
+      flex-direction: column;
+      align-items: stretch;
+      padding: 4px;
+      gap: 4px;
+    }
+
+    #ProbioticsFooterV2-{{ section.id }} .probiotics-footer-v2__newsletter-input {
+      height: 40px;
+    }
+
+    #ProbioticsFooterV2-{{ section.id }} .probiotics-footer-v2__newsletter-button {
+      width: 100%;
+      flex: 0 0 auto;
+      height: 40px;
+      margin-right: 0;
+    }
+
+    #ProbioticsFooterV2-{{ section.id }} .probiotics-footer-v2__link {
+      font-size: 14px;
+    }
+
+    #ProbioticsFooterV2-{{ section.id }} .probiotics-footer-v2__disclaimer {
+      font-size: 11px;
+      line-height: 1.6;
+    }
+
+    #ProbioticsFooterV2-{{ section.id }} .probiotics-footer-v2__copyright {
+      font-size: 14px;
+      margin-top: 26px;
+    }
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Probiotics footer v2",
+  "tag": "section",
+  "class": "section section-probiotics-footer-v2",
+  "settings": [
+    {
+      "type": "text",
+      "id": "logo_text",
+      "label": "Logo text",
+      "default": "RESILIA"
+    },
+    {
+      "type": "text",
+      "id": "newsletter_heading",
+      "label": "Newsletter heading",
+      "default": "Stay In The Know"
+    },
+    {
+      "type": "textarea",
+      "id": "newsletter_text",
+      "label": "Newsletter text",
+      "default": "Sign up for newsletters, special offers and exclusive discounts!"
+    },
+    {
+      "type": "text",
+      "id": "email_placeholder",
+      "label": "Email placeholder",
+      "default": "Your Email"
+    },
+    {
+      "type": "text",
+      "id": "button_text",
+      "label": "Button text",
+      "default": "Submit"
+    },
+    {
+      "type": "richtext",
+      "id": "disclaimer_text",
+      "label": "Disclaimer text",
+      "default": "<p>* These statements have not been evaluated by the Food and Drug Administration. This product is not intended to diagnose, treat, cure, or prevent any disease.</p><p>* Individual results may vary. Testimonials and reviews reflect individual experiences and are not guaranteed outcomes.</p><p>* Consult your healthcare provider before starting any supplement regimen, especially if you are pregnant, nursing, taking medication, or have a medical condition.</p>"
+    },
+    {
+      "type": "text",
+      "id": "copyright_text",
+      "label": "Copyright text",
+      "default": "© 2026 Resilia | All Rights Reserved"
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Background color",
+      "default": "#005D4C"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text color",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "color",
+      "id": "divider_color",
+      "label": "Divider color",
+      "default": "#003D33"
+    },
+    {
+      "type": "range",
+      "id": "max_width",
+      "label": "Max width",
+      "min": 1000,
+      "max": 1800,
+      "step": 20,
+      "unit": "px",
+      "default": 1440
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Padding top",
+      "min": 20,
+      "max": 220,
+      "step": 4,
+      "unit": "px",
+      "default": 28
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Padding bottom",
+      "min": 20,
+      "max": 220,
+      "step": 4,
+      "unit": "px",
+      "default": 32
+    }
+  ],
+  "blocks": [
+    {
+      "type": "link",
+      "name": "Footer link",
+      "settings": [
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Label",
+          "default": "Blogs"
+        },
+        {
+          "type": "url",
+          "id": "url",
+          "label": "URL"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Probiotics footer v2",
+      "blocks": [
+        {
+          "type": "link",
+          "settings": {
+            "label": "Blogs"
+          }
+        },
+        {
+          "type": "link",
+          "settings": {
+            "label": "Contact us"
+          }
+        },
+        {
+          "type": "link",
+          "settings": {
+            "label": "Track your order"
+          }
+        },
+        {
+          "type": "link",
+          "settings": {
+            "label": "Shipping & delivery"
+          }
+        },
+        {
+          "type": "link",
+          "settings": {
+            "label": "Returns policy"
+          }
+        },
+        {
+          "type": "link",
+          "settings": {
+            "label": "Privacy policy"
+          }
+        },
+        {
+          "type": "link",
+          "settings": {
+            "label": "Terms of service"
+          }
+        },
+        {
+          "type": "link",
+          "settings": {
+            "label": "Purchase options cancellation policy"
+          }
+        },
+        {
+          "type": "link",
+          "settings": {
+            "label": "Accessibility"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,281 @@
+.nw-scratch-card-section {
+  width: 100%;
+  padding-left: 20px;
+  padding-right: 20px;
+  background-color: #ffffff;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+}
+
+.nw-scratch-card-container {
+  max-width: 600px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.nw-scratch-card-logo {
+  margin-bottom: 36px;
+}
+
+.nw-scratch-card-logo img {
+  max-width: 200px;
+  height: auto;
+}
+.nw-scratch-card-heading {
+    color: #000;
+    font-weight: 700;
+    font-size: 32px;
+    line-height: 100%;
+    letter-spacing: 0px;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+}
+.nw-scratch-card-subheading {
+    color: #000;
+    font-weight: 400;
+    font-size: 24px;
+    line-height: 100%;
+    letter-spacing: 0;
+    margin-bottom: 8px;
+}
+.nw-scratch-card-instruction {
+    font-weight: 400;
+    font-size: 12px;
+    line-height: 100%;
+    letter-spacing: 0;
+    color: #8C8B8B;
+}
+.nw-scratch-card-congratulations {
+    font-weight: 700;
+    font-size: 20px;
+    line-height: 100%;
+    letter-spacing: 0;
+}
+
+.nw-scratch-card-grid {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 10px;
+    margin-bottom: 36px;
+    max-width: 400px;
+    margin-left: auto;
+    margin-right: auto;
+    margin-top: 36px;
+}
+
+.nw-scratch-card {
+  aspect-ratio: 1;
+  cursor: pointer;
+  perspective: 1000px;
+}
+
+.nw-scratch-card.disabled {
+  cursor: not-allowed;
+}
+.nw-scratch-card.disabled .nw-scratch-card-front {
+    border-color: #FFFFFF;
+    background: #E9E9E9;
+}
+
+.nw-scratch-card.card-pulse .nw-scratch-card-inner {
+  animation: cardPulse 0.8s ease-in-out;
+  transform-origin: center center;
+  transition: none !important;
+}
+
+@keyframes cardPulse {
+    0% { transform: rotateY(0deg); }
+    25% { transform: rotateY(-37deg); }
+    75% { transform: rotateY(37deg); }
+    100% { transform: rotateY(0deg); }
+}
+.nw-scratch-card-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.6s;
+  transform-style: preserve-3d;
+}
+
+.nw-scratch-card.flipped .nw-scratch-card-inner {
+  transform: rotateY(180deg);
+}
+
+.nw-scratch-card-front,
+.nw-scratch-card-back {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 3px solid;
+  box-shadow: 0px 4px 4px 0px #0000001A;
+  padding: 10px;
+}
+
+.nw-scratch-card-front {
+    background-color: #CFE8FF;
+    border-color: #379FFF;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.nw-scratch-card-back {
+    background-color: #ABFFD5;
+    border-color: #00D169;
+  transform: rotateY(180deg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.nw-scratch-card-front img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+}
+.nw-scratch-card-back-placeholder {
+  width: 100%;
+  height: 100%;
+  background-color: #e3f2fd;
+  background-image: url("data:image/svg+xml,%3Csvg width='100' height='100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M50 20 L60 50 L90 50 L65 70 L75 100 L50 80 L25 100 L35 70 L10 50 L40 50 Z' fill='%2390caf9'/%3E%3C/svg%3E");
+  background-size: 60% 60%;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+.nw-scratch-card-content {
+  text-align: center;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.nw-scratch-card-image-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 0;
+}
+
+.nw-scratch-card-image-wrapper img {
+    max-width: 100%;
+    max-height: 76px;
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+}
+
+.nw-scratch-card-text {
+    color: #000;
+    font-family: Montserrat;
+    font-weight: 600;
+    font-size: 10px;
+    line-height: 100%;
+    letter-spacing: 0;
+}
+
+.nw-scratch-card-button-wrapper {
+    margin-bottom: 12px;
+}
+.nw-scratch-card-button {
+    font-family: inherit;
+    font-weight: 800;
+    font-size: 16px;
+    line-height: 21px;
+    letter-spacing: 0;
+    text-align: center;
+    color: #858585;
+    background: #C5C5C5;
+    padding: 16px 32px;
+    border-radius: 50px;
+}
+
+.nw-scratch-card-button.continue-button {
+    background-color: #02bfe0;
+    color: #fff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    font-weight: 800;
+    font-size: 20px;
+    line-height: 21px;
+    letter-spacing: 0;
+}
+
+.nw-scratch-card-button.continue-button .button-gift-icon,
+.nw-scratch-card-button.continue-button .button-arrow-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+}
+
+.nw-scratch-card-button.continue-button .button-text {
+    margin-top: -2px;
+    padding-bottom: 2px;
+}
+
+.nw-scratch-card-button.continue-button img {
+  display: block;
+  width: auto;
+  height: auto;
+}
+
+.nw-scratch-card-confetti {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 9999;
+}
+
+.nw-scratch-card-progress {
+  font-size: 16px;
+  color: #000000;
+  margin-top: 12px;
+  letter-spacing: 0;
+  line-height: 21px;
+}
+
+.nw-scratch-card-progress strong {
+  font-weight: bold;
+}
+
+
+
+@media screen and (max-width:1199px) {
+
+}
+
+@media screen and (max-width:1023px) { 
+
+}
+
+@media screen and (max-width:749px) {
+    .nw-scratch-card-logo {
+        margin-bottom: 24px;
+    }
+    .nw-scratch-card-subheading {
+        font-size: 18px;
+    }
+    .nw-scratch-card-grid {
+        margin-top: 24px;
+        margin-bottom: 24px;
+    }
+    .nw-scratch-card-back {
+        padding: 1px;
+    }
+}
+
+

@@ -1,0 +1,130 @@
+<style>
+  .fon-tex{
+    background: #e7e6ec;
+    padding: 50px 0px;
+  }
+  .tra-yo{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    
+  }
+  .ilan-text-1{
+    width: 50%;
+  }
+  .ilan-ban-img-1{
+    width: 50%;
+    display: flex;
+    justify-content: center;
+  }
+  .ban-head-1 P{
+    font-size: 28px; 
+  }
+  .ban-text-1 p{
+    margin-bottom: 6px;
+    line-height: normal;
+    font-size: 20px;
+  }
+  .ban-btn-1{
+    border: 1px solid #5FB0AA;
+    border-radius: 6px;
+    padding: 11px 10px;
+    width: 65%;
+    margin-top: 13px !important;
+    display: block;
+    text-align: center;
+    background: #5FB0AA;
+    color: #ffffff;
+    font-size: 18px;
+  }
+  .ban-btn-1:hover{
+    color: #ffffff;
+  }
+  .flo-img{
+    width: 70%;
+    border-radius: 12px;
+  }
+  @media only screen and (max-width: 768px){
+    .fon-tex {
+      padding: 10px 0px;
+    }
+    .tra-yo{
+      flex-direction: column-reverse;
+      margin-top: 20px;
+      margin-bottom: 30px;
+    }
+    .ilan-text-1{
+      width: 100%;
+    }
+    .ilan-ban-img-1{
+      width: 100%;
+    }
+    .flo-img{
+      width: 100%;
+      margin-bottom: 25px;
+    }
+    .ban-btn-1{
+      width: 100%;
+      padding: 15px 10px;
+    }
+    .ban-head-1 P{
+      font-size: 19px; 
+    }
+    .ban-text-1 p{
+      font-size: 16px;
+      color: #5FB0AA;
+    }
+  }
+</style>
+<div class="fon-tex">
+  <div class="page-width custom__page-width">
+    <div class="tra-yo">
+      <div class="ilan-text-1">
+        <span class="ban-head-1">{{ section.settings.richtext-1 }}</span>
+        <span class="ban-text-1">{{ section.settings.sub1-1 }}</span>
+        <a class='ban-btn-1' href='{{ section.settings.link_url-1 }}'>{{ section.settings.link_text-1 }}</a>
+      </div>
+      <div class="ilan-ban-img-1">
+        <img class="flo-img" src = {{ section.settings.my-image | img_url: 'master' }}>
+      </div>
+    </div>
+  </div>
+</div>
+{% schema %}
+  {
+  "name": "ilan banner 2",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "my-image",
+      "label": "Image"
+    },
+    {
+      "type": "richtext",
+      "id": "richtext-1",
+      "label": "Heading"
+    },
+    {
+      "type": "richtext",
+      "id": "sub1-1",
+      "label": "Subheading"
+    },
+    {
+      "type": "text",
+      "id": "link_text-1",
+      "label": "Button Lable",
+      "default": "BUY NOW"
+    },
+    {
+      "type": "url",
+      "id": "link_url-1",
+      "label": "Button link"
+    }
+  ],
+  "presets": [
+    {
+      "name": "ilan banner 2"
+    }
+  ]
+}  
+{% endschema %}

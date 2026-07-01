@@ -1,0 +1,253 @@
+<div class="dialcare-blue-card" data-group-code="{{ group_code }}">
+  <div class="dialcare-blue-header">
+    <div class="dialcare-blue-icon">✓</div>
+
+    <div>
+      <div class="dialcare-blue-kicker">Included with your order</div>
+      <h3>Add PuurSmile Dental VIP Access — Free for 30 Days</h3>
+    </div>
+  </div>
+
+  <div class="dialcare-blue-value">
+    <strong>$120 value</strong>
+    <span>— Free today, then just $9.99/month after your first month.</span>
+  </div>
+
+  <ul class="dialcare-blue-benefits">
+    <li>Talk to a real licensed dentist 24/7 — unlimited consultations</li>
+    <li>Save 20–50% on cleanings, crowns, root canals &amp; more</li>
+    <li>No waiting periods or claim forms</li>
+    <li>Cancel anytime — no commitment</li>
+  </ul>
+
+  <label class="dialcare-blue-checkbox">
+    <input
+      type="checkbox"
+      id="dialcare_optin"
+      value="Yes - Free 30 days, then $9.99/mo">
+    <span>
+      Yes, add my free 30-day PuurSmile Dental VIP Access. After my first month, just $9.99/month — cancel anytime before renewal.
+    </span>
+  </label>
+    <div id="dialcare_status" style="display:flex; align-items:center; gap:6px; font-size:12px; color:#2b7ff2; font-weight:600; margin-bottom:12px;">
+  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="animation: dialcare-spin 0.8s linear infinite;">
+    <circle cx="12" cy="12" r="10" stroke="#cfe2ff" stroke-width="3"/>
+    <path d="M12 2a10 10 0 0 1 10 10" stroke="#2b7ff2" stroke-width="3" stroke-linecap="round"/>
+  </svg>
+  Checking for existing plan...
+</div>
+
+  <p class="dialcare-blue-legal">
+    By checking this box you agree to PuurSmile Dental VIP Access terms. Cancel at puursmile.com or call (844) 424-4723.
+  </p>
+</div>
+
+<script>
+  (function () {
+    function initDialcareSync() {
+      var checkbox = document.getElementById('dialcare_optin');
+      if (!checkbox) return;
+
+      var form = document.getElementById('{{ form_id }}');
+      if (!form) form = document.querySelector('form[action="/cart/add"]');
+      if (!form) return;
+
+      var existing = form.querySelector('#dialcare_hidden_prop');
+      if (existing) existing.parentNode.removeChild(existing);
+
+      var hidden = document.createElement('input');
+      hidden.type = 'hidden';
+      hidden.name = 'properties[Dental VIP Access]';
+      hidden.value = '';
+      hidden.id = 'dialcare_hidden_prop';
+      form.appendChild(hidden);
+
+      var label = checkbox.closest('label');
+      var status = document.getElementById('dialcare_status');
+
+      // Hide checkbox while checking
+      if (label) label.style.display = 'none';
+
+      fetch('/cart.js')
+        .then(function (res) { return res.json(); })
+        .then(function (cart) {
+          var alreadyOptedIn = (cart.items || []).some(function (item) {
+            var props = item.properties || {};
+            return props['Dental VIP Access'] && props['Dental VIP Access'] !== '';
+          });
+
+          if (alreadyOptedIn) {
+            checkbox.checked = false;
+            checkbox.disabled = true;
+            hidden.value = '';
+
+            if (label) {
+              label.style.display = 'flex';
+              label.style.opacity = '0.5';
+              label.style.pointerEvents = 'none';
+            }
+
+            if (status) {
+              status.textContent = '✓ Dental VIP Access already included with your order.';
+            }
+
+          } else {
+            if (label) label.style.display = 'flex';
+            if (status) status.style.display = 'none';
+
+            checkbox.addEventListener('change', function () {
+              hidden.value = this.checked ? this.value : '';
+            });
+          }
+        })
+        .catch(function () {
+          if (label) label.style.display = 'flex';
+          if (status) status.style.display = 'none';
+
+          checkbox.addEventListener('change', function () {
+            hidden.value = this.checked ? this.value : '';
+          });
+        });
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initDialcareSync);
+    } else {
+      initDialcareSync();
+    }
+
+    document.addEventListener('shopify:section:load', initDialcareSync);
+  })();
+</script>
+<style>
+     @keyframes dialcare-spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+  .dialcare-blue-card {
+    position: relative;
+    border: 2px solid #2b7ff2;
+    border-radius: 14px;
+    padding: 18px;
+    margin: 20px 0;
+    background: linear-gradient(180deg, #f6faff 0%, #ffffff 100%);
+    color: #12325c;
+  }
+
+  .dialcare-blue-header {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    margin-bottom: 14px;
+  }
+
+  .dialcare-blue-icon {
+    width: 34px;
+    height: 34px;
+    min-width: 34px;
+    border-radius: 50%;
+    background: #2b7ff2;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+  }
+
+  .dialcare-blue-kicker {
+    font-size: 12px;
+    font-weight: 700;
+    color: #2b7ff2;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    margin-bottom: 4px;
+  }
+
+  .dialcare-blue-card h3 {
+    margin: 0;
+    font-size: 20px;
+    line-height: 1.25;
+    color: #102a43;
+    text-transform: none;
+  }
+
+  .dialcare-blue-value {
+    background: #eaf3ff;
+    border: 1px solid #cfe2ff;
+    border-radius: 10px;
+    padding: 10px 12px;
+    margin-bottom: 14px;
+    font-size: 13px;
+    line-height: 1.4;
+  }
+
+  .dialcare-blue-value strong {
+    color: #2b7ff2;
+  }
+
+  .dialcare-blue-benefits {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 14px;
+  }
+
+  .dialcare-blue-benefits li {
+    position: relative;
+    padding-left: 22px;
+    margin-bottom: 8px;
+    font-size: 14px;
+    line-height: 1.4;
+  }
+
+  .dialcare-blue-benefits li:before {
+    content: "✓";
+    position: absolute;
+    left: 0;
+    color: #2b7ff2;
+    font-weight: 700;
+  }
+
+  .dialcare-blue-checkbox {
+    display: none;
+    align-items: flex-start;
+    border-top: 1px solid #d8e7fb;
+    padding-top: 14px;
+    margin-bottom: 12px;
+  }
+
+  .dialcare-blue-checkbox input {
+    width: 16px;
+    height: 16px;
+    min-width: 16px;
+    margin-top: 4px;
+  }
+
+  .dialcare-blue-checkbox span {
+    font-size: 13px;
+    line-height: 1.5;
+    text-transform: none !important;
+    letter-spacing: 0 !important;
+  }
+
+  .dialcare-blue-legal {
+    margin: 0;
+    font-size: 11px;
+    line-height: 1.5;
+    color: #5d7087;
+    text-transform: none;
+  }
+
+  @media (max-width: 767px) {
+    .dialcare-blue-card {
+      padding: 15px;
+    }
+
+    .dialcare-blue-card h3 {
+      font-size: 17px;
+    }
+
+    .dialcare-blue-benefits li {
+      font-size: 13px;
+    }
+  }
+</style>

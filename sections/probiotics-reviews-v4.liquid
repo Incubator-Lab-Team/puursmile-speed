@@ -1,0 +1,984 @@
+{% liquid
+  assign section_id = 'probiotics-reviews-v4-' | append: section.id
+
+  assign total_reviews = 0
+  assign rating_sum = 0
+
+  for block in section.blocks
+    if block.type == 'review_card'
+      assign total_reviews = total_reviews | plus: 1
+      assign rating_sum = rating_sum | plus: block.settings.rating
+    endif
+  endfor
+
+  assign average_rating = 0
+  if total_reviews > 0
+    assign average_rating = rating_sum | times: 100.0 | divided_by: total_reviews | round | divided_by: 100.0
+  endif
+
+  assign distribution_total = 0
+  assign distribution_total = distribution_total | plus: section.settings.count_5_star
+  assign distribution_total = distribution_total | plus: section.settings.count_4_star
+  assign distribution_total = distribution_total | plus: section.settings.count_3_star
+  assign distribution_total = distribution_total | plus: section.settings.count_2_star
+  assign distribution_total = distribution_total | plus: section.settings.count_1_star
+
+  assign percent_5 = 0
+  assign percent_4 = 0
+  assign percent_3 = 0
+  assign percent_2 = 0
+  assign percent_1 = 0
+
+  if distribution_total > 0
+    assign percent_5 = section.settings.count_5_star | times: 100.0 | divided_by: distribution_total | round: 1
+    assign percent_4 = section.settings.count_4_star | times: 100.0 | divided_by: distribution_total | round: 1
+    assign percent_3 = section.settings.count_3_star | times: 100.0 | divided_by: distribution_total | round: 1
+    assign percent_2 = section.settings.count_2_star | times: 100.0 | divided_by: distribution_total | round: 1
+    assign percent_1 = section.settings.count_1_star | times: 100.0 | divided_by: distribution_total | round: 1
+  endif
+%}
+
+<section
+  id="{{ section_id }}"
+  class="probiotics-reviews-v4"
+  style="
+    --prv4-bg: {{ section.settings.background_color }};
+    --prv4-card-bg: {{ section.settings.card_background }};
+    --prv4-card-border: {{ section.settings.card_border_color }};
+    --prv4-heading-color: {{ section.settings.heading_color }};
+    --prv4-heading-accent: {{ section.settings.heading_accent_color }};
+    --prv4-text-color: {{ section.settings.text_color }};
+    --prv4-muted-color: {{ section.settings.muted_color }};
+    --prv4-star-color: {{ section.settings.star_color }};
+    --prv4-bar-bg: {{ section.settings.bar_background_color }};
+    --prv4-bar-fill: {{ section.settings.bar_fill_color }};
+    --prv4-container-width: {{ section.settings.container_width }}px;
+    --prv4-card-radius: {{ section.settings.card_radius }}px;
+    --prv4-grid-gap: {{ section.settings.grid_gap }}px;
+    --prv4-padding-top-desktop: {{ section.settings.padding_top_desktop }}px;
+    --prv4-padding-bottom-desktop: {{ section.settings.padding_bottom_desktop }}px;
+    --prv4-padding-top-mobile: {{ section.settings.padding_top_mobile }}px;
+    --prv4-padding-bottom-mobile: {{ section.settings.padding_bottom_mobile }}px;
+    --prv4-heading-size-desktop: {{ section.settings.heading_size_desktop }}px;
+    --prv4-heading-size-mobile: {{ section.settings.heading_size_mobile }}px;
+    --prv4-subtext-size-desktop: {{ section.settings.subtext_size_desktop }}px;
+    --prv4-subtext-size-mobile: {{ section.settings.subtext_size_mobile }}px;
+    --prv4-summary-number-size-desktop: {{ section.settings.summary_number_size_desktop }}px;
+    --prv4-summary-number-size-mobile: {{ section.settings.summary_number_size_mobile }}px;
+    --prv4-review-name-size-desktop: {{ section.settings.review_name_size_desktop }}px;
+    --prv4-review-name-size-mobile: {{ section.settings.review_name_size_mobile }}px;
+    --prv4-review-text-size-desktop: {{ section.settings.review_text_size_desktop }}px;
+    --prv4-review-text_size_mobile: {{ section.settings.review_text_size_mobile }}px;
+    --prv4-avatar-size-desktop: {{ section.settings.avatar_size_desktop }}px;
+    --prv4-avatar-size-mobile: {{ section.settings.avatar_size_mobile }}px;
+  "
+>
+  <div class="probiotics-reviews-v4__inner page-width">
+    <div class="probiotics-reviews-v4__container">
+      {% if section.settings.heading != blank %}
+        <h2 class="probiotics-reviews-v4__heading">
+          {% if section.settings.heading_prefix != blank %}
+            <span>{{ section.settings.heading_prefix }}</span>
+          {% endif %}
+          {% if section.settings.heading_highlight != blank %}
+            <span class="probiotics-reviews-v4__heading-highlight">{{ section.settings.heading_highlight }}</span>
+          {% endif %}
+          {% if section.settings.heading_suffix != blank %}
+            <span>{{ section.settings.heading_suffix }}</span>
+          {% endif %}
+          {% if section.settings.heading_prefix == blank and section.settings.heading_highlight == blank and section.settings.heading_suffix == blank %}
+            {{ section.settings.heading }}
+          {% endif %}
+        </h2>
+      {% endif %}
+
+      {% if section.settings.subtext != blank %}
+        <div class="probiotics-reviews-v4__subtext rte">
+          {{ section.settings.subtext }}
+        </div>
+      {% endif %}
+
+      <div class="probiotics-reviews-v4__summary-card">
+        <div class="probiotics-reviews-v4__summary-left">
+          <div class="probiotics-reviews-v4__summary-rating">
+            {% if section.settings.average_rating_override != blank %}
+              {{ section.settings.average_rating_override }}
+            {% else %}
+              {{ average_rating }}
+            {% endif %}
+          </div>
+
+          <div class="probiotics-reviews-v4__summary-stars" aria-label="5 out of 5 stars">
+            {% for i in (1..5) %}
+              <span>★</span>
+            {% endfor %}
+          </div>
+
+          <div class="probiotics-reviews-v4__summary-meta">
+            {% if section.settings.total_reviews_label != blank %}
+              {{ section.settings.total_reviews_label }}
+            {% else %}
+              Based on {{ distribution_total }} Reviews
+            {% endif %}
+          </div>
+        </div>
+
+        <div class="probiotics-reviews-v4__summary-right">
+          <div class="probiotics-reviews-v4__dist-row">
+            <div class="probiotics-reviews-v4__dist-label">5★</div>
+            <div class="probiotics-reviews-v4__dist-bar">
+              <span style="width: {{ percent_5 }}%;"></span>
+            </div>
+            <div class="probiotics-reviews-v4__dist-count">
+              {{ section.settings.count_5_star }}
+            </div>
+          </div>
+
+          <div class="probiotics-reviews-v4__dist-row">
+            <div class="probiotics-reviews-v4__dist-label">4★</div>
+            <div class="probiotics-reviews-v4__dist-bar">
+              <span style="width: {{ percent_4 }}%;"></span>
+            </div>
+            <div class="probiotics-reviews-v4__dist-count">
+              {{ section.settings.count_4_star }}
+            </div>
+          </div>
+
+          <div class="probiotics-reviews-v4__dist-row">
+            <div class="probiotics-reviews-v4__dist-label">3★</div>
+            <div class="probiotics-reviews-v4__dist-bar">
+              <span style="width: {{ percent_3 }}%;"></span>
+            </div>
+            <div class="probiotics-reviews-v4__dist-count">
+              {{ section.settings.count_3_star }}
+            </div>
+          </div>
+
+          <div class="probiotics-reviews-v4__dist-row">
+            <div class="probiotics-reviews-v4__dist-label">2★</div>
+            <div class="probiotics-reviews-v4__dist-bar">
+              <span style="width: {{ percent_2 }}%;"></span>
+            </div>
+            <div class="probiotics-reviews-v4__dist-count">
+              {{ section.settings.count_2_star }}
+            </div>
+          </div>
+
+          <div class="probiotics-reviews-v4__dist-row">
+            <div class="probiotics-reviews-v4__dist-label">1★</div>
+            <div class="probiotics-reviews-v4__dist-bar">
+              <span style="width: {{ percent_1 }}%;"></span>
+            </div>
+            <div class="probiotics-reviews-v4__dist-count">
+              {{ section.settings.count_1_star }}
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="probiotics-reviews-v4__grid">
+        {% for block in section.blocks %}
+          {% if block.type == 'review_card' %}
+            <div class="probiotics-reviews-v4__review-card" {{ block.shopify_attributes }}>
+              <div class="probiotics-reviews-v4__review-top">
+                <div class="probiotics-reviews-v4__review-identity">
+                  <div class="probiotics-reviews-v4__avatar">
+                    {% if block.settings.avatar != blank %}
+                      {{
+                        block.settings.avatar
+                        | image_url: width: 160
+                        | image_tag:
+                          loading: 'lazy',
+                          widths: '60,80,100,120,160',
+                          sizes: '(max-width: 749px) var(--prv4-avatar-size-mobile), var(--prv4-avatar-size-desktop)',
+                          class: 'probiotics-reviews-v4__avatar-image'
+                      }}
+                    {% else %}
+                      <span class="probiotics-reviews-v4__avatar-placeholder">
+                        {{ block.settings.name | slice: 0 }}
+                      </span>
+                    {% endif %}
+                  </div>
+
+                  <div class="probiotics-reviews-v4__identity-meta">
+                    {% if block.settings.name != blank %}
+                      <div class="probiotics-reviews-v4__review-name">{{ block.settings.name }}</div>
+                    {% endif %}
+                    {% if block.settings.meta != blank %}
+                      <div class="probiotics-reviews-v4__review-meta">{{ block.settings.meta }}</div>
+                    {% endif %}
+                  </div>
+                </div>
+
+                <div class="probiotics-reviews-v4__review-stars" aria-label="{{ block.settings.rating }} out of 5 stars">
+                  {% for i in (1..5) %}
+                    <span{% if i > block.settings.rating %} class="is-empty"{% endif %}>★</span>
+                  {% endfor %}
+                </div>
+              </div>
+
+              {% if block.settings.review_text != blank %}
+                <div class="probiotics-reviews-v4__review-text">
+                  {{ block.settings.review_text }}
+                </div>
+              {% endif %}
+            </div>
+          {% endif %}
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  #{{ section_id }} {
+    background: var(--prv4-bg);
+  }
+
+  #{{ section_id }} .probiotics-reviews-v4__inner {
+    padding-top: var(--prv4-padding-top-desktop);
+    padding-bottom: var(--prv4-padding-bottom-desktop);
+  }
+
+  #{{ section_id }} .probiotics-reviews-v4__container {
+    max-width: var(--prv4-container-width);
+    margin: 0 auto;
+  }
+
+  #{{ section_id }} .probiotics-reviews-v4__heading {
+    margin: 0;
+    font-family: "Barlow Condensed", sans-serif;
+    font-size: var(--prv4-heading-size-desktop);
+    line-height: 1.05;
+    font-weight: 900;
+    color: var(--prv4-heading-color);
+    text-align: center;
+    text-transform: none;
+  }
+
+  #{{ section_id }} .probiotics-reviews-v4__heading-highlight {
+    color: var(--prv4-heading-accent);
+  }
+
+  #{{ section_id }} .probiotics-reviews-v4__subtext {
+    max-width: 760px;
+    margin: 14px auto 0;
+    font-family: "Barlow", sans-serif;
+    font-size: var(--prv4-subtext-size-desktop);
+    line-height: 1.55;
+    font-weight: 400;
+    color: var(--prv4-text-color);
+    text-align: center;
+    text-transform: none;
+  }
+
+  #{{ section_id }} .probiotics-reviews-v4__subtext p {
+    margin: 0;
+  }
+
+  #{{ section_id }} .probiotics-reviews-v4__summary-card {
+    margin-top: 34px;
+    padding: 40px 34px;
+    border: 1px solid var(--prv4-card-border);
+    border-radius: var(--prv4-card-radius);
+    background: var(--prv4-card-bg);
+    display: grid;
+    grid-template-columns: 360px 1fr;
+    gap: 34px;
+    align-items: center;
+  }
+
+  #{{ section_id }} .probiotics-reviews-v4__summary-left {
+    text-align: center;
+  }
+
+  #{{ section_id }} .probiotics-reviews-v4__summary-rating {
+    font-family: "Barlow", sans-serif;
+    font-size: var(--prv4-summary-number-size-desktop);
+    line-height: 1;
+    font-weight: 800;
+    color: var(--prv4-heading-color);
+  }
+
+  #{{ section_id }} .probiotics-reviews-v4__summary-stars {
+    margin-top: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    color: var(--prv4-star-color);
+    font-size: 24px;
+    line-height: 1;
+  }
+
+  #{{ section_id }} .probiotics-reviews-v4__summary-meta {
+    margin-top: 12px;
+    font-family: "Barlow", sans-serif;
+    font-size: 16px;
+    line-height: 1.4;
+    font-weight: 400;
+    color: var(--prv4-muted-color);
+  }
+
+  #{{ section_id }} .probiotics-reviews-v4__summary-right {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  #{{ section_id }} .probiotics-reviews-v4__dist-row {
+    display: grid;
+    grid-template-columns: 48px 1fr 70px;
+    gap: 12px;
+    align-items: center;
+  }
+
+  #{{ section_id }} .probiotics-reviews-v4__dist-label,
+  #{{ section_id }} .probiotics-reviews-v4__dist-count {
+    font-family: "Barlow", sans-serif;
+    font-size: 16px;
+    line-height: 1.2;
+    font-weight: 400;
+    color: var(--prv4-muted-color);
+  }
+
+  #{{ section_id }} .probiotics-reviews-v4__dist-bar {
+    position: relative;
+    height: 10px;
+    border-radius: 999px;
+    background: var(--prv4-bar-bg);
+    overflow: hidden;
+  }
+
+  #{{ section_id }} .probiotics-reviews-v4__dist-bar span {
+    display: block;
+    height: 100%;
+    border-radius: inherit;
+    background: var(--prv4-bar-fill);
+  }
+
+  #{{ section_id }} .probiotics-reviews-v4__grid {
+    margin-top: 44px;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--prv4-grid-gap);
+  }
+
+  #{{ section_id }} .probiotics-reviews-v4__review-card {
+    padding: 26px 24px 24px;
+    border: 1px solid var(--prv4-card-border);
+    border-radius: var(--prv4-card-radius);
+    background: var(--prv4-card-bg);
+  }
+
+  #{{ section_id }} .probiotics-reviews-v4__review-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 18px;
+  }
+
+  #{{ section_id }} .probiotics-reviews-v4__review-identity {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    min-width: 0;
+  }
+
+  #{{ section_id }} .probiotics-reviews-v4__avatar {
+    flex: 0 0 auto;
+    width: var(--prv4-avatar-size-desktop);
+    height: var(--prv4-avatar-size-desktop);
+    border-radius: 999px;
+    overflow: hidden;
+    background: #dfe7e6;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  #{{ section_id }} .probiotics-reviews-v4__avatar-image {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  #{{ section_id }} .probiotics-reviews-v4__avatar-placeholder {
+    font-family: "Barlow", sans-serif;
+    font-size: 18px;
+    line-height: 1;
+    font-weight: 700;
+    color: var(--prv4-heading-color);
+    text-transform: uppercase;
+  }
+
+  #{{ section_id }} .probiotics-reviews-v4__identity-meta {
+    min-width: 0;
+  }
+
+  #{{ section_id }} .probiotics-reviews-v4__review-name {
+    font-family: "Barlow", sans-serif;
+    font-size: var(--prv4-review-name-size-desktop);
+    line-height: 1.2;
+    font-weight: 700;
+    color: var(--prv4-heading-color);
+    text-transform: none;
+  }
+
+  #{{ section_id }} .probiotics-reviews-v4__review-meta {
+    margin-top: 4px;
+    font-family: "Barlow", sans-serif;
+    font-size: 15px;
+    line-height: 1.35;
+    font-weight: 400;
+    color: var(--prv4-muted-color);
+    text-transform: none;
+  }
+
+  #{{ section_id }} .probiotics-reviews-v4__review-stars {
+    flex: 0 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 1px;
+    color: var(--prv4-star-color);
+    font-size: 20px;
+    line-height: 1;
+  }
+
+  #{{ section_id }} .probiotics-reviews-v4__review-stars .is-empty {
+    opacity: 0.25;
+  }
+
+  #{{ section_id }} .probiotics-reviews-v4__review-text {
+    margin-top: 16px;
+    font-family: "Barlow", sans-serif;
+    font-size: var(--prv4-review-text-size-desktop);
+    line-height: 1.6;
+    font-weight: 400;
+    color: var(--prv4-text-color);
+    font-style: italic;
+    text-transform: none;
+  }
+
+  @media screen and (max-width: 989px) {
+    #{{ section_id }} .probiotics-reviews-v4__summary-card {
+      grid-template-columns: 1fr;
+      gap: 26px;
+    }
+
+    #{{ section_id }} .probiotics-reviews-v4__grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media screen and (max-width: 749px) {
+    #{{ section_id }} .probiotics-reviews-v4__inner {
+      padding-top: var(--prv4-padding-top-mobile);
+      padding-bottom: var(--prv4-padding-bottom-mobile);
+    }
+
+    #{{ section_id }} .probiotics-reviews-v4__heading {
+      font-size: var(--prv4-heading-size-mobile);
+    }
+
+    #{{ section_id }} .probiotics-reviews-v4__subtext {
+      font-size: var(--prv4-subtext-size-mobile);
+      margin-top: 12px;
+    }
+
+    #{{ section_id }} .probiotics-reviews-v4__summary-card {
+      margin-top: 24px;
+      padding: 24px 18px;
+      gap: 22px;
+    }
+
+    #{{ section_id }} .probiotics-reviews-v4__summary-rating {
+      font-size: var(--prv4-summary-number-size-mobile);
+    }
+
+    #{{ section_id }} .probiotics-reviews-v4__summary-stars {
+      font-size: 21px;
+    }
+
+    #{{ section_id }} .probiotics-reviews-v4__summary-meta {
+      font-size: 15px;
+    }
+
+    #{{ section_id }} .probiotics-reviews-v4__dist-row {
+      grid-template-columns: 40px 1fr 50px;
+      gap: 8px;
+    }
+
+    #{{ section_id }} .probiotics-reviews-v4__dist-label,
+    #{{ section_id }} .probiotics-reviews-v4__dist-count {
+      font-size: 14px;
+    }
+
+    #{{ section_id }} .probiotics-reviews-v4__grid {
+      margin-top: 24px;
+    }
+
+    #{{ section_id }} .probiotics-reviews-v4__review-card {
+      padding: 20px 16px 18px;
+    }
+
+    #{{ section_id }} .probiotics-reviews-v4__review-top {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    #{{ section_id }} .probiotics-reviews-v4__avatar {
+      width: var(--prv4-avatar-size-mobile);
+      height: var(--prv4-avatar-size-mobile);
+    }
+
+    #{{ section_id }} .probiotics-reviews-v4__review-name {
+      font-size: var(--prv4-review-name-size-mobile);
+    }
+
+    #{{ section_id }} .probiotics-reviews-v4__review-meta {
+      font-size: 14px;
+    }
+
+    #{{ section_id }} .probiotics-reviews-v4__review-stars {
+      font-size: 18px;
+    }
+
+    #{{ section_id }} .probiotics-reviews-v4__review-text {
+      font-size: var(--prv4-review-text_size_mobile);
+      margin-top: 14px;
+    }
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Probiotics Reviews v4",
+  "tag": "section",
+  "class": "section section-probiotics-reviews-v4",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Fallback heading",
+      "default": "Here's What Real Customers Are Saying"
+    },
+    {
+      "type": "text",
+      "id": "heading_prefix",
+      "label": "Heading prefix",
+      "default": "Here's What"
+    },
+    {
+      "type": "text",
+      "id": "heading_highlight",
+      "label": "Heading highlighted text",
+      "default": "Real Customers"
+    },
+    {
+      "type": "text",
+      "id": "heading_suffix",
+      "label": "Heading suffix",
+      "default": "Are Saying"
+    },
+    {
+      "type": "richtext",
+      "id": "subtext",
+      "label": "Subtext",
+      "default": "<p></p>"
+    },
+    {
+      "type": "text",
+      "id": "average_rating_override",
+      "label": "Average rating override",
+      "default": "4.6"
+    },
+    {
+      "type": "text",
+      "id": "total_reviews_label",
+      "label": "Total reviews label",
+      "default": "Based on 1,396 Reviews"
+    },
+    {
+      "type": "range",
+      "id": "count_5_star",
+      "label": "5-star count",
+      "min": 0,
+      "max": 5000,
+      "step": 200,
+      "default": 1200
+    },
+    {
+      "type": "range",
+      "id": "count_4_star",
+      "label": "4-star count",
+      "min": 0,
+      "max": 5000,
+      "step": 200,
+      "default": 400
+    },
+    {
+      "type": "range",
+      "id": "count_3_star",
+      "label": "3-star count",
+      "min": 0,
+      "max": 5000,
+      "step": 200,
+      "default": 200
+    },
+    {
+      "type": "range",
+      "id": "count_2_star",
+      "label": "2-star count",
+      "min": 0,
+      "max": 5000,
+      "step": 200,
+      "default": 200
+    },
+    {
+      "type": "range",
+      "id": "count_1_star",
+      "label": "1-star count",
+      "min": 0,
+      "max": 5000,
+      "step": 200,
+      "default": 200
+    },
+    {
+      "type": "range",
+      "id": "container_width",
+      "label": "Container width",
+      "min": 800,
+      "max": 1600,
+      "step": 20,
+      "unit": "px",
+      "default": 1120
+    },
+    {
+      "type": "range",
+      "id": "card_radius",
+      "label": "Card radius",
+      "min": 0,
+      "max": 40,
+      "step": 2,
+      "unit": "px",
+      "default": 22
+    },
+    {
+      "type": "range",
+      "id": "grid_gap",
+      "label": "Grid gap",
+      "min": 8,
+      "max": 40,
+      "step": 2,
+      "unit": "px",
+      "default": 24
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Section background",
+      "default": "#F5F6F4"
+    },
+    {
+      "type": "color",
+      "id": "card_background",
+      "label": "Card background",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "card_border_color",
+      "label": "Card border color",
+      "default": "#D9DDDB"
+    },
+    {
+      "type": "color",
+      "id": "heading_color",
+      "label": "Heading color",
+      "default": "#1A252C"
+    },
+    {
+      "type": "color",
+      "id": "heading_accent_color",
+      "label": "Heading accent color",
+      "default": "#1e8e88"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text color",
+      "default": "#1A252C"
+    },
+    {
+      "type": "color",
+      "id": "muted_color",
+      "label": "Muted text color",
+      "default": "#6F838D"
+    },
+    {
+      "type": "color",
+      "id": "star_color",
+      "label": "Star color",
+      "default": "#F4BE18"
+    },
+    {
+      "type": "color",
+      "id": "bar_background_color",
+      "label": "Bar background color",
+      "default": "#D5DCDF"
+    },
+    {
+      "type": "color",
+      "id": "bar_fill_color",
+      "label": "Bar fill color",
+      "default": "#F4BE18"
+    },
+    {
+      "type": "range",
+      "id": "heading_size_desktop",
+      "label": "Heading size desktop",
+      "min": 24,
+      "max": 70,
+      "step": 2,
+      "unit": "px",
+      "default": 34
+    },
+    {
+      "type": "range",
+      "id": "heading_size_mobile",
+      "label": "Heading size mobile",
+      "min": 22,
+      "max": 52,
+      "step": 2,
+      "unit": "px",
+      "default": 30
+    },
+    {
+      "type": "range",
+      "id": "subtext_size_desktop",
+      "label": "Subtext size desktop",
+      "min": 12,
+      "max": 24,
+      "step": 1,
+      "unit": "px",
+      "default": 16
+    },
+    {
+      "type": "range",
+      "id": "subtext_size_mobile",
+      "label": "Subtext size mobile",
+      "min": 12,
+      "max": 22,
+      "step": 1,
+      "unit": "px",
+      "default": 16
+    },
+    {
+      "type": "range",
+      "id": "summary_number_size_desktop",
+      "label": "Summary number size desktop",
+      "min": 36,
+      "max": 90,
+      "step": 2,
+      "unit": "px",
+      "default": 62
+    },
+    {
+      "type": "range",
+      "id": "summary_number_size_mobile",
+      "label": "Summary number size mobile",
+      "min": 28,
+      "max": 72,
+      "step": 2,
+      "unit": "px",
+      "default": 48
+    },
+    {
+      "type": "range",
+      "id": "review_name_size_desktop",
+      "label": "Review name size desktop",
+      "min": 14,
+      "max": 26,
+      "step": 1,
+      "unit": "px",
+      "default": 16
+    },
+    {
+      "type": "range",
+      "id": "review_name_size_mobile",
+      "label": "Review name size mobile",
+      "min": 14,
+      "max": 24,
+      "step": 1,
+      "unit": "px",
+      "default": 15
+    },
+    {
+      "type": "range",
+      "id": "review_text_size_desktop",
+      "label": "Review text size desktop",
+      "min": 13,
+      "max": 24,
+      "step": 1,
+      "unit": "px",
+      "default": 16
+    },
+    {
+      "type": "range",
+      "id": "review_text_size_mobile",
+      "label": "Review text size mobile",
+      "min": 13,
+      "max": 22,
+      "step": 1,
+      "unit": "px",
+      "default": 15
+    },
+    {
+      "type": "range",
+      "id": "avatar_size_desktop",
+      "label": "Avatar size desktop",
+      "min": 32,
+      "max": 80,
+      "step": 2,
+      "unit": "px",
+      "default": 48
+    },
+    {
+      "type": "range",
+      "id": "avatar_size_mobile",
+      "label": "Avatar size mobile",
+      "min": 28,
+      "max": 64,
+      "step": 2,
+      "unit": "px",
+      "default": 42
+    },
+    {
+      "type": "range",
+      "id": "padding_top_desktop",
+      "label": "Padding top desktop",
+      "min": 20,
+      "max": 180,
+      "step": 4,
+      "unit": "px",
+      "default": 68
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_desktop",
+      "label": "Padding bottom desktop",
+      "min": 20,
+      "max": 180,
+      "step": 4,
+      "unit": "px",
+      "default": 68
+    },
+    {
+      "type": "range",
+      "id": "padding_top_mobile",
+      "label": "Padding top mobile",
+      "min": 16,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_mobile",
+      "label": "Padding bottom mobile",
+      "min": 16,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "default": 40
+    }
+  ],
+  "blocks": [
+    {
+      "type": "review_card",
+      "name": "Review card",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "avatar",
+          "label": "Avatar"
+        },
+        {
+          "type": "text",
+          "id": "name",
+          "label": "Name",
+          "default": "James T."
+        },
+        {
+          "type": "text",
+          "id": "meta",
+          "label": "Meta",
+          "default": "58, Phoenix AZ · Verified Buyer"
+        },
+        {
+          "type": "range",
+          "id": "rating",
+          "label": "Rating",
+          "min": 1,
+          "max": 5,
+          "step": 1,
+          "default": 5
+        },
+        {
+          "type": "textarea",
+          "id": "review_text",
+          "label": "Review text",
+          "default": "\"I've brushed and flossed for decades, but my gums always bled. After a few weeks, my hygienist actually asked what I changed. I just smiled.\""
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Probiotics Reviews v4",
+      "blocks": [
+        {
+          "type": "review_card",
+          "settings": {
+            "name": "James T.",
+            "meta": "58, Phoenix AZ · Verified Buyer",
+            "rating": 5,
+            "review_text": "\"I've brushed and flossed for decades, but my gums always bled. After a few weeks, my hygienist actually asked what I changed. I just smiled.\""
+          }
+        },
+        {
+          "type": "review_card",
+          "settings": {
+            "name": "Linda M.",
+            "meta": "52, Austin TX · Verified Buyer",
+            "rating": 5,
+            "review_text": "\"Morning breath used to come back immediately. Now my mouth feels genuinely balanced. Not just masked with mint. The difference is real.\""
+          }
+        },
+        {
+          "type": "review_card",
+          "settings": {
+            "name": "Mark S.",
+            "meta": "61, Denver CO · Verified Buyer",
+            "rating": 5,
+            "review_text": "\"Dentist said my gum pockets were improving. She asked if I was doing anything different. I told her about PuurSmile. She wrote it down.\""
+          }
+        },
+        {
+          "type": "review_card",
+          "settings": {
+            "name": "Erica R.",
+            "meta": "47, Seattle WA · Verified Buyer",
+            "rating": 5,
+            "review_text": "\"After antibiotics, my mouth felt completely off. This helped it feel normal again within two weeks. I can smile without worrying about my breath.\""
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

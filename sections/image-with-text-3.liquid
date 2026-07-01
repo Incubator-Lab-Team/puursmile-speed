@@ -1,0 +1,49 @@
+
+<style>
+  @media only screen and (max-width: 768px){
+    .listicle-right{
+      flex-direction: column-reverse;
+    }
+  }
+</style>
+
+<div class="page-width">
+  <div class="feature-row">
+    <div class="main-listicle listicle-right">
+      <div class="listicle-content">
+        <p class="listicle-head">{{ section.settings.list-head }}</p>
+        <p class="listicle-para">{{ section.settings.list-para }}</p>
+      </div>
+      <div class="listicle-img">
+        <img src = {{ section.settings.Img1 | img_url: 'master' }}>
+      </div>
+    </div>
+  </div>
+</div>
+{% schema %}
+  {
+  "name": "Image With Text 3",
+  "settings": [
+    {
+      "type": "image_picker",
+      "label": "Image",
+      "id": "Img1"
+    },
+    {
+      "type": "text",
+      "label": "Heading",
+      "id": "list-head"
+    },
+    {
+      "type": "richtext",
+      "label": "Content",
+      "id": "list-para"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Image With Text 3"
+    }
+  ]
+}  
+{% endschema %}

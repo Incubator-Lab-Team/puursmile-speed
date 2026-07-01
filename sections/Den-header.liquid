@@ -1,0 +1,32 @@
+<div class="Den-header">
+  <div class="den-heder-inn">
+    <a class="logo" href="{{ shop.url }}">
+      {% if section.settings.logo != blank %}
+        <img src="{{ section.settings.logo | img_url: 'master' }}"> 
+        {% else %} {{ shop.name }}
+        {% endif %}
+    </a>
+    {% if section.settings.icon != blank %} 
+     <img class="icon" src="{{ section.settings.icon | img_url: 'master' }}" > 
+     {% endif %}
+  </div>
+</div>
+
+
+{% schema %}
+  {
+    "name": "Den Header",
+    "settings": [
+      {
+        "type": "image_picker",
+        "id": "logo",
+        "label": "Header Logo"
+      },
+      {
+        "type": "image_picker",
+        "id": "icon",
+        "label": "Header Icon"
+      }
+    ]
+  }
+{% endschema %}

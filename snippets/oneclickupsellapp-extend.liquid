@@ -1,0 +1,15 @@
+{% assign api = shop.metafields.zipifyoneclickupsell | size %}{%- unless api == 0 -%}
+<script>((o,c,u)=>{o[c]=o[c]||{},o[u]=o[u]||{},o[c].OCU=o[c].OCU||{api:o[u]}})(window,'Zipify','OCUApi');</script>
+<script>
+  Zipify.OCU.api.customAddToCartForm = 'form[action="/cart/add"]';
+  Zipify.OCU.api.customAddToCartButton = '.btn.btn--full.add-to-cart.btn--secondary';
+</script>
+<script>
+document.addEventListener('click', (e) => {
+  const [target] = e.composedPath();
+  if (!target?.href?.includes('/checkout')) return;
+  Object.defineProperty(event, 'target', {writable: false, value: target});
+  OCUApi.context.handleClick(e);                           
+}, true);
+</script>
+{%- endunless -%}

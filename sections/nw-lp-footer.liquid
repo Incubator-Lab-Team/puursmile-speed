@@ -1,0 +1,42 @@
+{{ 'nw-lp-footer.css' | asset_url | stylesheet_tag }}
+
+<div class="nw-lp-footer">
+  <div class="nw-lp-footer__inner">
+
+    {% if section.settings.logo != blank %}
+      <div class="nw-lp-footer__logo">
+        {{ section.settings.logo | image_url: width: 400 | image_tag }}
+      </div>
+    {% endif %}
+
+    {% if section.settings.content != blank %}
+      <div class="nw-lp-footer__content">
+        {{ section.settings.content }}
+      </div>
+    {% endif %}
+
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "NW LP Footer",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "logo",
+      "label": "Logo"
+    },
+    {
+      "type": "richtext",
+      "id": "content",
+      "label": "Content"
+    }
+  ],
+  "presets": [
+    {
+      "name": "NW LP Footer"
+    }
+  ]
+}
+{% endschema %}

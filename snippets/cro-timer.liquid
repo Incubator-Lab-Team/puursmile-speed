@@ -1,0 +1,74 @@
+{% comment %} <style>
+   .timer-wrapper {
+      border: 2px solid pink;
+      padding: 10px 20px;
+      border-radius: 8px;
+      display: inline-block;
+      font-family: Arial, sans-serif;
+      font-weight: bold;
+      color: #333;
+    }
+
+    .timer-wrapper span {
+      margin: 0 5px;
+    }
+
+    .box1 {
+      background-color: #ffb6c1;
+      padding: 10px 12px;
+      border-radius: 5px;
+      color: white;
+      font-size: 18px;
+      min-width: 35px;
+      display: inline-block;
+      text-align: center;
+    }
+</style>
+
+<div class="timer-wrapper">
+  50% offer ends in:
+  <span class="box1" id="hours">00</span> h
+  <span class="box1" id="minutes">00</span> m
+  <span class="box1" id="seconds">00</span> s
+</div>
+
+ <script>
+    let countdownMinutes = 60;
+    let endTime = new Date().getTime() + countdownMinutes * 60 * 1000;
+
+    const hoursSpan = document.getElementById("hours");
+    const minutesSpan = document.getElementById("minutes");
+    const secondsSpan = document.getElementById("seconds");
+
+    function updateCountdown() {
+      const now = new Date().getTime();
+      const distance = endTime - now;
+
+      const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+      const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+      hoursSpan.textContent = String(hours).padStart(2, "0");
+      minutesSpan.textContent = String(minutes).padStart(2, "0");
+      secondsSpan.textContent = String(seconds).padStart(2, "0");
+
+      if (distance < 0) {
+        clearInterval(timerInterval);
+        hoursSpan.textContent = "00";
+        minutesSpan.textContent = "00";
+        secondsSpan.textContent = "00";
+      }
+    }
+
+    const timerInterval = setInterval(updateCountdown, 1000);
+    updateCountdown();
+  </script>
+
+
+
+
+
+
+
+
+   {% endcomment %}

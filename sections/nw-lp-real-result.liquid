@@ -1,0 +1,111 @@
+{{ 'nw-lp-real-result.css' | asset_url | stylesheet_tag }}
+
+<div class="nw-lp-real-result">
+  <div class="nw-lp-real-result__inner">
+
+    {% if section.settings.title != blank %}
+      <h2 class="nw-lp-real-result__title">{{ section.settings.title }}</h2>
+    {% endif %}
+
+    {% if section.blocks.size > 0 %}
+      <div class="nw-lp-real-result__items">
+        {% for block in section.blocks %}
+          <div class="nw-lp-real-result__item" {{ block.shopify_attributes }}>
+
+            
+
+            <div class="nw-lp-real-result__content">
+
+              {% if block.settings.name != blank %}
+                <div class="nw-lp-real-result__name">
+                  {{ block.settings.name }}
+                  <span>
+                    Verified
+                    <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M6 1C3.245 1 1 3.245 1 6C1 8.755 3.245 11 6 11C8.755 11 11 8.755 11 6C11 3.245 8.755 1 6 1ZM8.39 4.85L5.555 7.685C5.485 7.755 5.39 7.795 5.29 7.795C5.19 7.795 5.095 7.755 5.025 7.685L3.61 6.27C3.465 6.125 3.465 5.885 3.61 5.74C3.755 5.595 3.995 5.595 4.14 5.74L5.29 6.89L7.86 4.32C8.005 4.175 8.245 4.175 8.39 4.32C8.535 4.465 8.535 4.7 8.39 4.85Z" fill="#01C03A"/>
+                    </svg>
+                  </span>
+                </div>
+              {% endif %}
+
+              <div class="nw-lp-real-result__star">
+                {% for i in (1..5) %}
+                    <svg width="15" height="14" viewBox="0 0 15 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M6.53112 0.481988C6.85925 -0.174262 7.78894 -0.146918 8.08972 0.481988L9.8944 4.11871L13.8866 4.69293C14.5975 4.8023 14.871 5.6773 14.3514 6.19683L11.4803 9.01324L12.1639 12.9781C12.2733 13.689 11.5077 14.2359 10.8788 13.9078L7.32409 12.0211L3.74206 13.9078C3.11315 14.2359 2.34753 13.689 2.4569 12.9781L3.1405 9.01324L0.269404 6.19683C-0.250127 5.6773 0.0233106 4.8023 0.734248 4.69293L4.75378 4.11871L6.53112 0.481988Z" fill="#F3C621"/>
+                    </svg>
+                {% endfor %}
+              </div>
+
+              {% if block.settings.title != blank %}
+                <div class="nw-lp-real-result__item-title">
+                  {{ block.settings.title }}
+                </div>
+              {% endif %}
+
+              {% if block.settings.content != blank %}
+                <div class="nw-lp-real-result__text">
+                  {{ block.settings.content }}
+                </div>
+              {% endif %}
+
+            </div>
+
+            {% if block.settings.image != blank %}
+              <div class="nw-lp-real-result__image">
+                {{ block.settings.image | image_url: width: 600 | image_tag }}
+              </div>
+            {% endif %}
+
+          </div>
+        {% endfor %}
+      </div>
+    {% endif %}
+
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "NW LP Real Result",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Title"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "item",
+      "name": "Item",
+      "settings": [
+        {
+          "type": "text",
+          "id": "name",
+          "label": "Name"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title"
+        },
+        {
+          "type": "richtext",
+          "id": "content",
+          "label": "Content"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "NW LP Real Result"
+    }
+  ]
+}
+{% endschema %}

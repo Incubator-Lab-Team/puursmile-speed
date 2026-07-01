@@ -1,0 +1,232 @@
+<div
+  class="dialcare-inline-card"
+  data-group-code="{{ group_code }}"
+>
+
+  <div class="dialcare-inline-left">
+
+    <div class="dialcare-inline-icon">
+
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+        <path d="M12 3C8.2 3 5 6.1 5 10c0 5.2 7 11 7 11s7-5.8 7-11c0-3.9-3.2-7-7-7Z" stroke="#2b7ff2" stroke-width="1.8"/>
+        <path d="M9 10.5h6" stroke="#2b7ff2" stroke-width="1.8" stroke-linecap="round"/>
+        <path d="M12 7.5v6" stroke="#2b7ff2" stroke-width="1.8" stroke-linecap="round"/>
+      </svg>
+
+    </div>
+
+    <div class="dialcare-inline-content">
+
+      <div class="dialcare-inline-title">
+        Add free 1-year Puur Smile Dental coverage
+      </div>
+
+      <div class="dialcare-inline-subtitle">
+        Save 20–60% at 100,000+ dentists + unlimited teledentistry consultations.
+      </div>
+
+    </div>
+
+  </div>
+
+  <label class="dialcare-inline-checkbox">
+
+    <input
+      type="checkbox"
+      id="dialcare_optin"
+      value="yes"
+    >
+
+    <span>
+      Add free dental membership
+    </span>
+
+  </label>
+
+</div>
+
+<div class="dialcare-inline-expand">
+
+  <details>
+
+    <summary>
+      View membership details
+    </summary>
+
+    <div class="dialcare-inline-details">
+
+      <ul>
+        <li>20–60% savings nationwide</li>
+        <li>Unlimited teledentistry consultations</li>
+        <li>No waiting periods or claim forms</li>
+        <li>Cancel anytime before renewal</li>
+      </ul>
+
+      <p>
+        After your first year, renews at $145/year.
+        Cancel anytime before renewal.
+      </p>
+
+      <div class="dialcare-inline-legal">
+        By checking this box you agree to Puur Smile Dental membership terms.
+        Cancel at puursmile.com or call (844) 424-4723.
+      </div>
+
+    </div>
+
+  </details>
+
+</div>
+
+<style>
+
+.dialcare-inline-card{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:14px;
+  padding:14px 16px;
+  border:1px solid #DCE9FF;
+  background:#F8FBFF;
+  border-radius:14px;
+  margin:18px 0 10px;
+    flex-direction: column;
+}
+
+.dialcare-inline-left{
+  display:flex;
+  align-items:flex-start;
+  gap:12px;
+  flex:1;
+}
+
+.dialcare-inline-icon{
+  width:42px;
+  height:42px;
+  min-width:42px;
+  border-radius:12px;
+  background:#fff;
+  border:1px solid #DCE9FF;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+.dialcare-inline-title{
+  font-size:15px;
+  line-height:1.4;
+  font-weight:700;
+  color:#102A43;
+  margin-bottom:4px;
+  text-transform:none;
+}
+
+.dialcare-inline-subtitle{
+  font-size:12px;
+  line-height:1.5;
+  color:#5B7083;
+  text-transform:none;
+}
+
+.dialcare-inline-checkbox{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  white-space:nowrap;
+}
+
+.dialcare-inline-checkbox input{
+  width:17px;
+  height:17px;
+}
+
+.dialcare-inline-checkbox span{
+  font-size:13px;
+  font-weight:600;
+  color:#2b7ff2;
+  text-transform:none !important;
+  letter-spacing:0 !important;
+}
+
+.dialcare-inline-expand{
+  margin-bottom:18px;
+}
+
+.dialcare-inline-expand details{
+  border:1px solid #E8EEF8;
+  border-radius:12px;
+  background:#fff;
+  overflow:hidden;
+}
+
+.dialcare-inline-expand summary{
+  cursor:pointer;
+  padding:12px 14px;
+  font-size:13px;
+  font-weight:700;
+  color:#2b7ff2;
+  list-style:none;
+  text-transform:none;
+}
+
+.dialcare-inline-expand summary::-webkit-details-marker{
+  display:none;
+}
+
+.dialcare-inline-expand summary:after{
+  content:"+";
+  float:right;
+  font-size:18px;
+  line-height:1;
+}
+
+.dialcare-inline-expand details[open] summary:after{
+  content:"–";
+}
+
+.dialcare-inline-details{
+  padding:0 14px 14px;
+}
+
+.dialcare-inline-details ul{
+  margin:0 0 12px;
+  padding-left:18px;
+}
+
+.dialcare-inline-details li{
+  margin-bottom:8px;
+  font-size:13px;
+  line-height:1.5;
+  color:#102A43;
+}
+
+.dialcare-inline-details p{
+  margin:0 0 10px;
+  font-size:12px;
+  line-height:1.6;
+  color:#5B7083;
+  text-transform:none;
+}
+
+.dialcare-inline-legal{
+  font-size:11px;
+  line-height:1.5;
+  color:#7B8794;
+  text-transform:none;
+}
+
+@media(max-width:767px){
+
+  .dialcare-inline-card{
+    flex-direction:column;
+    align-items:flex-start;
+  }
+
+  .dialcare-inline-checkbox{
+    width:100%;
+    justify-content:flex-start;
+  }
+
+}
+
+</style>

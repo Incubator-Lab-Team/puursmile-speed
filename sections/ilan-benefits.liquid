@@ -1,0 +1,112 @@
+<style>
+  .ilan-benefits{
+    margin: 30px 0px;
+  }
+  .benefit-text{
+    font-size: 20px;
+    font-weight: 600;
+    text-align: center;
+    margin-bottom: 40px;
+  }
+  .r-water {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    width: 48%;
+    /* margin: 0 auto; */
+  }
+  .t-head {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    row-gap: 40px;
+    justify-content: space-between;
+  }
+  .r-water img{
+    width: 50%;
+  }
+  .r-water .benefit-cont{
+    width: 50%;
+  }
+  @media only screen and (max-width: 600px){
+    .t-head{
+      gap: 0px;
+    }
+    .r-water{
+      flex-direction: column-reverse;
+      gap: 0px;
+      width: 100%;
+    }
+    .r-water img {
+      width: 100%;
+      margin-bottom: 20px;
+    }
+    .r-water .benefit-cont {
+      width: 100%;
+    }
+    .benefit-cont p{
+      margin-top: 4px;
+      margin-bottom: 10px;
+      line-height: 1.2;
+    }
+  }
+</style>
+<div class="ilan-benefits">
+  <div class="page-width custom__page-width">
+    <p class="benefit-text">{{ section.settings.para1 }}</p>
+    <div class="t-head">
+      {% for block in section.blocks %}
+        <div class="r-water water-row-{{ forloop.index }}">
+          <img src = {{ block.settings.Img1 | img_url: 'master' }}>
+          <div class="benefit-cont">
+            <b><span>{{ block.settings.para2 }}</span></b>
+            <p>{{ block.settings.para3 }}</p>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+
+{% schema %}
+  {
+    "name": "ilan benefit",
+    "settings": [
+      {
+        "type": "text",
+        "id": "para1",
+        "label": "Headline",
+      },
+    ],
+    "blocks": [
+       {
+         "type": "slider",
+         "name": "image",
+         "settings": [
+           {
+             "type": "image_picker",
+             "id": "Img1",
+             "label": "Select Image"
+           },
+            {
+              "type": "text",
+              "id": "para2",
+              "label": "Heading",
+            },
+            {
+              "type": "text",
+              "id": "para3",
+              "label": "Text",
+            },
+         ]
+       }
+     ],
+    "presets": [
+      {
+        "name": "ilan benefit"
+      }
+    ]
+  }
+{% endschema %}
+
+

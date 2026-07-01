@@ -1,0 +1,214 @@
+{% liquid
+  assign section_id = 'probiotics-usage-tabs-v4-' | append: section.id
+%}
+
+<section
+  id="{{ section_id }}"
+  class="probiotics-usage-tabs-v4"
+  style="
+    --bg: {{ section.settings.background_color }};
+    --card-bg: {{ section.settings.card_background }};
+    --border: {{ section.settings.border_color }};
+    --heading: {{ section.settings.heading_color }};
+    --text: {{ section.settings.text_color }};
+    --accent: {{ section.settings.accent_color }};
+  "
+>
+  <div class="page-width">
+
+    <!-- Tabs -->
+    <div class="putv4__tabs">
+      {% for block in section.blocks %}
+        <button
+          class="putv4__tab {% if forloop.first %}is-active{% endif %}"
+          data-tab="{{ forloop.index }}"
+        >
+          {{ block.settings.title }}
+        </button>
+      {% endfor %}
+    </div>
+
+    <!-- Content -->
+    <div class="putv4__content-wrap">
+      {% for block in section.blocks %}
+        <div
+          class="putv4__content {% if forloop.first %}is-active{% endif %}"
+          data-content="{{ forloop.index }}"
+        >
+          <div class="putv4__card">
+            <div class="putv4__rte rte">
+              {{ block.settings.content }}
+            </div>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+
+  </div>
+</section>
+
+<style>
+#{{ section_id }} {
+  background: var(--bg);
+  padding: 40px 0;
+}
+
+/* Tabs */
+#{{ section_id }} .putv4__tabs {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+}
+
+#{{ section_id }} .putv4__tab {
+  border: 1px solid var(--border);
+  background: #fff;
+  padding: 10px 18px;
+  border-radius: 999px;
+  font-family: "Barlow", sans-serif;
+  font-weight: 600;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+#{{ section_id }} .putv4__tab.is-active {
+  background: var(--accent);
+  color: #fff;
+  border-color: var(--accent);
+}
+
+/* Content */
+#{{ section_id }} .putv4__content {
+  display: none;
+}
+
+#{{ section_id }} .putv4__content.is-active {
+  display: block;
+}
+
+/* Card */
+#{{ section_id }} .putv4__card {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 22px;
+}
+
+/* Text */
+#{{ section_id }} .putv4__rte {
+  font-family: "Barlow", sans-serif;
+  font-size: 15px;
+  line-height: 1.7;
+  color: var(--text);
+}
+
+#{{ section_id }} .putv4__rte strong {
+  color: var(--heading);
+}
+
+#{{ section_id }} .putv4__rte ul {
+  list-style: none;
+  padding: 0;
+  margin: 10px 0;
+}
+
+#{{ section_id }} .putv4__rte li {
+  position: relative;
+  padding-left: 20px;
+  margin: 6px 0;
+}
+
+#{{ section_id }} .putv4__rte li:before {
+  content: "✓";
+  position: absolute;
+  left: 0;
+  color: var(--accent);
+  font-weight: bold;
+}
+
+
+@media (min-width: 768px) {
+  #{{ section_id }} {
+    display: none !important;
+  }
+  }
+
+/* Mobile */
+@media (max-width: 768px) {
+  #{{ section_id }} {
+    padding: 28px 0;
+    display: block !important;
+  }
+
+  #{{ section_id }} .putv4__tab {
+    font-size: 13px;
+    padding: 8px 14px;
+  }
+
+  #{{ section_id }} .putv4__card {
+    padding: 18px;
+  }
+
+  #{{ section_id }} .putv4__rte {
+    font-size: 14px;
+  }
+}
+</style>
+
+<script>
+(function() {
+  const section = document.getElementById('{{ section_id }}');
+  if (!section) return;
+
+  const tabs = section.querySelectorAll('[data-tab]');
+  const contents = section.querySelectorAll('[data-content]');
+
+  tabs.forEach(tab => {
+    tab.addEventListener('click', () => {
+      const id = tab.dataset.tab;
+
+      tabs.forEach(t => t.classList.remove('is-active'));
+      contents.forEach(c => c.classList.remove('is-active'));
+
+      tab.classList.add('is-active');
+      section.querySelector('[data-content="'+id+'"]').classList.add('is-active');
+    });
+  });
+})();
+</script>
+
+{% schema %}
+{
+  "name": "Probiotics Usage Tabs v4",
+  "settings": [
+    { "type": "color", "id": "background_color", "label": "Background", "default": "#ffffff" },
+    { "type": "color", "id": "card_background", "label": "Card background", "default": "#ffffff" },
+    { "type": "color", "id": "border_color", "label": "Border", "default": "#e5e7eb" },
+    { "type": "color", "id": "heading_color", "label": "Heading", "default": "#1A252C" },
+    { "type": "color", "id": "text_color", "label": "Text", "default": "#374151" },
+    { "type": "color", "id": "accent_color", "label": "Accent", "default": "#1e8e88" }
+  ],
+  "blocks": [
+    {
+      "type": "tab",
+      "name": "Tab",
+      "settings": [
+        { "type": "text", "id": "title", "label": "Tab title", "default": "How it works" },
+        { "type": "richtext", "id": "content", "label": "Content" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Probiotics Usage Tabs v4",
+      "blocks": [
+        { "type": "tab", "settings": { "title": "How it works" } },
+        { "type": "tab", "settings": { "title": "When to use" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

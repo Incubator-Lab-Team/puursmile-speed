@@ -1,0 +1,190 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-product",
+      "blocks": {
+        "5ec483ec-ebac-4e76-a4af-db25e3ec6cd4": {
+          "type": "trust_badge",
+          "settings": {
+            "trust_image": "shopify://shop_images/Screenshot_2023-07-10_at_2.09.33_PM.png"
+          }
+        },
+        "ea430068-684e-4f37-8399-2fca0a02a1ee": {
+          "type": "text",
+          "settings": {
+            "text": "\"#1 Rated Water Flosser of 2026\""
+          }
+        },
+        "price": {
+          "type": "price",
+          "settings": {}
+        },
+        "quantity_selector_673Cpp": {
+          "type": "quantity_selector",
+          "disabled": true,
+          "settings": {}
+        },
+        "buy_buttons": {
+          "type": "buy_buttons",
+          "settings": {
+            "show_dynamic_checkout": true
+          }
+        },
+        "custom_pfReYJ": {
+          "type": "custom",
+          "settings": {
+            "code": "<style>\n     .fre-hap{\n\tdisplay: flex; \ncolumn-gap: 20px;\n}\n.fre{\ndisplay: flex;\n    background-color: #F3F5F7;\n    width: 100%;\n    align-items: center;\ncolumn-gap: 8px;\npadding: 5px 15px;\n}\n.fre p {\n    margin: 0px;\nfont-size: 14px;\n    font-weight: 600;\n}\n.papi-1{\nwidth: 50px;\n}\n.papi-2{\nwidth: 38px;\n}\n.paymet-2{\n    display: flex; \nalign-items: center;\nmargin-top: 10px;\n}\n.paymet-2 img{\n    width: 50%;\n}\n@media screen and (max-width: 480px){\n.fre p {\nfont-size: 12px;\nline-height: 1.2;\n}\n.fre{\npadding: 5px 10px;\n}\n.fre-hap {\n    column-gap: 10px;\n}\n}\n</style>\n<div class=\"fre-hap\">\n    <div class=\"fre\">\n\t<img class =\"papi-1\" src=\"https://cdn.shopify.com/s/files/1/0735/4672/7723/files/360_F_227739395_BhszneMcufcAe9DJEBTHFFxVJM1PR8RT-removebg-preview.png?v=1716838143\" | img_url:'master' >\n\t<p>Free Shipping</p>\n    </div>\n    <div class=\"fre\">\n\t<img class =\"papi-2\" src=\"https://cdn.shopify.com/s/files/1/0735/4672/7723/files/b13f2ddf6fa570284a9b9e50cbebed5c-removebg-preview.png?v=1716838143\" | img_url:'master' >\n\t<p>200,000+ Happy Customers</p>\n    </div>\n</div>\n<div class=\"paymet-2\">\n     <img class =\"papi-1\" src=\"https://cdn.shopify.com/s/files/1/0735/4672/7723/files/pay.png?v=1716839817\" | img_url:'master' >\n      <img class =\"papi-1\" src=\"https://cdn.shopify.com/s/files/1/0735/4672/7723/files/pay2.png?v=1716839817\" | img_url:'master' >\n</div>\n\t<div class=\"modal__open__trigger\" style=\"margin-top:10px;\">\n   \t     <center><b> <span class=\"modal___open\">100% Natural</span> • <span class=\"modal___open\">Cruelty-Free</span> • <span class=\"modal___open\">Test for 90 days</span></b></center>\n  \t</div>\n</div>"
+          }
+        },
+        "custom_qDLTk9": {
+          "type": "custom",
+          "settings": {
+            "code": "<div class=\"bundle-2\"><h3>PUUR SMILE Subscriber Benefits:</h3>\n<p>✔ Refill ships every 1, 3, or 6 months</p>\n<p>✔ Locked in pricing (inflation protection)</p>\n<p>✔ Priority shipping even when out of stock (not available in any stores)</p>\n<p>✔ Free Express Shipping for life</p>\n<p>✔ Exclusive early access to new limited edition flavors</p>\n<p>✔ 100% control in managing subscriptions (no call to cancel nonsense)</p>\n</div>"
+          }
+        },
+        "58aefb36-e6f9-47aa-85af-066f169be2a8": {
+          "type": "product_description",
+          "settings": {
+            "description_body": "<ul><li><strong>Powerful and efficient cleaning: </strong>With a 110 psi power, Puur Smile™ advanced 3D Pro patented technology removes debris and plaque effectively, providing a thorough and deep cleaning experience for your teeth and gums.</li><li><strong>Large water tank and functional modes: </strong>The water flosser comes with a large <strong>300ml</strong> water tank and six functional modes, making it suitable for people of all ages, including kids, and allowing for customizable and convenient flossing.</li><li><strong>Fast charging and long-lasting battery: </strong>Puur Smile's portable water flosser features a higher battery capacity (300mAh) that is fast-charge enabled, providing an efficient and reliable power source for your flossing needs.</li><li><strong>IPX7 water-proof and travel-friendly: </strong>With an IPX7 water-proof rating, Puur Smile's water flosser is safe and durable to use in wet environments, such as the shower, and comes with four replacement tips and a travel bag for easy and convenient storage and transportation.</li><li><strong>30-day money-back guarantee and expert-approved:</strong> Based in Florida, USA, Puur Smile™ offers a 30-day money-back guarantee and has received high ratings and reviews from both experts and users, making it a reliable and trustworthy option for your dental health needs.</li></ul>"
+          }
+        },
+        "custom_jtLGcF": {
+          "type": "custom",
+          "settings": {
+            "code": "<style>\n  .main-faq {\n    flex: 0 1 50%;\n    width: 100%;\n    position: relative;\n  }\n  .main-faq ul.faq{\n    padding-left: 0px;\nmargin: 0px;\n  }\n   .main-faq li.faq-q {\n    display: flex;\n    align-items: center;\n    justify-content: space-between;\n    margin-bottom: 0px;\n    font-size: 16px;\n    color: black;\n    padding: 10px 15px;\n     cursor: pointer;\n  }\n  .faq-brd{\n    border: 1px solid #e4e4e4;\n  }\n  .faq-q p{\n    margin-bottom: 0px;\n    letter-spacing: 4px;\n    text-transform: uppercase;\n    font-size: 14px;\n  }\n  li.faq-a {\n    list-style: none;\n}\n  ul.ans-1 {\n    padding: 10px 10px;\n}\n  ul.ans-2 {\n    padding: 10px 10px;\n}\n.faq-a img{\nwidth: 90%;\n    margin-top: 10px;\n    margin-bottom: 10px;\n}\n  @media only screen and (max-width: 768px){\n    .main-faq{\n      width: 100%;\n      margin-top: 20px;\n    }\n    .faq-q p {\n      font-size: 14px;\n    }\n  }\n</style>\n   \n   \n<div class=\"main-faq\">\n  <ul class=\"faq\">\n    <div class=\"faq-brd\">\n      <li class=\"faq-q\">\n        <p class=\"qus-1\" >Whats in the box?</p>\n        <i class=\"fas fa-chevron-down\"></i>\n      </li>\n      <li class=\"faq-a\" style=\"display: none;\">\n          <ul class=\"ans-1\">\n            <li>\n              <p><b>Puur Smile Water-Flosser -</b> the famous water flosser that allows you to brush & floss at the same time, and much more.</p>\n            </li>\n            <li>\n              <p><b>1x Flosser Brush Tips -</b> to floss and brush at the same time so you never miss a session</p>\n            </li>\n            <li>\n              <p><b>1x Classic Orthodontic Tip -</b> the basic water flosser tip to clean in between teeth and braces</p>\n            </li>\n            <li>\n             <p><b>1x Jet Tip - </b> strongest tip for blasting away the toughest of plaque</p>\n            </li>\n            <li>\n              <p><b>1x Hook Tip -</b> designed to get the tough to reach plaque hiding behind your teeth</p>\n            </li>\n\t    <li>\n              <p><b>1x Gumline Tip -</b> softer tip designed for cleaning the gum lining and preventing gum disease</p>\n            </li>\n\t    <li>\n              <p><b>1x Tongue Tip -</b> to clean out your tongue and eliminate bad breath</p>\n            </li>\n\t     <li>\n              <p><b>1x Travel Bag -</b> Bring your Puur smile anywhere with the included travel bag</p>\n            </li>\n\t     <li>\n              <p><b>1x Charging Cable -</b> charging cable with USB port to easily charge the device</p>\n            </li>\n\t    <li>\n              <p><b>1x Gift Box -</b> beautiful package to store the product or gift it</p>\n            </li>\n          </ul>\n      </li>\n    </div>\n    \n    <div class=\"faq-brd\">\n      <li class=\"faq-q\">\n        <p class=\"qus-2\" >FlossDrop Ingredients</p>\n        <i class=\"fas fa-chevron-down\"></i>\n      </li>\n      <li class=\"faq-a\" style=\"display: none;\">\n     <center>   <img src=\"https://cdn.shopify.com/s/files/1/0735/4672/7723/files/FD_V2_label.pdf.png?v=1716834297\" | img_url: 'master'></center>\n      </li>\n    </div>\n  </ul>\n</div>\n\n<script>\n  var action = 'click';\n  var speed = \"500\";\n  $(document).ready(function(){\n    $('li.faq-q').on(action, function(){\n      var isOpen = $(this).hasClass('rotate');\n      $('li.faq-q').removeClass('rotate');\n      $('li.faq-a').slideUp(speed);\n      $('li.faq-q i').removeClass('fa-chevron-up').addClass('fa-chevron-down'); // Reset all icons to chevron down\n      if (!isOpen) {\n        $(this).addClass('rotate');\n        $(this).next().slideDown(speed);\n        $(this).find('i').removeClass('fa-chevron-down').addClass('fa-chevron-up'); // Change icon to chevron up\n      }\n    });\n  });\n\n  // Initially hide all answers\n  $('li.faq-a').hide();\n</script>"
+          }
+        }
+      },
+      "block_order": [
+        "5ec483ec-ebac-4e76-a4af-db25e3ec6cd4",
+        "ea430068-684e-4f37-8399-2fca0a02a1ee",
+        "price",
+        "quantity_selector_673Cpp",
+        "buy_buttons",
+        "custom_pfReYJ",
+        "custom_qDLTk9",
+        "58aefb36-e6f9-47aa-85af-066f169be2a8",
+        "custom_jtLGcF"
+      ],
+      "custom_css": [
+        "@media screen and (min-width: 768px) {.grid.product__details_with_image {grid-template-columns: 50% 50%; }}"
+      ],
+      "settings": {
+        "enable_skip_cart": true,
+        "image_position": "left",
+        "image_size": "small",
+        "product_zoom_enable": true,
+        "thumbnail_position": "below",
+        "thumbnail_height": "flexible",
+        "thumbnail_arrows": true,
+        "mobile_layout": "full",
+        "enable_video_looping": true,
+        "product_video_style": "muted"
+      }
+    },
+    "gp_global_section_506442585250792554_CmMEqc": {
+      "type": "gp-global-section-506442585250792554",
+      "custom_css": [
+        "div#g1sryzEat3 {position: relative !important; z-index: 0 !important;}",
+        "div#gcfCgc-Rk1 {position: relative !important; z-index: 0 !important;}"
+      ],
+      "settings": {
+        "section_preload": "false"
+      }
+    },
+    "gp_global_section_510875712970818766_Xdfaxh": {
+      "type": "gp-global-section-510875712970818766",
+      "settings": {
+        "section_preload": "false"
+      }
+    },
+    "rich_text_with_divider_WJFkUr": {
+      "type": "rich-text-with-divider",
+      "blocks": {
+        "heading_da6nz8": {
+          "type": "heading",
+          "settings": {
+            "title": "TRY IT AT HOME FOR 90 DAYS  RISK FREE"
+          }
+        },
+        "text_8QqzmX": {
+          "type": "text",
+          "settings": {
+            "text": "<p>If after 90 days you decide you are not 100% satisfied with your purchase for any reason, you can simply reach out to our friendly customer support to instantly get a full refund, no questions asked.</p><p><strong>Please allow 3 - 5 Business days for delivery in the United States & 9 - 15 Business days worldwide.</strong> Orders are processed within 1 business day in the United States, Canada, & Australia.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "heading_da6nz8",
+        "text_8QqzmX"
+      ],
+      "custom_css": [
+        ".theme-block {width: 80%; margin: 0 auto;}"
+      ],
+      "settings": {
+        "align_text": "center",
+        "divider": true
+      }
+    },
+    "sub": {
+      "type": "product-full-width",
+      "disabled": true,
+      "settings": {
+        "max_width": true
+      }
+    },
+    "product-recommendations": {
+      "type": "product-recommendations",
+      "disabled": true,
+      "settings": {
+        "product_recommendations_heading": "You may also like",
+        "related_count": 5
+      }
+    },
+    "recently-viewed": {
+      "type": "recently-viewed",
+      "disabled": true,
+      "settings": {
+        "recent_count": 5
+      }
+    },
+    "collection-return": {
+      "type": "collection-return",
+      "disabled": true,
+      "settings": {}
+    },
+    "areviews_codes_new_NRhbYJ": {
+      "type": "AreviewsCodes-New",
+      "settings": {
+        "areviews_theme_font": "inherit",
+        "areviews_stars_colors": "#f3c621",
+        "areviews_write_reviews_botton_color": "#373737"
+      }
+    },
+    "1629746450643786911": {
+      "type": "areviews-section",
+      "settings": {}
+    }
+  },
+  "order": [
+    "main",
+    "gp_global_section_506442585250792554_CmMEqc",
+    "gp_global_section_510875712970818766_Xdfaxh",
+    "rich_text_with_divider_WJFkUr",
+    "sub",
+    "product-recommendations",
+    "recently-viewed",
+    "collection-return",
+    "areviews_codes_new_NRhbYJ",
+    "1629746450643786911"
+  ]
+}

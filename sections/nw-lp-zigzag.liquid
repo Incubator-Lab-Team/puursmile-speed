@@ -1,0 +1,91 @@
+{{ 'nw-lp-zigzag.css' | asset_url | stylesheet_tag }}
+
+<div class="nw-lp-zigzag {% if section.settings.remove_top_border %}nw-lp-zigzag--no-border{% endif %}">
+    <div class="nw-lp-zigzag__inner">
+
+    {% if section.settings.image != blank %}
+      <div class="nw-lp-zigzag__image nw-lp-zigzag__image--{{ section.settings.image_position }}">
+        <img src="{{ section.settings.image | image_url }}" alt="{{ section.settings.image.alt }}" width="" height="">
+      </div>
+    {% endif %}
+
+    <div class="nw-lp-zigzag__content">
+
+      {% if section.settings.title != blank %}
+        <h2 class="nw-lp-zigzag__title">
+          {{ section.settings.title }}
+        </h2>
+      {% endif %}
+
+      {% if section.settings.description != blank %}
+        <div class="nw-lp-zigzag__description">
+          {{ section.settings.description }}
+        </div>
+      {% endif %}
+
+      {% if section.settings.button_label != blank and section.settings.button_url != blank %}
+        <div class="nw-lp-zigzag__button">
+          <a href="{{ section.settings.button_url }}" class="nw-lp-zigzag__btn">
+            {{ section.settings.button_label }}
+          </a>
+        </div>
+      {% endif %}
+
+    </div>
+
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "NW LP Zigzag",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "remove_top_border",
+      "label": "Remove Top Border",
+      "default": false
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Image"
+    },
+    {
+      "type": "select",
+      "id": "image_position",
+      "label": "Image Position",
+      "default": "left",
+      "options": [
+        { "value": "left", "label": "Left" },
+        { "value": "right", "label": "Right" }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Title"
+    },
+    {
+      "type": "richtext",
+      "id": "description",
+      "label": "Description"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button Label"
+    },
+    {
+      "type": "url",
+      "id": "button_url",
+      "label": "Button URL"
+    }
+  ],
+  "presets": [
+    {
+      "name": "NW LP Zigzag"
+    }
+  ]
+}
+{% endschema %}

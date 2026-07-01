@@ -1,0 +1,108 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "nw_image_with_text_ccepT4": {
+      "type": "nw-image-with-text",
+      "name": "NW Image With Text",
+      "settings": {
+        "image": "shopify://shop_images/01.png",
+        "heading": "See how Puursmile will improve your life",
+        "text": "📊 Based on your answers, here’s how PuurSmile Water Flosser can transform your smile in the next 90 days.",
+        "button_label": "See the Recommended Kit",
+        "button_url": "https://puursmile.com/products/puursmile-water-flosser-55-off-fall-sale-4-free-gifts-worth-150-copy-quiz"
+      }
+    },
+    "nw_visual_graphs_NdfciW": {
+      "type": "nw-visual-graphs",
+      "blocks": {
+        "image_8cERpU": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/imagge__2.png"
+          }
+        },
+        "image_wQfxEb": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/imagge__3.png"
+          }
+        },
+        "image_Y9NQtc": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/imagge__4.png"
+          }
+        },
+        "image_Xgi6bG": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/imagge__5.png"
+          }
+        }
+      },
+      "block_order": [
+        "image_8cERpU",
+        "image_wQfxEb",
+        "image_Y9NQtc",
+        "image_Xgi6bG"
+      ],
+      "name": "NW Visual Graphs",
+      "settings": {
+        "heading": "Based on your answers, you can expect…",
+        "button_label": "See the Recommended Kit",
+        "button_url": "https://puursmile.com/products/puursmile-water-flosser-55-off-fall-sale-4-free-gifts-worth-150-copy-quiz"
+      }
+    },
+    "nw_research_backed_proof_VjwJAV": {
+      "type": "nw-research-backed-proof",
+      "blocks": {
+        "image_YWWmRU": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/icon-1_1.png",
+            "title": "85% of users reported fresher breath in 90 days"
+          }
+        },
+        "image_KWYEAE": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/icon-2_1.png",
+            "title": "72% noticed less gum bleeding within 2 weeks"
+          }
+        },
+        "image_j7Cdyj": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/icon-3_1.png",
+            "title": "90% said their mouth feels “dentist-clean” at home"
+          }
+        }
+      },
+      "block_order": [
+        "image_YWWmRU",
+        "image_KWYEAE",
+        "image_j7Cdyj"
+      ],
+      "name": "NW Research Backed Proof",
+      "settings": {
+        "image": "shopify://shop_images/022.png",
+        "heading": "Real people. Real results. Real research",
+        "button_label": "See the Recommended Kit",
+        "button_url": "https://puursmile.com/products/puursmile-water-flosser-55-off-fall-sale-4-free-gifts-worth-150-copy-quiz"
+      }
+    }
+  },
+  "order": [
+    "nw_image_with_text_ccepT4",
+    "nw_visual_graphs_NdfciW",
+    "nw_research_backed_proof_VjwJAV"
+  ]
+}

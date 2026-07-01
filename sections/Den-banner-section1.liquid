@@ -1,0 +1,100 @@
+<div class="den-bann-outer">
+<img class="banner_desktop" src="{{ section.settings.d_Dbg | img_url: "master" }}">
+<img class="banner_mobile" src="{{ section.settings.d_Mbg | img_url: "master" }}">
+  
+<div class="den-bann">
+  <div class="banner-content">
+    <h1>
+      {{ section.settings.d_title }}
+    </h1>
+   <div class="discount-list">
+       {{ section.settings.d_discount }}
+    </div>
+
+    <div class="custom-slick mobile">
+    {% for image in product.images %}
+      <img src="{{ image.src | product_img_url: "large" }}">
+    {% endfor %}      
+    </div>
+    <p class="dtl"> {{ section.settings.d_per }} </p>
+    
+    <a class="get_btn" href="{{ section.settings.d_btn_url }}">{{ section.settings.d_btn }} </a>
+    
+    <div class="pro-list">
+      {{ section.settings.d_con }}
+    </div>
+  </div>
+  <div class="banner-images-slider">
+    <div class="custom-slick">
+    {% for image in product.images %}
+      <img src="{{ image.src | product_img_url: "large" }}">
+    {% endfor %}      
+    </div>
+  </div>
+</div>
+
+</div>
+
+  <script type="text/javascript">
+      $('.custom-slick').slick({
+    dots: false,
+    arrows: false,
+    infinite: true,
+    speed: 300,
+    focusOnSelect: true,
+    centerMode: true,
+    centerPadding: 0,
+    slidesToShow: 3,
+    slidesToScroll: 1
+    });
+  </script>
+
+{% schema %}
+  {
+    "name": "Top product banner",
+    "settings": [
+      {
+        "type": "image_picker",
+        "id": "d_Dbg",
+        "label": "Desktop Banner"
+      },
+      {
+        "type": "image_picker",
+        "id": "d_Mbg",
+        "label": "Mobile Banner"
+      },
+      {
+        "type": "text",
+        "id": "d_title",
+        "label": "Title",
+        "default": "Heading"
+      },
+      {
+        "type": "richtext",
+        "id": "d_discount",
+        "label": "Discount Text"
+      },
+      {
+        "type": "text",
+        "id": "d_per",
+        "label": "Discount Text data"
+      },
+      {
+        "type": "text",
+        "id": "d_btn",
+        "label": "Button Text"
+      },
+      {
+        "type": "text",
+        "id": "d_btn_url",
+        "label": "Button URL"
+      },
+      {
+        "type": "richtext",
+        "id": "d_con",
+        "label": "Content"
+      }
+    ]
+  }
+{% endschema %}
+

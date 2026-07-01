@@ -1,0 +1,591 @@
+{% liquid
+  assign section_id = 'probiotics-guarantee-v4-' | append: section.id
+%}
+
+<section
+  id="{{ section_id }}"
+  class="probiotics-guarantee-v4"
+  style="
+    --pgv4-bg: {{ section.settings.background_color }};
+    --pgv4-heading-color: {{ section.settings.heading_color }};
+    --pgv4-text-color: {{ section.settings.text_color }};
+    --pgv4-primary: {{ section.settings.primary_color }};
+    --pgv4-secondary: {{ section.settings.secondary_color }};
+    --pgv4-button-bg: {{ section.settings.button_background }};
+    --pgv4-button-text: {{ section.settings.button_text_color }};
+    --pgv4-container-width: {{ section.settings.container_width }}px;
+    --pgv4-heading-size-desktop: {{ section.settings.heading_size_desktop }}px;
+    --pgv4-heading-size-mobile: {{ section.settings.heading_size_mobile }}px;
+    --pgv4-text-size-desktop: {{ section.settings.text_size_desktop }}px;
+    --pgv4-text-size-mobile: {{ section.settings.text_size_mobile }}px;
+    --pgv4-button-size-desktop: {{ section.settings.button_size_desktop }}px;
+    --pgv4-button-size-mobile: {{ section.settings.button_size_mobile }}px;
+    --pgv4-padding-top-desktop: {{ section.settings.padding_top_desktop }}px;
+    --pgv4-padding-bottom-desktop: {{ section.settings.padding_bottom_desktop }}px;
+    --pgv4-padding-top-mobile: {{ section.settings.padding_top_mobile }}px;
+    --pgv4-padding-bottom-mobile: {{ section.settings.padding_bottom_mobile }}px;
+    --pgv4-icon-size-desktop: {{ section.settings.icon_size_desktop }}px;
+    --pgv4-icon-size-mobile: {{ section.settings.icon_size_mobile }}px;
+    --pgv4-button-radius: {{ section.settings.button_radius }}px;
+  "
+>
+  <div class="probiotics-guarantee-v4__inner page-width">
+    <div class="probiotics-guarantee-v4__container">
+      {% if section.settings.icon_image != blank %}
+        <div class="probiotics-guarantee-v4__icon-wrap">
+          {{
+            section.settings.icon_image
+            | image_url: width: 240
+            | image_tag:
+              loading: 'lazy',
+              widths: '80,120,160,200,240',
+              sizes: '(max-width: 749px) var(--pgv4-icon-size-mobile), var(--pgv4-icon-size-desktop)',
+              class: 'probiotics-guarantee-v4__icon-image'
+          }}
+        </div>
+      {% elsif section.settings.use_default_icon %}
+        <div class="probiotics-guarantee-v4__icon-wrap">
+          <svg class="probiotics-guarantee-v4__icon-svg" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+            <defs>
+              <linearGradient id="pgv4-shield-gradient-{{ section.id }}" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#2E7CF6"/>
+                <stop offset="100%" stop-color="#54C3F1"/>
+              </linearGradient>
+            </defs>
+            <path
+              d="M32 5.5c4.7 5.2 10.3 7.2 18.5 7.6 1 9.1.5 26.2-18.5 45.4C13 39.3 12.5 22.2 13.5 13.1 21.7 12.7 27.3 10.7 32 5.5Z"
+              fill="url(#pgv4-shield-gradient-{{ section.id }})"
+              stroke="#7B7EAF"
+              stroke-width="2.5"
+              stroke-linejoin="round"
+            />
+            <path
+              d="M32 11.8v38.5"
+              stroke="rgba(255,255,255,.35)"
+              stroke-width="2"
+              stroke-linecap="round"
+            />
+          </svg>
+        </div>
+      {% endif %}
+
+      {% if section.settings.heading != blank %}
+        <h2 class="probiotics-guarantee-v4__heading">
+          {{ section.settings.heading }}
+        </h2>
+      {% endif %}
+
+      {% if section.settings.text != blank %}
+        <div class="probiotics-guarantee-v4__text rte">
+          {{ section.settings.text }}
+        </div>
+      {% endif %}
+
+      {% if section.settings.button_label != blank %}
+        <div class="probiotics-guarantee-v4__button-wrap">
+          {% if section.settings.button_action == 'scroll' %}
+            <button
+              type="button"
+              class="probiotics-guarantee-v4__button"
+              data-scroll-button
+              data-scroll-target="{{ section.settings.scroll_target | escape }}"
+            >
+              <span>{{ section.settings.button_label }}</span>
+            </button>
+          {% elsif section.settings.button_action == 'product_form' and product %}
+            <product-form class="probiotics-guarantee-v4__product-form">
+              {%- form 'product', product, class: 'form', novalidate: 'novalidate', data-type: 'add-to-cart-form' -%}
+                <input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}">
+                <button
+                  type="submit"
+                  name="add"
+                  class="probiotics-guarantee-v4__button"
+                  {% unless product.selected_or_first_available_variant.available %}disabled{% endunless %}
+                >
+                  <span>
+                    {% if product.selected_or_first_available_variant.available %}
+                      {{ section.settings.button_label }}
+                    {% else %}
+                      {{ 'products.product.sold_out' | t }}
+                    {% endif %}
+                  </span>
+                </button>
+              {%- endform -%}
+            </product-form>
+          {% else %}
+            <a
+              class="probiotics-guarantee-v4__button"
+              {% if section.settings.button_link != blank %}
+                href="{{ section.settings.button_link }}"
+              {% else %}
+                role="link"
+                aria-disabled="true"
+              {% endif %}
+            >
+              <span>{{ section.settings.button_label }}</span>
+            </a>
+          {% endif %}
+        </div>
+      {% endif %}
+    </div>
+  </div>
+</section>
+
+<style>
+  #{{ section_id }} {
+    background: var(--pgv4-bg);
+  }
+
+  #{{ section_id }} .probiotics-guarantee-v4__inner {
+    padding-top: var(--pgv4-padding-top-desktop);
+    padding-bottom: var(--pgv4-padding-bottom-desktop);
+  }
+
+  #{{ section_id }} .probiotics-guarantee-v4__container {
+    max-width: var(--pgv4-container-width);
+    margin: 0 auto;
+    text-align: center;
+  }
+
+  #{{ section_id }} .probiotics-guarantee-v4__icon-wrap {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 26px;
+  }
+
+  #{{ section_id }} .probiotics-guarantee-v4__icon-image,
+  #{{ section_id }} .probiotics-guarantee-v4__icon-svg {
+    display: block;
+    width: var(--pgv4-icon-size-desktop);
+    height: var(--pgv4-icon-size-desktop);
+    object-fit: contain;
+  }
+
+  #{{ section_id }} .probiotics-guarantee-v4__heading {
+    margin: 0;
+    font-family: "Barlow Condensed", sans-serif;
+    font-size: var(--pgv4-heading-size-desktop);
+    line-height: 1;
+    font-weight: 900;
+    color: var(--pgv4-heading-color);
+    text-align: center;
+    text-transform: none;
+  }
+
+  #{{ section_id }} .probiotics-guarantee-v4__text {
+    max-width: 920px;
+    margin: 26px auto 0;
+    font-family: "Barlow", sans-serif;
+    font-size: var(--pgv4-text-size-desktop);
+    line-height: 1.6;
+    font-weight: 400;
+    color: var(--pgv4-text-color);
+    text-align: center;
+    text-transform: none;
+  }
+
+  #{{ section_id }} .probiotics-guarantee-v4__text > *:first-child {
+    margin-top: 0;
+  }
+
+  #{{ section_id }} .probiotics-guarantee-v4__text > *:last-child {
+    margin-bottom: 0;
+  }
+
+  #{{ section_id }} .probiotics-guarantee-v4__text p {
+    margin: 0 0 16px;
+  }
+
+  #{{ section_id }} .probiotics-guarantee-v4__button-wrap {
+    margin-top: 34px;
+    display: flex;
+    justify-content: center;
+  }
+
+  #{{ section_id }} .probiotics-guarantee-v4__product-form {
+    width: 100%;
+    max-width: {{ section.settings.button_width }}px;
+  }
+
+  #{{ section_id }} .probiotics-guarantee-v4__product-form .form {
+    margin: 0;
+  }
+
+  #{{ section_id }} .probiotics-guarantee-v4__button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: min(100%, {{ section.settings.button_width }}px);
+    min-height: 68px;
+    padding: 18px 26px;
+    border: 0;
+    border-radius: var(--pgv4-button-radius);
+    background: var(--pgv4-button-bg);
+    color: var(--pgv4-button-text);
+    font-family: "Barlow Condensed", sans-serif;
+    font-size: var(--pgv4-button-size-desktop);
+    line-height: 1;
+    font-weight: 900;
+    text-align: center;
+    text-decoration: none;
+    text-transform: uppercase;
+    cursor: pointer;
+    box-shadow: 0 10px 24px rgba(230, 57, 70, 0.18);
+    transition: transform 0.2s ease, box-shadow 0.25s ease, opacity 0.25s ease;
+  }
+
+  #{{ section_id }} .probiotics-guarantee-v4__button:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 14px 30px rgba(230, 57, 70, 0.22);
+  }
+
+  #{{ section_id }} .probiotics-guarantee-v4__button:disabled,
+  #{{ section_id }} .probiotics-guarantee-v4__button[aria-disabled="true"] {
+    opacity: 0.55;
+    cursor: not-allowed;
+    box-shadow: none;
+    pointer-events: none;
+  }
+
+  @media screen and (max-width: 749px) {
+    #{{ section_id }} .probiotics-guarantee-v4__inner {
+      padding-top: var(--pgv4-padding-top-mobile);
+      padding-bottom: var(--pgv4-padding-bottom-mobile);
+    }
+
+    #{{ section_id }} .probiotics-guarantee-v4__icon-wrap {
+      margin-bottom: 18px;
+    }
+
+    #{{ section_id }} .probiotics-guarantee-v4__icon-image,
+    #{{ section_id }} .probiotics-guarantee-v4__icon-svg {
+      width: var(--pgv4-icon-size-mobile);
+      height: var(--pgv4-icon-size-mobile);
+    }
+
+    #{{ section_id }} .probiotics-guarantee-v4__heading {
+      font-size: var(--pgv4-heading-size-mobile);
+    }
+
+    #{{ section_id }} .probiotics-guarantee-v4__text {
+      margin-top: 18px;
+      font-size: var(--pgv4-text-size-mobile);
+      line-height: 1.55;
+    }
+
+    #{{ section_id }} .probiotics-guarantee-v4__button-wrap {
+      margin-top: 26px;
+    }
+
+    #{{ section_id }} .probiotics-guarantee-v4__button {
+      min-height: 58px;
+      padding: 16px 22px;
+      font-size: var(--pgv4-button-size-mobile);
+      width: 100%;
+    }
+  }
+</style>
+
+<script>
+  (function() {
+    const section = document.getElementById('{{ section_id }}');
+    if (!section) return;
+
+    const scrollButton = section.querySelector('[data-scroll-button]');
+    if (!scrollButton) return;
+
+    scrollButton.addEventListener('click', function() {
+      const targetSelector = scrollButton.getAttribute('data-scroll-target');
+      if (!targetSelector) return;
+
+      const target = document.querySelector(targetSelector);
+      if (!target) return;
+
+      const offset = {{ section.settings.scroll_offset }};
+      const targetTop = target.getBoundingClientRect().top + window.pageYOffset - offset;
+
+      window.scrollTo({
+        top: targetTop,
+        behavior: 'smooth'
+      });
+    });
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "Probiotics Guarantee v4",
+  "tag": "section",
+  "class": "section section-probiotics-guarantee-v4",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "use_default_icon",
+      "label": "Use default shield icon",
+      "default": true
+    },
+    {
+      "type": "image_picker",
+      "id": "icon_image",
+      "label": "Custom icon image"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "The 60-Day \"Perfect Smile\" Guarantee"
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "Text",
+      "default": "<p>Give PuurSmile 60 days. Take it nightly. If you don't wake up with fresher breath, if your gums don't feel calmer, and if your dentist doesn't notice a difference at your next visit — we will refund every single penny. No questions asked.</p>"
+    },
+    {
+      "type": "select",
+      "id": "button_action",
+      "label": "Button action",
+      "default": "scroll",
+      "options": [
+        {
+          "value": "scroll",
+          "label": "Scroll to section"
+        },
+        {
+          "value": "link",
+          "label": "Open link"
+        },
+        {
+          "value": "product_form",
+          "label": "Add current product"
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button label",
+      "default": "CLAIM MY RISK-FREE SUPPLY →"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Button link"
+    },
+    {
+      "type": "text",
+      "id": "scroll_target",
+      "label": "Scroll target selector",
+      "default": "#MainContent .probiotics-supply-selector-v4"
+    },
+    {
+      "type": "range",
+      "id": "scroll_offset",
+      "label": "Scroll offset",
+      "min": 0,
+      "max": 200,
+      "step": 4,
+      "unit": "px",
+      "default": 20
+    },
+    {
+      "type": "range",
+      "id": "button_width",
+      "label": "Button max width",
+      "min": 220,
+      "max": 700,
+      "step": 10,
+      "unit": "px",
+      "default": 380
+    },
+    {
+      "type": "range",
+      "id": "button_radius",
+      "label": "Button radius",
+      "min": 0,
+      "max": 40,
+      "step": 2,
+      "unit": "px",
+      "default": 18
+    },
+    {
+      "type": "range",
+      "id": "container_width",
+      "label": "Container width",
+      "min": 500,
+      "max": 1200,
+      "step": 20,
+      "unit": "px",
+      "default": 980
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Section background",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "heading_color",
+      "label": "Heading color",
+      "default": "#1A252C"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text color",
+      "default": "#1A252C"
+    },
+    {
+      "type": "color",
+      "id": "primary_color",
+      "label": "Primary accent color",
+      "default": "#1e8e88"
+    },
+    {
+      "type": "color",
+      "id": "secondary_color",
+      "label": "Secondary accent color",
+      "default": "#e63946"
+    },
+    {
+      "type": "color",
+      "id": "button_background",
+      "label": "Button background",
+      "default": "#e63946"
+    },
+    {
+      "type": "color",
+      "id": "button_text_color",
+      "label": "Button text color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "range",
+      "id": "icon_size_desktop",
+      "label": "Icon size desktop",
+      "min": 40,
+      "max": 140,
+      "step": 2,
+      "unit": "px",
+      "default": 72
+    },
+    {
+      "type": "range",
+      "id": "icon_size_mobile",
+      "label": "Icon size mobile",
+      "min": 32,
+      "max": 110,
+      "step": 2,
+      "unit": "px",
+      "default": 58
+    },
+    {
+      "type": "range",
+      "id": "heading_size_desktop",
+      "label": "Heading size desktop",
+      "min": 28,
+      "max": 82,
+      "step": 2,
+      "unit": "px",
+      "default": 54
+    },
+    {
+      "type": "range",
+      "id": "heading_size_mobile",
+      "label": "Heading size mobile",
+      "min": 24,
+      "max": 56,
+      "step": 2,
+      "unit": "px",
+      "default": 38
+    },
+    {
+      "type": "range",
+      "id": "text_size_desktop",
+      "label": "Text size desktop",
+      "min": 14,
+      "max": 28,
+      "step": 1,
+      "unit": "px",
+      "default": 18
+    },
+    {
+      "type": "range",
+      "id": "text_size_mobile",
+      "label": "Text size mobile",
+      "min": 13,
+      "max": 24,
+      "step": 1,
+      "unit": "px",
+      "default": 16
+    },
+    {
+      "type": "range",
+      "id": "button_size_desktop",
+      "label": "Button text size desktop",
+      "min": 16,
+      "max": 32,
+      "step": 1,
+      "unit": "px",
+      "default": 22
+    },
+    {
+      "type": "range",
+      "id": "button_size_mobile",
+      "label": "Button text size mobile",
+      "min": 14,
+      "max": 28,
+      "step": 1,
+      "unit": "px",
+      "default": 18
+    },
+    {
+      "type": "range",
+      "id": "padding_top_desktop",
+      "label": "Padding top desktop",
+      "min": 20,
+      "max": 180,
+      "step": 4,
+      "unit": "px",
+      "default": 84
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_desktop",
+      "label": "Padding bottom desktop",
+      "min": 20,
+      "max": 180,
+      "step": 4,
+      "unit": "px",
+      "default": 84
+    },
+    {
+      "type": "range",
+      "id": "padding_top_mobile",
+      "label": "Padding top mobile",
+      "min": 16,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "default": 48
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_mobile",
+      "label": "Padding bottom mobile",
+      "min": 16,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "default": 48
+    }
+  ],
+  "presets": [
+    {
+      "name": "Probiotics Guarantee v4"
+    }
+  ]
+}
+{% endschema %}

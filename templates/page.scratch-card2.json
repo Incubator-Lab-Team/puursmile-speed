@@ -1,0 +1,96 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "disabled": true,
+      "settings": {}
+    },
+    "custom_liquid_g8UJJx": {
+      "type": "custom-liquid",
+      "name": "Custom Liquid",
+      "settings": {
+        "full_width": false,
+        "show_space": false,
+        "code": "<style>\ndiv#shopify-section-header, div#shopify-section-new-footer {\n    display: none;\n}\n</style>"
+      }
+    },
+    "nw_scratch_card_PLTpDY": {
+      "type": "nw-scratch-card",
+      "blocks": {
+        "card_m8AGPx": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/Rectangle_10_156432cd-38e8-4eb1-9199-865584eb8b7d.png",
+            "text": "Floss drops"
+          }
+        },
+        "card_WEKGpL": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/Rectangle_10-1.png",
+            "text": "Travel bag + travel pouch"
+          }
+        },
+        "card_NjzLKc": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/Rectangle_11_9067349c-dac8-4508-8948-1291086d9b96.png",
+            "text": "6 attachment heads"
+          }
+        },
+        "card_qATQfq": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/Rectangle_11-1.png",
+            "text": "Cleaning tabs"
+          }
+        },
+        "card_rxHcGp": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/Rectangle_11-2.png",
+            "text": "Teeth Whitening Strips"
+          }
+        }
+      },
+      "block_order": [
+        "card_m8AGPx",
+        "card_WEKGpL",
+        "card_NjzLKc",
+        "card_qATQfq",
+        "card_rxHcGp"
+      ],
+      "name": "NW Scratch Card",
+      "settings": {
+        "logo": "shopify://shop_images/logo.svg",
+        "heading": "PICK A CARD",
+        "subheading": "for <strong>FREE GIFTS</strong> and <strong>DISCOUNTS</strong>",
+        "instruction": "(tap a card)",
+        "congratulations_message": "CONGRATULATIONS!",
+        "congratulations_color": "#00d169",
+        "card_back_image": "shopify://shop_images/Rectangle_23-Photoroom.png",
+        "button_url": "shopify://products/puursmile-water-flosser-55-off-new-year-sale-5-free-gifts-worth-202",
+        "gift_icon": "shopify://shop_images/0b7323f670af6d38be705a8c59d22a66.png",
+        "arrow_icon": "shopify://shop_images/92676e4be1499447cee9c0894c8a7ed9.png",
+        "padding_top_desktop": 80,
+        "padding_bottom_desktop": 80,
+        "padding_top_mobile": 25,
+        "padding_bottom_mobile": 25
+      }
+    }
+  },
+  "order": [
+    "main",
+    "custom_liquid_g8UJJx",
+    "nw_scratch_card_PLTpDY"
+  ]
+}

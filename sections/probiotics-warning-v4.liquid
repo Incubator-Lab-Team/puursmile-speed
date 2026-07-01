@@ -1,0 +1,542 @@
+{% liquid
+  assign section_id = 'probiotics-warning-v4-' | append: section.id
+%}
+
+<section
+  id="{{ section_id }}"
+  class="probiotics-warning-v4"
+  style="
+    --pwv4-bg: {{ section.settings.background_color }};
+    --pwv4-heading-color: {{ section.settings.heading_color }};
+    --pwv4-heading-accent-color: {{ section.settings.heading_accent_color }};
+    --pwv4-text-color: {{ section.settings.text_color }};
+    --pwv4-muted-color: {{ section.settings.muted_color }};
+    --pwv4-box-bg: {{ section.settings.box_background }};
+    --pwv4-box-border: {{ section.settings.box_border_color }};
+    --pwv4-box-heading-color: {{ section.settings.box_heading_color }};
+    --pwv4-container-width: {{ section.settings.container_width }}px;
+    --pwv4-content-width: {{ section.settings.content_width }}px;
+    --pwv4-heading-size-desktop: {{ section.settings.heading_size_desktop }}px;
+    --pwv4-heading-size-mobile: {{ section.settings.heading_size_mobile }}px;
+    --pwv4-subtext-size-desktop: {{ section.settings.subtext_size_desktop }}px;
+    --pwv4-subtext-size-mobile: {{ section.settings.subtext_size_mobile }}px;
+    --pwv4-box-heading-size-desktop: {{ section.settings.box_heading_size_desktop }}px;
+    --pwv4-box-heading-size-mobile: {{ section.settings.box_heading_size_mobile }}px;
+    --pwv4-body-size-desktop: {{ section.settings.body_size_desktop }}px;
+    --pwv4-body-size-mobile: {{ section.settings.body_size_mobile }}px;
+    --pwv4-padding-top-desktop: {{ section.settings.padding_top_desktop }}px;
+    --pwv4-padding-bottom-desktop: {{ section.settings.padding_bottom_desktop }}px;
+    --pwv4-padding-top-mobile: {{ section.settings.padding_top_mobile }}px;
+    --pwv4-padding-bottom-mobile: {{ section.settings.padding_bottom_mobile }}px;
+    --pwv4-box-radius: {{ section.settings.box_radius }}px;
+    --pwv4-box-padding-desktop: {{ section.settings.box_padding_desktop }}px;
+    --pwv4-box-padding-mobile: {{ section.settings.box_padding_mobile }}px;
+    --pwv4-paragraph-gap-desktop: {{ section.settings.paragraph_gap_desktop }}px;
+    --pwv4-paragraph-gap-mobile: {{ section.settings.paragraph_gap_mobile }}px;
+  "
+>
+  <div class="probiotics-warning-v4__inner page-width">
+    <div class="probiotics-warning-v4__container">
+      {% if section.settings.heading != blank %}
+        <h2 class="probiotics-warning-v4__heading">
+          {% if section.settings.heading_prefix != blank %}
+            <span>{{ section.settings.heading_prefix }}</span>
+          {% endif %}
+          {% if section.settings.heading_highlight != blank %}
+            <span class="probiotics-warning-v4__heading-highlight">{{ section.settings.heading_highlight }}</span>
+          {% endif %}
+          {% if section.settings.heading_suffix != blank %}
+            <span>{{ section.settings.heading_suffix }}</span>
+          {% endif %}
+          {% if section.settings.heading_prefix == blank and section.settings.heading_highlight == blank and section.settings.heading_suffix == blank %}
+            {{ section.settings.heading }}
+          {% endif %}
+        </h2>
+      {% endif %}
+
+      {% if section.settings.subtext != blank %}
+        <div class="probiotics-warning-v4__subtext rte">
+          {{ section.settings.subtext }}
+        </div>
+      {% endif %}
+
+      <div class="probiotics-warning-v4__content">
+        {% if section.settings.callout_heading != blank or section.settings.callout_text != blank %}
+          <div class="probiotics-warning-v4__callout">
+            {% if section.settings.callout_heading != blank %}
+              <h3 class="probiotics-warning-v4__callout-heading">
+                {{ section.settings.callout_heading }}
+              </h3>
+            {% endif %}
+
+            {% if section.settings.callout_text != blank %}
+              <div class="probiotics-warning-v4__callout-text rte">
+                {{ section.settings.callout_text }}
+              </div>
+            {% endif %}
+          </div>
+        {% endif %}
+
+        {% if section.settings.body_text != blank %}
+          <div class="probiotics-warning-v4__body rte">
+            {{ section.settings.body_text }}
+          </div>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  #{{ section_id }} {
+    background: var(--pwv4-bg);
+  }
+
+  #{{ section_id }} .probiotics-warning-v4__inner {
+    padding-top: var(--pwv4-padding-top-desktop);
+    padding-bottom: var(--pwv4-padding-bottom-desktop);
+  }
+
+  #{{ section_id }} .probiotics-warning-v4__container {
+    max-width: var(--pwv4-container-width);
+    margin: 0 auto;
+  }
+
+  #{{ section_id }} .probiotics-warning-v4__content {
+    max-width: var(--pwv4-content-width);
+    margin: 0 auto;
+  }
+
+  #{{ section_id }} .probiotics-warning-v4__heading {
+    margin: 0;
+    font-family: "Barlow Condensed", sans-serif;
+    font-size: var(--pwv4-heading-size-desktop);
+    line-height: 1.08;
+    font-weight: 900;
+    color: var(--pwv4-heading-color);
+    text-align: center;
+    text-transform: none;
+  }
+
+  #{{ section_id }} .probiotics-warning-v4__heading-highlight {
+    color: var(--pwv4-heading-accent-color);
+  }
+
+  #{{ section_id }} .probiotics-warning-v4__subtext {
+    max-width: 940px;
+    margin: 14px auto 0;
+    font-family: "Barlow", sans-serif;
+    font-size: var(--pwv4-subtext-size-desktop);
+    line-height: 1.65;
+    font-weight: 400;
+    color: var(--pwv4-muted-color);
+    text-align: center;
+    text-transform: none;
+  }
+
+  #{{ section_id }} .probiotics-warning-v4__subtext p {
+    margin: 0;
+  }
+
+  #{{ section_id }} .probiotics-warning-v4__callout {
+    margin-top: 36px;
+    padding: var(--pwv4-box-padding-desktop);
+    border: 1px solid var(--pwv4-box-border);
+    border-radius: var(--pwv4-box-radius);
+    background: var(--pwv4-box-bg);
+  }
+
+  #{{ section_id }} .probiotics-warning-v4__callout-heading {
+    margin: 0;
+    font-family: "Barlow", sans-serif;
+    font-size: var(--pwv4-box-heading-size-desktop);
+    line-height: 1.35;
+    font-weight: 800;
+    color: var(--pwv4-box-heading-color);
+    text-transform: none;
+  }
+
+  #{{ section_id }} .probiotics-warning-v4__callout-text {
+    margin-top: 18px;
+    font-family: "Barlow", sans-serif;
+    font-size: var(--pwv4-body-size-desktop);
+    line-height: 1.65;
+    font-weight: 400;
+    color: var(--pwv4-text-color);
+    text-transform: none;
+  }
+
+  #{{ section_id }} .probiotics-warning-v4__callout-text > *:first-child,
+  #{{ section_id }} .probiotics-warning-v4__body > *:first-child {
+    margin-top: 0;
+  }
+
+  #{{ section_id }} .probiotics-warning-v4__callout-text > *:last-child,
+  #{{ section_id }} .probiotics-warning-v4__body > *:last-child {
+    margin-bottom: 0;
+  }
+
+  #{{ section_id }} .probiotics-warning-v4__callout-text p,
+  #{{ section_id }} .probiotics-warning-v4__body p {
+    margin: 0 0 var(--pwv4-paragraph-gap-desktop);
+  }
+
+  #{{ section_id }} .probiotics-warning-v4__body {
+    margin-top: 28px;
+    font-family: "Barlow", sans-serif;
+    font-size: var(--pwv4-body-size-desktop);
+    line-height: 1.7;
+    font-weight: 400;
+    color: var(--pwv4-text-color);
+    text-transform: none;
+  }
+
+  #{{ section_id }} .probiotics-warning-v4__body strong,
+  #{{ section_id }} .probiotics-warning-v4__callout-text strong {
+    font-weight: 800;
+    color: var(--pwv4-heading-color);
+  }
+
+  @media screen and (max-width: 749px) {
+    #{{ section_id }} .probiotics-warning-v4__inner {
+      padding-top: var(--pwv4-padding-top-mobile);
+      padding-bottom: var(--pwv4-padding-bottom-mobile);
+    }
+
+    #{{ section_id }} .probiotics-warning-v4__heading {
+      font-size: var(--pwv4-heading-size-mobile);
+    }
+
+    #{{ section_id }} .probiotics-warning-v4__subtext {
+      margin-top: 12px;
+      font-size: var(--pwv4-subtext-size-mobile);
+      line-height: 1.6;
+    }
+
+    #{{ section_id }} .probiotics-warning-v4__callout {
+      margin-top: 28px;
+      padding: var(--pwv4-box-padding-mobile);
+    }
+
+    #{{ section_id }} .probiotics-warning-v4__callout-heading {
+      font-size: var(--pwv4-box-heading-size-mobile);
+      line-height: 1.4;
+    }
+
+    #{{ section_id }} .probiotics-warning-v4__callout-text,
+    #{{ section_id }} .probiotics-warning-v4__body {
+      font-size: var(--pwv4-body-size-mobile);
+      line-height: 1.7;
+    }
+
+    #{{ section_id }} .probiotics-warning-v4__callout-text p,
+    #{{ section_id }} .probiotics-warning-v4__body p {
+      margin: 0 0 var(--pwv4-paragraph-gap-mobile);
+    }
+
+    #{{ section_id }} .probiotics-warning-v4__body {
+      margin-top: 24px;
+    }
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Probiotics Warning v4",
+  "tag": "section",
+  "class": "section section-probiotics-warning-v4",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Fallback heading",
+      "default": "The \"Scorched-Earth\" Mistake Destroying Your Gums"
+    },
+    {
+      "type": "text",
+      "id": "heading_prefix",
+      "label": "Heading prefix",
+      "default": "The"
+    },
+    {
+      "type": "text",
+      "id": "heading_highlight",
+      "label": "Heading highlighted text",
+      "default": "\"Scorched-Earth\""
+    },
+    {
+      "type": "text",
+      "id": "heading_suffix",
+      "label": "Heading suffix",
+      "default": "Mistake Destroying Your Gums"
+    },
+    {
+      "type": "richtext",
+      "id": "subtext",
+      "label": "Subtext",
+      "default": "<p>For decades, we've been told to brush harder, floss deeper, and rinse with alcohol-based mouthwashes that burn like battery acid. But clinical researchers now know this approach actually creates a breeding ground for the \"Oral Superbug.\"</p>"
+    },
+    {
+      "type": "text",
+      "id": "callout_heading",
+      "label": "Callout heading",
+      "default": "Mayo Clinic Warning: The \"Microscopic Army\" Hijacking Your Mouth"
+    },
+    {
+      "type": "richtext",
+      "id": "callout_text",
+      "label": "Callout text",
+      "default": "<p>According to reports from the Mayo Clinic, the mouth is the primary gateway to the body. When oral bacteria levels spiral out of control, they can spread through the bloodstream and attach to the heart, or travel to the lungs and brain.</p><p>Every time you swish a harsh, alcohol-based mouthwash, you drop a chemical bomb on your mouth's ecosystem. You wipe out the bad bacteria, yes. <strong>But you also wipe out the good bacteria that protect your teeth.</strong></p>"
+    },
+    {
+      "type": "richtext",
+      "id": "body_text",
+      "label": "Body text",
+      "default": "<p>When the dust settles, the good bacteria struggle to grow back. But the aggressive, plaque-forming \"Superbugs\"? They rush back in. They adapt. They multiply by the millions while you sleep.</p><p>They dig deep into the tiny, dark crevices between your teeth and along your gumline. They harden into tartar, grip your teeth like barnacles, and release foul-smelling sulfur compounds that cause \"dead breath\" by 2:00 PM. <strong>You cannot scrub this away with toothpaste.</strong> Because the Superbug has already adapted to your routine.</p>"
+    },
+    {
+      "type": "range",
+      "id": "container_width",
+      "label": "Container width",
+      "min": 900,
+      "max": 1600,
+      "step": 20,
+      "unit": "px",
+      "default": 1280
+    },
+    {
+      "type": "range",
+      "id": "content_width",
+      "label": "Content width",
+      "min": 700,
+      "max": 1100,
+      "step": 20,
+      "unit": "px",
+      "default": 920
+    },
+    {
+      "type": "range",
+      "id": "box_radius",
+      "label": "Callout radius",
+      "min": 0,
+      "max": 40,
+      "step": 2,
+      "unit": "px",
+      "default": 20
+    },
+    {
+      "type": "range",
+      "id": "box_padding_desktop",
+      "label": "Callout padding desktop",
+      "min": 20,
+      "max": 48,
+      "step": 2,
+      "unit": "px",
+      "default": 30
+    },
+    {
+      "type": "range",
+      "id": "box_padding_mobile",
+      "label": "Callout padding mobile",
+      "min": 18,
+      "max": 36,
+      "step": 2,
+      "unit": "px",
+      "default": 22
+    },
+    {
+      "type": "range",
+      "id": "paragraph_gap_desktop",
+      "label": "Paragraph gap desktop",
+      "min": 12,
+      "max": 32,
+      "step": 2,
+      "unit": "px",
+      "default": 20
+    },
+    {
+      "type": "range",
+      "id": "paragraph_gap_mobile",
+      "label": "Paragraph gap mobile",
+      "min": 10,
+      "max": 28,
+      "step": 2,
+      "unit": "px",
+      "default": 18
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Section background",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "heading_color",
+      "label": "Heading color",
+      "default": "#1A252C"
+    },
+    {
+      "type": "color",
+      "id": "heading_accent_color",
+      "label": "Heading accent color",
+      "default": "#e63946"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Body text color",
+      "default": "#33434D"
+    },
+    {
+      "type": "color",
+      "id": "muted_color",
+      "label": "Subtext color",
+      "default": "#6F838D"
+    },
+    {
+      "type": "color",
+      "id": "box_background",
+      "label": "Callout background",
+      "default": "#FFF7F7"
+    },
+    {
+      "type": "color",
+      "id": "box_border_color",
+      "label": "Callout border color",
+      "default": "#F7C9CC"
+    },
+    {
+      "type": "color",
+      "id": "box_heading_color",
+      "label": "Callout heading color",
+      "default": "#e63946"
+    },
+    {
+      "type": "range",
+      "id": "heading_size_desktop",
+      "label": "Heading size desktop",
+      "min": 24,
+      "max": 72,
+      "step": 2,
+      "unit": "px",
+      "default": 34
+    },
+    {
+      "type": "range",
+      "id": "heading_size_mobile",
+      "label": "Heading size mobile",
+      "min": 22,
+      "max": 52,
+      "step": 2,
+      "unit": "px",
+      "default": 30
+    },
+    {
+      "type": "range",
+      "id": "subtext_size_desktop",
+      "label": "Subtext size desktop",
+      "min": 12,
+      "max": 24,
+      "step": 1,
+      "unit": "px",
+      "default": 16
+    },
+    {
+      "type": "range",
+      "id": "subtext_size_mobile",
+      "label": "Subtext size mobile",
+      "min": 12,
+      "max": 22,
+      "step": 1,
+      "unit": "px",
+      "default": 16
+    },
+    {
+      "type": "range",
+      "id": "box_heading_size_desktop",
+      "label": "Callout heading size desktop",
+      "min": 18,
+      "max": 32,
+      "step": 1,
+      "unit": "px",
+      "default": 20
+    },
+    {
+      "type": "range",
+      "id": "box_heading_size_mobile",
+      "label": "Callout heading size mobile",
+      "min": 16,
+      "max": 28,
+      "step": 1,
+      "unit": "px",
+      "default": 18
+    },
+    {
+      "type": "range",
+      "id": "body_size_desktop",
+      "label": "Body text size desktop",
+      "min": 13,
+      "max": 22,
+      "step": 1,
+      "unit": "px",
+      "default": 16
+    },
+    {
+      "type": "range",
+      "id": "body_size_mobile",
+      "label": "Body text size mobile",
+      "min": 13,
+      "max": 20,
+      "step": 1,
+      "unit": "px",
+      "default": 15
+    },
+    {
+      "type": "range",
+      "id": "padding_top_desktop",
+      "label": "Padding top desktop",
+      "min": 20,
+      "max": 180,
+      "step": 4,
+      "unit": "px",
+      "default": 68
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_desktop",
+      "label": "Padding bottom desktop",
+      "min": 20,
+      "max": 180,
+      "step": 4,
+      "unit": "px",
+      "default": 68
+    },
+    {
+      "type": "range",
+      "id": "padding_top_mobile",
+      "label": "Padding top mobile",
+      "min": 16,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_mobile",
+      "label": "Padding bottom mobile",
+      "min": 16,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "default": 40
+    }
+  ],
+  "presets": [
+    {
+      "name": "Probiotics Warning v4"
+    }
+  ]
+}
+{% endschema %}

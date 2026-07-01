@@ -1,0 +1,24 @@
+<div class="Product-page-text-section">
+{% if section.settings.section-heading != blank %} <h2 class="section-hds">{{ section.settings.section-heading }}</h2>   {% endif %} 
+  {% if section.settings.text != blank %} <p class="sec-content">{{ section.settings.text }}</p>   {% endif %} 
+</div>
+
+
+{% schema %}
+{
+"name": "Product text section",
+    "settings": [ 
+      {
+        "type": "text",
+        "id": "section-heading",
+        "label": "Header"
+      },
+      {
+        "type": "text",
+        "id": "text",
+        "label": "Content"
+      }
+  ]
+	}
+
+  {% endschema %}

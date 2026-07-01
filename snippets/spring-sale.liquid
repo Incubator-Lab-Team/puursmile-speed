@@ -1,0 +1,101 @@
+<style>
+  .new-ring-atc{
+    width: 100%;
+  }
+  .ring-atc{
+    background-color: transparent;
+    border: 1px solid #C20000;
+    color: #C20000;
+    box-shadow: none;
+    padding: 10px 0;
+    min-height: 44px;
+    width: 100%;
+    height: 100%;
+    transition: 0.3s;
+    font-family: "Oswald", sans-serif;
+    font-weight: 400;
+    font-style: normal;
+    font-size: 14px;
+    text-transform: uppercase;
+    text-decoration: none;
+    text-align: center;
+    white-space: normal;
+    letter-spacing: 0px;
+    line-height: 1.5;
+    border-radius: 3px;
+    min-width: 90px;
+    vertical-align: middle;
+    cursor: pointer;
+  }
+  .ring-atc:hover {
+    background-color: #C20000 !important;
+    color: #fff !important;
+    transition: 0.3s;
+  }
+  .rop-atc-2{
+    display: none;
+  }
+</style>
+
+<div class="new-ring-atc">
+  <p class="ring-atc rop-atc-1">ADD TO BAG </p>
+  <p class="ring-atc rop-atc-2">ADD TO BAG </p>
+</div>
+
+
+<script>
+  $(document).ready(function(){
+   $(".sub-btn_1").click(function(){
+      $(".rop-atc-1").show();
+      $(".rop-atc-2").hide();
+    });
+    $(".time-btn_2").click(function(){
+      $(".rop-atc-1").hide();
+      $(".rop-atc-2").show();
+    });
+
+    
+  });
+
+
+      // 1st atc button
+    $('.rop-atc-1').on('click',function(){
+      $.ajax({
+        type: 'POST',
+        url: '/cart/add.js',
+        data: {
+          items: [{
+            quantity: 1,
+            id: 50374233915691
+          }]
+        },
+        dataType: 'json', 
+        success: function (data) { 
+          $('#CartCount span:first').text(data.quantity);
+          console.log(data.quantity);
+          // window.location = '/checkout'
+        } 
+     });
+   });
+  
+  // 2nd atc button
+    $('.rop-atc-2').on('click',function(){
+      $.ajax({
+        type: 'POST',
+        url: '/cart/add.js',
+        data: {
+          items: [{
+            quantity: 1,
+            id: 50374233948459
+          }]
+        },
+        dataType: 'json', 
+        success: function (data) { 
+          $('#CartCount span:first').text(data.quantity);
+          console.log(data.quantity);
+          // window.location = '/checkout'
+        } 
+     });
+   });
+  
+</script>

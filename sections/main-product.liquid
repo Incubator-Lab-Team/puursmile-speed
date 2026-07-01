@@ -1,0 +1,1489 @@
+{% if product.id != 10252547457323 %}
+  <style>
+      .pur-imp2{
+        display: none;
+      }
+  </style>
+{% endif %}
+{% if product.id == 10255586033963 %}
+<script>
+$('.bf-sub').text(' - 55% OFF');
+  </script>
+  {% endif %}
+
+  {% if  product.id == 10222631584043 or product.id == 10180481024299 or product.id == 10275981623595 or product.id == 9810641191211 or product.id == 10089116598571 or product.id == 10145667154219 or product.id == 10301554753835 or product.id == 10292266369323 %}
+<script>
+ $('.bf-sub').text('  - 55% OFF + FREE GIFTS (WORTH $200+)');
+  </script>
+  {% endif %}
+{% if product.id == 10397035823403%}
+ 
+<script>
+  $('.bf-sub').text('  - 50% OFF + FREE GIFTS (WORTH $250+)');
+
+  </script>
+  {% endif %}
+{% if product.id == 10280312570155 or product.id == 9810641191211 or product.id == 10284328288555 or product.id == 10290481430827 or product.id == 10284396413227 or product.id == 10306354872619 or product.id == 9995630248235 or product.id == 10364293742891 or product.id == 10319698133291 or product.id == 10287770894635 or product.id == 10250307141931 %}
+ 
+<script>
+  $('.bf-sub').text('  - 55% OFF + FREE GIFTS (WORTH $250+)');
+
+  </script>
+  {% endif %}
+
+<style>
+  .product__quantity {
+    display: none;
+  }
+  .acc-ans h5,
+.acc-ans h6{
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  font-size: 16px;
+  margin-bottom: 10px;
+}
+
+  .rc-container-wrapper.rc_container_wrapper {
+      display: none !important;
+  }
+      small#shopify-buyer-consent {
+      display: none !important;
+  }
+
+  
+  .offer-v1-bundle-item {
+  display: grid;
+  grid-template-columns: 100px 1fr;
+  gap: 0;
+  padding: 18px 0 0;
+  border-bottom: 1px solid #e5e5e5;
+  align-items: flex-start;
+}
+
+.offer-v1-bundle-item__image {
+  text-align: center;
+}
+
+.offer-v1-bundle-item__image img {
+  width: 100%;
+  max-width: 100px;
+  height: auto;
+  display: block;
+  margin: 0 auto 8px;
+}
+
+.offer-v1-bundle-item__price {
+  color: #ff0000;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.offer-v1-bundle-item__price span {
+  color: #999;
+  text-decoration: line-through;
+  margin-left: 4px;
+  font-weight: 400;
+}
+
+.offer-v1-bundle-item__content h3 {
+  margin: 0 0 8px;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.2;
+  text-transform: none;
+}
+
+.offer-v1-bundle-item__desc {
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.offer-v1-bundle-item__desc ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.offer-v1-bundle-item__desc li {
+  margin-bottom: 4px;
+}
+
+.offer-v1-bundle-item__desc li::before {
+  content: "✓";
+  margin-right: 5px;
+  font-weight: 700;
+}
+
+.offer-v1-bundle-item__note {
+  margin-top: 6px;
+  font-size: 12px;
+  font-style: italic;
+  color: #666;
+}
+
+.offer-v1-bundle-total {
+  margin-top: 18px;
+  text-align: center;
+  font-size: 10px;
+  font-weight: 800;
+  line-height: 1.4;
+}
+
+.offer-v1-bundle-total s {
+  opacity: .6;
+  margin-right: 4px;
+}
+
+.offer-v1-bundle-item--last {
+  border-bottom: none;
+}
+
+@media screen and (max-width: 749px) {
+  .offer-v1-bundle-item {
+    grid-template-columns: 75px 1fr;
+  }
+
+  .offer-v1-bundle-item__content h3 {
+    font-size: 16px;
+  }
+
+  .offer-v1-bundle-item__desc {
+    font-size: 12px;
+  }
+}
+
+.product-estimated-delivery {
+  margin: 14px 0 18px;
+}
+
+.product-estimated-delivery__inner {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.product-estimated-delivery__item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+
+  font-size: 14px;
+  line-height: 1.2;
+  color: #222;
+}
+
+.product-estimated-delivery__item svg {
+  flex-shrink: 0;
+}
+
+.product-estimated-delivery__item.shipping span {
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.product-estimated-delivery__item.arrival strong {
+  font-weight: 600;
+}
+
+.product-estimated-delivery__divider {
+  width: 1px;
+  height: 14px;
+  background: #d9d9d9;
+}
+
+@media (max-width: 767px) {
+  .product-estimated-delivery__inner {
+    gap: 8px;
+  }
+
+  .product-estimated-delivery__item {
+    font-size: 13px;
+  }
+  
+
+.product-estimated-delivery {
+  margin: 10px 0;
+}
+}
+
+.offer-v1-bundle-total-image {
+  display: none;
+  margin-top: 20px;
+}
+
+.offer-v1-bundle-total-image img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+@media (max-width: 768px) {
+
+  .offer-v1-bundle-total-image {
+    display: block;
+  }
+
+  .offer-v1-bundle-total {
+    margin-top: 12px;
+    text-align: center;
+  }
+
+  .offer-v1-bundle-total p {
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1.4;
+  }
+}
+</style>
+{% if product.id != 10052890198315 %}
+  <style>
+      .hiw-section{
+        display: none;
+      }
+  </style>
+{% endif %}
+{% if product.id == 10225930207531 or product.id == 10337615020331 %}
+  <style>
+.collapsibles-wrapper.collapsibles-wrapper--border-bottom {
+    display: none;
+}
+  </style>
+  {% endif %}
+{% if product.id == 9919818006827 %}
+    <script>
+         setTimeout(function() {
+          
+          $('#ak-timer-message').html('Sale Ending Soon! Order Now & Get 70% Off');
+        }, 500);
+    
+  </script>
+{% endif %}
+
+{% if product.id == 10187750179115 or product.id == 10187743428907 %}
+<style>
+.product-block.product-block--header {
+    display: flex;
+    flex-direction: column;
+}
+.product-block.product-block--header .benefits-section {
+    margin-left: 0px;
+}
+.product-block.product-block--header .areviews_main_header_container {
+    order: -1;
+}
+</style>
+{% endif %}
+  
+{% if product.id == 9993147121963 %}
+  <!-- Shop Pay Quick Checkout Button -->
+  <a href="#" id="shop-pay-quick-checkout" style="display:inline-block; padding:12px 24px; background:#5a31f4; color:white; border-radius:8px; font-weight:600; text-align:center; text-decoration:none; margin-top:20px;">
+    Checkout with Shop Pay
+  </a>
+
+  <!-- Script to Add to Cart and Redirect to Shop Pay -->
+  <script>
+    function addToCartAndRedirect() {
+      fetch('/cart/add.js', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({
+          id: 50608619815211,
+          quantity: 1
+        })
+      })
+      .then(response => response.json())
+      .then(data => {
+        setTimeout(function() {
+          window.location.href = '/cart/50608619815211:1?payment=shop_pay';
+        }, 1000);
+      })
+      .catch(error => {
+        console.error('Error adding to cart:', error);
+      });
+    }
+
+    document.addEventListener('DOMContentLoaded', function () {
+      const btn = document.getElementById('shop-pay-quick-checkout');
+      if (btn) {
+        btn.addEventListener('click', function(e) {
+          e.preventDefault();
+          addToCartAndRedirect();
+        });
+      }
+    });
+  </script>
+{% endif %}
+
+
+
+
+
+{% if template == 'product.shop-pay' %}
+  <style>
+    .announcement-bar{
+      padding: 5px 0 !important;
+    }
+    #ak-timer-message {
+      font-family: 'Roboto';
+    }
+    .product-block.ccccc {
+      margin-top: 5px;
+      font-size: 14px;
+      font-family: 'Roboto';
+    }
+    .collapsible-content p, .collapsible-content li{
+      font-family: 'Roboto';
+      font-size: 14px;
+      color: #333333;
+    }
+   .rich__text_body p {
+      font-family: 'Roboto';
+     color: #333333;
+         width: 80%;
+    margin: 0 auto;
+    }
+    
+  </style>
+{% endif %}
+
+{% if template == 'product.shop-pay' %}
+  <style>
+    .shopify-payment-button__button{
+      display:block !important;
+    }
+  </style>
+{% else %}
+  <style>
+    .shopify-payment-button__button{
+      display:none !important;
+    }
+  </style>
+{% endif %}
+
+ {% if template == 'product.secret-50' %}
+  <style>
+    .page-content--product {
+      padding-top: 10px !important;
+    }
+    .announcement-bar{
+      padding: 5px 0 !important;
+    }
+    .product-main-slide.secondary-slide.is-selected {
+      pointer-events: none !important;
+    }
+    .grid.product__details_with_image {
+      grid-template-columns: 50% 50% !important;
+    }
+   .product__photos .product-image-main {
+      width: 85%;
+      margin: 0 auto;
+    }
+        #ak-timer-message {
+      font-family: 'Roboto';
+    }
+    .product-block.ccccc {
+      margin-top: 5px;
+      font-size: 14px;
+      font-family: 'Roboto';
+    }
+    .collapsible-content p, .collapsible-content li{
+      font-family: 'Roboto';
+      font-size: 14px;
+      color: #333333;
+    }
+   .rich__text_body p {
+     color: #333333;
+      font-family: 'Roboto';
+       width: 80%;
+      margin: 0 auto;
+    }
+    
+    @media (max-width: 767px) {
+    .grid.product__details_with_image {
+        grid-template-columns: 100% !important;
+    }
+}
+
+  </style>
+{% endif %}
+
+{%- liquid
+  assign isModal = false
+  if template == 'product.modal'
+    assign isModal = true
+  endif
+-%}
+  {%- if product.id == 8827615838507 -%} 
+  <style>
+      /* .product-block.product-block--price {
+    display: none;
+} */
+  </style>
+
+    
+  <script>
+  setTimeout(myGreeting, 1000);
+function myGreeting() {
+     jQuery('.kaching-bundles__bar-main').click(function(){
+    var updated_price =jQuery(this).find('.kaching-bundles__bar-content').find('.kaching-bundles__bar-pricing').find('.kaching-bundles__bar-price').text();
+    jQuery('.sProductCompareOrg').text(updated_price);
+       setTimeout(updateEMI(updated_price), 5000);
+});
+}
+    function updateEMI(xx){
+        
+   myString = xx.replace('$','');
+      if(myString==99){
+        var qnty = 1;
+      }else if(myString==89){
+        var qnty = 2;
+      }
+      else if(myString==84){
+        var qnty = 3;
+      }
+      else if(myString==79){
+        var qnty = 4;
+      }
+    console.log(myString*qnty/4);
+             }
+
+  </script>
+
+    {%- endif -%}
+    {% if product.handle == 'dental-saving-plan' %}
+  <script type="text/javascript">
+    window.location.href = '{{ shop.url }}';
+  </script>
+
+{% endif %}
+  <style>
+    .acc-ans a {
+    color: #150bed !important;
+}
+  </style>
+ 
+{% if product.id == 10117736595755 or product.id == 10280312570155 or product.id == 10290481430827 or product.id == 10284396413227 or product.id == 10306354872619 or product.id == 10287770894635 or product.id == 9995630248235 or product.id == 10364293742891 or product.id == 10319698133291 or product.id == 10284328288555 or product.id == 10226889163051 or product.id == 10229724086571 or product.id == 10162760515883 or product.id == 10123572609323 or product.id == 10222631584043 or product.id == 10180481024299 or product.id == 10275981623595 or product.id == 9810641191211 or product.id == 10089116598571 or product.id == 10145667154219 or product.id == 10301554753835 or product.id == 10013456138539 or product.id == 10106659471659 or product.id == 10106655473963 or product.id == 10112065896747 or product.id == 10101637415211 or product.id == 10103330079019 or product.id == 10064164585771 or product.id == 10033131389227 or product.id == 10002595807531 or product.id==10002689196331 or product.id == 10002707415339 or product.id == 10002779013419 or product.id == 9935556903211 or product.id == 9082492813611 or product.id == 9911479042347 or product.id == 9997732708651 or product.id == 10003950666027 or product.id == 10141723001131 or product.id == 10141696098603 or product.id == 10255586033963 or product.id == 10249973203243 or  product.id ==10236265398571 or product.id == 10238488477995 or product.id == 10097714889003 or product.id == 10222631584043 or product.id == 10180481024299 or product.id == 10275981623595 or product.id == 9810641191211 or product.id == 10089116598571 or product.id == 10145667154219 or product.id == 10301554753835 or product.id == 10096129179947 or product.id ==10234642301227 or product.id ==10039934452011 or product.id ==10052890198315  or product.id == 8896424870187 or product.id == 9994889625899 or product.id == 10101184528683 or product.id == 9782127100203 or product.id == 10083946627371 or product.id == 10039972561195 or product.id == 9810641191211 or product.id == 10089091006763 or product.id == 10089091006763 or product.id == 10049705148715 or product.id ==10218296574251 or product.id == 10250307141931 or product.id == 10292266369323 %}
+
+
+{% if product.id != 10218296574251 or product.id != 10255586033963 or product.id != 10229724086571 or product.id != 10249973203243 or product.id != 10236265398571 or product.id != 10226889163051 or product.id != 10096129179947 or product.id !=10234642301227 or product.id != 10097714889003 or product.id != 10222631584043 or product.id != 10180481024299 or product.id != 9810641191211 or product.id != 10089116598571 or product.id != 10275981623595 or product.id != 10145667154219 or product.id == 10301554753835 or product.id == 10238488477995 or product.id == 10250307141931 or product.id == 10292266369323 or product.id == 10277966283051 %}
+
+  <script>
+    setTimeout(function() {
+      // Custom script for this product
+      $('#ak-timer-message').html('Sale Ending Soon! Order Now & Get 55% Off');
+      $('.are-imt').text('55% offer ends in:');
+      $('.pur-imp').attr('src', 'https://cdn.shopify.com/s/files/1/0735/4672/7723/files/image_57.png?v=1749404164');
+    }, 500); // 1000ms = 1 second
+  </script>
+    {% endif %}
+    {% if product.id == 9995630248235 or product.id == 10364293742891 or product.id == 10319698133291 or product.id == 10287770894635 or product.id == 10284396413227 or product.id == 10306354872619 or product.id == 10290481430827 %}
+ <script>
+    setTimeout(function() {
+      // Custom script for this product
+      $('#ak-timer-message').html('Sale Ending Soon! Order Now & Get 55% Off');
+      $('.are-imt').text('55% offer ends in:');
+      $('.pur-imp').attr('src', 'https://cdn.shopify.com/s/files/1/0735/4672/7723/files/02-23-mint1__1.jpg?v=1771920068');
+    }, 500); // 1000ms = 1 second
+  </script>
+ {% endif %}
+
+     {% if product.id == 10280312570155 or product.id == 10284328288555  %}
+ <script>
+    setTimeout(function() {
+      // Custom script for this product
+      $('#ak-timer-message').html('Sale Ending Soon! Order Now & Get 55% Off');
+      $('.are-imt').text('55% offer ends in:');
+      $('.pur-imp').attr('src', 'https://cdn.shopify.com/s/files/1/0735/4672/7723/files/02-12-cherry1__1.jpg?v=1771001277');
+    }, 500); // 1000ms = 1 second
+  </script>
+ {% endif %}
+  {% if product.id == 10218296574251 or product.id ==10234642301227 or product.id == 10096129179947 or product.id == 10097714889003 or product.id == 10222631584043 or product.id == 10180481024299 or product.id == 10275981623595 or product.id == 9810641191211 or product.id == 10089116598571 or product.id == 10145667154219 or product.id == 10255586033963 or product.id == 10238488477995 or product.id == 10229724086571 or product.id == 10226889163051 or product.id == 10236265398571 or product.id == 10249973203243 %}
+    <script>
+    setTimeout(function() {
+      console.log('cccccc');
+      // Custom script for this product
+      $('#ak-timer-message').html('Sale Ending Soon! Order Now & Get 55% Off');
+      $('.are-imt').text('55% offer ends in:');
+      $('.pur-imp').attr('src', 'https://cdn.shopify.com/s/files/1/0735/4672/7723/files/12-12-stacks1.jpg?v=1765571859');
+    }, 500); // 1000ms = 1 second
+  </script>
+  {% elsif product.id == 10301554753835 or product.id == 10250307141931 %}
+    <script>
+    setTimeout(function() {
+      // Custom script for this product
+      $('#ak-timer-message').html('Sale Ending Soon! Order Now & Get 55% Off');
+      $('.are-imt').text('55% offer ends in:');
+      $('.pur-imp').attr('src', 'https://cdn.shopify.com/s/files/1/0735/4672/7723/files/image_82254c21-638b-4526-84e0-6d18b5bdbc30.png?v=1773060575');
+    }, 500); // 1000ms = 1 second
+  </script>
+  {% endif %}
+  {% if product.id == 10292266369323 %}
+    <script>
+      setTimeout(function() {
+        console.log('DDDD');
+        // Custom script for this product
+        $('#ak-timer-message').html('Sale Ending Soon! Order Now & Get 55% Off');
+        $('.are-imt').text('55% offer ends in:');
+        $('.pur-imp').attr('src', 'https://cdn.shopify.com/s/files/1/0735/4672/7723/files/02-23-mint1__1.webp?v=1772204118');
+      }, 500); // 1000ms = 1 second
+    </script>
+  {% endif %}
+  {% elsif product.id == 10149838455083 or product.id == 10277966283051 or product.id == 10180397039915 or product.id == 10180409950507 or product.id == 10186292691243 or product.id == 10174473470251 or product.id ==10055270826283 or product.id == 10335316443435 or product.id == 10345795649835 or product.id == 10184290697515 or product.id == 10249944400171 or product.id == 10187734876459 or product.id == 10187743428907 or product.id == 10187750179115 or product.id == 10290305499435 or product.id == 10292260110635 or product.id == 10297435717931 or product.id == 10316429918507 or product.id == 10317529153835 or product.id == 10317552222507 or product.id == 10317608485163 %}
+    <style>
+      .announcement-bar{
+    display: none;
+  }
+   {% comment %} #up-upsell-carousel > span:nth-child(-n + 5) {
+    display: none !important;
+}  {% endcomment %}
+.upcart-item-properties.TextStyle--variationSubdued.UpcartDesignSettings__cartTextSubduedColor {
+    display: none;
+}
+</style>
+{% if product.id == 10180409950507 or product.id == 10174473470251 or product.id == 10186292691243 or product.id ==10055270826283 or product.id == 10335316443435 or product.id == 10345795649835 or product.id == 10184290697515 or product.id == 10290305499435 or product.id == 10292260110635 or product.id == 10297435717931 or product.id == 10316429918507 or product.id == 10317529153835 or product.id == 10317552222507 or product.id == 10317608485163 %}
+<script>
+
+  //const productData = JSON.parse(document.getElementById('ProductJson').textContent);
+
+        setTimeout(function() {
+      // Custom script for this product
+      $('#ak-timer-message').html('Sale Ending Soon! Order Now & Get 55% Off');
+      $('.are-imt').text('55% offer ends in:');
+      $('.pur-imp').attr('src', 'https://cdn.shopify.com/s/files/1/0735/4672/7723/files/12-12-stacks1.jpg?v=1765571859');
+    }, 500); // 1000ms = 1 second
+  
+
+  </script>
+
+{% else %}
+<script>
+  //const productData = JSON.parse(document.getElementById('ProductJson').textContent);
+
+        setTimeout(function() {
+      // Custom script for this product
+      $('#ak-timer-message').html('Sale Ending Soon! Order Now & Get 55% Off');
+      $('.are-imt').text('55% offer ends in:');
+      $('.pur-imp').attr('src', 'https://cdn.shopify.com/s/files/1/0735/4672/7723/files/stack_c8c37f29-d7f6-46fd-a554-638ae32900f1.jpg?v=1763138042');
+    }, 500); // 1000ms = 1 second
+  
+
+  </script>
+   {% endif %}
+{% endif %}
+
+ 
+     {% if product.id == 10277966283051  %}
+ <script>
+    setTimeout(function() {
+      // Custom script for this product
+      $('#ak-timer-message').html('Sale Ending Soon! Order Now & Get 60% Off');
+      $('.are-imt').text('60% offer ends in:');
+      $('.pur-imp').attr('src', 'https://cdn.shopify.com/s/files/1/0735/4672/7723/files/03-31-essiantials-stack_061001a6-03a7-4910-be40-434dd5ea4e50.jpg?v=1775578988');
+    }, 500); // 1000ms = 1 second
+  </script>
+ {% endif %}
+ 
+{% if product.id == 10003950666027 %}
+<script>
+  setTimeout(function() {
+ $('shopify-accelerated-checkout').hide();
+    $('shopify-payment-terms').hide();
+    $('.payment-buttons').css('display','block');
+    }, 500);
+  
+</script>
+  
+  {% endif %}
+{% if template == 'product.adm-pdp' %}
+  {%- render 'product-template-new',
+  product: product,
+  section_id: section.id,
+  blocks: section.blocks,
+
+  image_position: section.settings.image_position,
+  image_container_width: section.settings.image_size,
+  product_zoom_enable: section.settings.product_zoom_enable,
+  sku_enable: section.settings.sku_enable,
+  isModal: isModal,
+  thumbnail_position: section.settings.thumbnail_position,
+  thumbnail_height: section.settings.thumbnail_height,
+  thumbnail_arrows: section.settings.thumbnail_arrows,
+  mobile_layout: section.settings.mobile_layout,
+  video_looping: section.settings.enable_video_looping,
+  video_style: section.settings.product_video_style
+-%}
+  {% else %}
+  {%- render 'product-template',
+  product: product,
+  section_id: section.id,
+  blocks: section.blocks,
+
+  image_position: section.settings.image_position,
+  image_container_width: section.settings.image_size,
+  product_zoom_enable: section.settings.product_zoom_enable,
+  sku_enable: section.settings.sku_enable,
+  isModal: isModal,
+  thumbnail_position: section.settings.thumbnail_position,
+  thumbnail_height: section.settings.thumbnail_height,
+  thumbnail_arrows: section.settings.thumbnail_arrows,
+  mobile_layout: section.settings.mobile_layout,
+  video_looping: section.settings.enable_video_looping,
+  video_style: section.settings.product_video_style
+-%}
+{% endif %}
+
+
+
+{% if product.id == 10364293742891 %}
+
+<style>
+.stickyUrgencyBar {
+    justify-content: center;
+}
+  @media screen and (max-width: 768px) {
+
+    .product-single__meta {
+    margin-top: 0 !important;
+  }
+
+  .product-single__title {
+    font-size: 18px !important;
+        font-weight: 400;
+        letter-spacing: 0 !important;
+        line-height: 28px;
+        margin-bottom: 0 !important;
+  }
+  .header_reviews_number.reviews_rating_title {
+  font-size: 12px !important;
+  
+    font-family: Roboto;
+  }
+
+  .reviews_rating_title .fa-star-half-alt:before, .reviews_rating_title .fa-star-o:before, .reviews_rating_title .fa-star:before, #az_reviews .fas:before, #az_reviews .far:before {
+  font-size: 12px !important;
+  }
+
+  .timer-wrapper {
+  padding: 8px 5px;
+  }
+
+  .product__main-photos {
+    margin-bottom: 10px !important;
+  
+  }
+
+  .payment-buttons {
+        flex-wrap: nowrap !important;
+        
+        margin-top: 10px !important;
+  }
+
+  
+  .payment-buttons button {
+    border-radius: 3px !important;
+  
+  }
+
+  .flickity-slider .product-image-main {
+  width: 80%;
+margin: 0 auto;
+        height: 300px;
+}
+
+.grid.product__details_with_image .product__media {
+    height: 300px;
+}
+
+.product__photos img {
+    height: 300px;
+    object-fit: contain;
+}
+
+.product-block {
+margin-bottom: 5px !important;
+}
+
+
+  }
+</style>
+{% endif %}
+
+{% if product.id == 10364293742891 %}
+
+<style>
+@media screen and (max-width: 768px) {
+
+  /* hide thumbnails */
+  [data-product-thumbs]{
+    display:none !important;
+  }
+
+  /* important */
+  .product__photos{
+    position:relative;
+    overflow:visible !important;
+  }
+
+  .flickity-viewport{
+    overflow:hidden !important;
+  }
+
+  .custom-mobile-gallery-arrow{
+    position:absolute;
+    top:50%;
+    transform:translateY(-50%);
+    z-index:999;
+
+    width:38px;
+    height:38px;
+    border-radius:50%;
+
+    border:none;
+
+    background:#379FFF;
+    color:#fff;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    cursor:pointer;
+
+    box-shadow:0 2px 10px rgba(0,0,0,.15);
+  }
+
+  .custom-mobile-gallery-arrow.prev{
+    left:-18px;
+  }
+
+  .custom-mobile-gallery-arrow.next{
+    right:-18px;
+  }
+
+  .custom-mobile-gallery-arrow svg{
+    width:14px;
+    height:14px;
+  }
+}
+</style>
+
+<script>
+(function () {
+
+  function initMobileGalleryArrows() {
+
+    const isMobile = window.innerWidth <= 768;
+
+    const slider = document.querySelector('.product__photos');
+
+    if (!slider) return;
+
+    // REMOVE arrows on desktop
+    if (!isMobile) {
+
+      const existing = slider.querySelectorAll('.custom-mobile-gallery-arrow');
+
+      existing.forEach(el => el.remove());
+
+      return;
+    }
+
+    // prevent duplicate
+    if (slider.querySelector('.custom-mobile-gallery-arrow')) return;
+
+    const prevBtn = document.createElement('button');
+    prevBtn.className = 'custom-mobile-gallery-arrow prev';
+
+    prevBtn.innerHTML = `
+    <svg xmlns="http://www.w3.org/2000/svg" width="10" height="9" viewBox="0 0 10 9" fill="none" style="transform: rotate(180deg);">
+      <path d="M0.600098 3.81846C0.268727 3.81846 9.7692e-05 4.08709 9.7692e-05 4.41846C9.7692e-05 4.74983 0.268727 5.01846 0.600098 5.01846L0.600098 4.41846L0.600098 3.81846ZM9.42436 4.84272C9.65868 4.60841 9.65868 4.22851 9.42436 3.99419L5.60598 0.175817C5.37167 -0.0584979 4.99177 -0.0584979 4.75746 0.175817C4.52314 0.410131 4.52314 0.79003 4.75746 1.02434L8.15157 4.41846L4.75746 7.81257C4.52314 8.04688 4.52314 8.42678 4.75746 8.6611C4.99177 8.89541 5.37167 8.89541 5.60598 8.6611L9.42436 4.84272ZM0.600098 4.41846L0.600098 5.01846L9.0001 5.01846V4.41846V3.81846L0.600098 3.81846L0.600098 4.41846Z" fill="white"/>
+    </svg>
+    `;
+
+    const nextBtn = document.createElement('button');
+    nextBtn.className = 'custom-mobile-gallery-arrow next';
+
+    nextBtn.innerHTML = `
+    <svg xmlns="http://www.w3.org/2000/svg" width="10" height="9" viewBox="0 0 10 9" fill="none">
+      <path d="M0.600098 3.81846C0.268727 3.81846 9.7692e-05 4.08709 9.7692e-05 4.41846C9.7692e-05 4.74983 0.268727 5.01846 0.600098 5.01846L0.600098 4.41846L0.600098 3.81846ZM9.42436 4.84272C9.65868 4.60841 9.65868 4.22851 9.42436 3.99419L5.60598 0.175817C5.37167 -0.0584979 4.99177 -0.0584979 4.75746 0.175817C4.52314 0.410131 4.52314 0.79003 4.75746 1.02434L8.15157 4.41846L4.75746 7.81257C4.52314 8.04688 4.52314 8.42678 4.75746 8.6611C4.99177 8.89541 5.37167 8.89541 5.60598 8.6611L9.42436 4.84272ZM0.600098 4.41846L0.600098 5.01846L9.0001 5.01846V4.41846V3.81846L0.600098 3.81846L0.600098 4.41846Z" fill="white"/>
+    </svg>
+    `;
+
+    slider.appendChild(prevBtn);
+    slider.appendChild(nextBtn);
+
+    prevBtn.addEventListener('click', function () {
+
+      const flickityEl = slider.querySelector('.flickity-enabled');
+
+      if (!flickityEl) return;
+
+      const flkty = Flickity.data(flickityEl);
+
+      if (flkty) {
+        flkty.previous();
+      }
+
+    });
+
+    nextBtn.addEventListener('click', function () {
+
+      const flickityEl = slider.querySelector('.flickity-enabled');
+
+      if (!flickityEl) return;
+
+      const flkty = Flickity.data(flickityEl);
+
+      if (flkty) {
+        flkty.next();
+      }
+
+    });
+
+  }
+
+  window.addEventListener('load', initMobileGalleryArrows);
+
+  // FIX resize issue
+  window.addEventListener('resize', function () {
+
+    clearTimeout(window.mobileGalleryResize);
+
+    window.mobileGalleryResize = setTimeout(function () {
+      initMobileGalleryArrows();
+    }, 150);
+
+  });
+
+})();
+</script>
+
+
+{% endif %}
+
+{% schema %}
+{
+  "name": "t:sections.main-product.name",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "sku_enable",
+      "label": "t:sections.main-product.settings.sku_enable.label"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_skip_cart",
+      "label": "Enable Skip Cart Option",
+      "default": false
+    },
+    {
+      "type": "header",
+      "content": "t:sections.main-product.settings.header_media"
+    },
+    {
+      "type": "paragraph",
+      "content": "t:sections.main-product.settings.content"
+    },
+    {
+      "type": "select",
+      "id": "image_position",
+      "label": "t:sections.main-product.settings.image_position.label",
+      "default": "left",
+      "options": [
+        {
+          "value": "left",
+          "label": "t:sections.main-product.settings.image_position.options.left.label"
+        },
+        {
+          "value": "right",
+          "label": "t:sections.main-product.settings.image_position.options.right.label"
+        }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "image_size",
+      "label": "t:sections.main-product.settings.image_size.label",
+      "default": "medium",
+      "options": [
+        {
+          "value": "small",
+          "label": "t:sections.main-product.settings.image_size.options.small.label"
+        },
+        {
+          "value": "medium",
+          "label": "t:sections.main-product.settings.image_size.options.medium.label"
+        },
+        {
+          "value": "large",
+          "label": "t:sections.main-product.settings.image_size.options.large.label"
+        }
+      ]
+    },
+    {
+      "type": "checkbox",
+      "id": "product_zoom_enable",
+      "label": "t:sections.main-product.settings.product_zoom_enable.label",
+      "default": true
+    },
+    {
+      "type": "select",
+      "id": "thumbnail_position",
+      "label": "t:sections.main-product.settings.thumbnail_position.label",
+      "default": "beside",
+      "options": [
+        {
+          "value": "beside",
+          "label": "t:sections.main-product.settings.thumbnail_position.options.beside.label"
+        },
+        {
+          "value": "below",
+          "label": "t:sections.main-product.settings.thumbnail_position.options.below.label"
+        }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "thumbnail_height",
+      "label": "t:sections.main-product.settings.thumbnail_height.label",
+      "info": "t:sections.main-product.settings.thumbnail_height.info",
+      "default": "flexible",
+      "options": [
+        {
+          "value": "fixed",
+          "label": "t:sections.main-product.settings.thumbnail_height.options.fixed.label"
+        },
+        {
+          "value": "flexible",
+          "label": "t:sections.main-product.settings.thumbnail_height.options.flexible.label"
+        }
+      ]
+    },
+    {
+      "type": "checkbox",
+      "id": "thumbnail_arrows",
+      "label": "t:sections.main-product.settings.thumbnail_arrows.label"
+    },
+    {
+      "type": "select",
+      "id": "mobile_layout",
+      "label": "t:sections.main-product.settings.mobile_layout.label",
+      "default": "partial",
+      "options": [
+        {
+          "value": "partial",
+          "label": "t:sections.main-product.settings.mobile_layout.options.partial.label"
+        },
+        {
+          "value": "full",
+          "label": "t:sections.main-product.settings.mobile_layout.options.full.label"
+        }
+      ]
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_video_looping",
+      "label": "t:sections.main-product.settings.enable_video_looping.label",
+      "default": true
+    },
+    {
+      "type": "select",
+      "id": "product_video_style",
+      "label": "t:sections.main-product.settings.product_video_style.label",
+      "default": "muted",
+      "options": [
+        {
+          "value": "muted",
+          "label": "t:sections.main-product.settings.product_video_style.options.muted.label"
+        },
+        {
+          "value": "unmuted",
+          "label": "t:sections.main-product.settings.product_video_style.options.unmuted.label"
+        }
+      ],
+      "info": "t:sections.main-product.settings.product_video_style.info"
+    },
+    {
+  "type": "image_picker",
+  "id": "bundle_total_image",
+  "label": "Bundle Total Mobile Image"
+},
+{
+  "type": "richtext",
+  "id": "bundle_total_text",
+  "label": "Bundle total text",
+  "default": "<p>TOTAL: $450 $89 + 6 FREE gifts included!</p>"
+}
+  ],
+  "blocks": [{
+  "type": "@app"
+},
+{
+  "type": "price",
+  "name": "t:product_block.price.name",
+  "limit": 1
+},
+    {
+  "type": "accordition",
+  "name": "Accordition",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Accordition 1"
+    },
+    {
+      "type": "text",
+      "id": "question_1",
+      "label": "Title"
+    },
+    {
+      "type": "richtext",
+      "id": "answer_1",
+      "label": "Content"
+    },
+    {
+      "type": "image_picker",
+      "label": "Image",
+      "id": "cont-img_1"
+    },
+    {
+      "type": "header",
+      "content": "Accordition 2"
+    },
+    {
+      "type": "text",
+      "id": "question_2",
+      "label": "Title"
+    },
+    {
+      "type": "richtext",
+      "id": "answer_2",
+      "label": "Content"
+    },
+    {
+      "type": "image_picker",
+      "label": "Image",
+      "id": "cont-img_2"
+    },
+    {
+      "type": "header",
+      "content": "Accordition 3"
+    },
+    {
+      "type": "text",
+      "id": "question_3",
+      "label": "Title"
+    },
+    {
+      "type": "richtext",
+      "id": "answer_3",
+      "label": "Content"
+    },
+    {
+      "type": "image_picker",
+      "label": "Image",
+      "id": "cont-img_3"
+    },
+    {
+      "type": "header",
+      "content": "Accordition 4"
+    },
+    {
+      "type": "text",
+      "id": "question_4",
+      "label": "Title"
+    },
+    {
+      "type": "richtext",
+      "id": "answer_4",
+      "label": "Content"
+    },
+    {
+      "type": "image_picker",
+      "label": "Image",
+      "id": "cont-img_4"
+    },
+    {
+      "type": "header",
+      "content": "Accordition 5"
+    },
+    {
+      "type": "text",
+      "id": "question_5",
+      "label": "Title"
+    },
+    {
+      "type": "richtext",
+      "id": "answer_5",
+      "label": "Content"
+    },
+    {
+      "type": "image_picker",
+      "label": "Image",
+      "id": "cont-img_5"
+    },
+     {
+      "type": "header",
+      "content": "Accordition 6"
+    },
+    {
+      "type": "text",
+      "id": "question_6",
+      "label": "Title"
+    },
+    {
+      "type": "richtext",
+      "id": "answer_6",
+      "label": "Content"
+    },
+    {
+      "type": "image_picker",
+      "label": "Image",
+      "id": "cont-img_6"
+    }
+  ]
+},
+{
+  "type": "bundles",
+  "name": "Bundles",
+  "limit": 1
+},
+{
+  "type": "quantity_selector",
+  "name": "t:product_block.quantity_selector.name",
+  "limit": 1
+},
+{
+  "type": "size_chart",
+  "name": "t:product_block.size_chart.name",
+  "limit": 1,
+  "settings": [
+    {
+      "type": "page",
+      "id": "size_chart",
+      "label": "t:product_block.size_chart.settings.page.label"
+    }
+  ]
+},
+{
+  "type": "product_description",
+  "name": "Product Description",
+  "settings": [
+    {
+      "type": "text",
+      "id": "description_title",
+      "label": "Description Title"
+    },
+    {
+      "type": "richtext",
+      "id": "description_body",
+      "label": "Description Body"
+    }
+  ]
+},
+{
+  "type": "bundle_inclusion",
+  "name": "Bundle Inclusion",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Image"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Title",
+      "default": "Puursmile Device"
+    },
+    {
+      "type": "richtext",
+      "id": "description",
+      "label": "Description"
+    },
+    {
+      "type": "text",
+      "id": "price_text",
+      "label": "Price text",
+      "default": "FREE"
+    },
+    {
+      "type": "text",
+      "id": "compare_price",
+      "label": "Compare price",
+      "default": "$50"
+    },
+    {
+      "type": "text",
+      "id": "small_note",
+      "label": "Small note"
+    }
+  ]
+},
+{
+  "type": "variant_picker",
+  "name": "Variant picker",
+  "limit": 1,
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "variant_labels",
+      "label": "t:product_block.variant_picker.settings.variant_labels.label",
+      "default": true
+    },
+    {
+      "type": "select",
+      "id": "picker_type",
+      "label": "t:product_block.variant_picker.settings.picker_type.label",
+      "options": [
+        {
+          "value": "button",
+          "label": "t:product_block.variant_picker.settings.picker_type.options.button.label"
+        },
+        {
+          "value": "dropdown",
+          "label": "t:product_block.variant_picker.settings.picker_type.options.dropdown.label"
+        }
+      ],
+      "default": "button"
+    },
+    {
+      "type": "checkbox",
+      "id": "product_dynamic_variants_enable",
+      "label": "t:product_block.variant_picker.settings.product_dynamic_variants_enable.label",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "color_swatches",
+      "label": "Enable color swatches",
+      "info": "Requires type to be set to 'Buttons'. [Learn how to set up swatches](https://archetypethemes.co/blogs/impulse/how-do-i-set-up-color-swatches)"
+    }
+  ]
+},
+{
+  "type": "description",
+  "name": "t:product_block.description.name",
+  "limit": 1,
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "is_tab",
+      "label": "t:product_block.description.settings.is_tab.label"
+    }
+  ]
+},
+{
+  "type": "buy_buttons",
+  "name": "t:product_block.buy_buttons.name",
+  "limit": 1,
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "show_dynamic_checkout",
+      "label": "t:product_block.buy_buttons.settings.show_dynamic_checkout.label",
+      "info": "t:product_block.buy_buttons.settings.show_dynamic_checkout.info",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "surface_pickup_enable",
+      "label": "t:product_block.buy_buttons.settings.surface_pickup_enable.label",
+      "info": "t:product_block.buy_buttons.settings.surface_pickup_enable.info",
+      "default": true
+    }
+  ]
+},
+{
+  "type": "inventory_status",
+  "name": "t:product_block.inventory_status.name",
+  "limit": 1,
+  "settings": [
+    {
+      "type": "range",
+      "id": "inventory_threshold",
+      "label": "t:product_block.inventory_status.settings.inventory_threshold.label",
+      "default": 10,
+      "min": 0,
+      "max": 20,
+      "step": 2
+    },
+    {
+      "type": "checkbox",
+      "id": "inventory_transfers_enable",
+      "label": "t:product_block.inventory_status.settings.inventory_transfers_enable.label",
+      "info": "t:product_block.inventory_status.settings.inventory_transfers_enable.info",
+      "default": true
+    }
+  ]
+},
+{
+  "type": "sales_point",
+  "name": "t:product_block.sales_point.name",
+  "settings": [
+    {
+      "type": "select",
+      "id": "icon",
+      "label": "t:product_block.sales_point.settings.icon.label",
+      "default": "globe",
+      "options": [
+        {
+          "value": "checkmark",
+          "label": "t:product_block.sales_point.settings.icon.options.checkmark.label"
+        },
+        {
+          "value": "gift",
+          "label": "t:product_block.sales_point.settings.icon.options.gift.label"
+        },
+        {
+          "value": "globe",
+          "label": "t:product_block.sales_point.settings.icon.options.globe.label"
+        },
+        {
+          "value": "heart",
+          "label": "t:product_block.sales_point.settings.icon.options.heart.label"
+        },
+        {
+          "value": "leaf",
+          "label": "t:product_block.sales_point.settings.icon.options.leaf.label"
+        },
+        {
+          "value": "lock",
+          "label": "t:product_block.sales_point.settings.icon.options.lock.label"
+        },
+        {
+          "value": "package",
+          "label": "t:product_block.sales_point.settings.icon.options.package.label"
+        },
+        {
+          "value": "phone",
+          "label": "t:product_block.sales_point.settings.icon.options.phone.label"
+        },
+        {
+          "value": "ribbon",
+          "label": "t:product_block.sales_point.settings.icon.options.ribbon.label"
+        },
+        {
+          "value": "shield",
+          "label": "t:product_block.sales_point.settings.icon.options.shield.label"
+        },
+        {
+          "value": "tag",
+          "label": "t:product_block.sales_point.settings.icon.options.tag.label"
+        },
+        {
+          "value": "truck",
+          "label": "t:product_block.sales_point.settings.icon.options.truck.label"
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "text",
+      "label": "t:product_block.sales_point.settings.text.label",
+      "default": "Free worldwide shipping"
+    }
+  ]
+},
+{
+  "type": "text",
+  "name": "t:product_block.text.name",
+  "settings": [
+    {
+      "type": "text",
+      "id": "text",
+      "default": "Text block",
+      "label": "t:product_block.text.settings.text.label"
+    }
+  ]
+},
+{
+  "type": "trust_badge",
+  "name": "t:product_block.trust_badge.name",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "trust_image",
+      "label": "t:product_block.trust_badge.settings.trust_image.label"
+    }
+  ]
+},
+{
+  "type": "tab",
+  "name": "t:product_block.tab.name",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "t:product_block.tab.settings.title.label",
+      "default": "Shipping information"
+    },
+    {
+      "type": "richtext",
+      "id": "content",
+      "label": "t:product_block.tab.settings.content.label",
+      "default": "<p>Use collapsible tabs for more detailed information that will help customers make a purchasing decision.</p><p>Ex: Shipping and return policies, size guides, and other common questions.</p>"
+    },
+    {
+      "type": "page",
+      "id": "page",
+      "label": "t:product_block.tab.settings.page.label"
+    }
+  ]
+},
+{
+  "type": "share",
+  "name": "t:product_block.share_on_social.name",
+  "limit": 1,
+  "settings": [
+    {
+      "type": "paragraph",
+      "content": "t:product_block.share_on_social.settings.content"
+    }
+  ]
+},
+{
+  "type": "separator",
+  "name": "t:product_block.separator.name"
+},
+{
+  "type": "contact",
+  "name": "t:product_block.contact_form.name",
+  "limit": 1,
+  "settings": [
+    {
+      "type": "paragraph",
+      "content": "t:product_block.contact_form.settings.content"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "t:product_block.contact_form.settings.title.label",
+      "default": "Ask a question"
+    },
+    {
+      "type": "checkbox",
+      "id": "phone",
+      "label": "t:product_block.contact_form.settings.phone.label"
+    }
+  ]
+},
+{
+  "type": "custom",
+  "name": "t:product_block.html.name",
+  "settings": [
+    {
+      "type": "liquid",
+      "id": "code",
+      "label": "t:product_block.html.settings.code.label",
+      "default": "<h4>Custom code block</h4><p>Use this advanced section to add custom HTML, app scripts, or liquid.</p>",
+      "info": "t:product_block.html.settings.code.info"
+    }
+  ]
+}
+]
+}
+{% endschema %}

@@ -1,0 +1,109 @@
+
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+<!-- Add the slick-theme.css if you want default styling -->
+<link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick.css"/>
+<!-- Add the slick-theme.css if you want default styling -->
+<link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick-theme.css"/>
+<link rel="stylesheet" type="text/css" href="//cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick.css"/>
+<script type="text/javascript" src="//cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick.min.js"></script>
+
+<style>
+  .product__photos {
+    display: none;
+  }
+  /* .scop-slider.scop-slider-desktop {
+    position: sticky;
+    top: 0px;
+} */
+  .scop-img{
+    cursor: grab;
+  }
+  .scop-img:active{
+    cursor: grabing;
+  }
+  .slider-nav-scop {
+    margin-top: 30px;
+  }
+  .scop-thumbnail {
+    padding: 5px;
+    cursor: pointer;
+  }
+  .scop-thumbnail.slick-current img{
+    border: 2px solid #000000;
+  }
+  .scop-slider .slick-prev:before, .scop-slider .slick-next:before {
+    color: #000000 !important;
+  }
+  @media screen and (max-width: 768px){
+    .scop-slider.scop-slider-desktop {
+      margin-top: 10px;
+    }
+  }
+</style>
+
+
+<div class="scop-slider scop-slider-desktop">
+  <div class="slider-for-scop">
+    {% for image in product.images %}
+      <div class="puur-{{ forloop.index }} scop-img">
+        <img src="{{ image | img_url: 'master' }}" alt="{{ product.title }}">
+      </div>
+    {% endfor %}
+  </div>
+  <div class="slider-nav-scop">
+    {% for image in product.images %}
+      <div class="smile-{{ forloop.index }} scop-thumbnail">
+        <img src="{{ image | img_url: 'master' }}" alt="{{ product.title }}">
+      </div>
+    {% endfor %}
+  </div>
+</div>
+<script type="text/javascript" src="https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick.min.js"></script>
+<script>
+ $(document).ready(function() {
+  $('.slider-for-scop').slick({
+    slidesToShow: 1,
+    slidesToScroll: 1,
+    arrows: false,
+    fade: true,
+    asNavFor: '.slider-nav-scop'
+  });
+
+  $('.slider-nav-scop').slick({
+    slidesToShow: 6,
+    slidesToScroll: 1,
+    asNavFor: '.slider-for-scop',
+    dots: false,
+    arrows: true,
+    centerMode: false,
+    focusOnSelect: true,
+    prevArrow: '<button type="button" class="slick-prev">prev</button>',
+    nextArrow: '<button type="button" class="slick-next">next</button>',
+    responsive: [
+      {
+        breakpoint: 768,
+        settings: {
+          slidesToShow: 5,
+          slidesToScroll: 1
+        }
+      },
+      {
+        breakpoint: 480,
+        settings: {
+          slidesToShow: 5,
+          slidesToScroll: 1
+        }
+      }
+    ]
+  });
+
+    // Fix for thumbnails not syncing properly
+  $('.slider-nav-scop').on('click', '.slick-slide', function(event) {
+    var index = $(this).data('slick-index');
+    $('.slider-for-scop').slick('slickGoTo', index);
+  });
+
+  // Refresh slick sliders after initialization
+  $('.slider-nav-scop, .slider-for-scop').slick('setPosition');
+});
+</script>

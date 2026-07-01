@@ -1,0 +1,304 @@
+{%- if settings.cart_type == 'drawer' -%}
+  <div id="CartDrawer" class="drawer drawer--right">
+    <form id="CartDrawerForm" action="{{ routes.cart_url }}" method="post" novalidate class="drawer__contents">
+      <div class="drawer__fixed-header">
+        <div class="drawer__header appear-animation appear-delay-1">
+          <div class="h2 drawer__title">{{ 'cart.general.title' | t }}</div>
+          <div class="drawer__close">
+            <button type="button" class="drawer__close-button js-drawer-close">
+              <svg aria-hidden="true" focusable="false" role="presentation" class="icon icon-close" viewBox="0 0 64 64">
+                <path d="M19 17.61l27.12 27.13m0-27.12L19 44.74"/>
+              </svg>
+              <span class="icon__fallback-text">{{ 'cart.general.close_cart' | t }}</span>
+            </button>
+          </div>
+        </div>
+      </div>
+  <style>
+    .recharge-subscription-widget, p.upcart-item-property.upcart-item-property-subscription {
+      display:none;
+}
+  </style>
+ 
+                  {% if cart.item_count > 0 %}
+                {% render 'checkout-timer-static' %}
+                {% endif %}
+                  
+      <div class="drawer__inner">
+        <div class="drawer__scrollable">
+          <div data-products class="appear-animation appear-delay-2"></div>
+
+          {% if settings.cart_notes_enable %}
+            <div class="appear-animation appear-delay-3">
+
+              
+              <label for="CartNoteDrawer">{{ 'cart.general.note' | t }}</label>
+              <textarea name="note" class="input-full cart-notes" id="CartNoteDrawer">{{ cart.note }}</textarea>
+            </div>
+          {% endif %}
+
+          
+        </div>
+
+        <div class="drawer__footer appear-animation appear-delay-4">
+          <div data-discounts>
+            {% if cart.cart_level_discount_applications != blank %}
+              <div class="cart__discounts cart__item-sub cart__item-row">
+                <div>{{ 'cart.general.discounts' | t }}</div>
+                <div class="text-right">
+                  {% for cart_discount in cart.cart_level_discount_applications %}
+                    <div class="cart__discount">
+                      {{ cart_discount.title }} (-{{ cart_discount.total_allocated_amount | money }})
+                    </div>
+                  {% endfor %}
+                </div>
+              </div>
+            {% endif %}
+          </div>
+
+          <div class="cart__item-sub cart__item-row">
+            <div class="ajaxcart__subtotal">{{ 'cart.general.subtotal' | t }}</div>
+            <div data-subtotal>{{ cart.total_price | money }}</div>
+          </div>
+
+          <div class="cart__item-row text-center">
+            <small>90 Days Returns | 2-4 Day Shipping (Tracking Available)</small>
+          </div>
+
+          {% if settings.cart_terms_conditions_enable %}
+            <div class="cart__item-row cart__terms">
+              <input type="checkbox" id="CartTermsDrawer" class="cart__terms-checkbox">
+              <label for="CartTermsDrawer">
+                {% if settings.cart_terms_conditions_page != blank %}
+                  {{ 'cart.general.terms_html' | t: url: settings.cart_terms_conditions_page.url }}
+                {% else %}
+                  {{ 'cart.general.terms' | t }}
+                {% endif %}
+              </label>
+            </div>
+          {% endif %}
+
+          <div class="cart__checkout-wrapper">
+            <button
+              type="submit"
+              name="checkout"
+              data-terms-required="{{ settings.cart_terms_conditions_enable }}"
+              class="btn cart__checkout"
+            >
+              {{ 'cart.general.checkout' | t }}
+            </button>
+
+            {% if additional_checkout_buttons and settings.cart_additional_buttons %}
+              <div class="additional-checkout-buttons additional-checkout-buttons--vertical">
+                {{ content_for_additional_checkout_buttons }}
+              </div>
+            {% endif %}
+          </div>
+        </div>
+      </div>
+
+      <div class="drawer__cart-empty appear-animation appear-delay-2">
+        <div class="drawer__scrollable">
+          {{ 'cart.general.empty' | t }}
+        </div>
+      </div>
+    </form>
+  </div>
+{%- endif -%}
+
+<script>
+
+                   setTimeout(function () {
+            $('.styles_ProductRow__product__').each(function () {
+              var $product = $(this);
+              var badgeText = $product.find('.DiscountCodeBadge_title__').text().trim();
+              if (badgeText == 'Free-Gifts' ) {
+                var $qtyField = $product.find('.styles_QuantityField__');
+                $qtyField.find('.upcart-product-quantity-plus').prop('disabled', true);
+                $qtyField.find('.upcart-product-quantity-minus').prop('disabled', true);
+                $qtyField.find('.upcart-product-quantity-input')
+                  .prop('readonly', true)
+                  .css('pointer-events', 'none');
+                $qtyField.css('opacity', '0.3');
+              }
+                              var $deleteBtn = $product.find('.styles_TrashButton__deleteButton__');
+                $deleteBtn.css({
+                  'pointer-events': 'none',
+                  'opacity': '0.3',
+                  'cursor': 'not-allowed'
+                });
+            });
+          }, 2000);
+</script>
+<script>
+const lockDeleteForDiscount = () => {
+  document.querySelectorAll('.Stack__item--fill').forEach(row => {
+    if (!row.querySelector('.upcart-discount-code-badge.DiscountCodeBadge_discountBadge__')) return;
+
+    const btn = row.querySelector('.styles_TrashButton__deleteButton__');
+    if (!btn || btn.dataset.locked) return;
+
+    btn.dataset.locked = "true";
+    btn.style.pointerEvents = 'none';
+    btn.style.opacity = '0.35';
+    btn.style.cursor = 'not-allowed';
+    btn.style.display = 'none';
+
+    btn.addEventListener('click', e => {
+      e.preventDefault();
+      e.stopImmediatePropagation();
+    }, true);
+  });
+};
+
+const observer = new MutationObserver(() => lockDeleteForDiscount());
+
+observer.observe(document.body, {
+  childList: true,
+  subtree: true
+});
+
+setTimeout(lockDeleteForDiscount, 1000);
+
+function lockCartItems() {
+
+   let blockedProducts = [
+      '9722699219243'
+   ];
+
+
+
+   fetch('/cart.js')
+      .then(res => res.json())
+      .then(cart => {
+
+
+
+         $('.styles_ProductRow__product__').each(function () {
+
+            let $product = $(this);
+ 
+
+
+            // =========================
+            // FIND MATCH FROM CART (IMPORTANT FIX)
+            // =========================
+
+            let matchedItem = cart.items.find(item =>
+               blockedProducts.includes(String(item.product_id))
+            );
+
+    
+            if (!matchedItem) return;
+
+
+
+            let productId = matchedItem.product_id;
+
+            // =========================
+            // LOCK QUANTITY
+            // =========================
+
+            let $qtyField = $product.find('.styles_QuantityField__');
+
+            $qtyField.find('.upcart-product-quantity-plus').css({
+               'pointer-events': 'none',
+               'opacity': '0.4'
+            });
+
+            $qtyField.find('.upcart-product-quantity-minus').css({
+               'pointer-events': 'none',
+               'opacity': '0.4'
+            });
+
+            $qtyField.find('.upcart-product-quantity-input')
+               .prop('readonly', true)
+               .css({
+                  'pointer-events': 'none'
+               });
+
+
+
+            // =========================
+            // DELETE ALL VARIANTS TOGETHER
+            // =========================
+
+            let $deleteBtn = $product.find('.styles_TrashButton__deleteButton__');
+
+               $deleteBtn.attr('data-delete-bind', 'true');
+
+               $deleteBtn.on('click', function (e) {
+                  e.preventDefault();
+                  e.stopImmediatePropagation();
+
+
+
+                  $('body').css({
+                     'pointer-events': 'none',
+                     'opacity': '0.6'
+                  });
+
+
+
+                  let updates = {};
+
+                  cart.items.forEach(item => {
+                     if (String(item.product_id) == String(productId)) {
+                        updates[item.key] = 0;
+                     }
+
+                  });
+
+
+                  fetch('/cart/update.js', {
+                     method: 'POST',
+                     headers: {
+                        'Content-Type': 'application/json'
+                     },
+                     body: JSON.stringify({ updates })
+                  })
+                  .then(() => location.reload());
+
+               });
+
+            
+
+         });
+
+      });
+
+}
+
+
+
+// =========================
+// INIT
+// =========================
+
+$(document).ready(function () {
+   setTimeout(lockCartItems, 1000);
+});
+
+window.addEventListener('load', function () {
+   setTimeout(lockCartItems, 5000);
+});
+
+// =========================
+// OBSERVER (AUTO UPDATE FIX)
+// =========================
+
+const observer1 = new MutationObserver(function () {
+   lockCartItems();
+});
+
+observer1.observe(document.body, {
+   childList: true,
+   subtree: true
+});
+</script>
+
+<style>
+  #cart__timer{
+    margin-top: 40px;
+  }
+</style>

@@ -1,0 +1,83 @@
+<style>
+  .real-people{
+    background: #E7E6EC;
+    padding: 40px 0px;
+  }
+  .real-people p{
+    font-size: 20px;
+    font-weight: 600;
+    text-align: center;
+    margin-bottom: 40px;
+  }
+  .real-result{
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+  }
+  .real-result img{
+    width: 25%;
+  }
+  @media only screen and (max-width: 768px){
+    .real-people p{
+      margin-bottom: 25px;
+    }
+    .real-result{
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+    .real-result img{
+      width: 48%;
+    }
+  }
+</style>
+
+
+<div class="real-people">
+  <div class="page-width custom__page-width">
+    <p>{{ section.settings.para1 }}</p>
+    <div class="real-result">
+      <img src = {{ section.settings.Img1 | img_url: 'master' }}>
+      <img src = {{ section.settings.Img2 | img_url: 'master' }}>
+      <img src = {{ section.settings.Img3 | img_url: 'master' }}>
+      <img src = {{ section.settings.Img4 | img_url: 'master' }}>
+    </div>
+  </div>
+</div>
+
+{% schema %}
+  {
+    "name": "ilan real result",
+    "settings": [
+      {
+        "type": "text",
+        "id": "para1",
+        "label": "Headline",
+      },
+      {
+        "type": "image_picker",
+        "id": "Img1",
+        "label": "Select Image"
+      },
+      {
+        "type": "image_picker",
+        "id": "Img2",
+        "label": "Select Image"
+      },
+      {
+        "type": "image_picker",
+        "id": "Img3",
+        "label": "Select Image"
+      },
+      {
+        "type": "image_picker",
+        "id": "Img4",
+        "label": "Select Image"
+      },
+    ],
+  "presets": [
+    {
+      "name": "ilan real result"
+    }
+  ]
+  }
+{% endschema %}

@@ -1,0 +1,408 @@
+{% liquid
+  assign bg_mode = section.settings.bg_mode
+  assign bg_color = section.settings.bg_color
+  assign gradient_color_1 = section.settings.gradient_color_1
+  assign gradient_color_2 = section.settings.gradient_color_2
+  assign gradient_angle = section.settings.gradient_angle
+  assign text_color = section.settings.text_color
+  assign max_width = section.settings.max_width
+  assign padding_top = section.settings.padding_top
+  assign padding_bottom = section.settings.padding_bottom
+  assign section_heading = section.settings.section_heading
+  assign heading_size = section.settings.heading_size
+  assign item_heading_size = section.settings.item_heading_size
+  assign columns_desktop = section.settings.columns_desktop
+  assign columns_mobile = section.settings.columns_mobile
+  assign column_gap = section.settings.column_gap
+  assign row_gap = section.settings.row_gap
+  assign icon_wrap_bg = section.settings.icon_wrap_bg
+  assign icon_wrap_size = section.settings.icon_wrap_size
+  assign icon_size = section.settings.icon_size
+%}
+
+<section
+  id="ProbioticsIconGrid-{{ section.id }}"
+  class="probiotics-icon-grid"
+  style="
+    --text-color: {{ text_color }};
+    --max-width: {{ max_width }}px;
+    --pt: {{ padding_top }}px;
+    --pb: {{ padding_bottom }}px;
+    --heading-size: {{ heading_size }}px;
+    --item-heading-size: {{ item_heading_size }}px;
+    --columns-desktop: {{ columns_desktop }};
+    --columns-mobile: {{ columns_mobile }};
+    --column-gap: {{ column_gap }}px;
+    --row-gap: {{ row_gap }}px;
+    --icon-wrap-bg: {{ icon_wrap_bg }};
+    --icon-wrap-size: {{ icon_wrap_size }}px;
+    --icon-size: {{ icon_size }}px;
+    {% if bg_mode == 'gradient' %}
+      --section-bg: linear-gradient({{ gradient_angle }}deg, {{ gradient_color_1 }}, {{ gradient_color_2 }});
+    {% else %}
+      --section-bg: {{ bg_color }};
+    {% endif %}
+  "
+>
+  <div class="probiotics-icon-grid__inner">
+    {% if section_heading != blank %}
+      <h2 class="probiotics-icon-grid__heading">{{ section_heading }}</h2>
+    {% endif %}
+
+    <div class="probiotics-icon-grid__grid">
+      {% for block in section.blocks %}
+        {% liquid
+          assign icon = block.settings.icon
+          assign title = block.settings.title
+        %}
+        <div class="probiotics-icon-grid__item" {{ block.shopify_attributes }}>
+          <div class="probiotics-icon-grid__icon-wrap">
+            {% if icon != blank %}
+              {{
+                icon
+                | image_url: width: 220
+                | image_tag:
+                  loading: 'lazy',
+                  widths: '80, 120, 160, 220',
+                  sizes: '90px',
+                  class: 'probiotics-icon-grid__icon',
+                  alt: title
+              }}
+            {% else %}
+              {{ 'image' | placeholder_svg_tag: 'probiotics-icon-grid__placeholder' }}
+            {% endif %}
+          </div>
+
+          {% if title != blank %}
+            <div class="probiotics-icon-grid__title">{{ title }}</div>
+          {% endif %}
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<style>
+  #ProbioticsIconGrid-{{ section.id }} {
+    background: var(--section-bg);
+    color: var(--text-color);
+    padding-top: var(--pt);
+    padding-bottom: var(--pb);
+  }
+
+  #ProbioticsIconGrid-{{ section.id }} .probiotics-icon-grid__inner {
+    max-width: var(--max-width);
+    margin: 0 auto;
+    padding-left: 24px;
+    padding-right: 24px;
+  }
+
+  #ProbioticsIconGrid-{{ section.id }} .probiotics-icon-grid__heading {
+    margin: 0 0 36px;
+    text-align: center;
+    font-family: Roboto, sans-serif;
+    font-size: var(--heading-size);
+    line-height: 1.15;
+    font-weight: 700;
+    color: var(--text-color);
+    text-transform: none;
+  }
+
+  #ProbioticsIconGrid-{{ section.id }} .probiotics-icon-grid__grid {
+    display: grid;
+    grid-template-columns: repeat(var(--columns-desktop), minmax(0, 1fr));
+    gap: var(--row-gap) var(--column-gap);
+    align-items: start;
+  }
+
+  #ProbioticsIconGrid-{{ section.id }} .probiotics-icon-grid__item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    max-width: 190px;
+    margin: 0 auto;
+  }
+
+  #ProbioticsIconGrid-{{ section.id }} .probiotics-icon-grid__icon-wrap {
+    width: var(--icon-wrap-size);
+    height: var(--icon-wrap-size);
+    border-radius: 999px;
+    background: var(--icon-wrap-bg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 18px;
+    overflow: hidden;
+  }
+
+  #ProbioticsIconGrid-{{ section.id }} .probiotics-icon-grid__icon,
+  #ProbioticsIconGrid-{{ section.id }} .probiotics-icon-grid__placeholder {
+    width: var(--icon-size);
+    height: var(--icon-size);
+    display: block;
+    object-fit: contain;
+  }
+
+  #ProbioticsIconGrid-{{ section.id }} .probiotics-icon-grid__title {
+    font-family: Roboto, sans-serif;
+    font-size: var(--item-heading-size);
+    line-height: 1.45;
+    font-weight: 700;
+    color: var(--text-color);
+  }
+
+  @media screen and (max-width: 989px) {
+    #ProbioticsIconGrid-{{ section.id }} .probiotics-icon-grid__grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    #ProbioticsIconGrid-{{ section.id }} .probiotics-icon-grid__heading {
+      margin-bottom: 28px;
+    }
+  }
+
+  @media screen and (max-width: 749px) {
+    #ProbioticsIconGrid-{{ section.id }} .probiotics-icon-grid__inner {
+      padding-left: 16px;
+      padding-right: 16px;
+    }
+
+    #ProbioticsIconGrid-{{ section.id }} .probiotics-icon-grid__grid {
+      grid-template-columns: repeat(var(--columns-mobile), minmax(0, 1fr));
+      gap: 24px 16px;
+    }
+
+    #ProbioticsIconGrid-{{ section.id }} .probiotics-icon-grid__heading {
+      font-size: 32px;
+      margin-bottom: 24px;
+    }
+
+    #ProbioticsIconGrid-{{ section.id }} .probiotics-icon-grid__item {
+      max-width: none;
+    }
+
+    #ProbioticsIconGrid-{{ section.id }} .probiotics-icon-grid__icon-wrap {
+      width: calc(var(--icon-wrap-size) * 0.82);
+      height: calc(var(--icon-wrap-size) * 0.82);
+      margin-bottom: 14px;
+    }
+
+    #ProbioticsIconGrid-{{ section.id }} .probiotics-icon-grid__icon,
+    #ProbioticsIconGrid-{{ section.id }} .probiotics-icon-grid__placeholder {
+      width: calc(var(--icon-size) * 0.82);
+      height: calc(var(--icon-size) * 0.82);
+    }
+
+    #ProbioticsIconGrid-{{ section.id }} .probiotics-icon-grid__title {
+      font-size: 16px;
+      line-height: 1.4;
+    }
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Probiotics Icons",
+  "tag": "section",
+  "class": "section section-probiotics-icon-grid",
+  "settings": [
+    {
+      "type": "text",
+      "id": "section_heading",
+      "label": "Section heading",
+      "default": "The Puursmile Promise"
+    },
+    {
+      "type": "select",
+      "id": "bg_mode",
+      "label": "Background type",
+      "default": "solid",
+      "options": [
+        { "value": "solid", "label": "Solid color" },
+        { "value": "gradient", "label": "Gradient" }
+      ]
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Background color",
+      "default": "#DDF0E5"
+    },
+    {
+      "type": "color",
+      "id": "gradient_color_1",
+      "label": "Gradient color 1",
+      "default": "#DDF0E5"
+    },
+    {
+      "type": "color",
+      "id": "gradient_color_2",
+      "label": "Gradient color 2",
+      "default": "#D3EBDD"
+    },
+    {
+      "type": "range",
+      "id": "gradient_angle",
+      "label": "Gradient angle",
+      "min": 0,
+      "max": 360,
+      "step": 5,
+      "unit": "deg",
+      "default": 180
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text color",
+      "default": "#111111"
+    },
+    {
+      "type": "range",
+      "id": "max_width",
+      "label": "Section max width",
+      "min": 1000,
+      "max": 1800,
+      "step": 20,
+      "unit": "px",
+      "default": 1440
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Padding top",
+      "min": 0,
+      "max": 220,
+      "step": 4,
+      "unit": "px",
+      "default": 56
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Padding bottom",
+      "min": 0,
+      "max": 220,
+      "step": 4,
+      "unit": "px",
+      "default": 64
+    },
+    {
+      "type": "range",
+      "id": "heading_size",
+      "label": "Heading size",
+      "min": 24,
+      "max": 60,
+      "step": 2,
+      "unit": "px",
+      "default": 32
+    },
+    {
+      "type": "range",
+      "id": "item_heading_size",
+      "label": "Item title size",
+      "min": 14,
+      "max": 32,
+      "step": 1,
+      "unit": "px",
+      "default": 18
+    },
+    {
+      "type": "range",
+      "id": "columns_desktop",
+      "label": "Desktop columns",
+      "min": 2,
+      "max": 6,
+      "step": 1,
+      "default": 6
+    },
+    {
+      "type": "range",
+      "id": "columns_mobile",
+      "label": "Mobile columns",
+      "min": 1,
+      "max": 3,
+      "step": 1,
+      "default": 2
+    },
+    {
+      "type": "range",
+      "id": "column_gap",
+      "label": "Column gap",
+      "min": 8,
+      "max": 60,
+      "step": 2,
+      "unit": "px",
+      "default": 24
+    },
+    {
+      "type": "range",
+      "id": "row_gap",
+      "label": "Row gap",
+      "min": 8,
+      "max": 60,
+      "step": 2,
+      "unit": "px",
+      "default": 24
+    },
+    {
+      "type": "color",
+      "id": "icon_wrap_bg",
+      "label": "Icon circle background",
+      "default": "#0F5960"
+    },
+    {
+      "type": "range",
+      "id": "icon_wrap_size",
+      "label": "Icon circle size",
+      "min": 60,
+      "max": 180,
+      "step": 2,
+      "unit": "px",
+      "default": 100
+    },
+    {
+      "type": "range",
+      "id": "icon_size",
+      "label": "Icon size",
+      "min": 24,
+      "max": 100,
+      "step": 2,
+      "unit": "px",
+      "default": 56
+    }
+  ],
+  "blocks": [
+    {
+      "type": "icon_item",
+      "name": "Icon item",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "icon",
+          "label": "Icon"
+        },
+        {
+          "type": "textarea",
+          "id": "title",
+          "label": "Title",
+          "default": "No Artificial\nSweeteners"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Probiotics Icons",
+      "blocks": [
+        { "type": "icon_item", "settings": { "title": "No Artificial\nSweeteners" } },
+        { "type": "icon_item", "settings": { "title": "No Harsh\nChemicals" } },
+        { "type": "icon_item", "settings": { "title": "Native Oral Strains\nOnly" } },
+        { "type": "icon_item", "settings": { "title": "Saliva-Activated\nFormula" } },
+        { "type": "icon_item", "settings": { "title": "Non-GMO" } },
+        { "type": "icon_item", "settings": { "title": "Manufactured In An\nFDA-Registered\nFacility" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

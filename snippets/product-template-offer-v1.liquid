@@ -1,0 +1,3946 @@
+
+<style>
+.offer-image-block {
+  width: 100%;
+  margin: 12px 0;
+}
+.offer-image-block img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+}
+.offer-subscription-disclosure {
+  font-size: 11px;
+  line-height: 1.25;
+  margin-top: 10px;
+  text-transform: none;
+}
+.offer-subscription-disclosure p {
+  margin: 0;
+}
+.offer-timer-block .timer-wrapper {
+  border: 2px solid #379FFF;
+  padding: 10px 5px;
+  border-radius: 8px;
+  text-align: center;
+  font-weight: bold;
+  color: #333;
+  letter-spacing: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+}
+.offer-timer-block .are-imt {
+  padding-right: 10px;
+}
+.offer-timer-block .box1 {
+  background-color: #379FFF;
+  padding: 8px 10px;
+  margin-left: 3px;
+  border-radius: 5px;
+  color: #fff;
+  font-size: 18px;
+  min-width: 35px;
+  display: inline-block;
+  text-align: center;
+}
+@media only screen and (max-width: 450px) {
+  .offer-timer-block .are-imt {
+    font-size: 14px;
+  }
+  .offer-timer-block .bac-dre {
+    display: flex;
+    align-items: center;
+    gap: 3px;
+  }
+  .offer-timer-block .box1 {
+    font-size: 15px;
+    padding: 6px 8px;
+  }
+}
+</style>
+
+{% if template == 'product.ilan-bundles' or template == 'product.ilan-bundles-2' or template == 'product.ilan-bundles-3' or template == 'product.ilan-bundles-4' 
+  or template == 'product.ilan-bundles-5' or template == 'product.ilan-bundles-6' or template == 'product.ilan-bundles-7' or template == 'product.ilan-bundles-8' 
+  or template == 'product.ilan-bundles-9' or template == 'product.ilan-bundles-10' %}
+  <style>
+    .stickyUrgencyBar{
+      background: #000000 !important;
+      justify-content: flex-start !important;
+      gap: 40px;
+      margin: 0px !important;
+    }
+    .stickyProductCon .btn-style{
+      bottom: 13px !important;
+    }
+    .stickyProductCon{
+      background: #000000 !important;
+      min-height: unset !important;
+      padding: 20px 30px !important;
+    }
+    .stickyProductDisc h2{ 
+      color: #000000 !important;
+    }
+    .stickyProductCon .btn-style2:hover{
+      color: #ffffff;
+    }
+    .stickyProductDisc .sProductCompareOrg .money{
+      color: #fa522b;
+      font-weight: 600;
+    }
+    .stickyProductDisc .sProductCompare{
+      color: #000000 !important;
+    }
+    .btn-style2{
+      background: #5FB0AA !important;
+      padding: 7px 70px !important;
+    }
+    .stickyProductImage, .stickyProductDisc .title, .stickyProductDisc .sProductCompare, .stickyProductDisc .sProductCompareOrg{
+        display: none !important;
+      }
+    @media(max-width: 768px){
+      .stickyProductCon{
+        padding: 5px 30px !important;
+      }
+      .stickyUrgencyBar{
+        justify-content: center !important;
+        gap: 30px;
+        position: relative;
+        left: -7%;
+        margin-bottom: 5px !important;
+      }
+      .btn-style2{
+      padding: 7px 20px !important;
+    }
+    }
+  </style>
+{% endif %}
+{% if product.id == 10282344546603 or product.id == 10282331406635 %}
+<style>
+  .product__meta_body{
+  display: none;
+  }
+  .product-block.product-block--tab {
+    display: none;
+}
+</style>
+{% endif %}
+{% if product.id == 10282348675371 or product.id == 10282312499499 or product.id == 10309881266475 %}
+<style>
+  .product-block.product-block--tab {
+    display: none;
+}
+</style>
+{% endif %}
+{% if product.id == 10290481430827 %}
+<style>
+.product-single__form {
+    display: none;
+}
+.checkout-btn-wrapper{
+
+    display: block !important;
+
+}
+.text-link:hover, a:hover {
+    color: #fff !important;
+    /* color: var(--colorTextBody); */
+}
+</style>
+{% endif %}
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+
+  const timer = document.querySelector('[data-offer-timer]');
+  if (!timer) return;
+
+  let totalSeconds = parseInt(timer.dataset.countdownMinutes || 60) * 60;
+
+  const hoursEl = timer.querySelector('.js-hours');
+  const minutesEl = timer.querySelector('.js-minutes');
+  const secondsEl = timer.querySelector('.js-seconds');
+
+  function updateTimer() {
+
+    const hours = Math.floor(totalSeconds / 3600);
+    const minutes = Math.floor((totalSeconds % 3600) / 60);
+    const seconds = totalSeconds % 60;
+
+    hoursEl.textContent = String(hours).padStart(2, '0');
+    minutesEl.textContent = String(minutes).padStart(2, '0');
+    secondsEl.textContent = String(seconds).padStart(2, '0');
+
+    if (totalSeconds > 0) {
+      totalSeconds--;
+    }
+  }
+
+  updateTimer();
+
+  setInterval(updateTimer, 1000);
+
+});
+</script>
+
+{% if template == 'product.black-friday' or template ==  'product.black-friday-2' or template ==  'product.spring-sale' or template ==  'product.funnel-cro-simple' or template ==  'product.funnel-cro' or template ==  'product.funnel-cro-wt' or template ==  'product.funnel-cro-wt-1' or template ==  'product.funnel-cro-wt-2-2' or template ==  'product.funnel-cro-bft' or template ==  'product.funnel-cro-bft-1' or template ==  'product.funnel-cro-cherry' or template ==  'product.funnel-cro-2xfloss' or template ==  'product.funnel-cro-cherry25' or template ==  'product.funnel-cro-cherry25-1' or template ==  'product.funnel-cro-wt-2225' or template ==  'product.funnel-cro-wx1' or template ==  'product.funnel-cro-wt-et' %}
+<style>
+  .announcement-bar {
+    display: none;
+}
+</style>
+{% endif %}
+
+{% if template == 'product.gel-pen' %}
+<style>
+  .custom-timer {
+    display: none !important;
+}
+</style>
+{% endif %}
+
+  {% if template == 'product.cleaning-tab' %}
+<style>
+  .custom-timer {
+    display: none !important;
+}
+</style>
+{% endif %}
+{% if product.url contains 'teeth-whitening-kit-1' or product.url contains 'teeth-whitening-kit-2' %}
+  <style>
+    .teeth-kit, .identifier-spray{
+      display: block !important;
+    }
+  </style>
+{% endif %}
+
+<!-- {% if product.url contains 'teeth-whitening-kit-1' or product.url contains 'teeth-whitening-kit-2' %}
+  <style>
+    .identifier-spray{
+      display: block !important;
+    }
+  </style>
+{% endif %} -->
+
+{%- liquid
+  assign current_variant = product.selected_or_first_available_variant
+
+  unless thumbnail_position
+    assign thumbnail_position = 'beside'
+  endunless
+
+  assign product_zoom_size = '1800x1800'
+  assign product_image_size = '620x'
+
+  case image_container_width
+    when 'small'
+      assign product_image_width = 'medium-up--two-fifths'
+      assign product_description_width = 'medium-up--three-fifths'
+      assign product_image_size = '480x'
+    when 'medium'
+      assign product_image_width = 'medium-up--one-half'
+      assign product_description_width = 'medium-up--one-half'
+      assign product_image_size = '620x'
+    when 'large'
+      assign product_image_width = 'medium-up--three-fifths'
+      assign product_description_width = 'medium-up--two-fifths'
+      assign product_image_size = '740x'
+  endcase
+
+  assign product_img_structure = product.featured_media | img_url: '1x1' | replace: '_1x1.', '_{width}x.'
+-%}
+
+{%- liquid
+  assign connect_to_sizechart = false
+
+  for block in section.blocks
+    if block.type == 'size_chart'
+      assign sizechart_index = forloop.index0
+      assign next_block_index = sizechart_index | plus: 1
+      assign variant_block = section.blocks[next_block_index]
+
+      if variant_block.type == 'variant_picker' and variant_block.settings.picker_type == 'button' and product.has_only_default_variant == false
+        for option in product.options_with_values
+          assign size_trigger = 'products.general.size_trigger' | t | downcase
+          assign downcased_option = option.name | downcase
+
+          if downcased_option contains size_trigger
+            assign connect_to_sizechart = true
+          endif
+        endfor
+      endif
+    endif
+  endfor
+-%}
+<style>
+div#ten-countdown {
+    color: red;
+}
+.site-nav__icons {
+    display: none;
+}
+.stickyProductCon {
+    width: 100%;
+    min-height: 5rem;
+    display: flex;
+    background: #333333;
+    font-family: Cabin, sans-serif;
+    visibility: visible;
+    -webkit-box-align: center;
+    align-items: center;
+    -webkit-box-pack: justify;
+    justify-content: space-between;
+    padding: 1.2rem;
+    box-sizing: border-box;
+    font-size: 1.6rem;
+    line-height: 1.9rem;
+    position: fixed;
+    left: 0;
+    bottom: 0;
+    z-index: 9999;
+    flex-flow: row wrap;
+}
+
+.stickyProductCon .stickyProductImage {
+    width: 70px;
+    height: 70px;
+    background-image: url({{ product.featured_image | img_url: '600x600' }});
+    border-radius: 0.5rem;
+    border: 0.1rem solid rgb(249, 249, 249);
+    margin-right: 1rem;
+    background-position: center center;
+    background-size: cover;
+    min-width: 4.6rem;
+}
+
+.stickyProductCon .stickyProductDisc {
+    width: calc(100% - 100px);
+}
+
+.stickyProductDisc h2 {
+    font-size: 16px;
+    line-height: 1.9rem;
+    color: #fff;
+    margin: 0;
+}
+
+.stickyProductDisc .sProductCompare {
+    display: inline-block;
+    width: auto;
+    font-size: 16px;
+    text-decoration: line-through;
+    margin-right: 0px;
+    color: #fff;
+    opacity: 0.7;
+    line-height: normal;
+}
+
+.stickyProductDisc .sProductCompareOrg {
+    display: inline-block;
+    width: auto;
+    font-size: 16px;
+    color: #fff;
+    line-height: normal;
+}
+
+.stickyProductCon  .sProductBuy {
+    display: flex;
+    margin: auto;
+    height: 46px;
+    background: #F50000;
+    border-radius: 0.5rem;
+    font-family: Cabin, sans-serif;
+    padding: 1.1rem 1.5rem;
+    -webkit-box-align: center;
+    align-items: center;
+    color: rgb(255, 255, 255);
+    font-size: 20px;
+    line-height: 1.6rem;
+    cursor: pointer;
+    border: none;
+    text-align: center;
+    -webkit-box-pack: center;
+    justify-content: center;
+    max-width: 100%;
+    min-width: 12rem;
+    width: 100%;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    user-select: none;
+    margin-top: 15px;
+}
+
+ .stickyUrgencyBar {
+    display: flex;
+    justify-content: space-around;
+    padding: 0px 4px;
+    min-width: 100vw;
+    background: #379FFF;
+    height: 30px;
+    color: rgb(255, 255, 255);
+    font-family: Montserrat;
+    font-size: 12px;
+    line-height: 30px;
+    margin-left: -20px;
+    margin-top: -20px;
+    margin-bottom: 20px;
+}
+
+.stickyUrgencyBar .stickyUrgencyBarText {
+    margin-right: 0px;
+    text-overflow: ellipsis;
+    overflow: hidden;
+    white-space: nowrap;
+}
+
+.stickyUrgencyBar .stickyUrgencyBarTimer {
+    font-weight: bold;
+    margin-left: 0px;
+} 
+@media(min-width: 768px){
+    .stickyProductCon .sProductBuy {
+        max-width: 100px;
+        font-size: 16px;
+        position: absolute;
+        right: 50px;
+    }
+}
+@media(max-width: 768px){
+  .stickyProductCon{
+    /* padding: 15px 10px; */
+  }
+  .stickyUrgencyBar{
+    margin-bottom: 15px;
+  }
+  .stickyProductDisc h2{
+    font-size: 14px;
+    line-height: normal;
+  }
+  .stickyProductCon .sProductBuy{
+    padding: 7px 10px;
+    height: auto;
+    margin-top: 10px;
+  }
+}
+
+
+  
+#SiteHeader .site-header__logo,
+#SiteHeader .site-nav__icons {
+    pointer-events: none;
+}
+  body .btn.btn--full.add-to-cart.fixed-btn {
+    background: #A7D129;
+    border: #A7D129;
+    max-width: 100%;
+    left: 0;
+    bottom: 0;
+    padding: 22px;
+    font-size: 18px;
+}
+.custom-timer 
+ .Autoketing-Spu__countdown-timer-module__wrapTimer {
+    display: -webkit-box;
+    display: -ms-flexbox;
+    display: flex;
+}
+
+.custom-timer .Autoketing-Spu__countdown-timer-module__wrapTimer svg {
+    width: 20px;
+    height: 20px;
+    margin-right: 5px;
+    display: inline-block;
+}
+
+.custom-timer .Autoketing-Spu__mini-clock-module__wrapCountdownValue {
+    width: 100%;
+    display: -webkit-box;
+    display: -ms-flexbox;
+    display: flex;
+    -ms-flex-wrap: wrap;
+        flex-wrap: wrap;
+}
+
+.custom-timer .Autoketing-Spu__mini-clock-module__wrapCountdownValue .Autoketing-Spu__mini-clock-module__wrapTimerItem {
+    display: -webkit-box;
+    display: -ms-flexbox;
+    display: flex;
+    -webkit-box-align: center;
+        -ms-flex-align: center;
+            align-items: center;
+}
+  @media (max-width:767px){
+.product__photos.product__photos--beside > .product__thumbs {
+  display: block !important;
+}
+
+}
+.Autoketing-Spu__mini-clock-module__wrapCountdownValue{margin-left:2px;display:flex}.Autoketing-Spu__mini-clock-module__wrapCountdownValue .Autoketing-Spu__mini-clock-module__wrapTimerItem{display:flex;align-items:center}.Autoketing-Spu__mini-clock-module__wrapCountdownValue .Autoketing-Spu__mini-clock-module__wrapTimerValue{font-size:20px;font-weight:700}}
+</style>
+{% comment %} {{ product.id }}
+8327132610791 {% endcomment %}
+{%- if product.id == 8327132610791 -%}
+  <style>
+.custom-timer.Autoketing-Spu__countdown-timer-module__containerWrapTimer {
+    display: none !important;
+}
+    </style>
+  {%- endif -%}
+<style>
+@media (max-width: 767px) {
+   .btn.btn--full.add-to-cart.fixed-btn {
+      background: #000;
+      color: #fff;
+      position: fixed;
+      bottom: 15px;
+      height: auto;
+      left: 15px;
+      max-width: calc(100% - 30px);
+      z-index: 999;
+      border-color: #000;
+  }
+}
+  .loox-float-toggler {
+    display: none;
+}
+.stickyProductCon.stickyProductConFixed {
+    display: flex !important;
+}
+
+
+  .stickyProductCon .btn-style{
+    width: unset !important;
+    position: absolute;
+    right: 50px;
+    bottom: 30px;
+    font-weight: unset !important;
+    font-size: 16px;
+    padding: 7px 25px;
+  }
+  @media (max-width: 767px) {
+    .bundle-1 {
+      width: 100%;
+    }
+   .stickyProductCon .btn-style{
+      position: relative;
+      width: 100% !important;
+      right: 0px;
+      bottom: 0px;
+      margin-top: 10px !important;
+   }
+  }
+</style>
+<div
+  id="ProductSection-{{ section_id }}-{{ product.id }}"
+  class="product-section"
+  data-section-id="{{ section_id }}"
+  data-product-id="{{ product.id }}"
+  data-section-type="product"
+  data-product-handle="{{ product.handle }}"
+  data-product-title="{{ product.title | escape }}"
+  data-product-url="{{ product.url | within: collection }}"
+  data-aspect-ratio="{{ 100 | divided_by: product.featured_media.aspect_ratio }}"
+  data-img-url="{{ product_img_structure }}"
+  {% unless isModal %}
+    data-history="true"
+  {% endunless %}
+  data-modal="{{ isModal }}"
+>
+  {%- render 'product-template-variables', product: product, current_variant: current_variant -%}
+
+  <div class="page-content page-content--product">
+    <div class="custom__page-width">
+      <div class="grid product__details_with_image{% unless image_position == 'left' %} grid--product-images-right{% endunless %}{% if mobile_layout == 'partial' %} grid--product-images--partial{% endif %}">
+        {%- if image_position == 'left' -%}
+          <div class="grid__item product__media {{ product_image_width }} product-single__sticky">
+
+          {% if template == "product.flossdrop-flavor-mint" or template == "product.flossdrop-flavor-grape" or template == "product.flossdrop-flavor-cherry" 
+             or template == "product.attachments-bundle" or template == 'product.black-friday-bundles-8' or template == 'product.ilan-bundles' or template == 'product.ilan-bundles-2' 
+             or template == 'product.ilan-bundles-3' or template == 'product.black-friday-bundles-9' or template == 'product.ilan-bundles-4' or template == 'product.black-friday-bundles-10'
+             or template == 'product.ilan-bundles-5' or template == 'product.ilan-bundles-6' or template == 'product.ilan-bundles-7' or template == 'product.ilan-bundles-8'
+             or template == 'product.ilan-bundles-9' or template == 'product.ilan-bundles-10' or template == 'product.black-friday-bundles-12' %}
+              {%- render 'product-slider' -%}
+          {% endif %}
+            
+            {%- render 'product-images',
+              section_id: section_id,
+              product: product,
+              isModal: isModal,
+              image_position: image_position,
+              product_zoom_enable: product_zoom_enable,
+              product_zoom_size: product_zoom_size,
+              product_image_size: product_image_size,
+              thumbnail_arrows: thumbnail_arrows,
+              thumbnail_height: thumbnail_height,
+              thumbnail_position: thumbnail_position,
+              video_looping: video_looping,
+              video_style: video_style
+            -%}
+             {% if product.id == 10270264983851 %}
+              <div class="review-card">
+
+  <!-- Stars -->
+  <div class="review-stars">
+    ★ ★ ★ ★ ★
+  </div>
+
+  <!-- Review text -->
+  <p class="review-text">
+    "My gums stopped bleeding and my dentist was shocked at how clean my teeth were!"
+  </p>
+
+  <!-- Bottom row -->
+  <div class="review-footer">
+
+    <div class="review-user">
+      <img src="https://cdn.shopify.com/s/files/1/0735/4672/7723/files/18f7df2a63fdc599cb34cc063796dfe522388257.png?v=1770723969" alt="Emily R">
+      <span><b>Emily R., United States</b></span>
+    </div>
+
+    <div class="verified">
+      ✔ Verified Customer
+    </div>
+
+  </div>
+
+</div>
+
+<style>
+.review-card {
+  background: #f1f1f1;
+  border: 3px solid #3b82f6;
+  border-radius: 18px;
+  padding: 10px;
+  margin-top:20px;
+  max-width: 900px;
+  font-family: Arial, sans-serif;
+}
+
+.review-stars {
+  color: #f5b301;
+  font-size: 16px;
+  margin-bottom: 10px;
+}
+
+.review-text {
+  font-size: 16px;
+  line-height: 1.4;
+  margin: 10px 0 20px;
+  color: #333;
+}
+
+.review-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+.review-user {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.review-user img {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.verified {
+  color: #1f7a3e;
+  font-weight: 600;
+  font-size: 16px;
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+  .review-text {
+    font-size: 18px;
+  }
+
+  .review-stars {
+    font-size: 22px;
+  }
+
+  .review-footer {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+</style>
+
+             {% endif %}
+          </div>
+        {%- endif -%}
+
+        <div class="grid__item product__details {{ product_description_width }}">
+
+<!-- <p>{{ product.first_available_variant.id }}</p> -->
+          <div class="product-single__meta">
+            {% if template == "product.ilan-listicle" %}
+              {%- render 'followers-reviews' -%}
+            {% endif %}
+            <div class="product-block product-block--header">
+              {%- if settings.show_breadcrumbs and isModal != true -%}
+                {%- render 'breadcrumbs' -%}
+              {%- endif -%}
+
+              {%- if settings.vendor_enable -%}
+                <div class="product-single__vendor">
+                  {%- assign vendor_handle = product.vendor | handleize -%}
+                  {%- if collections[vendor_handle] != empty -%}
+                    <a href="{{ routes.collections_url }}/{{ collections[vendor_handle].handle }}">
+                      {{ collections[vendor_handle].title }}
+                    </a>
+                  {%- else -%}
+                    {{ product.vendor | link_to_vendor }}
+                  {%- endif -%}
+                </div>
+              {%- endif -%}
+
+              {%- if isModal -%}
+                <p class="h2 product-single__title xxxxxx">
+                  {{ product.title }}
+                </p>
+              {%- else -%}
+
+              {% if product.id == 10033131389227 %}
+                
+<style>
+
+  .autoship-offer-box {
+    border-radius: 20px;
+    overflow: hidden;
+    max-width: 100%;
+    margin: 20px 0;
+    font-family: Arial, sans-serif;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+  }
+.active .autoship-header{
+  font-size: 16.8px;
+}
+  .autoship-header {
+    background-color: #2196f3;
+    color: #fff;
+    font-weight: 700;
+    font-size: 1.1rem;
+    text-align: center;
+    padding: 12px;
+  }
+  div#ak-timer-clock-icon {
+    display: none !important;
+}
+.productV12ChecksItem {
+    display: none !important;
+}
+
+.productV18AChecksItem {
+    display: none !important;
+}
+  .autoship-body {
+    background-color: #e3f2fd;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .timer-wrapper {
+    color: #cc2d2c !important;
+    border: 2px solid #f5d5d7 !important;
+}
+  .product-block.ccccc {
+    text-align: center;
+}
+  
+  .autoship-title {
+    font-size: 1rem;
+    color: #000;
+    font-weight: 500;
+  }
+
+  span.bold {
+    font-weight: 700;
+}
+  .product-block.product-block--price {
+    display: none;
+}
+
+.timer-wrapper {
+    background: #f5d5d7;
+    color: #cc2d2c;
+}
+
+span.box1 {
+    background: #faeaea;
+    color: #cc2d2c;
+}
+  .autoship-pricing {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .price-now {
+    font-size: 1.3rem;
+    font-weight: bold;
+    color: #f44336;
+  }
+
+  .price-original {
+    font-size: 1.1rem;
+    color: #888;
+    text-decoration: line-through;
+  }
+
+  .price-per-day {
+    font-size: 1rem;
+    color: #2196f3;
+    font-weight: 600;
+  }
+
+  @media (max-width: 480px) {
+    .autoship-body {
+      padding: 16px;
+    }
+
+    .autoship-title {
+      font-size: 0.95rem;
+    }
+
+    .price-now {
+      font-size: 1.2rem;
+    }
+
+    .price-original {
+      font-size: 1rem;
+    }
+
+    .price-per-day {
+      font-size: 0.95rem;
+    }
+  }
+    .main-hide-sk {
+        
+        padding: 10px;
+        border-radius: 10px;
+    }
+    .autoship-offer-box.active{
+    border: 2px solid #2196f3;
+  }
+
+</style>
+<div class="autoship-offer-box up active">
+  <div class="autoship-header">
+    AUTOSHIP & SAVE 55% + 4 FREE GIFTS
+  </div>
+  <div class="autoship-body">
+    <div class="autoship-title">
+      PUURSMILE WATER FLOSSER - 55% OFF EASTER SALE + 4 FREE GIFTS (WORTH $150)
+    </div>
+    <div class="autoship-pricing">
+      <div>
+        <span class="price-now">
+          {{ product.price | money }}
+        </span>
+        {% if product.compare_at_price > product.price %}
+          <span class="price-original">
+            {{ product.compare_at_price | money }}
+          </span>
+        {% endif %}
+      </div>
+      <div class="price-per-day">
+        {% assign price_per_day = product.price | divided_by: 365.0 %}
+        $0.08 Per Day
+      </div>
+    </div>
+  </div>
+</div>
+               <div class="productV18AChecks">
+    <div class="">
+      
+      <span class=""><b>FREE SHIPPING</b></span>
+    </div>
+    <div class="">
+      <span class="">Estimated arrival</span>
+      <span id="delivery-text"></span>
+    </div>
+  </div>
+              {% else %}
+                {% if product.id == 10270264983851 %}
+                  <div class="promo-banner">
+  New Year Special
+</div>
+
+<style>
+.promo-banner {
+  background: #3f7fdb;
+  color: white;
+  text-align: center;
+  font-size: 16px;
+  font-weight: 600;
+  font-family: Arial, sans-serif;
+  padding: 18px;
+  border-radius: 6px;
+  max-width: 100%;
+}
+</style>
+<div class="rating-row">
+
+  <div class="stars">
+    ★ ★ ★ ★ ☆
+  </div>
+
+  <div class="rating-text">
+    <b>4.6/5</b> based on <u>1,396 reviews</u>
+  </div>
+
+</div>
+
+<style>
+.rating-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-family: Arial, sans-serif;
+  font-size: 16px;
+  color: #333;
+}
+
+.stars {
+  color: #f5b301;
+  font-size: 16px;
+  letter-spacing: 2px;
+}
+
+.rating-text b {
+  font-weight: 700;
+}
+
+.rating-text u {
+  text-underline-offset: 3px;
+}
+.rating-row {
+    padding: 15px;
+}
+</style>
+
+
+                      {% comment %} <div class="areviews_header_stars "></div>  {% endcomment %}
+                <!-- End Areviews product title Rating Code -->
+                                <style>
+                                  div#stickybar {
+    display: none !important;
+}
+                  {% comment %} #az_reviews.az_reviews.AReviewsApp {
+    display: none !important;
+} {% endcomment %}
+                 </style>
+                  {% endif %}
+
+                                <h1 class="h2 product-single__title ccccccc">
+                  {%- unless product.empty? -%}
+                    {{ product.title }}
+                  {%- else -%}
+                    {{ 'home_page.onboarding.product_title' | t }}
+                  {%- endunless -%}
+                </h1>
+                {% endif %}
+{% if product.id == 10149332058411 or product.id == 10187743428907 or product.id == 10187750179115 %}
+
+  <div class="benefits-section">
+  <div class="benefit-item">
+    {% comment %} <img src="https://cdn.shopify.com/s/files/1/0735/4672/7723/files/icon1.png" alt="Plaque removal icon"> {% endcomment %}
+    <img src="https://cdn.shopify.com/s/files/1/0735/4672/7723/files/dentist-2_svgrepo.com_e70569f2-8175-4ee6-bd75-e90c0af487c7.svg?v=1766154770" alt="Plaque removal icon">
+    <p>Sweeps away 99.9% plaque for bright smile;</p>
+  </div>
+  <div class="benefit-item">
+    {% comment %} <img src="https://cdn.shopify.com/s/files/1/0735/4672/7723/files/icon2.png" alt="Fresh breath icon"> {% endcomment %}
+    <img src="https://cdn.shopify.com/s/files/1/0735/4672/7723/files/breath_svgrepo.com.svg?v=1765887848" alt="Fresh breath icon">
+    <p>Freshens breath by flushing bacteria;</p>
+  </div>
+  <div class="benefit-item">
+    {% comment %} <img src="https://cdn.shopify.com/s/files/1/0735/4672/7723/files/icon3.png" alt="Gum care icon"> {% endcomment %}
+    <img src="https://cdn.shopify.com/s/files/1/0735/4672/7723/files/gum_svgrepo.com.svg?v=1765887847" alt="Gum care icon">
+    <p>Strengthens gums by removing irritants;</p>
+  </div>
+  <div class="benefit-item">
+    {% comment %} <img src="https://cdn.shopify.com/s/files/1/0735/4672/7723/files/icon4.png" alt="Confidence icon"> {% endcomment %}
+    <img src="https://cdn.shopify.com/s/files/1/0735/4672/7723/files/smiling-mouth-showing-teeth_svgrepo.com.svg?v=1765887848" alt="Confidence icon">
+    <p>Boosts confidence with fresh smile;</p>
+  </div>
+  <div class="benefit-item">
+    {% comment %} <img src="https://cdn.shopify.com/s/files/1/0735/4672/7723/files/icon5.png" alt="Dentist recommended icon"> {% endcomment %}
+    <img src="https://cdn.shopify.com/s/files/1/0735/4672/7723/files/recommended-like_svgrepo.com.svg?v=1765887848" alt="Dentist recommended icon">
+    <p>Recommended by Dentists & Hygienists</p>
+  </div>
+</div>
+
+<style>
+
+.benefits-section {
+  max-width: 700px;
+  margin: 0px auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-family: 'Helvetica Neue', Arial, sans-serif;
+  padding: 0px 0px 15px;
+}
+
+.benefit-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.benefit-item img {
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+  {% comment %} filter: invert(50%) sepia(43%) saturate(411%) hue-rotate(145deg) brightness(95%) contrast(94%); {% endcomment %}
+}
+
+.benefit-item p {
+  margin: 0;
+  font-size: 16px;
+  color: #3F3F3F;
+  line-height: 1.2;
+}
+
+/* 📱 Responsive for mobile */
+@media (max-width: 600px) {
+  .benefits-section {
+    gap: 8px;
+  }
+
+  .benefit-item {
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .benefit-item img {
+    width: 24px;
+    height: 24px;
+    margin-top: 2px;
+  }
+
+  .benefit-item p {
+    font-size: 15px;
+    line-height: 1.2;
+  }
+}
+
+</style>
+  {% endif %}
+{% comment %} <script>
+document.addEventListener("DOMContentLoaded", function() {
+
+  setTimeout(function() {
+    const headers = document.querySelectorAll(".areviews_main_header_container");
+
+    if (headers.length > 1) {
+      for (let i = 1; i < headers.length; i++) {
+        headers[i].remove();
+      }
+    }
+  }, 2000); // 2000ms = 2 seconds (zarurat ho toh increase kar sakte ho)
+
+});
+</script> {% endcomment %}
+                <!-- Start Areviews product title Rating Code -->
+      {% if product.id != 10270264983851 %}
+                      {% comment %} <div class="areviews_header_stars xxxxx"></div> {% endcomment %}
+                <!-- End Areviews product title Rating Code -->
+                 <hr>
+ 
+                  {% endif %}
+               
+              {%- endif -%}
+
+              {%- if sku_enable -%}
+                <p data-sku class="product-single__sku">
+                  {%- if current_variant.sku -%}
+                    {{ current_variant.sku }}
+                  {%- endif -%}
+                </p>
+              {%- endif -%}
+            </div>
+
+<!-- free shipping -->
+{% if template =='product.funnel-cro-180days' or template ==  'product.funnel-cro-90days' or template ==  'product.funnel-cro-60days-es' or template ==  'product.funnel-cro-90days-es'%}
+  <script>
+            setTimeout(function() {
+  $('.styles_Footer__slidingCodes__ .upcart-discount-code-text').first().text('Free Gift');
+  $('.DiscountCodeBadge_discountBadge__ .upcart-discount-code-text').text('Free Gift');
+}, 2000); // 2000 = 2 seconds delay
+     document.addEventListener('click', function(e) {
+  if (e.target.matches('[name="add"]') || e.target.closest('[name="add"]')) {
+        setTimeout(function() {
+
+  $('.styles_Footer__slidingCodes__ .upcart-discount-code-text').first().text('Free Gift');
+  $('.DiscountCodeBadge_discountBadge__ .upcart-discount-code-text').text('Free Gift');
+}, 4000); // 2000 = 2 seconds delay
+  }
+});
+
+  </script>
+  
+  <style>
+    .recharge-subscription-widget, p.upcart-item-property.upcart-item-property-subscription {
+      display:none;
+}
+  </style>
+{% endif %}
+{% if template ==  'product.funnel-cro' or  template ==  'product.funnel-cro-180days' or template ==  'product.funnel-cro-90days' or template ==  'product.funnel-cro-60days-es' or template ==  'product.funnel-cro-90days-es' or template ==  'product.funnel-cro-50' or template == 'product.funnel-cro-50-a' or template == 'product.funnel-cro-50-b' %}
+  <style>
+  #ak-timer-wrap-value{
+    display: none !important;
+  }
+  button.visually-hidden.slideshow__pause {
+    display: none;
+}
+    .productV18AChecks {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+      font-size: 14px;
+    }
+    .productV18AChecksItemSVG {
+      width: 15px;
+      height: 15px;
+    }
+    .productV12ChecksItem{
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .productV18AChecksItem {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+  </style>
+              
+  <div class="productV18AChecks">
+    <div class="productV12ChecksItem">
+      <svg class="productV18AChecksItemSVG" width="15" height="16" viewBox="0 0 15 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M14.5 7.53201C14.5 11.4177 11.364 14.564 7.5 14.564C3.63601 14.564 0.5 11.4177 0.5 7.53201C0.5 3.64633 3.63601 0.5 7.5 0.5C11.364 0.5 14.5 3.64633 14.5 7.53201Z" stroke="#000000"></path>
+        <line y1="-0.5" x2="7.8174" y2="-0.5" transform="matrix(0.674109 -0.738632 0.735766 0.677236 6.63281 11.0801)" stroke="#000000"></line>
+        <line y1="-0.5" x2="4.3814" y2="-0.5" transform="matrix(0.807062 0.590467 -0.587191 0.809448 3.10156 8.47461)" stroke="#000000"></line>
+      </svg>
+      <span class="productV12ChecksItemText"><b>FREE SHIPPING</b></span>
+    </div>
+    <div class="productV18AChecksItem">
+      <svg class="productV18AChecksItemSVG" width="15" height="16" viewBox="0 0 15 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M14.5 7.53201C14.5 11.4177 11.364 14.564 7.5 14.564C3.63601 14.564 0.5 11.4177 0.5 7.53201C0.5 3.64633 3.63601 0.5 7.5 0.5C11.364 0.5 14.5 3.64633 14.5 7.53201Z" stroke="#000000"></path>
+        <line y1="-0.5" x2="7.8174" y2="-0.5" transform="matrix(0.674109 -0.738632 0.735766 0.677236 6.63281 11.0801)" stroke="#000000"></line>
+        <line y1="-0.5" x2="4.3814" y2="-0.5" transform="matrix(0.807062 0.590467 -0.587191 0.809448 3.10156 8.47461)" stroke="#000000"></line>
+      </svg>
+      <span class="productV18AChecksItemText">Estimated arrival</span>
+      <span id="delivery-text"></span>
+    </div>
+  </div>
+
+  <script>
+    function getEstimatedDate(days = 5) {
+      const date = new Date();
+      date.setDate(date.getDate() + days);
+      const options = { month: 'short', day: 'numeric' };
+      return ` ${date.toLocaleDateString('en-US', options)}`;
+    }
+
+    document.getElementById('delivery-text').textContent = getEstimatedDate();
+  </script>
+{% endif %}
+<!-- end free shipping -->
+            
+            
+<!-- countdown timer -->
+<script>
+              
+const span = document.getElementById('countdown')
+
+const deadline = new Date
+deadline.setHours(0)
+deadline.setMinutes(0)
+deadline.setSeconds(0)
+
+function displayRemainingTime() {
+  if (deadline < new Date) deadline.setDate(deadline.getDate() + 1)
+  const remainingTime = deadline - new Date
+  const extract = (maximum, factor) => Math.floor((remainingTime % maximum) / factor)
+  var seconds = extract(   60000, 1000   ) 
+  var minutes = extract( 3600000, 180000 ) 
+  const hours   = extract(86400000, 36000000)
+    if(minutes<10){
+    var minutes = '0'+minutes;
+  }
+  if(seconds<10){
+    var seconds = '0'+seconds;
+  }
+  document.getElementById("custom-code").innerHTML = '<div class="Autoketing-Spu__mini-clock-module__wrapTimerItem"><div data-timer-value="1" class="Autoketing-Spu__mini-clock-module__wrapTimerValue" style="color: #C20000; font-size: 16px;">0&nbsp;</div> <div data-timer-label="1" style="color: #C20000; font-size: 11px;">days&nbsp;</div></div> <div class="Autoketing-Spu__mini-clock-module__wrapTimerItem"><div data-timer-value="1" class="Autoketing-Spu__mini-clock-module__wrapTimerValue" style="color: #C20000; font-size: 16px;">0&nbsp;</div> <div data-timer-label="1" style="color: #C20000; font-size: 11px;">hrs&nbsp;</div></div> <div class="Autoketing-Spu__mini-clock-module__wrapTimerItem"><div data-timer-value="1" class="Autoketing-Spu__mini-clock-module__wrapTimerValue" style="color: #C20000; font-size: 16px;">'+minutes+'&nbsp;</div> <div data-timer-label="1" style="color: #C20000; font-size: 11px;">mins&nbsp;</div></div> <div class="Autoketing-Spu__mini-clock-module__wrapTimerItem"><div data-timer-value="1" class="Autoketing-Spu__mini-clock-module__wrapTimerValue" style="color: #C20000; font-size: 16px;">'+seconds+'&nbsp;</div> <div data-timer-label="1" style="color: #C20000; font-size: 11px;">secs&nbsp;</div></div>';
+  console.log(hours);
+}
+window.setInterval(displayRemainingTime, 1000)
+displayRemainingTime();
+
+</script>
+<div id="" class="custom-timer fffffffff Autoketing-Spu__countdown-timer-module__containerWrapTimer" style="display: flex; justify-content: flex-start;">
+  <div>
+    <div class="Autoketing-Spu__countdown-timer-module__wrapTimer" style="justify-content: flex-start;">
+      <div id="ak-timer-clock-icon" class="Autoketing-Spu__countdown-timer-module__wrapClock" style="fill: #C20000;">
+        <svg version="1.1" xmlns="http://www.w3.org/2000/svg" viewbox="0 0 129 129" enable-background="new 0 0 129 129"><g><g><path d="m12.3,70.2c0,28.8 23.4,52.2 52.2,52.2s52.2-23.4 52.2-52.2c0-14.3-5.8-27.4-15.2-36.8l4.1-4.1 1.9,1.9c0.8,0.8 1.8,1.2 2.9,1.2s2.1-0.4 2.9-1.2c1.6-1.6 1.6-4.2 0-5.8l-9.5-9.5c-1.6-1.6-4.2-1.6-5.8,0-1.6,1.6-1.6,4.2 0,5.8l1.9,1.9-4.5,4.5c-7.6-5.6-16.7-9.1-26.7-9.9v-3.5h9.1c2.3,0 4.1-1.8 4.1-4.1s-1.8-4.1-4.1-4.1h-27c-2.3,0-4.1,1.8-4.1,4.1s1.8,4.1 4.1,4.1h9.7v3.5c-27,2.1-48.2,24.6-48.2,52zm52.2-44c24.3-3.55271e-15 44.1,19.8 44.1,44.1 0,24.3-19.8,44.1-44.1,44.1-24.3,0-44.1-19.8-44.1-44.1 0-24.4 19.8-44.1 44.1-44.1z"></path> <path d="m64.5,73.6h17.5c2.3,0 4.1-1.8 4.1-4.1 0-2.3-1.8-4.1-4.1-4.1h-13.4v-21.1c0-2.3-1.8-4.1-4.1-4.1-2.3,0-4.1,1.8-4.1,4.1v25.3c0,2.2 1.8,4 4.1,4z"></path></g></g></svg>
+      </div>
+     
+      {% if product.url contains  'puursmile-water-flosser-20' %}
+        <div id="ak-timer-message" class="cc Autoketing-Spu__countdown-timer-module__wrapMessage" style="color: #C20000; font-size: 14px;">Sale Ending Soon! Order Now & Get 70% Off</div>
+      {% elsif product.url contains  'puursmile-water-flosser-21' %}
+        <div id="ak-timer-message" class="xx Autoketing-Spu__countdown-timer-module__wrapMessage" style="color: #C20000; font-size: 14px;">Sale Ending Soon! Order Now & Get 65% Off</div>
+      {% elsif product.url contains  'puursmile-water-flosser-22' %}
+        <div id="ak-timer-message" class="zz Autoketing-Spu__countdown-timer-module__wrapMessage" style="color: #C20000; font-size: 14px;">Sale Ending Soon! Order Now & Get 60% Off</div>
+      {% elsif product.url contains  'professional-level-water-flosser-with-unmatched-cleaning-power-fb' or product.url contains  'water-flosser-0' 
+            or product.url contains  'professional-level-water-flosser-with-unmatched-cleaning-power-listicle-3' or product.url contains  'professional-level-water-flosser-with-unmatched-cleaning-power-gs2'
+            or product.url contains 'professional-level-water-flosser-with-unmatched-cleaning-power-listicle-2' or product.url contains  'professional-level-water-flosser-with-unmatched-cleaning-power-gs'
+          %}
+        <div id="ak-timer-message" class=" aaa Autoketing-Spu__countdown-timer-module__wrapMessage" style="color: #C20000; font-size: 14px;">Sale Ending Soon! <span class='bold'>Order Now & Get 50% Off</span></div>
+      {% else %} 
+        <div id="ak-timer-message" class="sss Autoketing-Spu__countdown-timer-module__wrapMessage secrit-order" style="color: #C20000; font-size: 14px;">Sale Ending Soon! <span class='bold'>Order Now & Get 50% Off</span></div>
+      {% endif %}
+    
+    </div>
+    <div id="ak-timer-wrap-value" class="Autoketing-Spu__countdown-timer-module__wrapTimer" style="justify-content: flex-start;">
+      <div id ="ten-countdown" class="Autoketing-Spu__mini-clock-module__wrapCountdownValue" style="justify-content: flex-start;"> </div>
+    </div>
+  </div>
+</div>
+<!-- end countdown timer -->
+<!-- sticky atc bar -->    
+            
+ <div class="data-product-blocks" data-product-blocks>
+           
+    <div id="stickybar" class="stickyProductCon" style="display:none">
+      <div class="stickyUrgencyBar">
+        <span class="stickyUrgencyBarText">HURRY! THIS SALE EXPIRES SOON! &nbsp;</span>
+        <span id ="ten-countdown2" class="stickyUrgencyBarTimer" >00:00</span>
+      </div>
+      <div class="stickyProductImage"></div>
+      <div class="stickyProductDisc">
+        <h2 class='title'>{{ product.title | escape }}</h2> 
+        <div class="sProductCompare">{{ current_variant.compare_at_price | money }}</div>
+        <div class="sProductCompareOrg">{{ current_variant.price | money }}</div>
+      </div> 
+      {% if template == 'product.black-friday-bundles-8' %}
+        <div class="bundle-1">
+          <p class="btn-style atc-btn-1 add_cart_sub1">ADD TO BAG →</p>
+          <p class="btn-style atc-btn-2 add_cart_sub2">ADD TO BAG →</p>
+          <p class="btn-style atc-btn-3 add_cart_sub3">ADD TO BAG →</p>
+        </div>
+      {% elsif template == 'product.ilan-bundles' or template == 'product.ilan-bundles-2' or template == 'product.ilan-bundles-3' or template == 'product.ilan-bundles-4' 
+        or template == 'product.black-friday-bundles-9' or template == 'product.black-friday-bundles-10' or template == 'product.ilan-bundles-5' or template == 'product.ilan-bundles-6' 
+        or template == 'product.ilan-bundles-7' or template == 'product.ilan-bundles-8' or template == 'product.ilan-bundles-9' or template == 'product.ilan-bundles-10'
+        or template == 'product.puursmile-2-with-flossdro' or template == 'product.black-friday-bundles-12' %}
+          <a class="btn-style btn-style2" href="#ilan-bundle">CHOOSE YOUR BUNDLE</a>
+      {% else %}
+       <button type="button" class="sProductBuy">Buy Now</button>
+      {% endif %}
+    </div>
+
+           {% if product.id == 10033131389227 %}
+             <script>
+             $('.product-block--header, .custom-timer, .data-product-blocks').wrapAll('<div class="main-hide-sk"></div>');
+               setTimeout(function () {
+    $('#ak-timer-message').html('Sale Ending Soon! <span class="bold">Order Now & Get 55% Off</span>');
+  }, 1000);
+               </script>
+             {% endif %}
+<script>
+
+  
+  function countdown(elementName, minutes, seconds) {
+    var element, endTime, hours, mins, msLeft, time;
+
+    function twoDigits(n) {
+      return n <= 9 ? "0" + n : n;
+    }
+
+    function updateTimer() {
+      msLeft = endTime - +new Date();
+      if (msLeft < 1000) {
+        element.innerHTML = "";
+      } else {
+        time = new Date(msLeft);
+        hours = time.getUTCHours();
+        mins = time.getUTCMinutes();
+        element.innerHTML =
+          (hours ? hours + ":" + twoDigits(mins) : mins) +
+          ":" +
+          twoDigits(time.getUTCSeconds());
+        setTimeout(updateTimer, time.getUTCMilliseconds() + 500);
+      }
+    }
+
+    element = document.getElementById(elementName);
+    endTime = +new Date() + 1000 * (60 * minutes + seconds) + 500;
+    updateTimer();
+  }
+
+  countdown("ten-countdown", 7, 0);
+  countdown("ten-countdown2", 7, 0);
+ var productId = {{ product.id }};
+
+  if (productId == 10145888239915) {
+  
+  // Buy Now button functionality
+  jQuery(".sProductBuy").click(function (event) {
+    event.preventDefault(); // Prevent default redirection to cart page
+
+ 
+
+   if (typeof Shopify !== "undefined" && Shopify && Shopify.StorefrontCart) {
+        Shopify.StorefrontCart.open();
+      } else if (typeof openCartDrawer === "function") {
+        openCartDrawer(); // Custom drawer function fallback
+      } else {
+        console.log("Cart drawer functionality not available.");
+      }
+    // Serialize the product form data
+    {% comment %} var form = jQuery(".product-block form");
+    var formData = form.serialize(); {% endcomment %}
+
+    // Add product to cart via AJAX
+    {% comment %} jQuery.post("/cart/add.js", formData, function (response) {
+      // On success, open the cart drawer
+      if (typeof Shopify !== "undefined" && Shopify && Shopify.StorefrontCart) {
+        Shopify.StorefrontCart.open();
+      } else if (typeof openCartDrawer === "function") {
+        openCartDrawer(); // Custom drawer function fallback
+      } else {
+        console.log("Cart drawer functionality not available.");
+      }
+    }).fail(function (xhr) {
+      console.error("Error adding product to cart:", xhr.responseText);
+    }); {% endcomment %}
+  });
+
+  
+  }else{
+  jQuery(".sProductBuy").click(function (event) {
+    event.preventDefault(); // Prevent default redirection to cart page
+
+ 
+
+
+    // Serialize the product form data
+    var form = jQuery(".product-block form");
+    var formData = form.serialize();
+
+    // Add product to cart via AJAX
+    jQuery.post("/cart/add.js", formData, function (response) {
+      // On success, open the cart drawer
+      if (typeof Shopify !== "undefined" && Shopify && Shopify.StorefrontCart) {
+        Shopify.StorefrontCart.open();
+      } else if (typeof openCartDrawer === "function") {
+        openCartDrawer(); // Custom drawer function fallback
+      } else {
+        console.log("Cart drawer functionality not available.");
+      }
+    }).fail(function (xhr) {
+      console.error("Error adding product to cart:", xhr.responseText);
+    });
+  });
+  }
+
+  const queryString = window.location.search;
+  const urlParams = new URLSearchParams(queryString);
+  const variant = urlParams.get("variant");
+  const myTimeout = setTimeout(myGreeting, 1000);
+
+  function myGreeting() {
+    jQuery("#ProductSection-template--18283493163307__main-8567314415915 .ccccc").text(
+      "#1 Rated Water Flosser of 2023"
+    );
+    if (variant == 45129667838251) {
+      jQuery("#id45129667838251").click();
+    }
+    if (variant == 45129668002091) {
+      jQuery("#id45129668002091").click();
+    }
+    if (variant == 45129668133163) {
+      jQuery("#id45129668133163").click();
+    }
+
+    jQuery("#id45129667838251").click(function () {
+      var price = jQuery("#id45129667838251 .value-right .price-new-form .first-price-WB").text();
+      var crossprice = jQuery("#id45129667838251 .value-right .price-new-form .second-price-WB .crossed-price-WB").text();
+      jQuery(".stickyProductCon .sProductCompare").text(crossprice);
+      jQuery(".stickyProductCon .sProductCompareOrg").text(price);
+    });
+
+    jQuery("#id45129668002091").click(function () {
+      var price = jQuery("#id45129668002091 .value-right .price-new-form .first-price-WB").text();
+      var crossprice = jQuery("#id45129668002091 .value-right .price-new-form .second-price-WB .crossed-price-WB").text();
+      jQuery(".stickyProductCon .sProductCompare").text(crossprice);
+      jQuery(".stickyProductCon .sProductCompareOrg").text(price);
+    });
+
+    jQuery("#id45129668133163").click(function () {
+      var price = jQuery("#id45129668133163 .value-right .price-new-form .first-price-WB").text();
+      var crossprice = jQuery("#id45129668133163 .value-right .price-new-form .second-price-WB .crossed-price-WB").text();
+      jQuery(".stickyProductCon .sProductCompare").text(crossprice);
+      jQuery(".stickyProductCon .sProductCompareOrg").text(price);
+    });
+  }
+
+  setTimeout(replaceTimer, 1000);
+
+  function replaceTimer() {
+    jQuery("#shopify-block-loox-rating").html(
+      '<a href="#looxReviews"><div class="loox-rating" data-id="8181300724030" data-rating="4.8" data-raters="1141" title="4.8 rating (8 votes)" aria-label="4.8 rating (8 votes)" data-rating-upgraded="1"><div class="loox-rating-content"><svg class="loox-icon" viewBox="0 0 24 24" data-lx-fill="full"><title>4.8 rating (8 votes)</title><use href="#looxicons-rating-icon"></use></svg><svg class="loox-icon" viewBox="0 0 24 24" data-lx-fill="full" aria-hidden="true"><use href="#looxicons-rating-icon"></use></svg><svg class="loox-icon" viewBox="0 0 24 24" data-lx-fill="full" aria-hidden="true"><use href="#looxicons-rating-icon"></use></svg><svg class="loox-icon" viewBox="0 0 24 24" data-lx-fill="full" aria-hidden="true"><use href="#looxicons-rating-icon"></use></svg><svg class="loox-icon" viewBox="0 0 24 24" data-lx-fill="full" aria-hidden="true"><use href="#looxicons-rating-icon"></use></svg><span class="loox-rating-label"> 4.8 (8)</span></div></div></a>'
+    );
+  }
+
+  {% if template == 'product.ilan-bundles' or template == 'product.ilan-bundles-2' or template == 'product.ilan-bundles-3' or template == 'product.ilan-bundles-4' 
+    or template == 'product.ilan-bundles-6' or template == 'product.ilan-bundles-7' or template == 'product.ilan-bundles-8' or template == 'product.ilan-bundles-9' or template == 'product.ilan-bundles-10' %}
+  jQuery(document).ready(function () {
+    if (jQuery("body").hasClass("template-product")) {
+      let stickyOffset = jQuery(".stickyProductCon").offset().top + 1400;
+
+      jQuery(window).scroll(function () {
+        var sticky = jQuery(".stickyProductCon"),
+          scroll = jQuery(window).scrollTop();
+console.log('shubham2',stickyOffset);
+        if (scroll >= stickyOffset) sticky.addClass("stickyProductConFixed");
+        else sticky.removeClass("stickyProductConFixed");
+      });
+    }
+  });
+    {% else %}
+  jQuery(document).ready(function () {
+    if (jQuery("body").hasClass("template-product")) {
+      let stickyOffset = jQuery(".stickyProductCon").offset().top + 1600;
+
+      jQuery(window).scroll(function () {
+        var sticky = jQuery(".stickyProductCon"),
+          scroll = jQuery(window).scrollTop();
+console.log('3',stickyOffset);
+        if (scroll >= stickyOffset) sticky.addClass("stickyProductConFixed");
+        else sticky.removeClass("stickyProductConFixed");
+      });
+    }
+  });
+    {% endif %}
+</script>
+
+   <!-- end sticky atc bar -->
+              {%- capture form_id -%}AddToCartForm-{{ section_id }}-{{ product.id }}{%- endcapture -%}
+              {% assign has_bundle_total_rendered = false %}
+              {%- for block in blocks -%}
+                {%- case block.type -%}
+                  {%- when '@app' -%}
+                    {% render block %}
+                  {%- when 'separator' -%}
+                  
+                    <div class="product-block " {{ block.shopify_attributes }}><hr></div>
+
+{%- when 'accordition' -%}
+  {% render 'accordion-1', block: block, id: id %}
+
+
+   
+                  {%- when 'text' -%}
+                    <div class="product-block ccccc" {{ block.shopify_attributes }}>
+                      {{ block.settings.text }}
+                    </div>
+                  {%- when 'tab' -%}
+                    {% assign tab_id = block.id | append: product.id %}
+                    {% capture tab_content %}
+                      {{ block.settings.content }}
+                      {{ block.settings.page.content }}
+                    {% endcapture %}
+                    {% unless tab_content == blank and block.settings.title == blank %}
+                      <div class="product-block product-block--tab" {{ block.shopify_attributes }}>
+                        {%- render 'tab', id: tab_id, title: block.settings.title, content: tab_content -%}
+                      </div>
+                    {% endunless %}
+                  {%- when 'contact' -%}
+                    <div class="product-block product-block--tab" {{ block.shopify_attributes }}>
+                      {% assign tab_id = block.id | append: product.id %}
+                      {%- render 'tab-contact', id: tab_id, block: block -%}
+                    </div>
+
+
+
+   
+                  {%- when 'description' -%}
+                    <div
+                      class="product-block{% if block.settings.is_tab %} product-block--tab{% endif %}"
+                      {{ block.shopify_attributes }}
+                    >
+                      {%- assign id = block.id | append: product.id -%}
+                      {%- render 'product-description', id: id, product: product, is_tab: block.settings.is_tab -%}
+                    </div>
+                  {%- when 'bundles' -%}
+                    {% if template == "product.flossdrop-flavor-mint" %}
+                      
+                        {%- render 'flossdrop-flavor-mint-snippet' -%}
+                    {% endif %}
+                    {% if template == "product.flossdrop-flavor-cherry" %}
+                        {%- render 'flossdrop-flavor-cherry-snippet' -%}
+                    {% endif %}
+                    {% if template == "product.flossdrop-flavor-grape" %}
+                        {%- render 'flossdrop-flavor-grape-snippet' -%}
+                    {% endif %}
+                    {% if template == "product.attachments-bundle" %}
+                        {%- render 'attachments-bundle-snippet' -%}
+                    {% endif %}
+                  {%- when 'price' -%}
+                    <div class="product-block product-block--price" {{ block.shopify_attributes }}>
+                      {%- assign hide_sale_price = true -%}
+
+                      {%- if product.compare_at_price_max > product.price -%}
+                        {%- if current_variant.compare_at_price > current_variant.price -%}
+                          {%- assign hide_sale_price = false -%}
+                        {%- endif -%}
+                        
+{% if template == "product.quantity-price" %}
+   <span
+        id="product-price"
+        data-product-price
+        class="sajj product__price{% if current_variant.compare_at_price > current_variant.price %} on-sale{% endif %}"
+    >
+        {%- unless product.empty? -%}
+            {{ current_variant.price | money }}
+        {%- else -%}
+            {{ 1999 | money }}
+        {%- endunless -%}
+    </span>
+
+    <div style="display:none;" id="counter">1</div>
+   
+
+  {% else %}
+            <span
+              data-product-price
+              class="product__price{% if current_variant.compare_at_price > current_variant.price %} on-sale{% endif %}"
+            >
+              
+              {%- unless product.empty? -%}
+                {{ current_variant.price | money }}
+              {%- else -%}
+                {{ 1999 | money }}
+              {%- endunless -%}
+            </span>
+  {% endif %}
+                      {%- endif -%}
+<!-- change price with quantity -->
+{% if template == "product.quantity-price" %}
+   <span data-product-price-wrap class="{% if hide_sale_price %} hide{% endif %}">
+                        <span id="product-price-com" data-compare-price class="sajj product__price product__price--compare">
+                          {%- if current_variant.compare_at_price > current_variant.price -%}
+                            {{ current_variant.compare_at_price | money }}
+                          {%- endif -%}
+                        </span>
+                      </span>
+{% else %}
+  <span data-product-price-wrap class="{% if hide_sale_price %} hide{% endif %}">
+                        <span data-compare-price class="product__price product__price--compare">
+                          {%- if current_variant.compare_at_price > current_variant.price -%}
+                            {{ current_variant.compare_at_price | money }}
+                          {%- endif -%}
+                        </span>
+                      </span>
+  {% if template == 'product.secret-50' %}
+    <span class = "secret secret-version">SECRET 50</span>
+     <style>
+      .secret{
+          background: #ff0805;
+          color: #fff;
+          font-size: 12px !important;
+          padding: 3px 10px;
+          border-radius: 50px;
+          font-family: Roboto, sans-serif !important;
+          letter-spacing: normal;
+          position: relative;
+          top: -3px;
+        }
+    </style>
+  {% endif %}
+ {% endif %}      
+                      
+
+                      {%- if settings.product_save_amount -%}
+                        {%- if settings.product_save_type == 'dollar' -%}
+                          {%- capture saved_amount -%}{{ current_variant.compare_at_price | minus: current_variant.price | money }}{%- endcapture -%}
+                        {%- else -%}
+                          {%- capture saved_amount -%}{{ current_variant.compare_at_price | minus: current_variant.price | times: 100.0 | divided_by: current_variant.compare_at_price | round }}%{%- endcapture -%}
+                        {%- endif -%}
+                        <span data-save-price class="product__price-savings{% if hide_sale_price %} hide{% endif %}">
+                          {%- unless hide_sale_price -%}
+                            {{ 'products.general.save_html' | t: saved_amount: saved_amount }}
+                          {%- endunless -%}
+                        </span>
+                      {%- endif -%}
+                      {% if product.id == 10187743428907 or product.id == 10187750179115 %}
+                      <div class="price-sub-text">
+                        Only $0.08 per Floss/Brush!
+                      </div>
+                      <style>
+                        .price-sub-text {
+                          color: #379FFF;
+                          font-size: 15px;
+                          font-weight: 700;
+                        }
+                      </style>
+                    {% endif %}
+                    </div>
+
+ {% if product.id == 10202448396587 %}   
+  <style>
+
+button.upcart-product-quantity-minus.styles_button__.styles_quantityMinus__ {
+    pointer-events: none;
+}
+
+button.upcart-product-quantity-plus.styles_button__.styles_quantityPlus__ {
+    pointer-events: none;
+}
+  {% comment %} .device-card.active{
+      border: 3px solid #2b7ff2 !important;
+  } {% endcomment %}
+
+
+  body .vf-fixed.svelte-z9ew3v.svelte-z9ew3v {
+    display: none !important;
+}
+  .pricing-container .device-card {
+    letter-spacing: 0 !important;
+    margin-bottom: 0;
+}
+
+.pricing-container .device-card.active {
+    background: #379FFF0D;
+    border-color: #379FFF;
+}
+
+    .pricing-container {
+        width: 100%;
+        max-width: 1200px;
+    }
+
+    .pricing-container .devices {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+        align-items: flex-end;
+    }
+
+    .pricing-container .device-card {
+        flex: 1;
+        min-width: 135px;
+        max-width: 100%;
+        min-height:90px;
+        background: white;
+        border: 2px solid #d0d0d0;
+        border-radius: 8px;
+        padding: 8px;
+        display: flex;
+        align-items: center;
+        text-align: left;
+        position: relative;
+        transition: all 0.3s ease;
+        gap: 6px;
+        width: 100%;
+    }
+
+    .pricing-container .device-card:hover {
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    }
+
+    .pricing-container .device-card input[type="radio"] {
+        width: 14px;
+        height: 14px;
+        cursor: pointer;
+        accent-color: #999;
+        flex-shrink: 0;
+        margin-right: 0;
+    }
+
+    .pricing-container .device-card input[type="radio"]:checked {
+        accent-color: #2b7ff2;
+    }
+
+    .pricing-container .device-title {
+        font-size: 14px;
+        font-weight: 600;
+        color: #1a1a1a;
+        margin-bottom: 2px;
+    }
+
+    .pricing-container .device-price-row {
+        display: flex;
+        align-items: baseline;
+        gap: 10px;
+    }
+
+    .pricing-container .price {
+        font-size: 16px;
+        font-weight: 700;
+        color: #000;
+    }
+
+    .pricing-container .discount {
+        font-size: 10px;
+        font-weight: 700;
+        color: #2b9eff;
+        background: #e8f4ff;
+        padding: 2px 4px;
+        border-radius: 4px;
+        white-space: nowrap;
+    }
+
+    .pricing-container .device-subtext {
+        font-size: 11px;
+        color: #999;
+        margin-top: 4px;
+    }
+
+    .pricing-container .badge-header {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        width: 100%;
+        height: 16px;
+        border-radius: 4px 4px 0 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 11px;
+        font-weight: 700;
+        color: white;
+        letter-spacing: 1px;
+        overflow: hidden;
+    }
+
+    .pricing-container .device-card.popular {
+        padding-top: 20px;
+    }
+
+    .pricing-container .device-card.popular .badge-header {
+        background: #1a1a1a;
+    }
+
+    .pricing-container .device-card.best-value {
+        {% comment %} border: 3px solid #2b7ff2; {% endcomment %}
+        padding-top: 20px;
+    }
+
+    .pricing-container .device-card.best-value .badge-header {
+        background: #2b7ff2;
+    }
+
+    @media (max-width: 768px) {
+        .pricing-container .devices {
+            gap: 16px;
+            flex-direction: column;
+            align-items: stretch;
+        }
+
+        .pricing-container .device-card {
+            min-width: 100%;
+            max-width: 100%;
+        }
+    }
+
+    @media (max-width: 480px) {
+        body {
+            padding: 20px 12px;
+        }
+
+        .pricing-container .device-card {
+            padding: 20px;
+        }
+
+        .pricing-container .price {
+            font-size: 28px;
+        }
+
+        .pricing-container .device-title {
+            font-size: 16px;
+        }
+    }
+</style>
+<div class="pricing-container">
+    <div class="devices">
+        <label class="device-card active">
+            <input type="radio" id="device1" value="1" name="bundle" checked>
+            <div>
+                <div class="device-title">1 SET</div>
+                <div class="device-price-row">
+                    <span class="price">$29</span>
+                    <span class="discount">42% OFF</span>
+                </div>
+            </div>
+        </label>
+
+        <label class="device-card popular">
+            <div class="badge-header">MOST POPULAR</div>
+            <input type="radio" id="device2" value="2" name="bundle">
+            <div>
+                <div class="device-title">Buy 2 get 1 free</div>
+                <div class="device-price-row">
+                    <span class="price">$58</span>
+                    <span class="device-subtext">$20/each</span>
+                    <span class="device-subtext" style="text-transform: none; display:none;" >(Buy 2 get 1 free)</span>
+                </div>
+                
+                <div class="device-subtext"> <del>$150</del> <span class="discount">61% OFF</span> </div>
+            </div>
+        </label>
+
+        <label class="device-card best-value">
+            <div class="badge-header">BEST VALUE</div>
+            <input type="radio" id="device3" value="3" name="bundle" >
+            <div>
+                <div class="device-title">Buy 3 get 2 free</div>
+                <div class="device-price-row">
+                    <span class="price">$87</span>
+                    <span class="device-subtext">$18/each</span>
+                     <span class="device-subtext" style="text-transform: none; display:none;" >(Buy 3 get 2 free)</span>
+                    
+                </div>
+                <div class="device-subtext"> <del>$250</del> <span class="discount">65% OFF</span> </div>
+            </div>
+        </label>
+    </div>
+</div>
+
+<script>
+(function () {
+  function initOfferTimers() {
+    document.querySelectorAll('[data-offer-timer]').forEach(function (timer) {
+      if (timer.dataset.timerInitialized === 'true') return;
+      timer.dataset.timerInitialized = 'true';
+
+      var minutes = parseInt(timer.dataset.countdownMinutes || '60', 10);
+      var endTime = Date.now() + minutes * 60 * 1000;
+      var hoursEl = timer.querySelector('.js-hours');
+      var minutesEl = timer.querySelector('.js-minutes');
+      var secondsEl = timer.querySelector('.js-seconds');
+
+      function updateCountdown() {
+        var distance = endTime - Date.now();
+        if (distance < 0) distance = 0;
+
+        var hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+        var mins = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+        var secs = Math.floor((distance % (1000 * 60)) / 1000);
+
+        if (hoursEl) hoursEl.textContent = String(hours).padStart(2, '0');
+        if (minutesEl) minutesEl.textContent = String(mins).padStart(2, '0');
+        if (secondsEl) secondsEl.textContent = String(secs).padStart(2, '0');
+      }
+
+      updateCountdown();
+      setInterval(updateCountdown, 1000);
+    });
+  }
+
+  document.addEventListener('DOMContentLoaded', initOfferTimers);
+  document.addEventListener('shopify:section:load', initOfferTimers);
+})();
+</script>
+
+<script id="ProductJson" type="application/json">
+  {{ product | json }}
+</script>
+<script>
+$(document).ready(function(){
+  // 🔹 Delay before running on-load code
+  setTimeout(function(){
+    $('.product-block.ccccc').html();
+    let val = $('input[name="bundle"]:checked').val();
+    console.log("On load (after delay):", val);
+       var qty = val;
+      updateQuantity(qty);
+      updateImage(qty);
+      updateVariant(qty);
+    
+          $('input[name="bundle"]').closest('label').removeClass('active'); // remove from all
+  $(this).closest('label').addClass('active'); // add to selected one
+  }, 1000); // 1000 = 1 second delay
+  // 🔹 Run instantly on change
+  $('input[name="bundle"]').on('change', function(){
+
+      $('input[name="bundle"]').closest('label').removeClass('active'); // remove from all
+  $(this).closest('label').addClass('active'); // add to selected one
+    console.log("On change:", $(this).val());
+    var qty = $(this).val();
+      updateQuantity(qty);
+      updateImage(qty);
+      updateVariant(qty);
+    {% comment %} alert($(this).val()); {% endcomment %}
+  });
+
+  let lastQty = null;
+
+  function updateQuantity(qty) {
+    const $input = $('.product__quantity input');
+    if ($input.length) {
+      if(qty==2){
+        $input.val(3).trigger('change');
+      }else if(qty==3){
+      $input.val(5).trigger('change');
+      }else if(qty==1){
+      $input.val(qty).trigger('change');
+      }
+      
+    }
+  }
+const productData = JSON.parse(document.getElementById('ProductJson').textContent);
+      
+  function updateImage(qty) {
+    const $offerImage = $('.pur-imp').first();
+    const uploadedImage = $offerImage.attr('data-image-' + qty);
+
+    if (uploadedImage) {
+      $offerImage.attr('src', uploadedImage);
+    }
+
+    const $timer = $('[data-offer-timer]').first();
+    const timerDiscount = $timer.attr('data-discount-' + qty);
+    const timerLabel = $timer.attr('data-label') || 'offer ends in:';
+    const timerMessage = $timer.attr('data-message') || 'Sale Ending Soon! Order Now & Get';
+
+    if (timerDiscount) {
+      $('.are-imt').text(timerDiscount + ' ' + timerLabel);
+      $('#ak-timer-message').text(timerMessage + ' ' + timerDiscount + ' Off');
+    }
+
+    if (uploadedImage) {
+      return;
+    }
+
+    //alert(productData.id);
+    if(productData.id == '10180409950507' ||productData.id == '10055270826283' || productData.id == 10335316443435 || productData.id == 10345795649835 || productData.id == 10317552222507 ||  productData.id == '10184290697515' || productData.id == 10174473470251 || productData.id == 10297435717931 || productData.id == 10316429918507 || productData.id == 10290305499435 || productData.id == 10292260110635 || productData.id == '10186292691243'){
+      const imageMap = {
+      1: 'https://cdn.shopify.com/s/files/1/0735/4672/7723/files/12-12-stacks1.jpg?v=1765571859',
+      2: 'https://cdn.shopify.com/s/files/1/0735/4672/7723/files/12-12-stacks2.jpg?v=1765572084',
+      3: 'https://cdn.shopify.com/s/files/1/0735/4672/7723/files/12-12-stacks3.jpg?v=1765572083',
+      4: 'https://cdn.shopify.com/s/files/1/0735/4672/7723/files/07-15-pdp-bundle-stack-4.jpg?v=1753041421',
+      5: 'https://cdn.shopify.com/s/files/1/0735/4672/7723/files/07-15-pdp-bundle-stack-5.jpg?v=1753041431',
+      6: 'https://cdn.shopify.com/s/files/1/0735/4672/7723/files/07-15-pdp-bundle-stack-6.jpg?v=1753041495',
+    };
+
+  if (imageMap[qty]) {
+      $('.pur-imp').attr('src', imageMap[qty]);
+    }
+      
+      } else if (productData.id == 10317529153835 || productData.id == 10317608485163) {
+      const imageMap = {
+      1: 'https://cdn.shopify.com/s/files/1/0735/4672/7723/files/1x_offer_stack_img.png?v=1774372561',
+      2: 'https://cdn.shopify.com/s/files/1/0735/4672/7723/files/03-18-offer-stack-2_68144b83-209b-4089-8a94-027506caa79a.jpg?v=1774372561',
+      3: 'https://cdn.shopify.com/s/files/1/0735/4672/7723/files/03-18-offer-stack-3_b6c240fc-ca04-4ef6-8689-3aa134f51d3c.jpg?v=1774372561',
+      4: 'https://cdn.shopify.com/s/files/1/0735/4672/7723/files/07-15-pdp-bundle-stack-4.jpg?v=1753041421',
+      5: 'https://cdn.shopify.com/s/files/1/0735/4672/7723/files/07-15-pdp-bundle-stack-5.jpg?v=1753041431',
+      6: 'https://cdn.shopify.com/s/files/1/0735/4672/7723/files/07-15-pdp-bundle-stack-6.jpg?v=1753041495',
+    };
+
+  if (imageMap[qty]) {
+      $('.pur-imp').attr('src', imageMap[qty]);
+    }
+      
+      } else {
+                const imageMap = {
+      1: 'https://cdn.shopify.com/s/files/1/0735/4672/7723/files/12-19-tws-bundlesstack.jpg?v=1766406149',
+      2: 'https://cdn.shopify.com/s/files/1/0735/4672/7723/files/12-19-tws-bundlesstack-3_1.jpg?v=1767902445',
+      3: 'https://cdn.shopify.com/s/files/1/0735/4672/7723/files/12-19-tws-bundlesstack-5_1.jpg?v=1767902444',
+      4: 'https://cdn.shopify.com/s/files/1/0735/4672/7723/files/07-15-pdp-bundle-stack-4.jpg?v=1753041421',
+      5: 'https://cdn.shopify.com/s/files/1/0735/4672/7723/files/07-15-pdp-bundle-stack-5.jpg?v=1753041431',
+      6: 'https://cdn.shopify.com/s/files/1/0735/4672/7723/files/07-15-pdp-bundle-stack-6.jpg?v=1753041495',
+    };
+  if (imageMap[qty]) {
+      $('.pur-imp').attr('src', imageMap[qty]);
+    }
+      
+      }
+
+    const priceMap = {
+      1: '$29.00',
+      2: '$58.00',
+      3: '$87.00',
+      4: '$276.00',
+      5: '$325.00',
+      6: '$354.00',
+    };
+    const discountText = {
+      1: '42% offer ends in:',
+      2: '61% offer ends in:',
+      3: '65% offer ends in:',
+    };
+        const discountText2 = {
+      1: 'Sale Ending Soon! Order Now & Get 42% Off',
+      2: 'Sale Ending Soon! Order Now & Get 61% Off',
+      3: 'Sale Ending Soon! Order Now & Get 65% Off',
+    };
+
+        const priceMapcross = {
+      1: '$50.00',
+      2: '$150.00',
+      3: '$250.00',
+      4: '$800.00',
+      5: '$1000.00',
+      6: '$1200.00',
+    };
+
+  
+
+    if (priceMap[qty]) {
+      $('.product__price.on-sale span').text(priceMap[qty]);
+      $('.product__price.product__price--compare .money').text(priceMapcross[qty]);
+      $('.sProductCompareOrg .money').text(priceMap[qty]);
+      $('.sProductCompare .money').text(priceMapcross[qty]);
+      
+    }
+    if (discountText[qty]) {
+    $('.are-imt').text(discountText[qty]);
+    }
+       if (discountText2[qty]) {
+    $('#ak-timer-message').text(discountText2[qty]);
+    }
+    
+  }
+
+function updateVariant(qty) {
+  const $select = $('select[name="id"]');
+  if ($select.length) {
+            if(qty==1){
+          document.querySelector('[data-index="0"] a').click();
+        }else if(qty==2){
+          document.querySelector('[data-index="6"] a').click();
+        }else if(qty==3){
+          document.querySelector('[data-index="7"] a').click();
+        }
+    const index = qty - 1;
+    const $option = $select.find('option').eq(index);
+
+    if ($option.length) {
+      const variantId = parseInt($option.val());
+      $select.val(variantId).trigger('change');
+      
+      const productData = JSON.parse(document.getElementById('ProductJson').textContent);
+      console.log(productData.id);
+      const variant = productData.variants.find(v => v.id === variantId);
+    
+      if (variant && variant.featured_image) {
+        const imageUrl = variant.featured_image.src;
+ 
+        // ✅ Update main product image (your current HTML structure)
+        const $img = $('.product-image-main img');
+
+ console.log('cccccccc',$img);
+
+
+        {% comment %} $img.attr('src', imageUrl);
+        $img.attr('data-photoswipe-src', imageUrl);
+        $img.attr('srcset', '');
+        $img.attr('data-srcset', ''); {% endcomment %}
+      }
+    }
+  }
+}
+
+});
+</script>
+ {% endif %}
+
+ {% comment %} Offer V1 isolated device selector. Always render here because this snippet is only used by the V1 offer template. {% endcomment %}
+{% if true %}
+  <script>
+ 
+    setTimeout(function () {
+  $('.guarantee-badge img').attr(
+    'src',
+    'https://cdn.shopify.com/s/files/1/0735/4672/7723/files/IMG_6902.png?v=1762453714'
+  );
+  $('.guarantee-text h2').text('90-Day Money-Back Guarantee')
+   $('.guarantee-badge h2').text('90-Day Money-Back Guarantee')
+
+}, 2000); // 2000ms = 2 seconds
+
+  </script>
+  
+<style>
+
+button.upcart-product-quantity-minus.styles_button__.styles_quantityMinus__ {
+    pointer-events: none;
+}
+
+button.upcart-product-quantity-plus.styles_button__.styles_quantityPlus__ {
+    pointer-events: none;
+}
+  {% comment %} .device-card.active{
+      border: 3px solid #2b7ff2 !important;
+  } {% endcomment %}
+
+
+  body .vf-fixed.svelte-z9ew3v.svelte-z9ew3v {
+    display: none !important;
+}
+  .pricing-container .device-card {
+    letter-spacing: 0 !important;
+    margin-bottom: 0;
+}
+
+.pricing-container .device-card.active {
+    background: #379FFF0D;
+    border-color: #379FFF;
+}
+
+    .pricing-container {
+        width: 100%;
+        max-width: 1200px;
+    }
+
+    .pricing-container .devices {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+        align-items: flex-end;
+    }
+
+    .pricing-container .device-card {
+        flex: 1;
+        min-width: 135px;
+        max-width: 100%;
+        min-height:80px;
+        background: white;
+        border: 2px solid #d0d0d0;
+        border-radius: 8px;
+        padding: 8px;
+        display: flex;
+        align-items: center;
+        text-align: left;
+        position: relative;
+        transition: all 0.3s ease;
+        gap: 6px;
+        width: 100%;
+    }
+
+    .pricing-container .device-card:hover {
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    }
+
+    .pricing-container .device-card input[type="radio"] {
+        width: 14px;
+        height: 14px;
+        cursor: pointer;
+        accent-color: #999;
+        flex-shrink: 0;
+        margin-right: 0;
+    }
+
+    .pricing-container .device-card input[type="radio"]:checked {
+        accent-color: #2b7ff2;
+    }
+
+    .pricing-container .device-title {
+        font-size: 14px;
+        font-weight: 600;
+        color: #1a1a1a;
+        margin-bottom: 2px;
+    }
+
+    .pricing-container .device-price-row {
+        display: flex;
+        align-items: baseline;
+        gap: 10px;
+    }
+
+    .pricing-container .price {
+        font-size: 16px;
+        font-weight: 700;
+        color: #000;
+    }
+
+    .pricing-container .discount {
+        font-size: 10px;
+        font-weight: 700;
+        color: #2b9eff;
+        background: #e8f4ff;
+        padding: 2px 4px;
+        border-radius: 4px;
+        white-space: nowrap;
+    }
+
+    .pricing-container .device-subtext {
+        font-size: 11px;
+        color: #999;
+        margin-top: 4px;
+    }
+
+    .pricing-container .badge-header {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        width: 100%;
+        height: 16px;
+        border-radius: 4px 4px 0 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 11px;
+        font-weight: 700;
+        color: white;
+        letter-spacing: 1px;
+        overflow: hidden;
+    }
+
+    .pricing-container .device-card.popular {
+        padding-top: 20px;
+    }
+
+    .pricing-container .device-card.popular .badge-header {
+        background: #1a1a1a;
+    }
+
+    .pricing-container .device-card.best-value {
+        {% comment %} border: 3px solid #2b7ff2; {% endcomment %}
+        padding-top: 20px;
+    }
+
+    .pricing-container .device-card.best-value .badge-header {
+        background: #2b7ff2;
+    }
+
+    @media (max-width: 768px) {
+        .pricing-container .devices {
+            gap: 16px;
+            flex-direction: column;
+            align-items: stretch;
+        }
+
+        .pricing-container .device-card {
+            min-width: 100%;
+            max-width: 100%;
+        }
+    }
+
+    @media (max-width: 480px) {
+        body {
+            padding: 20px 12px;
+        }
+
+        .pricing-container .device-card {
+            padding: 20px;
+        }
+
+        .pricing-container .price {
+            font-size: 28px;
+        }
+
+        .pricing-container .device-title {
+            font-size: 16px;
+        }
+    }
+</style>
+{% if product.id != 10202448396587 %}
+
+
+<div class="pricing-container">
+    <div class="devices">
+        <label class="device-card {% unless product.id == 10297435717931 or product.id == 10316429918507 or product.id == 10317529153835 or product.id == 10317552222507 or product.id == 10317608485163 %} active {% endunless %}">
+            <input type="radio" id="device1" value="1" name="bundle" {% unless product.id == 10297435717931 or product.id == 10316429918507 or product.id == 10317529153835 or product.id == 10317552222507 or product.id == 10317608485163 %} checked {% endunless %}>
+            {% if product.id == 10249944400171 %}
+              <div class="device-card-content">
+                  <div class="device-title">
+                    Buy 1
+                  </div>
+                  <div class="device-price-row">
+                      <span class="price">$89</span>
+                      <span class="discount">$200</span>
+                      <div class="device-subtext">$200</div>
+                  </div>
+              </div>
+            {% else %}
+              <div class="device-card-content">
+                  <div class="device-title">
+                    1 DEVICE
+                  </div>
+                  <div class="device-price-row">
+                      <span class="price">$89</span>
+                      <span class="discount">55% OFF</span>
+                  </div>
+              </div>
+            {% endif %}
+        </label>
+
+        <label class="device-card popular {% if product.id == 10297435717931 or product.id == 10316429918507 or product.id == 10317529153835 or product.id == 10317552222507 or product.id == 10317608485163 %}active{% endif %}">
+            <div class="badge-header">MOST POPULAR</div>
+            <input type="radio" id="device2" value="2" name="bundle" {% if product.id == 10297435717931 or product.id == 10316429918507 or product.id == 10317529153835 or product.id == 10317552222507 or product.id == 10317608485163 %}checked{% endif %}>
+            <div class="device-card-content">
+                <div class="device-title">
+                  {% if product.id == 10249944400171 %}
+                    BUY 1 - GET 50% OFF
+                    {% comment %} <span class="discount">70% OFF</span> {% endcomment %}
+                  {% else %}
+                    2 DEVICES
+                  {% endif %}
+                </div>
+                <div class="device-price-row">
+                    {% if product.id == 10249944400171 %}
+                      <span class="price">$67.50</span>
+                    {% else %}
+                    <span class="price">$118</span>
+                    {% endif %}
+                    <span class="discount">70% OFF</span>
+                    {% if product.id == 10249944400171 %}
+                      <div class="device-subtext">$135 total</div>
+                    {% endif %}
+                </div>
+                <div class="device-subtext">($59 per flosser)</div>
+            </div>
+        </label>
+
+        <label class="device-card best-value">
+            <div class="badge-header">BEST VALUE</div>
+            <input type="radio" id="device3" value="3" name="bundle" >
+            <div class="device-card-content">
+                <div class="device-title">
+                  {% if product.id == 10249944400171 %}
+                    Buy 2 - Get 1 FREE
+                    <span class="discount">73% OFF</span>
+                  {% else %}
+                    3 DEVICES
+                  {% endif %}
+                </div>
+                <div class="device-price-row">
+                  {% if product.id == 10249944400171 %}
+                    <span class="price">$60</span>
+                    <span class="discount">73% OFF</span>
+                    
+                      <div class="device-subtext">$180 total</div>
+                    {% else %}
+                      <span class="price">$162</span>
+                      <span class="discount">73% OFF</span>
+                    {% endif %}
+                </div>
+                <div class="device-subtext">($54 per flosser)</div>
+            </div>
+        </label>
+
+        {% if product.id == 10249944400171 %}
+          <label class="device-card disabled">
+              <input type="radio" id="device4" value="1" name="bundle">
+              <div class="device-card-content">
+                  <div class="device-title">
+                    Buy 3 - get 2 Free
+                  </div>
+                  <div class="device-price-row">
+                      {% comment %} <span class="price">$89</span>
+                      <span class="discount">55% OFF</span> {% endcomment %}
+                      <span class="soldout-tag">sold out</span>
+                  </div>
+              </div>
+          </label>
+        {% endif %}
+
+    </div>
+</div>
+  {% endif %}
+
+
+
+{% comment %} BUNDLE STYLE UPDATE {% endcomment %}
+{% if product.id == 10249944400171 %}
+{% style %}
+.pricing-container .devices {
+    flex-direction: column;
+    gap: 17px;
+}
+.pricing-container .device-price-row + .device-subtext {
+    display: none;
+}
+.pricing-container .device-price-row span.discount {
+    display: none;
+}
+.pricing-container .device-card {
+    border: 1px solid #8C8B8B;
+    border-radius: 4px;
+    padding: 17px 24px !important;
+    min-height: 70px;
+    cursor: pointer;
+}
+.pricing-container .device-card .device-card-content {
+    flex: 1;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-left: 8px;
+    gap: 10px;
+}
+.pricing-container .device-price-row {
+    flex-direction: column;
+    gap: 0px;
+    align-items: flex-end;
+}
+.pricing-container .device-subtext {
+    margin-top: 0px;
+    text-transform: lowercase;
+}
+.pricing-container .badge-header {
+    max-width: 160px;
+    border-radius: 4px;
+    left: 50%;
+    transform: translateX(-50%);
+    top: -9px;
+    font-size: 11px;
+    line-height: 1.1;
+}
+.pricing-container .device-title {
+    margin-bottom: 0px;
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    font-size: 16px;
+    font-weight: 700;
+}
+.pricing-container .device-title .discount {
+    background: #DCFCE7;
+    color: #037725;
+}
+.pricing-container .device-card.disabled {
+    pointer-events: none;
+    background: #F9FAFB;
+    opacity: 0.6;
+}
+.pricing-container .device-card .soldout-tag {
+    background: #D8D8D8;
+    border-radius: 4px;
+    padding: 4px 8px;
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1;
+    text-transform: uppercase;
+}
+@media screen and (max-width:767px){
+  .pricing-container .device-card {
+      padding: 10px 15px !important;
+  }
+  .pricing-container .price {
+      font-size: 18px;
+  }
+  .pricing-container .device-title {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0px;
+  }
+}
+{% endstyle %}
+{% endif %}
+
+
+
+
+<script id="ProductJson" type="application/json">
+  {{ product | json }}
+</script>
+<script>
+$(document).ready(function(){
+  // 🔹 Delay before running on-load code
+  setTimeout(function(){
+    let val = $('input[name="bundle"]:checked').val();
+    console.log("On load (after delay):", val);
+       var qty = val;
+      updateQuantity(qty);
+      updateImage(qty);
+      updateVariant(qty);
+    
+          //$('input[name="bundle"]').closest('label').removeClass('active'); // remove from all
+  $(this).closest('label').addClass('active'); // add to selected one
+  }, 1000); // 1000 = 1 second delay
+  // 🔹 Run instantly on change
+  $('input[name="bundle"]').on('change', function(){
+      $('input[name="bundle"]').closest('label').removeClass('active'); // remove from all
+  $(this).closest('label').addClass('active'); // add to selected one
+    console.log("On change:", $(this).val());
+    var qty = $(this).val();
+      updateQuantity(qty);
+      updateImage(qty);
+      updateVariant(qty);
+    {% comment %} alert($(this).val()); {% endcomment %}
+  });
+
+  let lastQty = null;
+
+  function updateQuantity(qty) {
+    const $input = $('.product__quantity input');
+    if ($input.length) {
+      
+      $input.val(qty).trigger('change');
+    }
+  }
+const productData = JSON.parse(document.getElementById('ProductJson').textContent);
+      
+  function updateImage(qty) {
+
+    let priceMap;
+    const productId = String(productData.id);
+
+
+    if (productId === '10249944400171') {
+      priceMap = {
+        1: '$89.00',
+        2: '$135.00',
+        3: '$180.00',
+        4: '$276.00',
+        5: '$325.00',
+        6: '$354.00',
+      };
+    } else {
+      priceMap = {
+        1: '$89.00',
+        2: '$118.00',
+        3: '$162.00',
+        4: '$276.00',
+        5: '$325.00',
+        6: '$354.00',
+      };
+    }
+
+    const discountText = {
+      1: '55% offer ends in:',
+      2: '70% offer ends in:',
+      3: '73% offer ends in:',
+    };
+        const discountText2 = {
+      1: 'Sale Ending Soon! Order Now & Get 55% Off',
+      2: 'Sale Ending Soon! Order Now & Get 70% Off',
+      3: 'Sale Ending Soon! Order Now & Get 73% Off',
+    };
+
+        const priceMapcross = {
+      1: '$200.00',
+      2: '$400.00',
+      3: '$600.00',
+      4: '$800.00',
+      5: '$1000.00',
+      6: '$1200.00',
+    };
+
+  
+
+    if (priceMap[qty]) {
+      $('.product__price.on-sale span').text(priceMap[qty]);
+      $('.product__price.product__price--compare .money').text(priceMapcross[qty]);
+      $('.sProductCompareOrg .money').text(priceMap[qty]);
+      $('.sProductCompare .money').text(priceMapcross[qty]);
+      
+    }
+    if (discountText[qty]) {
+    $('.are-imt').text(discountText[qty]);
+    }
+       if (discountText2[qty]) {
+    $('#ak-timer-message').text(discountText2[qty]);
+    }
+    
+  }
+
+function updateVariant(qty) {
+  const $select = $('select[name="id"]');
+  if (!$select.length) return;
+
+  // Offer V1 uses three normal Shopify variants in order:
+  // 1 Device, 2 Devices, 3 Devices.
+  // This avoids hardcoded product IDs and brittle data-index gallery clicks.
+  const index = Number(qty) - 1;
+  const $option = $select.find('option').eq(index);
+
+  if ($option.length) {
+    const variantId = parseInt($option.val(), 10);
+    $select.val(variantId).trigger('change');
+
+    const productData = JSON.parse(document.getElementById('ProductJson').textContent);
+    const variant = productData.variants.find(v => Number(v.id) === Number(variantId));
+
+    if (variant) {
+      console.log('[Offer V1] Selected variant:', variant.title, variant.id);
+    }
+  }
+}
+
+});
+</script>
+{% endif %}
+   {% if product.id == 10033235132715 %}
+
+
+   
+     <div class="bundle-question-box">
+       <h3 class="bundle-question2">BUNDLE &amp; SAVE</h3>
+  <h3 class="bundle-question">How many family members?</h3>
+  <div class="family-size-options">
+    <button data-count="1" class="active">1</button>
+    <button data-count="2">2</button>
+    <button data-count="3">3</button>
+    <button data-count="4">4</button>
+    <button data-count="5">5</button>
+    <button data-count="6" >6</button>
+  </div>
+
+  <input type="hidden" id="familyQuantity" name="quantity" value="6">
+</div>
+<style>
+  /* .product-block.product-block--price {
+    display: none;
+} */
+  .custom-price {
+    padding-bottom: 10px;
+}
+  
+  h3.bundle-question {
+    text-transform: capitalize;
+}
+
+h3.bundle-question2 {
+    color: #379fff;
+}
+  .bundle-question-box {
+  text-align: center;
+  padding: 20px;
+  background-color: #e3f2fd;
+  border-radius: 12px;
+  max-width: 500px;
+  margin: 0 auto;
+}
+
+.bundle-question {
+  font-size: 1.2rem;
+  font-weight: bold;
+  margin-bottom: 12px;
+}
+
+.family-size-options {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+}
+
+.family-size-options button {
+  padding: 10px 18px;
+  font-weight: bold;
+  border: 2px solid #2196f3;
+  border-radius: 8px;
+  background: white;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.family-size-options button.active {
+  background-color: #2196f3;
+  color: white;
+  box-shadow: 0 0 0 2px #1976d2 inset;
+}
+
+  </style>
+   
+   <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script id="ProductJson" type="application/json">
+  {{ product | json }}
+</script>
+<script>
+$(document).ready(function () {
+  let lastQty = null;
+
+  function updateQuantity(qty) {
+    const $input = $('.product__quantity input');
+    if ($input.length) {
+      $input.val(qty).trigger('change');
+    }
+  }
+
+  function updateImage(qty) {
+    const imageMap = {
+      1: 'https://cdn.shopify.com/s/files/1/0735/4672/7723/files/07-15-pdp-bundle-stack-1_1.jpg?v=1753042103',
+      2: 'https://cdn.shopify.com/s/files/1/0735/4672/7723/files/07-15-pdp-bundle-stack-2.jpg?v=1753041374',
+      3: 'https://cdn.shopify.com/s/files/1/0735/4672/7723/files/07-15-pdp-bundle-stack-3.jpg?v=1753041412',
+      4: 'https://cdn.shopify.com/s/files/1/0735/4672/7723/files/07-15-pdp-bundle-stack-4.jpg?v=1753041421',
+      5: 'https://cdn.shopify.com/s/files/1/0735/4672/7723/files/07-15-pdp-bundle-stack-5.jpg?v=1753041431',
+      6: 'https://cdn.shopify.com/s/files/1/0735/4672/7723/files/07-15-pdp-bundle-stack-6.jpg?v=1753041495',
+    };
+
+    const priceMap = {
+      1: '$89.00',
+      2: '$158.00',
+      3: '$225.00',
+      4: '$276.00',
+      5: '$325.00',
+      6: '$354.00',
+    };
+
+        const priceMapcross = {
+      1: '$200.00',
+      2: '$400.00',
+      3: '$600.00',
+      4: '$800.00',
+      5: '$1000.00',
+      6: '$1200.00',
+    };
+
+    if (imageMap[qty]) {
+      $('.pur-imp').attr('src', imageMap[qty]);
+    }
+
+    if (priceMap[qty]) {
+      $('.product__price.on-sale span').text(priceMap[qty]);
+      $('.product__price.product__price--compare .money').text(priceMapcross[qty]);
+      $('.sProductCompareOrg .money').text(priceMap[qty]);
+      $('.sProductCompare .money').text(priceMapcross[qty]);
+      
+    }
+  }
+
+function updateVariant(qty) {
+  const $select = $('select[name="id"]');
+  if ($select.length) {
+    const index = qty - 1;
+    const $option = $select.find('option').eq(index);
+
+    if ($option.length) {
+      const variantId = parseInt($option.val());
+      $select.val(variantId).trigger('change');
+
+      const productData = JSON.parse(document.getElementById('ProductJson').textContent);
+      const variant = productData.variants.find(v => v.id === variantId);
+
+      if (variant && variant.featured_image) {
+        const imageUrl = variant.featured_image.src;
+
+        // ✅ Update main product image (your current HTML structure)
+        const $img = $('.product-image-main img');
+
+        $img.attr('src', imageUrl);
+        $img.attr('data-photoswipe-src', imageUrl);
+        $img.attr('srcset', '');
+        $img.attr('data-srcset', '');
+      }
+    }
+  }
+}
+
+
+
+  // ✅ Event: Family button click
+  $('.family-size-options').on('click', 'button', function () {
+    $('.family-size-options button').removeClass('active');
+    $(this).addClass('active');
+
+    const qty = $(this).data('count');
+    if (qty !== lastQty) {
+      lastQty = qty;
+      updateQuantity(qty);
+      updateImage(qty);
+      updateVariant(qty);
+    }
+  });
+
+  // ✅ Event: On variant <select> manually changed
+  $('select[name="id"]').on('change', function () {
+    const selectedIndex = $(this).prop('selectedIndex');
+    const qty = selectedIndex + 1;
+    if (qty !== lastQty) {
+      lastQty = qty;
+      updateQuantity(qty);
+      updateImage(qty);
+    }
+  });
+
+  // ✅ Initial Load (default button active)
+  const activeBtn = $('.family-size-options button.active');
+  if (activeBtn.length) {
+    const qty = activeBtn.data('count');
+    lastQty = qty;
+    updateQuantity(qty);
+    updateImage(qty);
+    updateVariant(qty);
+  }
+});
+</script>
+
+
+
+     {% endif %}
+
+{% if template == 'product.black-friday-bundles' %}
+   {% render 'black-friday-bundles-snippet' %}
+{% endif %}
+                  
+{% if template == 'product.black-friday-bundles-2' %}
+   {% render 'black-friday-bundles-2-snippet' %}
+{% endif %}
+                  
+{% if template == 'product.black-friday-bundles-3' %}
+   {% render 'black-friday-bundles-3-snippet' %}
+{% endif %}
+                  
+{% if template == 'product.black-friday-bundles-4' %}
+   {% render 'black-friday-bundles-4-snippet' %}
+{% endif %}
+                  
+{% if template == 'product.black-friday-bundles-5' %}
+   {% render 'black-friday-bundles-5-snippet' %}
+{% endif %}
+                  
+{% if template == 'product.black-friday-bundles-6' %}
+   {% render 'black-friday-bundles-6-snippet' %}
+{% endif %}
+                  
+{% if template == 'product.black-friday-bundles-7' %}
+   {% render 'black-friday-bundles-7-snippet' %}
+{% endif %}
+                  
+{% if template == 'product.black-friday-bundles-8' %}
+   {% render 'black-friday-bundles-8-snippet' %}
+{% endif %}
+                  
+{% if template == 'product.black-friday-bundles-9' %}
+   {% render 'black-friday-bundles-9-snippet' %}
+{% endif %}
+                  
+{% if template == 'product.black-friday-bundles-10' %}
+   {% render 'black-friday-bundles-10-snippet' %}
+{% endif %}
+
+{% if template == 'product.black-friday-bundles-11' %}
+   {% render 'black-friday-bundles-11-snippet' %}
+{% endif %}
+                  
+{% if template == 'product.black-friday-bundles-12' %}
+   {% render 'black-friday-bundles-12-snippet' %}
+{% endif %}
+                  
+{% if template == 'product.ilan-bundles' %}
+   {% render 'ilan-bundles-snippet' %}
+{% endif %}
+                  
+{% if template == 'product.ilan-bundles-2' %}
+   {% render 'ilan-bundles-snippet-2' %}
+{% endif %}
+
+{% if template == 'product.ilan-bundle2-new' %}
+  
+   {% render 'ilan-bundles-snippet-2-new' %}
+{% endif %}
+                  
+{% if template == 'product.ilan-bundles-3' %}
+   {% render 'ilan-bundles-snippet-3' %}
+{% endif %}
+                  
+{% if template == 'product.ilan-bundles-4' %}
+   {% render 'ilan-bundles-snippet-4' %}
+{% endif %}
+                  
+{% if template == 'product.ilan-bundles-5' %}
+   {% render 'ilan-bundles-snippet-5' %}
+{% endif %}
+                  
+{% if template == 'product.ilan-bundles-6' %}
+   {% render 'ilan-bundles-snippet-6' %}
+{% endif %}
+                   
+{% if template == 'product.ilan-bundles-7' %}
+   {% render 'ilan-bundles-snippet-7' %}
+{% endif %}
+                  
+{% if template == 'product.ilan-bundles-8' %}
+   {% render 'ilan-bundles-snippet-8' %}
+{% endif %}
+                  
+{% if template == 'product.ilan-bundles-9' %}
+   {% render 'ilan-bundles-snippet-9' %}
+{% endif %}
+                  
+{% if template == 'product.ilan-bundles-10' %}
+   {% render 'ilan-bundles-snippet-10' %}
+{% endif %}
+                  
+{% if template == 'product.puursmile-2-with-flossdro' %}
+   {% render 'flosseerdrop-bundle-2-snippet' %}
+{% endif %}
+                  
+{% if template == 'product.funnel-cro' %}
+   <!-- {% render 'funnel-cro-snippet' %} -->
+{% endif %}
+                  
+                  
+                  {%- when 'quantity_selector' -%}
+                    <div class="product-block" {{ block.shopify_attributes }}>
+                      <div class="product__quantity">
+                        {% assign qty_id = section_id | append: product.id %}
+                        <label for="Quantity-{{ qty_id }}">{{ 'products.product.quantity' | t }}</label>
+                        {%- render 'quantity-input', form_id: form_id, id: qty_id, qty: 1, min: 1 -%}
+                      </div>
+                    </div>
+
+
+                  
+                  {%- when 'size_chart' -%}
+                    {% if connect_to_sizechart == false %}
+                      {%- capture size_chart_title -%}
+                        {{ 'products.general.size_chart' | t }}<svg aria-hidden="true" focusable="false" role="presentation" class="icon icon-size-chart" viewBox="0 0 64 64"><defs><style>.a{fill:none;stroke:#000;stroke-width:2px}</style></defs><path class="a" d="M22.39 33.53c-7.46 0-13.5-3.9-13.5-8.72s6-8.72 13.5-8.72 13.5 3.9 13.5 8.72a12 12 0 0 1-.22 1.73"/><ellipse cx="22.39" cy="24.81" rx="3.28" ry="2.12"/><path class="a" d="M8.89 24.81V38.5c0 7.9 6.4 9.41 14.3 9.41h31.92V33.53H22.39M46.78 33.53v7.44M38.65 33.53v7.44M30.52 33.53v7.44M22.39 33.53v7.44"/></svg>
+                      {%- endcapture -%}
+
+                      <div class="size-chart__standalone" {{ block.shopify_attributes }}>
+                        {%- render 'tool-tip-trigger',
+                          title: size_chart_title,
+                          content: block.settings.size_chart.content,
+                          context: 'size-chart'
+                        -%}
+                        {% style %}
+                          tool-tip-trigger {
+                            text-transform: uppercase;
+                          }
+                        {% endstyle %}
+                      </div>
+                    {% endif %}
+                  {%- when 'variant_picker' -%}
+                    <div
+                      class="product-block vvvvvvvvv"
+                      {% if block.settings.product_dynamic_variants_enable %}
+                        data-dynamic-variants-enabled
+                      {% endif %}
+                      {{ block.shopify_attributes }}
+                    >
+                      {%- unless product.has_only_default_variant -%}
+                        {%- for option in product.options_with_values -%}
+                          {%- liquid
+                            if block.settings.color_swatches
+                              assign is_color = false
+                              assign color_option_index = 0
+                              assign swatch_trigger = 'products.general.color_swatch_trigger' | t | downcase
+                              assign color_option_index = forloop.index0
+                              assign downcased_option = option.name | downcase
+                              if downcased_option contains swatch_trigger
+                                assign is_color = true
+                              elsif swatch_trigger == 'color' and downcased_option contains 'colour'
+                                assign is_color = true
+                              endif
+                            endif
+                          -%}
+
+                          {%- if block.settings.picker_type == 'button' -%}
+                            {%- render 'variant-button',
+                              block: block,
+                              product: product,
+                              form_id: form_id,
+                              section_id: section_id,
+                              option: option,
+                              forloop: forloop,
+                              variant_labels: block.settings.variant_labels,
+                              is_color: is_color,
+                              color_option_index: color_option_index,
+                              connect_to_sizechart: connect_to_sizechart,
+                              sizechart_index: sizechart_index
+                            -%}
+                          {%- else -%}
+                            {%- render 'variant-dropdown',
+                              product: product,
+                              form_id: form_id,
+                              section_id: section_id,
+                              option: option,
+                              forloop: forloop,
+                              variant_labels: block.settings.variant_labels
+                            -%}
+                          {%- endif -%}
+                        {%- endfor -%}
+                      {%- endunless -%}
+                    </div>
+                  {%- when 'buy_buttons' -%} 
+<!-- for free gift -->
+{% if product.url contains  'puursmile-water-flosser-subscription' or product.url contains  'puursmile-water-flosser-non-subscription'  %}
+  <style>
+    .attach-gift {
+      background: #f8f8f8;
+      padding: 5px 15px;
+      border-radius: 10px;
+    }
+    .starter-gift{
+      display: flex;
+      align-items: center;
+      column-gap: 15px;
+    }
+    .attach-para{
+      font-weight: 700;
+      font-size: 30px;
+    }
+    .starter-gift img{
+      width: 80px;
+      border-radius: 10px;
+      border: 2px dashed #000000;
+    }
+    .starter-gift p{
+      font-weight: 700;
+      font-size: 25px;
+      margin: 0px;
+    }
+  </style>
+  <div class="attach-gift">
+    <p class="attach-para">Free Gift</p>
+    <div class="starter-gift">
+      <img src="https://cdn.shopify.com/s/files/1/0735/4672/7723/files/free_gift_subscription2.jpg?v=1723821491" >
+      <p>+</p>
+      <img src="https://cdn.shopify.com/s/files/1/0735/4672/7723/files/free_gift_subscription.jpg?v=1723821491" >
+      <p>+</p>
+      <img src="https://cdn.shopify.com/s/files/1/0735/4672/7723/files/gempages_492227510432433274-0ca34e36-f050-467b-8e30-1c668f30052f.jpg?v=1715189462" >
+    </div>
+  </div>
+{% endif %}
+                
+<!-- end for free gift -->                        
+                    <div class="product-block" {{ block.shopify_attributes }}>
+                      {%- unless product.empty? -%}
+                        <div class="product-block">
+                          {%- render 'product-form',
+                            form_id: form_id,
+                            product: product,
+                            show_dynamic_checkout: block.settings.show_dynamic_checkout,
+                            current_variant: current_variant
+                          -%}
+                        </div>
+                      {%- endunless -%}
+
+                      {% if section.settings.show_timer %}
+                        {% render 'custom-timer' %}
+                      {% endif %}
+
+                      {%- if block.settings.surface_pickup_enable -%}
+                        <div
+                          data-store-availability-holder
+                          data-product-name="{{ product.title | escape }}"
+                          data-base-url="{{ shop.url }}{{ routes.root_url }}"
+                        ></div>
+                      {%- endif -%}
+                    </div>
+                  {%- when 'sales_point' -%}
+                    {%- unless block.settings.text == blank -%}
+                      <div class="product-block product-block--sales-point" {{ block.shopify_attributes }}>
+                        <ul class="sales-points">
+                          <li class="sales-point">
+                            <span class="icon-and-text">
+                              {% case block.settings.icon %}
+                                {% when 'checkmark' %}
+                                  <svg
+                                    aria-hidden="true"
+                                    focusable="false"
+                                    role="presentation"
+                                    class="icon icon-circle-checkmark"
+                                    viewBox="0 0 64 64"
+                                  >
+                                    <defs><style>.a{fill:none;stroke:#000;stroke-width:2px}</style></defs><path class="a" d="M52.68 24.48A22 22 0 1 1 47 15.93M21 32l8.5 8.5L57 13"/>
+                                  </svg>
+                                {% when 'gift' %}
+                                  <svg
+                                    aria-hidden="true"
+                                    focusable="false"
+                                    role="presentation"
+                                    class="icon icon-gift"
+                                    viewBox="0 0 64 64"
+                                  >
+                                    <defs><style>.a{fill:none;stroke:#000;stroke-width:2px}</style></defs><path class="a" d="M9 20.23h46v8.68H9zM13.34 28.91h36.89v24.3H13.34zM27.82 20.66v32.98M35.91 20.88v32.98M20.52 11.43a3.73 3.73 0 0 0-.74 2.87 4.57 4.57 0 0 0 .8 2.27C22 18.09 25.15 20 32 20.23a12 12 0 0 0-2.43-7 7.52 7.52 0 0 0-5.66-3.12 4 4 0 0 0-3.39 1.32z"/><path class="a" d="M43.37 11.43a3.73 3.73 0 0 1 .74 2.87 4.48 4.48 0 0 1-.8 2.27c-1.42 1.52-4.57 3.41-11.42 3.66a12.08 12.08 0 0 1 2.43-7A7.56 7.56 0 0 1 40 10.14a4 4 0 0 1 3.37 1.29z"/>
+                                  </svg>
+                                {% when 'globe' %}
+                                  <svg
+                                    aria-hidden="true"
+                                    focusable="false"
+                                    role="presentation"
+                                    class="icon icon-globe"
+                                    viewBox="0 0 64 64"
+                                  >
+                                    <defs><style>.a{fill:none;stroke:#000;stroke-width:2px}</style></defs><circle class="a" cx="32" cy="32" r="22"/><path class="a" d="M13 21h38M10 32h44M13 43h38M32 10c-12 8-12 37 0 44M32 10c12 8 12 37 0 44"/>
+                                  </svg>
+                                {% when 'heart' %}
+                                  <svg
+                                    aria-hidden="true"
+                                    focusable="false"
+                                    role="presentation"
+                                    class="icon icon-heart"
+                                    viewBox="0 0 64 64"
+                                  >
+                                    <defs><style>.a{fill:none;stroke:#000;stroke-width:2px}</style></defs><path class="a" d="M51.27 15.05a13 13 0 0 0-18.44 0l-.83.83-.83-.83a13 13 0 0 0-18.44 18.44l.83.83L32 52.77l18.44-18.45.83-.83a13 13 0 0 0 0-18.44z"/>
+                                  </svg>
+                                {% when 'leaf' %}
+                                  <svg
+                                    aria-hidden="true"
+                                    focusable="false"
+                                    role="presentation"
+                                    class="icon icon-leaf"
+                                    viewBox="0 0 64 64"
+                                  >
+                                    <defs><style>.a{fill:none;stroke:#000;stroke-miterlimit:10;stroke-width:2px}</style></defs><path class="a" d="M52 11L13 50M35 13v15h16"/><path class="a" d="M52 11c6 24-16.72 47.29-33 32C7 22 29 10 52 11z"/>
+                                  </svg>
+                                {% when 'lock' %}
+                                  <svg
+                                    aria-hidden="true"
+                                    focusable="false"
+                                    role="presentation"
+                                    class="icon icon-lock"
+                                    viewBox="0 0 64 64"
+                                  >
+                                    <defs><style>.a{fill:none;stroke:#000;stroke-width:2px}</style></defs><path class="a" d="M19.45 23.6v-3.2c0-7 5.89-11.75 12.55-11.75 7.21 0 12.55 5.49 12.55 11.75v3.2M10 23.6h44v31.75H10zM32 37.47v7.47"/><circle class="a" cx="32" cy="35.87" r="1.6"/>
+                                  </svg>
+                                {% when 'package' %}
+                                  <svg
+                                    aria-hidden="true"
+                                    focusable="false"
+                                    role="presentation"
+                                    class="icon icon-package"
+                                    viewBox="0 0 64 64"
+                                  >
+                                    <defs><style>.a{fill:none;stroke:#000;stroke-width:2px}</style></defs><path class="a" d="M32 54.52L10 41.95v-19.9L32 9.48l22 12.57v19.9L32 54.52z"/><path class="a" d="M32 54.52v-19.9l22-12.57M32 34.62L10 22.05M41.7 15.02L21 28.33v8.38"/>
+                                  </svg>
+                                {% when 'phone' %}
+                                  <svg
+                                    aria-hidden="true"
+                                    focusable="false"
+                                    role="presentation"
+                                    class="icon icon-phone"
+                                    viewBox="0 0 64 64"
+                                  >
+                                    <defs><style>.a{fill:none;stroke:#000;stroke-width:2px}</style></defs><path class="a" d="M18.4 9.65l10.2 10.2-6.32 6.32c2.1 7 6.89 12.46 15.55 15.55l6.32-6.32 10.2 10.2-8.75 8.75C25.71 50.3 13.83 38.21 9.65 18.4z"/>
+                                  </svg>
+                                {% when 'ribbon' %}
+                                  <svg
+                                    aria-hidden="true"
+                                    focusable="false"
+                                    role="presentation"
+                                    class="icon icon-ribbon"
+                                    viewBox="0 0 64 64"
+                                  >
+                                    <defs><style>.a{fill:none;stroke:#000;stroke-width:2px}</style></defs><path class="a" d="M28.57 42.31l-8.36 13.07-2.6-7.17-7.61.65 8.35-13.07a17.05 17.05 0 0 0 8.12 5.94 17.3 17.3 0 0 0 1.74.5zM54 48.86l-7.61-.65-2.61 7.17-8.36-13.07.37-.08a16.4 16.4 0 0 0 1.73-.5 17 17 0 0 0 8.12-5.93z"/><path class="a" d="M49 25.64a16.79 16.79 0 0 1-3.14 9.85 3.55 3.55 0 0 1-.23.31 17 17 0 0 1-8.12 5.93 16.4 16.4 0 0 1-1.73.5l-.37.08a16.74 16.74 0 0 1-3.42.35 16.91 16.91 0 0 1-3.43-.35l-.36-.08a17.3 17.3 0 0 1-1.74-.5 17.05 17.05 0 0 1-8.12-5.94c-.07-.09-.15-.19-.22-.3A16.86 16.86 0 0 1 15 25.64a17 17 0 0 1 34 0z"/><path class="a" d="M36.09 27.78l.96 5.63L32 30.75l-5.05 2.66.96-5.63-4.09-3.98 5.65-.82L32 17.86l2.53 5.12 5.64.82-4.08 3.98z"/>
+                                  </svg>
+                                {% when 'shield' %}
+                                  <svg
+                                    aria-hidden="true"
+                                    focusable="false"
+                                    role="presentation"
+                                    class="icon icon-shield"
+                                    viewBox="0 0 64 64"
+                                  >
+                                    <defs><style>.a{fill:none;stroke:#000;stroke-width:2px}</style></defs><path class="a" d="M21.18 31.69L28.54 39l15.91-15.88"/><path class="a" d="M53 12.54v15.24a31.41 31.41 0 0 1-3.7 14.95A25.46 25.46 0 0 1 32 56a25.46 25.46 0 0 1-17.3-13.27A31.41 31.41 0 0 1 11 27.78V12.54C24.88 13.67 32 8 32 8s7.12 5.67 21 4.54z"/>
+                                  </svg>
+                                {% when 'tag' %}
+                                  <svg
+                                    aria-hidden="true"
+                                    focusable="false"
+                                    role="presentation"
+                                    class="icon icon-tag"
+                                    viewBox="0 0 64 64"
+                                  >
+                                    <defs><style>.a{fill:none;stroke:#000;stroke-width:2px}</style></defs><path class="a" d="M46.69 10.34l-10.55.07-25.8 25.8 17.45 17.45 25.8-25.8.07-10.55-6.97-6.97z"/><circle class="a" cx="43.95" cy="20.05" r="3.53"/><path class="a" d="M14.4 32.15L31.85 49.6"/>
+                                  </svg>
+                                {% when 'truck' %}
+                                  <svg
+                                    aria-hidden="true"
+                                    focusable="false"
+                                    role="presentation"
+                                    class="icon icon-truck"
+                                    viewBox="0 0 64 64"
+                                  >
+                                    <defs><style>.a{fill:none;stroke:#000;stroke-miterlimit:10;stroke-width:2px}</style></defs><path class="a" d="M16.5 43.22H6.88V16.5h33.14v26.72H23.94M45.42 43.22h-5.4V30.4h17.1v12.82h-4.23M57.12 30.4l-6.41-8.56H40.02"/><circle class="a" cx="20.24" cy="43.76" r="3.74"/><path class="a" d="M45.42 43.23a3.82 3.82 0 1 1 0 .37v-.37"/>
+                                  </svg>
+                              {% endcase %}
+                              <span>{{ block.settings.text }}</span>
+                            </span>
+                          </li>
+                        </ul>
+                      </div>
+                    {%- endunless -%}
+                 
+                  {%- when 'product_description' -%}
+                {% if product.id == 10033131389227 %}
+
+  {% assign extra_product = all_products['puursmile-water-flosser-24'] %}
+  {% assign price = extra_product.price %}
+  {% assign compare_price = extra_product.compare_at_price %}
+  {% assign per_day = price | divided_by: 365.0 | money_without_currency %}
+  {% assign sku = extra_product.variants.first.sku %}
+
+<style>
+
+  .btn.btn--full.add-to-cart.btn--secondary {
+    display: block;
+    width: 100%;
+    border: 2px solid red;
+    color: red;
+    text-align: center;
+    font-weight: bold;
+    text-transform: uppercase;
+    border-radius: 10px;
+    font-size: 1.1rem;
+    background: #fff;
+    cursor: pointer;
+}
+  .custom-one-time-box {
+    
+    border-radius: 16px;
+    font-family: Arial, sans-serif;
+    margin-top: 10px;
+    max-width: 100%;
+    background-color: transparent;
+    
+  }
+
+  .shopify-payment-terms.product__policies {
+    display: none;
+}
+
+  .custom-one-time-header {
+    background: #2196f3;
+    color: #fff;
+    text-align: center;
+    font-weight: bold;
+    font-size: 1.1rem;
+    padding: 14px 16px;
+    border-top-left-radius: 16px;
+    border-top-right-radius: 16px;
+  }
+
+  .custom-one-time-body {
+    background: #e3f2fd;
+    padding: 20px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    border-bottom-left-radius: 16px;
+    border-bottom-right-radius: 16px;
+    gap: 20px; /* spacing between image and details */
+  }
+
+  .custom-one-time-image {
+    text-align: center;
+    flex: 1 1 120px;
+    margin-bottom: 10px;
+    margin-top: 10px;
+  }
+
+  .custom-one-time-image img {
+
+    height: auto;
+    border-radius: 8px;
+  }
+
+  .custom-cart-details {
+    flex: 1 1 calc(100% - 140px);
+    display: flex;
+    flex-direction: column;
+    gap: 10px; /* vertical spacing between text lines */
+  }
+
+  .custom-one-time-title {
+    font-size: 1.2rem;
+    font-weight: 600;
+    margin: 0;
+  }
+
+  .custom-one-time-price {
+    color: #f44336;
+    font-size: 1.2rem;
+    font-weight: bold;
+    margin: 0;
+  }
+
+  .custom-one-time-per-day {
+    color: #2196f3;
+    font-size: 1rem;
+    margin: 0;
+  }
+
+  .custom-rating {
+    font-size: 0.95rem;
+    color: #555;
+    margin: 0;
+  }
+
+
+
+  .custom-shop-pay {
+    width: 100%;
+    display: block;
+    margin-top: 10px;
+  }
+
+  @media (max-width: 600px) {
+    .custom-one-time-body {
+      flex-direction: column;
+      align-items: flex-start;
+      padding: 18px;
+    }
+
+    .custom-one-time-image,
+    .custom-cart-details {
+      width: 100%;
+    }
+
+    .custom-cart-details {
+      gap: 8px;
+    }
+
+  
+
+    .custom-one-time-price,
+    .custom-one-time-per-day {
+      display: block;
+      margin-top: 6px;
+    }
+  }
+  .showdiv {
+  display: none;
+ 
+}
+</style>
+
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    setTimeout(function () {
+      const originalDiv = document.querySelector('.areviews_main_header_container');
+      const clonedDiv = originalDiv.cloneNode(true);
+      const hrElement = document.querySelector('hr.review_custom');
+
+      if (hrElement && clonedDiv) {
+        //hrElement.parentNode.insertBefore(clonedDiv, hrElement);
+      }
+    }, 2000); // Delay of 2000ms = 2 seconds
+  });
+</script>
+                                      <script>
+$(document).ready(function () {
+  $('.autoship-offer-box').click(function () {
+    const $this = $(this);
+    const $showDiv = $this.next('.showdiv');
+
+    if ($this.hasClass('up')) {
+      $('.autoship-offer-box.low').removeClass('active');
+      $this.addClass('active');
+
+      if ($showDiv.is(':visible')) {
+        $showDiv.stop(true, true).slideUp(300);
+      }
+    } else if ($this.hasClass('low')) {
+      $('.autoship-offer-box.up').removeClass('active');
+      $this.addClass('active');
+
+      if ($showDiv.is(':visible')) {
+        // If already visible, hide it and update classes
+        $showDiv.stop(true, true).slideUp(300, function () {
+          $this.removeClass('active');
+          $('.autoship-offer-box.up').addClass('active');
+        });
+      } else {
+        // If hidden, show it
+        $showDiv.stop(true, true).slideDown(300);
+      }
+    }
+  });
+});
+
+
+
+
+
+
+</script>
+  <div class="custom-one-time-box">
+
+    <div class="autoship-offer-box low">
+  <div class="autoship-header">
+    ONE-TIME PURCHASE
+  </div>
+  <div class="autoship-body">
+    <div class="autoship-title">
+      {{ extra_product.title }}
+    </div>
+    <div class="autoship-pricing">
+      <div>
+        <span class="price-now">{{ price | money }}</span>
+        
+      </div>
+      <div class="price-per-day">$0.20 Per Day</div>
+    </div>
+  </div>
+</div>
+<div class="showdiv">
+<hr class="review_custom">
+ 
+    <div class="custom-one-time-image">
+      <img src="https://cdn.shopify.com/s/files/1/0735/4672/7723/files/07-15-pdpcrossed-out.jpg?v=1752782996" alt="{{ extra_product.title }}">
+
+ 
+    </div>
+
+    <!-- AJAX Add to Cart Button -->
+    <button
+      class="custom-add-to-cart sep-none btn btn--full  add-to-cart btn--secondary"
+      data-variant-id="{{ extra_product.variants.first.id }}"
+      type="button">
+      Add to Cart
+    </button>
+
+    <!-- Shop Pay Button -->
+    {% form 'product', extra_product %}
+      <input type="hidden" name="id" value="{{ extra_product.variants.first.id }}">
+      <div class="custom-shop-pay">
+        {{ form | payment_button }}
+      </div>
+    {% endform %}
+  </div>
+  </div>
+
+  <script>
+    document.querySelector('.custom-add-to-cart')?.addEventListener('click', function (event) {
+      event.preventDefault();
+
+      const variantId = this.getAttribute('data-variant-id');
+
+      fetch('/cart/add.js', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Accept': 'application/json'
+        },
+        body: JSON.stringify({
+          id: variantId,
+          quantity: 1
+        })
+      })
+      .then(response => response.json())
+      .then(data => {
+        if (window.Shopify && Shopify.theme && Shopify.theme.cartDrawer) {
+          Shopify.theme.cartDrawer.open();
+        } else if (typeof CartDrawer !== 'undefined' && typeof CartDrawer.open === 'function') {
+          CartDrawer.open();
+        } else if (document.querySelector('cart-drawer')) {
+          document.querySelector('cart-drawer').open();
+        } else {
+          console.log('Cart updated. No drawer found.');
+        }
+
+        // Optional feedback
+        const btn = document.querySelector('.custom-add-to-cart');
+        btn.textContent = "Added!";
+        setTimeout(() => {
+          btn.textContent = "Add to Cart";
+        }, 500);
+      })
+      .catch((error) => {
+        console.error('Error adding to cart:', error);
+      });
+    });
+  </script>
+                                    </div>
+                                    
+                  
+{% endif %}
+
+
+
+                    <div class="product__meta_desc xxxxxx">
+                      <h2 class="product__meta_title">{%- if product.id !='8567314415915' -%}{{ block.settings.description_title }}{%- else -%} ABOUT {{ product.title }}{%- endif -%} </h2>
+                      <div class="product__meta_body">{%- if product.description=='' -%}{{ block.settings.description_body }}{%- else -%}{{ product.description }}{%- endif -%}</div>
+                    </div>
+                  
+                  </div>
+                  {%- when 'inventory_status' -%}
+                    {%- render 'product-inventory', product: product, current_variant: current_variant, block: block -%}
+                  {%- when 'share' -%}
+                    <div class="product-block" {{ block.shopify_attributes }}>
+                      {%- render 'social-sharing',
+                        share_title: product.title,
+                        share_permalink: product.url,
+                        share_image: product
+                      -%}
+                    </div>
+                  {%- when 'trust_badge' -%}
+                    <div class="product-block" {{ block.shopify_attributes }}>
+                      <div
+                        class="aos-animate"
+                        style="max-width: {{ block.settings.trust_image.width }}px; margin: 0 auto;"
+                      >
+                        <div
+                          class="image-wrap hide-image-custome "
+                          style="height: 0; padding-bottom: {{ 100 | divided_by: block.settings.trust_image.aspect_ratio }}%;"
+                        >
+                          {%- assign img_url = block.settings.trust_image
+                            | img_url: '1x1'
+                            | replace: '_1x1.', '_{width}x.'
+                          -%}
+                          <img
+                            class="lazyload"
+                            data-src="{{ img_url }}"
+                            data-widths="[360, 540, 700, 1024]"
+                            data-aspectratio="{{ block.settings.trust_image.aspect_ratio }}"
+                            data-sizes="auto"
+                            alt="{{ block.settings.trust_image.alt }}"
+                          >
+                          <noscript>
+                            <img
+                              class="lazyloaded"
+                              src="{{ block.settings.trust_image | img_url: '540x' }}"
+                              alt="{{ block.settings.trust_image.alt }}"
+                            >
+                          </noscript>
+                        </div>
+                      </div>
+                    </div>
+
+                  {%- when 'offer_timer' -%}
+                    <div
+                      class="product-block offer-timer-block"
+                      data-offer-timer
+                      data-countdown-minutes="{{ block.settings.countdown_minutes | default: 60 }}"
+                      data-discount-1="{{ block.settings.discount_percent_1 | default: '55%' | escape }}"
+                      data-discount-2="{{ block.settings.discount_percent_2 | default: '70%' | escape }}"
+                      data-discount-3="{{ block.settings.discount_percent_3 | default: '73%' | escape }}"
+                      data-label="{{ block.settings.label | default: 'offer ends in:' | escape }}"
+                      data-message="{{ block.settings.message | default: 'Sale Ending Soon! Order Now & Get' | escape }}"
+                      {{ block.shopify_attributes }}
+                    >
+                      <div class="timer-wrapper">
+                        <div>
+                          <span class="are-imt">{{ block.settings.discount_percent_1 | default: '55%' }} {{ block.settings.label | default: 'offer ends in:' }}</span>
+                        </div>
+                        <div class="bac-dre">
+                          <span class="box1 js-hours">00</span> h
+                          <span class="box1 js-minutes">00</span> m
+                          <span class="box1 js-seconds">00</span> s
+                        </div>
+                      </div>
+                    </div>
+
+                  {%- when 'offer_image' -%}
+                    {%- assign offer_image_1 = block.settings.image_1_device -%}
+                    {%- assign offer_image_2 = block.settings.image_2_devices -%}
+                    {%- assign offer_image_3 = block.settings.image_3_devices -%}
+
+                    {%- if offer_image_1 != blank -%}
+                      <div class="product-block offer-image-block" {{ block.shopify_attributes }}>
+                        <img
+                          class="pur-imp js-offer-stack-image"
+                          src="{{ offer_image_1 | image_url: width: 900 }}"
+                          data-image-1="{{ offer_image_1 | image_url: width: 900 }}"
+                          data-image-2="{% if offer_image_2 != blank %}{{ offer_image_2 | image_url: width: 900 }}{% endif %}"
+                          data-image-3="{% if offer_image_3 != blank %}{{ offer_image_3 | image_url: width: 900 }}{% endif %}"
+                          alt="{{ block.settings.alt | default: offer_image_1.alt | escape }}"
+                          loading="lazy"
+                          width="{{ offer_image_1.width }}"
+                          height="{{ offer_image_1.height }}"
+                        >
+                      </div>
+                    {%- endif -%}
+
+                  {%- when 'subscription_disclosure' -%}
+                    <div class="product-block offer-subscription-disclosure" {{ block.shopify_attributes }}>
+                      {{ block.settings.text }}
+                    </div>
+                    {% when 'bundle_inclusion' %}
+  <div class="offer-v1-bundle-item" {{ block.shopify_attributes }}>
+    
+    <div class="offer-v1-bundle-item__image">
+      {% if block.settings.image != blank %}
+        {{
+          block.settings.image
+          | image_url: width: 220
+          | image_tag:
+            loading: 'lazy',
+            alt: block.settings.title
+        }}
+      {% endif %}
+
+      <div class="offer-v1-bundle-item__price">
+        {{ block.settings.price_text }}
+
+        {% if block.settings.compare_price != blank %}
+          <span>{{ block.settings.compare_price }}</span>
+        {% endif %}
+      </div>
+    </div>
+
+    <div class="offer-v1-bundle-item__content">
+      <h3>{{ block.settings.title }}</h3>
+
+      <div class="offer-v1-bundle-item__desc">
+        {{ block.settings.description }}
+      </div>
+
+      {% if block.settings.small_note != blank %}
+        <p class="offer-v1-bundle-item__note">
+          {{ block.settings.small_note }}
+        </p>
+      {% endif %}
+    </div>
+  </div>
+
+  {% assign next_index = forloop.index0 | plus: 1 %}
+  {% assign next_block = blocks[next_index] %}
+
+  {% if next_block.type != 'bundle_inclusion' %}
+    {% if section.settings.bundle_total_text != blank %}
+      <div class="offer-v1-bundle-total">
+        <p>TOTAL: <s>$450</s> $89 + 6 FREE gifts included!</p>
+      </div>
+    {% endif %}
+  {% endif %}
+                  {%- when 'custom' -%}
+                    <div class="product-block" {{ block.shopify_attributes }}>
+                      {{ block.settings.code }}
+                    </div>
+                {%- endcase -%}
+              {%- else -%}
+                <div
+                  data-blocks-holder
+                  data-url="{{ product.url | within: collection }}"
+                  data-template="{{ product.template_suffix }}"
+                >
+                  <div class="placeholder-content" style="min-height: 86px;"></div>
+                </div>
+              {%- endfor -%}
+              
+            </div>
+
+            {%- unless product.empty? -%}
+              <textarea class="hide" aria-hidden="true" aria-label="Product JSON" data-variant-json>
+                {{ product.variants | json }}
+              </textarea>
+              {%- if product.options.size > 1 -%}
+                <textarea class="hide" aria-hidden="true" aria-label="Variant JSON" data-current-variant-json>
+                  {{ current_variant | json }}
+                </textarea>
+              {%- endif -%}
+            {%- endunless -%}
+          </div>
+        </div>
+
+        {%- unless image_position == 'left' -%}
+          <div class="grid__item {{ product_image_width }} product-single__sticky">
+            {%- render 'product-images',
+              section_id: section_id,
+              product: product,
+              isModal: isModal,
+              image_position: image_position,
+              product_zoom_enable: product_zoom_enable,
+              product_zoom_size: product_zoom_size,
+              product_image_size: product_image_size,
+              thumbnail_arrows: thumbnail_arrows,
+              thumbnail_position: thumbnail_position,
+              video_looping: video_looping,
+              video_style: video_style
+            -%}
+          </div>
+        {%- endunless -%}
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+  @import url("https://fonts.googleapis.com/css2?family=Oswald:wght@300;400&family=Roboto:wght@400;700&display=swap");
+
+  .product-single__title {
+    font-family: "Oswald", sans-serif;
+    font-style: normal;
+    font-size: 24px;
+    text-transform: uppercase;
+    line-height: 1.5;
+    color: #000;
+    display: block;
+    letter-spacing: 2px;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    margin: 0 auto 15px;
+    clear: both;
+    font-weight: 300;
+    padding-top: 4px;
+  }
+
+  .product-block hr {
+    margin: 0;
+    border-color: #aaa !important;
+  }
+  .btn.btn--full.add-to-cart {
+    background-color: transparent;
+    border: 1px solid #C20000;
+    color: #C20000;
+    box-shadow: none;
+    padding: 10px 0;
+    min-height: 44px;
+    height: 100%;
+    transition: 0.3s;
+    font-family: "Oswald", sans-serif;
+    font-weight: 400;
+    font-style: normal;
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: 0px;
+    line-height: 1.5;
+    border-radius: 0px;
+  }
+  .btn.btn--full.add-to-cart:hover {
+    background-color: #C20000 !important;
+    color: #fff !important;
+    transition: 0.3s;
+  }
+  .shopify-payment-button__more-options {
+    display: none;
+  }
+  .grid.product__details_with_image {
+    display: grid;
+    grid-template-columns: 60% 40%;
+  }
+  .grid.product__details_with_image .product__media {
+    width: 100% !important;
+    margin: 0 10px;
+    padding: 0 20px !important;
+  }
+  .grid.product__details_with_image .product__details {
+    width: 100% !important;
+    margin: 0px;
+    padding: 0 0px 0px 20px !important;
+  }
+  .custom__page-width {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px !important;
+  }
+
+
+  .product__meta_desc .product__meta_title {
+    font-family: "Oswald", sans-serif;
+    font-weight: 300;
+    font-style: normal;
+    font-size: 21px;
+    text-transform: uppercase;
+    line-height: 1.5;
+    color: #000;
+    letter-spacing: 2px;
+    text-rendering: optimizeLegibility;
+  }
+  .product__meta_desc .product__meta_body {
+    font-family: "Roboto", sans-serif;
+    font-weight: 400;
+    font-style: normal;
+    font-size: 14px;
+    text-transform: none;
+    color: #333;
+    line-height: 1.6em;
+    overflow-wrap: anywhere;
+  }
+  .product__meta_desc .product__meta_body ul {
+    margin-top: 15px;
+  }
+  .product__meta_desc .product__meta_body li {
+    margin-bottom: 1.5em;
+  }
+  .index-section {
+    margin: 0px !important;
+    padding: 0px 10px !important;
+  }
+  #shopify-section-template--16665187254503__1668114585e3847325 .page-width {
+    padding: 0 0px !important;
+  }
+  .theme-block {
+    margin-bottom: 15px !important;
+  }
+  .rich__text_title {
+    font-family: "Oswald", sans-serif;
+    font-weight: 300;
+    font-style: normal;
+    font-size: 21px;
+    text-transform: uppercase;
+    line-height: 1.5;
+    color: #000;
+    display: block;
+    letter-spacing: 2px;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    margin-bottom: 0.75em;
+  }
+  .rich__text_body {
+    font-size: 18px;
+    line-height: 1.6;
+    letter-spacing: 0.6px;
+  }
+  @media (max-width: 767px) {
+    .grid.product__details_with_image {
+      grid-template-columns: 100%;
+    }
+    .product-single__title {
+      font-size: 15.4px !important;
+    }
+    .product__meta_desc .product__meta_title {
+      font-size: 15.4px;
+    }
+    .rich__text_title {
+      font-size: 16px;
+    }
+    .rich__text_body {
+      font-size: 14px;
+    }
+  }
+</style>
+{% if template == "product.quantity-price" %}
+   <style>
+     .js-qty__num{
+       pointer-events: none;
+     }
+   </style>   
+  <script>
+    document.addEventListener('DOMContentLoaded', (event) => {
+        const counterElement = document.getElementById('counter');
+        const priceElement = document.getElementById('product-price');
+        const comparePriceElement = document.getElementById('product-price-com');
+        
+        let counter = 1;
+        let basePrice = parseFloat(priceElement.textContent.replace(/[^\d.-]/g, ''));
+        let baseComparePrice = parseFloat(comparePriceElement.textContent.replace(/[^\d.-]/g, ''));
+
+        const updatePrice = () => {
+            let newPrice = (basePrice * counter).toFixed(2);
+            let newComparePrice = (baseComparePrice * counter).toFixed(2);
+            priceElement.textContent = `$${newPrice}`;
+            comparePriceElement.textContent = `$${newComparePrice}`;
+        };
+
+        // Add event listeners to the elements with the class '.js-qty__adjust--plus'
+        const plusButtons = document.getElementsByClassName('js-qty__adjust--plus');
+        for (let button of plusButtons) {
+            button.addEventListener('click', () => {
+                counter++;
+                counterElement.textContent = counter;
+                updatePrice();
+            });
+        }
+
+        // Add event listeners to the elements with the class '.js-qty__adjust--minus'
+        const minusButtons = document.getElementsByClassName('js-qty__adjust--minus');
+        for (let button of minusButtons) {
+            button.addEventListener('click', () => {
+                if (counter > 1) {
+                    counter--;
+                    counterElement.textContent = counter;
+                    updatePrice();
+                }
+            });
+        }
+    });
+</script>
+  {% endif %}
+
+{%  if product.id== 10014003986731 %}
+ <style>
+  @media screen and (min-width: 768px) {
+    .product-single__meta {
+      padding-top: 100px;
+    }
+  }
+</style>
+
+  <script>
+         setTimeout(function() {
+          
+          $('.vvvvvvvvv').css('display','none');
+          $('.custom-timer').css('display','none');
+        }, 500);
+    
+  </script>
+  {% endif %}
+
+<script>
+  (function() {
+    function getSelectedBundleQty() {
+      var selected = document.querySelector('input[name="bundle"]:checked');
+      return selected ? selected.value : '1';
+    }
+
+    function updateOfferStackImageFromBuilder() {
+      var image = document.querySelector('.js-offer-stack-image');
+      if (!image) return;
+
+      var qty = getSelectedBundleQty();
+      var imageUrl = image.getAttribute('data-image-' + qty);
+
+      if (imageUrl && imageUrl.trim() !== '') {
+        image.setAttribute('src', imageUrl);
+        image.setAttribute('srcset', '');
+      }
+    }
+
+    function updateMainGalleryImage() {
+  var qty = getSelectedBundleQty();
+
+  var thumbs = document.querySelectorAll(
+    '.product__thumb, .product__thumb-item a, .product__thumbs a, [data-product-thumb], [data-thumbnail-id]'
+  );
+
+  if (!thumbs.length) return;
+
+  var targetThumb;
+
+  // 1 device = first image
+  if (qty === '1') {
+    targetThumb = thumbs[0];
+  }
+
+  // 2 devices = 2nd to last image
+  else if (qty === '2') {
+    targetThumb = thumbs[thumbs.length - 2];
+  }
+
+  // 3 devices = last image
+  else if (qty === '3') {
+    targetThumb = thumbs[thumbs.length - 1];
+  }
+
+  if (targetThumb) {
+    targetThumb.click();
+  }
+}
+
+    function updateOfferImages() {
+      updateOfferStackImageFromBuilder();
+      updateMainGalleryImage();
+    }
+
+    function initOfferStackImageOverride() {
+      updateOfferImages();
+
+      document.querySelectorAll('input[name="bundle"]').forEach(function(input) {
+        input.addEventListener('change', function() {
+          setTimeout(updateOfferImages, 0);
+          setTimeout(updateOfferImages, 100);
+          setTimeout(updateOfferImages, 300);
+        });
+      });
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initOfferStackImageOverride);
+    } else {
+      initOfferStackImageOverride();
+    }
+
+    document.addEventListener('shopify:section:load', initOfferStackImageOverride);
+  })();
+</script>

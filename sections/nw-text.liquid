@@ -1,0 +1,89 @@
+
+{{ 'nw-text.css' | asset_url | stylesheet_tag }}
+<div class="nw-text-main" id="section-{{ section.id }}">
+    <div class="nw-text-container">
+        <div class="nw-text-content-wrapper">
+            <div class="nw-text-content">
+                <div class="nw-text-content-inner">
+                    {% if section.settings.sub_heading != blank %}
+                        <div class="nw-text-sub-heading">{{ section.settings.sub_heading }}</div>
+                    {% endif %}
+                    {% if section.settings.heading != blank %}
+                        <h2 class="nw-text-heading">{{ section.settings.heading }}</h2>
+                    {% endif %}
+                    {% if section.settings.text != blank %}
+                        <div class="nw-text-text">{{ section.settings.text }}</div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="nw-text-block-container">
+        {% if section.blocks.size > 0 %}
+            <div class="nw-text-blocks">
+                {% for block in section.blocks %}
+                    <div class="nw-text-block" {{ block.shopify_attributes }}>
+                        {% if block.settings.title != blank %}
+                            <div class="nw-text-block-title">{{ block.settings.title }}</div>
+                        {% endif %}
+                        {% if block.settings.text != blank %}
+                            <div class="nw-text-block-text">{{ block.settings.text }}</div>
+                        {% endif %}
+                    </div>
+                {% endfor %}
+            </div>
+        {% endif %}
+    </div>
+</div>
+
+{% schema %}
+
+    {
+      "name": "NW Text",
+      "settings": [
+        {
+          "type": "text",
+          "label": "Sub Heading",
+          "id": "sub_heading",
+          "default": "PuurSmile Water Flosser Lets You"
+        },
+        {
+          "type": "text",
+          "label": "Heading",
+          "id": "heading",
+          "default": "Finally Get Dentist-Level Clean Teeth at Home Without The Awkward Appointments or High Bills"
+        },
+        {
+          "type": "inline_richtext",
+          "label": "Text",
+          "id": "text",
+          "default": "PuurSmile is a clinically-proven and Dentist-Recommended water flosser that removes 99.9% of plaque between teeth and below the gumline—<strong>places your toothbrush can't reach.</strong> It uses pulsating water pressure to blast away bacteria, food particles, and the hidden culprits behind gum disease. Whether you want to stop bleeding gums, eliminate bad breath, or avoid the next expensive dental deep cleaning."
+        }
+      ],
+      "blocks": [
+        {
+          "type": "text",
+          "name": "Text",
+          "settings": [
+            {
+              "type": "text",
+              "label": "Title",
+              "id": "title",
+              "default": "Delivers Professional-Level Cleaning At Home"
+            },
+            {
+              "type": "richtext",
+              "label": "Text",
+              "id": "text",
+              "default": "<ul><li>&nbsp;<strong>Removes 99.9% of plaque in 3 seconds</strong> - Professional 140 PSI pressure breaks up hardened tartar</li><li><strong>Eliminates bad breath at the source</strong> - Includes: FlossDrop serum - kills odor-causing germs on contact for all-day fresh breath</li><li><strong>Reduces gum bleeding by 85% in first week</strong> - Penetrates 6mm below gumline where disease starts&nbsp; </li><li><strong>Gentle on sensitive gums</strong> yet powerful against bacteria</li></ul>"
+            }
+          ]
+        }
+      ],
+      "presets": [
+        {
+          "name": "NW Text"
+        }
+      ]
+    }
+{% endschema %}

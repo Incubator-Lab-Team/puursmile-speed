@@ -1,0 +1,48 @@
+{{ 'nw-footer.css' | asset_url | stylesheet_tag }}
+
+<div class="nw-footer-main" id="section-{{ section.id }}">
+    <div class="nw-footer-container">
+        <div class="nw-footer-logo">
+            <img loading="lazy" src="{{ section.settings.image | image_url: width: auto }}" alt="Logo" width="" height="" />
+        </div>
+        <div class="nw-footer-menu">
+            <ul>
+                {% for link in section.settings.menu.links %}
+                    <li><a href="{{ link.url }}">{{ link.title }}</a></li>
+                {% endfor %}
+            </ul>
+        </div>
+        <div class="nw-footer-copyright">
+            <p>{{ section.settings.copyright }}</p>
+        </div>
+    </div>
+</div>
+
+{% schema %}
+    {
+        "name": "NW Footer",
+        "settings": [
+            {
+                "type": "image_picker",
+                "label": "Image",
+                "id": "image"
+            },
+            {
+                "type": "link_list",
+                "label": "Menu",
+                "id": "menu"
+            },
+            {
+                "type": "text",
+                "label": "Copyright",
+                "id": "copyright",
+                "default": "© BugMD 2025"
+            }
+        ],
+        "presets": [
+            {
+                "name": "NW Footer"
+            }
+        ]
+    }
+{% endschema %}

@@ -1,0 +1,235 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-product",
+      "blocks": {
+        "5ec483ec-ebac-4e76-a4af-db25e3ec6cd4": {
+          "type": "trust_badge",
+          "settings": {
+            "trust_image": "shopify://shop_images/Screenshot_2023-07-10_at_2.09.33_PM.png"
+          }
+        },
+        "ea430068-684e-4f37-8399-2fca0a02a1ee": {
+          "type": "text",
+          "settings": {
+            "text": "\"#1 Rated Water Flosser of 2026\""
+          }
+        },
+        "price": {
+          "type": "price",
+          "settings": {}
+        },
+        "21a845ce-0f0a-4810-a57e-c5da985e022f": {
+          "type": "variant_picker",
+          "disabled": true,
+          "settings": {
+            "variant_labels": true,
+            "picker_type": "dropdown",
+            "product_dynamic_variants_enable": true,
+            "color_swatches": false
+          }
+        },
+        "9e0e8ec9-e538-445a-a5d9-d2e212110967": {
+          "type": "shopify://apps/recharge-subscriptions/blocks/subscription-widget/371eed76-0b44-4869-9813-730372ea378e",
+          "disabled": true,
+          "settings": {
+            "product": "{{product}}"
+          }
+        },
+        "quantity_selector_YfQCyR": {
+          "type": "quantity_selector",
+          "settings": {}
+        },
+        "buy_buttons": {
+          "type": "buy_buttons",
+          "settings": {
+            "show_dynamic_checkout": true,
+            "surface_pickup_enable": true
+          }
+        },
+        "58aefb36-e6f9-47aa-85af-066f169be2a8": {
+          "type": "product_description",
+          "disabled": true,
+          "settings": {
+            "description_title": "",
+            "description_body": "<ul><li><strong>Eco-Friendly Design</strong>: Crafted with bamboo, a sustainable material that minimizes environmental impact while maintaining durability.</li><li><strong>Gentle & Effective:</strong> Soft bristles provide a deep clean while being gentle on gums, making it ideal for sensitive mouths.</li><li><strong>Plastic-Free Packaging:</strong> Thoughtfully designed with fully recyclable materials, ensuring a zero-waste approach for eco-conscious consumers.  </li><li><strong>Perfect for Travel:</strong> Lightweight and compact, making it easy to carry in bags or luggage for convenient oral hygiene anywhere.</li><li><strong>Great for Gifting</strong>: An excellent addition to wellness kits, hotels, and sustainable bundles, offering an eco-friendly and practical gift option.</li></ul>"
+          }
+        },
+        "309239f2-3cc5-4e34-9855-59b99c5dd7be": {
+          "type": "custom",
+          "disabled": true,
+          "settings": {
+            "code": "</br>"
+          }
+        },
+        "50b2e22c-1738-465e-bca6-56f8c54e56dd": {
+          "type": "tab",
+          "settings": {
+            "title": "Ingredients & Flavor",
+            "content": "<p>• Hydrogen Peroxide (6%), Glycerol, Deionised Water, Potassium Nitrate, Polymethacrylates, Sodium Hydroxide, PVP, Xylitol, Ethanol, Coconut Oil, Sage Oil, Lemon Oil, Dead Sea Salt<br/><br/>• Mint Flavor</p>",
+            "page": ""
+          }
+        },
+        "e9056230-9282-4465-82e8-92c52c343287": {
+          "type": "tab",
+          "settings": {
+            "title": "What’s Inside the Box",
+            "content": "<p>• 14 × Pouch Strips<br/>• 1 × Manual<br/>• 1 × Shade Guide<br/>• 1 × Package Box<br/>• Box Size: 13.5 × 8 × 2.5 cm<br/>• Gross Weight: 47g</p>",
+            "page": ""
+          }
+        },
+        "4e170d98-d965-49f2-9627-509a84caee43": {
+          "type": "tab",
+          "settings": {
+            "title": "How to Use & Key Features",
+            "content": "<p>• Use for 20–30 minutes daily<br/>• 14 Treatments for 2 Weeks<br/>• Non-slip, residue-free, and strong adhesion<br/>• Shelf Life: 2 Years</p>",
+            "page": ""
+          }
+        },
+        "495c5158-06b7-4113-9045-28030d897bdd": {
+          "type": "text",
+          "disabled": true,
+          "settings": {
+            "text": "Text block"
+          }
+        },
+        "aa47faf3-82e9-44c8-b9a9-46f62909dfea": {
+          "type": "text",
+          "disabled": true,
+          "settings": {
+            "text": "Text block"
+          }
+        },
+        "4af05eb7-f99e-45d3-873e-b5004a19a438": {
+          "type": "size_chart",
+          "disabled": true,
+          "settings": {
+            "size_chart": ""
+          }
+        }
+      },
+      "block_order": [
+        "5ec483ec-ebac-4e76-a4af-db25e3ec6cd4",
+        "ea430068-684e-4f37-8399-2fca0a02a1ee",
+        "price",
+        "21a845ce-0f0a-4810-a57e-c5da985e022f",
+        "9e0e8ec9-e538-445a-a5d9-d2e212110967",
+        "quantity_selector_YfQCyR",
+        "buy_buttons",
+        "58aefb36-e6f9-47aa-85af-066f169be2a8",
+        "309239f2-3cc5-4e34-9855-59b99c5dd7be",
+        "50b2e22c-1738-465e-bca6-56f8c54e56dd",
+        "e9056230-9282-4465-82e8-92c52c343287",
+        "4e170d98-d965-49f2-9627-509a84caee43",
+        "495c5158-06b7-4113-9045-28030d897bdd",
+        "aa47faf3-82e9-44c8-b9a9-46f62909dfea",
+        "4af05eb7-f99e-45d3-873e-b5004a19a438"
+      ],
+      "settings": {
+        "sku_enable": false,
+        "enable_skip_cart": true,
+        "image_position": "left",
+        "image_size": "small",
+        "product_zoom_enable": true,
+        "thumbnail_position": "below",
+        "thumbnail_height": "flexible",
+        "thumbnail_arrows": false,
+        "mobile_layout": "full",
+        "enable_video_looping": true,
+        "product_video_style": "muted"
+      }
+    },
+    "d92228ad-85fc-44e6-8417-60ad2ec7f770": {
+      "type": "rich-text-with-divider",
+      "blocks": {
+        "template--16665187254503__d92228ad-85fc-44e6-8417-60ad2ec7f770-1671744101360fe606-0": {
+          "type": "heading",
+          "settings": {
+            "title": "Try it at Home for 90 Days"
+          }
+        },
+        "template--16665187254503__d92228ad-85fc-44e6-8417-60ad2ec7f770-1671744101360fe606-1": {
+          "type": "text",
+          "settings": {
+            "enlarge_text": true,
+            "text": "<p>We are processing all the orders within 24 hours.<br/>Please allow 3 - 5 business days for delivery in the United States, and 5 - 7 business days for delivery in Canada. Please allow 9 - 15 business days for delivery in all other regions.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "template--16665187254503__d92228ad-85fc-44e6-8417-60ad2ec7f770-1671744101360fe606-0",
+        "template--16665187254503__d92228ad-85fc-44e6-8417-60ad2ec7f770-1671744101360fe606-1"
+      ],
+      "settings": {
+        "align_text": "center",
+        "narrow_column": true,
+        "divider": false
+      }
+    },
+    "sub": {
+      "type": "product-full-width",
+      "disabled": true,
+      "settings": {
+        "max_width": true
+      }
+    },
+    "product-recommendations": {
+      "type": "product-recommendations",
+      "disabled": true,
+      "settings": {
+        "show_product_recommendations": true,
+        "product_recommendations_heading": "You may also like",
+        "related_count": 5
+      }
+    },
+    "recently-viewed": {
+      "type": "recently-viewed",
+      "disabled": true,
+      "settings": {
+        "recent_count": 5
+      }
+    },
+    "collection-return": {
+      "type": "collection-return",
+      "disabled": true,
+      "settings": {}
+    },
+    "areviews_codes_new_i7gi4G": {
+      "type": "AreviewsCodes-New",
+      "settings": {
+        "hide_areviews_title_rating": false,
+        "areviews_theme_font": "inherit",
+        "areviews_stars_colors": "#f3c621",
+        "areviews_write_reviews_botton_color": "#373737"
+      }
+    },
+    "1629746450643786911": {
+      "type": "areviews-section",
+      "settings": {
+        "hide_areviews_title_rating": false,
+        "areviews_theme_font": "inherit",
+        "areviews_stars_colors": "#f3c621",
+        "areviews_write_reviews_botton_color": "#373737"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "d92228ad-85fc-44e6-8417-60ad2ec7f770",
+    "sub",
+    "product-recommendations",
+    "recently-viewed",
+    "collection-return",
+    "areviews_codes_new_i7gi4G",
+    "1629746450643786911"
+  ]
+}

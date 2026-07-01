@@ -1,0 +1,110 @@
+<style>
+  p.footer-text2 {
+    padding-top: 30px;
+    padding-bottom: 30px;
+}
+p.footer-text2 {
+    font-size: 14px;
+}
+  .new-footer{
+    background-color: #0061A8;
+    padding-top: 45px;
+    padding-bottom: 15px;
+  }
+  .footer-logo{
+    display: flex;
+    justify-content: center;
+  }
+  .new-footer img{
+    width: 222px;
+    margin-bottom: 20px;
+  }
+   .new-footer p{
+    color: white;
+    text-align: center;
+  }
+  .new-footer a{
+    color: #02BFE0;
+    text-decoration: underline;
+  }
+  .new-footer hr {
+    margin-top: 25px;
+    margin-bottom: 25px;
+  }
+  .footer-copyright{
+    font-size: 12px;
+  }
+  .footer-text {
+    width: 500px;
+    margin: 0 auto;
+    padding-bottom: 5px;
+  }
+  @media only screen and (max-width: 550px){
+    .footer-text {
+      width: 330px;
+    }
+  }
+</style>
+
+{% if product.id == 10364293742891 %}
+  <style>
+  .new-footer{
+    display: none;
+  }
+  </style>
+{% endif %}
+<div class="new-footer">
+  <div class="page-width">
+    <div class="footer-logo">
+      <img src="{{section.settings.image_picker_0 | img_url: "master" }}">
+    </div>
+    <p class="footer-text">{{ section.settings.richtext_1 }}</p>
+    {% if product.id == 10103330079019 or product.id == 10112065896747 %}
+   <p class="footer-text2"><i>This product has not been evaluated by the Food and Drug Administration and that it is not intended to diagnose, treat, or cure any disease.
+Information is for educational purposes only. Not medical advice. Consult your healthcare provider. Individual results vary. </i></p>
+    {% endif %}
+ 
+    <p>{{ section.settings.richtext_2 }}</p>
+    <hr>
+    <p class="footer-copyright">{{ section.settings.richtext_3 }}</p>
+  </div>
+</div>
+
+{% schema %}
+  {
+  "name": "New Footer",
+  "settings": [
+    {
+      "type": "image_picker",
+      "label": "Logo",
+      "id": "image_picker_0"
+    },
+    {
+      "type": "text",
+      "label": "Text",
+      "id": "richtext_1"
+    },
+    {
+      "type": "richtext",
+      "label": "Text",
+      "id": "richtext_2"
+    },
+    {
+      "type": "text",
+      "label": "copyright",
+      "id": "richtext_3"
+    }
+  ],
+  "presets": [
+    {
+      "name": "New Footer"
+    }
+  ]
+}  
+{% endschema %}
+
+{% stylesheet %}
+{% endstylesheet %}
+
+{% javascript %}
+{% endjavascript %}

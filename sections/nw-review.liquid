@@ -1,0 +1,93 @@
+{{ 'nw-review.css' | asset_url | stylesheet_tag }}
+
+
+<div class="nw-review-main" id="section-{{ section.id }}">
+    <div class="nw-review-container">
+        <div class="nw-review-content-wrapper">
+            {% if section.settings.heading != blank %}
+                <h2 class="nw-review-heading">{{ section.settings.heading }}</h2>
+            {% endif %}
+        </div>
+        <div class="nw-review-blockcover">
+            {% for block in section.blocks %}
+                {% if block.type == 'review' %}
+                    <div class="nw-review-block">
+                        {% if block.settings.image != blank %}
+                            <img src="{{ block.settings.image | image_url: width: auto }}" alt="Review image" loading="lazy" height="" width="" />
+                        {% endif %}
+                        <div class="nw-review-content-cover">
+                            <div class="nw-review-stars">
+                                {% assign star_count = block.settings.star | default: 5 %}
+                                {% for i in (1..star_count) %}
+                                    <span class="nw-review-star">★</span>
+                                {% endfor %}
+                            </div>
+                            <div class="nw-review-text">
+                                {{ block.settings.text }}
+                            </div>
+                            {% if block.settings.name != blank %}
+                                <div class="nw-review-name">
+                                    {{ block.settings.name }}
+                                </div>
+                            {% endif %}
+                        </div>
+                    </div>
+                {% endif %}
+            {% endfor %}
+        </div>
+    </div>
+</div>
+
+
+{% schema %}
+{
+    "name": "NW Review",
+    "settings": [
+        {
+            "type": "text",
+            "label": "Heading",
+            "id": "heading",
+            "default": "- What 35,000+ Happy BugMD Customers Are Saying -"
+        }
+    ],
+    "blocks": [
+    {
+        "type": "review",
+        "name": "Review",
+        "settings": [
+            {
+                "type": "image_picker",
+                "label": "Image",
+                "id": "image"
+            },
+            {
+                "type": "range",
+                "label": "Star",
+                "id": "star",
+                "default": 5,
+                "min": 1,
+                "max": 5,
+                "step": 1
+            },
+            {
+                "type": "inline_richtext",
+                "label": "Text",
+                "id": "text",
+                "default": "<em>\"My dentist actually asked what I was doing differently! No more bleeding gums, no more lectures about flossing. This thing is a game-changer.\"</em>"
+            },
+            {
+                "type": "text",
+                "label": "Name",
+                "id": "name",
+                "default": "— Rebecca M., Verified Purchase"
+            }
+        ]
+        }
+    ],
+    "presets": [
+        {
+            "name": "NW Review"
+        }
+    ]
+}
+{% endschema %}

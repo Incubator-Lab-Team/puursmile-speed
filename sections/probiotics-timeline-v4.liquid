@@ -1,0 +1,821 @@
+{% liquid
+  assign section_id = 'probiotics-timeline-v4-' | append: section.id
+%}
+
+<section
+  id="{{ section_id }}"
+  class="probiotics-timeline-v4"
+  style="
+    --ptv4-bg: {{ section.settings.background_color }};
+    --ptv4-heading-color: {{ section.settings.heading_color }};
+    --ptv4-heading-accent: {{ section.settings.heading_accent_color }};
+    --ptv4-text-color: {{ section.settings.text_color }};
+    --ptv4-muted-color: {{ section.settings.muted_color }};
+    --ptv4-line-color: {{ section.settings.line_color }};
+    --ptv4-dot-color: {{ section.settings.dot_color }};
+    --ptv4-dot-ring-color: {{ section.settings.dot_ring_color }};
+    --ptv4-card-bg: {{ section.settings.card_background }};
+    --ptv4-card-border: {{ section.settings.card_border_color }};
+    --ptv4-shadow-color: {{ section.settings.shadow_color }};
+    --ptv4-kicker-color: {{ section.settings.kicker_color }};
+    --ptv4-container-width: {{ section.settings.container_width }}px;
+    --ptv4-heading-size-desktop: {{ section.settings.heading_size_desktop }}px;
+    --ptv4-heading-size-mobile: {{ section.settings.heading_size_mobile }}px;
+    --ptv4-subtext-size-desktop: {{ section.settings.subtext_size_desktop }}px;
+    --ptv4-subtext-size-mobile: {{ section.settings.subtext_size_mobile }}px;
+    --ptv4-kicker-size-desktop: {{ section.settings.kicker_size_desktop }}px;
+    --ptv4-kicker-size-mobile: {{ section.settings.kicker_size_mobile }}px;
+    --ptv4-title-size-desktop: {{ section.settings.title_size_desktop }}px;
+    --ptv4-title-size-mobile: {{ section.settings.title_size_mobile }}px;
+    --ptv4-body-size-desktop: {{ section.settings.body_size_desktop }}px;
+    --ptv4-body-size-mobile: {{ section.settings.body_size_mobile }}px;
+    --ptv4-padding-top-desktop: {{ section.settings.padding_top_desktop }}px;
+    --ptv4-padding-bottom-desktop: {{ section.settings.padding_bottom_desktop }}px;
+    --ptv4-padding-top-mobile: {{ section.settings.padding_top_mobile }}px;
+    --ptv4-padding-bottom-mobile: {{ section.settings.padding_bottom_mobile }}px;
+    --ptv4-timeline-width: {{ section.settings.timeline_width }}px;
+    --ptv4-card-radius: {{ section.settings.card_radius }}px;
+    --ptv4-card-gap: {{ section.settings.card_gap }}px;
+    --ptv4-dot-size: {{ section.settings.dot_size }}px;
+    --ptv4-dot-ring-size: {{ section.settings.dot_ring_size }}px;
+  "
+>
+  <div class="probiotics-timeline-v4__inner page-width">
+    <div class="probiotics-timeline-v4__container">
+      {% if section.settings.heading != blank %}
+        <h2 class="probiotics-timeline-v4__heading">
+          {% if section.settings.heading_prefix != blank %}
+            <span>{{ section.settings.heading_prefix }}</span>
+          {% endif %}
+          {% if section.settings.heading_highlight != blank %}
+            <span class="probiotics-timeline-v4__heading-highlight">{{ section.settings.heading_highlight }}</span>
+          {% endif %}
+          {% if section.settings.heading_suffix != blank %}
+            <span>{{ section.settings.heading_suffix }}</span>
+          {% endif %}
+          {% if section.settings.heading_prefix == blank and section.settings.heading_highlight == blank and section.settings.heading_suffix == blank %}
+            {{ section.settings.heading }}
+          {% endif %}
+        </h2>
+      {% endif %}
+
+      {% if section.settings.subtext != blank %}
+        <div class="probiotics-timeline-v4__subtext rte">
+          {{ section.settings.subtext }}
+        </div>
+      {% endif %}
+
+      <div class="probiotics-timeline-v4__timeline" data-timeline>
+        {% for block in section.blocks %}
+          {% if block.type == 'timeline_item' %}
+            <article
+              class="probiotics-timeline-v4__item"
+              data-timeline-item
+              style="--item-index: {{ forloop.index0 }};"
+              {{ block.shopify_attributes }}
+            >
+              <div class="probiotics-timeline-v4__marker" aria-hidden="true">
+                <span class="probiotics-timeline-v4__dot-ring"></span>
+                <span class="probiotics-timeline-v4__dot"></span>
+              </div>
+
+              <div class="probiotics-timeline-v4__card">
+                {% if block.settings.kicker != blank %}
+                  <div class="probiotics-timeline-v4__kicker">
+                    {{ block.settings.kicker }}
+                  </div>
+                {% endif %}
+
+                {% if block.settings.title != blank %}
+                  <h3 class="probiotics-timeline-v4__title">
+                    {{ block.settings.title }}
+                  </h3>
+                {% endif %}
+
+                {% if block.settings.text != blank %}
+                  <div class="probiotics-timeline-v4__text rte">
+                    {{ block.settings.text }}
+                  </div>
+                {% endif %}
+              </div>
+            </article>
+          {% endif %}
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  #{{ section_id }} {
+    background: var(--ptv4-bg);
+    overflow: hidden;
+  }
+
+  #{{ section_id }} .probiotics-timeline-v4__inner {
+    padding-top: var(--ptv4-padding-top-desktop);
+    padding-bottom: var(--ptv4-padding-bottom-desktop);
+  }
+
+  #{{ section_id }} .probiotics-timeline-v4__container {
+    max-width: var(--ptv4-container-width);
+    margin: 0 auto;
+  }
+
+  #{{ section_id }} .probiotics-timeline-v4__heading {
+    margin: 0;
+    font-family: "Barlow Condensed", sans-serif;
+    font-size: var(--ptv4-heading-size-desktop);
+    line-height: 1.08;
+    font-weight: 900;
+    color: var(--ptv4-heading-color);
+    text-align: center;
+    text-transform: none;
+  }
+
+  #{{ section_id }} .probiotics-timeline-v4__heading-highlight {
+    color: var(--ptv4-heading-accent);
+  }
+
+  #{{ section_id }} .probiotics-timeline-v4__subtext {
+    max-width: 760px;
+    margin: 14px auto 0;
+    font-family: "Barlow", sans-serif;
+    font-size: var(--ptv4-subtext-size-desktop);
+    line-height: 1.6;
+    font-weight: 400;
+    color: var(--ptv4-muted-color);
+    text-align: center;
+    text-transform: none;
+  }
+
+  #{{ section_id }} .probiotics-timeline-v4__subtext p {
+    margin: 0;
+  }
+
+  #{{ section_id }} .probiotics-timeline-v4__timeline {
+    position: relative;
+    max-width: 980px;
+    margin: 46px auto 0;
+    padding-left: 24px;
+  }
+
+  #{{ section_id }} .probiotics-timeline-v4__timeline::before {
+    content: "";
+    position: absolute;
+    top: 12px;
+    bottom: 12px;
+    left: 44px;
+    width: var(--ptv4-timeline-width);
+    border-radius: 999px;
+    background:
+      linear-gradient(
+        to bottom,
+        rgba(30, 142, 136, 0.15) 0%,
+        var(--ptv4-line-color) 18%,
+        var(--ptv4-line-color) 82%,
+        rgba(30, 142, 136, 0.15) 100%
+      );
+  }
+
+  #{{ section_id }} .probiotics-timeline-v4__item {
+    position: relative;
+    display: grid;
+    grid-template-columns: 44px 1fr;
+    gap: 30px;
+    align-items: flex-start;
+  }
+
+  #{{ section_id }} .probiotics-timeline-v4__item + .probiotics-timeline-v4__item {
+    margin-top: var(--ptv4-card-gap);
+  }
+
+  #{{ section_id }} .probiotics-timeline-v4__marker {
+    position: relative;
+    z-index: 2;
+    width: 44px;
+    min-height: 100%;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    padding-top: 8px;
+  }
+
+  #{{ section_id }} .probiotics-timeline-v4__dot-ring {
+    position: absolute;
+    top: 2px;
+    width: var(--ptv4-dot-ring-size);
+    height: var(--ptv4-dot-ring-size);
+    border-radius: 999px;
+    background: var(--ptv4-dot-ring-color);
+    box-shadow: 0 0 0 1px rgba(30, 142, 136, 0.12);
+    transform: scale(0.88);
+    transition: transform 0.45s ease, opacity 0.45s ease;
+  }
+
+  #{{ section_id }} .probiotics-timeline-v4__dot {
+    position: absolute;
+    top: calc(2px + (var(--ptv4-dot-ring-size) - var(--ptv4-dot-size)) / 2);
+    width: var(--ptv4-dot-size);
+    height: var(--ptv4-dot-size);
+    border-radius: 999px;
+    background: var(--ptv4-dot-color);
+    box-shadow: 0 0 0 3px #ffffff, 0 8px 18px rgba(30, 142, 136, 0.18);
+    transition: transform 0.45s ease, box-shadow 0.45s ease;
+  }
+
+  #{{ section_id }} .probiotics-timeline-v4__card {
+    position: relative;
+    background: transparent;
+    overflow: hidden;
+    transition: transform 0.45s ease, border-color 0.45s ease, box-shadow 0.45s ease, background 0.45s ease;
+  }
+
+  #{{ section_id }} .probiotics-timeline-v4__kicker {
+    font-family: "Barlow Condensed", sans-serif;
+    font-size: var(--ptv4-kicker-size-desktop);
+    line-height: 1.15;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    color: var(--ptv4-kicker-color);
+    text-transform: uppercase;
+  }
+
+  #{{ section_id }} .probiotics-timeline-v4__title {
+    margin: 10px 0 0;
+    font-family: "Barlow", sans-serif;
+    font-size: var(--ptv4-title-size-desktop);
+    line-height: 1.22;
+    font-weight: 800;
+    color: var(--ptv4-heading-color);
+    text-transform: none;
+  }
+
+  #{{ section_id }} .probiotics-timeline-v4__text {
+    margin-top: 12px;
+    font-family: "Barlow", sans-serif;
+    font-size: var(--ptv4-body-size-desktop);
+    line-height: 1.65;
+    font-weight: 400;
+    color: var(--ptv4-text-color);
+    text-transform: none;
+  }
+
+  #{{ section_id }} .probiotics-timeline-v4__text > *:first-child {
+    margin-top: 0;
+  }
+
+  #{{ section_id }} .probiotics-timeline-v4__text > *:last-child {
+    margin-bottom: 0;
+  }
+
+  #{{ section_id }} .probiotics-timeline-v4__text p {
+    margin: 0 0 14px;
+  }
+
+  #{{ section_id }} [data-timeline-item] {
+    opacity: 0;
+    transform: translateY(34px);
+    transition:
+      opacity 0.65s ease,
+      transform 0.65s ease;
+    transition-delay: calc(var(--item-index) * 0.1s);
+  }
+
+  #{{ section_id }} [data-timeline-item].is-visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  #{{ section_id }} [data-timeline-item].is-visible .probiotics-timeline-v4__dot-ring {
+    transform: scale(1);
+    animation: ptv4Pulse 2.2s ease-in-out infinite;
+  }
+
+  #{{ section_id }} [data-timeline-item].is-visible .probiotics-timeline-v4__dot {
+    transform: scale(1.08);
+    box-shadow: 0 0 0 3px #ffffff, 0 12px 24px rgba(30, 142, 136, 0.24);
+  }
+
+  #{{ section_id }} [data-timeline-item]:hover .probiotics-timeline-v4__card {
+    transform: translateY(-3px);
+    border-color: rgba(30, 142, 136, 0.34);
+    box-shadow: 0 24px 40px rgba(0, 0, 0, 0.05), 0 12px 30px rgba(30, 142, 136, 0.10);
+  }
+
+  #{{ section_id }} [data-timeline-item]:hover .probiotics-timeline-v4__dot-ring {
+    transform: scale(1.08);
+  }
+
+  @keyframes ptv4Pulse {
+    0%, 100% {
+      opacity: 0.78;
+      box-shadow: 0 0 0 0 rgba(30, 142, 136, 0.16);
+    }
+    50% {
+      opacity: 1;
+      box-shadow: 0 0 0 10px rgba(30, 142, 136, 0.04);
+    }
+  }
+
+  @media screen and (max-width: 749px) {
+    #{{ section_id }} .probiotics-timeline-v4__inner {
+      padding-top: var(--ptv4-padding-top-mobile);
+      padding-bottom: var(--ptv4-padding-bottom-mobile);
+    }
+
+    #{{ section_id }} .probiotics-timeline-v4__heading {
+      font-size: var(--ptv4-heading-size-mobile);
+    }
+
+    #{{ section_id }} .probiotics-timeline-v4__subtext {
+      margin-top: 12px;
+      font-size: var(--ptv4-subtext-size-mobile);
+      line-height: 1.55;
+    }
+
+    #{{ section_id }} .probiotics-timeline-v4__timeline {
+      margin-top: 28px;
+      padding-left: 0;
+    }
+
+    #{{ section_id }} .probiotics-timeline-v4__timeline::before {
+      left: 12px;
+      top: 10px;
+      bottom: 10px;
+    }
+
+    #{{ section_id }} .probiotics-timeline-v4__item {
+      grid-template-columns: 24px 1fr;
+      gap: 14px;
+    }
+
+    #{{ section_id }} .probiotics-timeline-v4__item + .probiotics-timeline-v4__item {
+      margin-top: 16px;
+    }
+
+    #{{ section_id }} .probiotics-timeline-v4__marker {
+      width: 24px;
+      padding-top: 6px;
+    }
+
+    #{{ section_id }} .probiotics-timeline-v4__dot-ring {
+      top: 0;
+    }
+
+    #{{ section_id }} .probiotics-timeline-v4__dot {
+      top: calc((var(--ptv4-dot-ring-size) - var(--ptv4-dot-size)) / 2);
+    }
+
+    #{{ section_id }} .probiotics-timeline-v4__card {
+      padding: 18px 16px 18px 18px;
+      border-radius: calc(var(--ptv4-card-radius) - 4px);
+    }
+
+    #{{ section_id }} .probiotics-timeline-v4__card::before {
+      top: 14px;
+      bottom: 14px;
+      width: 3px;
+    }
+
+    #{{ section_id }} .probiotics-timeline-v4__kicker {
+      font-size: var(--ptv4-kicker-size-mobile);
+    }
+
+    #{{ section_id }} .probiotics-timeline-v4__title {
+      margin-top: 8px;
+      font-size: var(--ptv4-title-size-mobile);
+    }
+
+    #{{ section_id }} .probiotics-timeline-v4__text {
+      margin-top: 10px;
+      font-size: var(--ptv4-body-size-mobile);
+      line-height: 1.6;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    #{{ section_id }} [data-timeline-item],
+    #{{ section_id }} .probiotics-timeline-v4__card,
+    #{{ section_id }} .probiotics-timeline-v4__dot,
+    #{{ section_id }} .probiotics-timeline-v4__dot-ring {
+      transition: none !important;
+      animation: none !important;
+      transform: none !important;
+      opacity: 1 !important;
+    }
+  }
+</style>
+
+<script>
+  (function() {
+    const section = document.getElementById('{{ section_id }}');
+    if (!section) return;
+
+    const items = Array.from(section.querySelectorAll('[data-timeline-item]'));
+    if (!items.length) return;
+
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduceMotion) {
+      items.forEach((item) => item.classList.add('is-visible'));
+      return;
+    }
+
+    if (!('IntersectionObserver' in window)) {
+      items.forEach((item) => item.classList.add('is-visible'));
+      return;
+    }
+
+    const observer = new IntersectionObserver((entries, obs) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          obs.unobserve(entry.target);
+        }
+      });
+    }, {
+      root: null,
+      rootMargin: '0px 0px -8% 0px',
+      threshold: 0.15
+    });
+
+    items.forEach((item) => observer.observe(item));
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "Probiotics Timeline v4",
+  "tag": "section",
+  "class": "section section-probiotics-timeline-v4",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Fallback heading",
+      "default": "What Should You Expect From Consistent Use?"
+    },
+    {
+      "type": "text",
+      "id": "heading_prefix",
+      "label": "Heading prefix",
+      "default": "What Should You Expect From"
+    },
+    {
+      "type": "text",
+      "id": "heading_highlight",
+      "label": "Heading highlighted text",
+      "default": "Consistent Use?"
+    },
+    {
+      "type": "text",
+      "id": "heading_suffix",
+      "label": "Heading suffix",
+      "default": "Text"
+    },
+    {
+      "type": "richtext",
+      "id": "subtext",
+      "label": "Subtext",
+      "default": "<p>This isn't a magic trick. It's biology. Here is exactly what you will experience as the formula builds in your mouth.</p>"
+    },
+    {
+      "type": "range",
+      "id": "container_width",
+      "label": "Container width",
+      "min": 700,
+      "max": 1400,
+      "step": 20,
+      "unit": "px",
+      "default": 1040
+    },
+    {
+      "type": "range",
+      "id": "timeline_width",
+      "label": "Timeline line width",
+      "min": 2,
+      "max": 8,
+      "step": 1,
+      "unit": "px",
+      "default": 2
+    },
+    {
+      "type": "range",
+      "id": "card_radius",
+      "label": "Card radius",
+      "min": 0,
+      "max": 36,
+      "step": 2,
+      "unit": "px",
+      "default": 18
+    },
+    {
+      "type": "range",
+      "id": "card_gap",
+      "label": "Item spacing",
+      "min": 12,
+      "max": 48,
+      "step": 2,
+      "unit": "px",
+      "default": 22
+    },
+    {
+      "type": "range",
+      "id": "dot_size",
+      "label": "Dot size",
+      "min": 8,
+      "max": 20,
+      "step": 1,
+      "unit": "px",
+      "default": 10
+    },
+    {
+      "type": "range",
+      "id": "dot_ring_size",
+      "label": "Dot ring size",
+      "min": 14,
+      "max": 34,
+      "step": 1,
+      "unit": "px",
+      "default": 20
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Section background",
+      "default": "#E7F1F0"
+    },
+    {
+      "type": "color",
+      "id": "heading_color",
+      "label": "Heading color",
+      "default": "#1A252C"
+    },
+    {
+      "type": "color",
+      "id": "heading_accent_color",
+      "label": "Heading accent color",
+      "default": "#1e8e88"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Body text color",
+      "default": "#5D6F78"
+    },
+    {
+      "type": "color",
+      "id": "muted_color",
+      "label": "Subtext color",
+      "default": "#6F838D"
+    },
+    {
+      "type": "color",
+      "id": "line_color",
+      "label": "Timeline line color",
+      "default": "#9ED8D3"
+    },
+    {
+      "type": "color",
+      "id": "dot_color",
+      "label": "Dot color",
+      "default": "#1e8e88"
+    },
+    {
+      "type": "color",
+      "id": "dot_ring_color",
+      "label": "Dot ring color",
+      "default": "#D8F0ED"
+    },
+    {
+      "type": "color",
+      "id": "card_background",
+      "label": "Card background",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "color",
+      "id": "card_border_color",
+      "label": "Card border color",
+      "default": "#D5E7E4"
+    },
+    {
+      "type": "color",
+      "id": "shadow_color",
+      "label": "Shadow color",
+      "default": "#1e8e88"
+    },
+    {
+      "type": "color",
+      "id": "kicker_color",
+      "label": "Kicker color",
+      "default": "#1e8e88"
+    },
+    {
+      "type": "range",
+      "id": "heading_size_desktop",
+      "label": "Heading size desktop",
+      "min": 24,
+      "max": 72,
+      "step": 2,
+      "unit": "px",
+      "default": 34
+    },
+    {
+      "type": "range",
+      "id": "heading_size_mobile",
+      "label": "Heading size mobile",
+      "min": 22,
+      "max": 52,
+      "step": 2,
+      "unit": "px",
+      "default": 30
+    },
+    {
+      "type": "range",
+      "id": "subtext_size_desktop",
+      "label": "Subtext size desktop",
+      "min": 12,
+      "max": 24,
+      "step": 1,
+      "unit": "px",
+      "default": 16
+    },
+    {
+      "type": "range",
+      "id": "subtext_size_mobile",
+      "label": "Subtext size mobile",
+      "min": 12,
+      "max": 22,
+      "step": 1,
+      "unit": "px",
+      "default": 16
+    },
+    {
+      "type": "range",
+      "id": "kicker_size_desktop",
+      "label": "Kicker size desktop",
+      "min": 12,
+      "max": 22,
+      "step": 1,
+      "unit": "px",
+      "default": 14
+    },
+    {
+      "type": "range",
+      "id": "kicker_size_mobile",
+      "label": "Kicker size mobile",
+      "min": 11,
+      "max": 20,
+      "step": 1,
+      "unit": "px",
+      "default": 13
+    },
+    {
+      "type": "range",
+      "id": "title_size_desktop",
+      "label": "Title size desktop",
+      "min": 18,
+      "max": 36,
+      "step": 1,
+      "unit": "px",
+      "default": 24
+    },
+    {
+      "type": "range",
+      "id": "title_size_mobile",
+      "label": "Title size mobile",
+      "min": 16,
+      "max": 30,
+      "step": 1,
+      "unit": "px",
+      "default": 20
+    },
+    {
+      "type": "range",
+      "id": "body_size_desktop",
+      "label": "Body text size desktop",
+      "min": 13,
+      "max": 22,
+      "step": 1,
+      "unit": "px",
+      "default": 16
+    },
+    {
+      "type": "range",
+      "id": "body_size_mobile",
+      "label": "Body text size mobile",
+      "min": 13,
+      "max": 20,
+      "step": 1,
+      "unit": "px",
+      "default": 15
+    },
+    {
+      "type": "range",
+      "id": "padding_top_desktop",
+      "label": "Padding top desktop",
+      "min": 20,
+      "max": 180,
+      "step": 4,
+      "unit": "px",
+      "default": 68
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_desktop",
+      "label": "Padding bottom desktop",
+      "min": 20,
+      "max": 180,
+      "step": 4,
+      "unit": "px",
+      "default": 68
+    },
+    {
+      "type": "range",
+      "id": "padding_top_mobile",
+      "label": "Padding top mobile",
+      "min": 16,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_mobile",
+      "label": "Padding bottom mobile",
+      "min": 16,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "default": 40
+    }
+  ],
+  "blocks": [
+    {
+      "type": "timeline_item",
+      "name": "Timeline item",
+      "settings": [
+        {
+          "type": "text",
+          "id": "kicker",
+          "label": "Kicker",
+          "default": "WEEK 1 – IGNITION"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Fresher Breath At The Source"
+        },
+        {
+          "type": "richtext",
+          "id": "text",
+          "label": "Text",
+          "default": "<p>As beneficial bacteria begin to colonize your tongue and gums, most users notice their breath stays fresher much longer, especially immediately upon waking up.</p>"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Probiotics Timeline v4",
+      "blocks": [
+        {
+          "type": "timeline_item",
+          "settings": {
+            "kicker": "WEEK 1 – IGNITION",
+            "title": "Fresher Breath At The Source",
+            "text": "<p>As beneficial bacteria begin to colonize your tongue and gums, most users notice their breath stays fresher much longer, especially immediately upon waking up.</p>"
+          }
+        },
+        {
+          "type": "timeline_item",
+          "settings": {
+            "kicker": "WEEKS 2–4 – MOMENTUM",
+            "title": "Calmer, Healthier-Looking Gums",
+            "text": "<p>The redness and swelling start to subside. You experience fewer \"pink in the sink\" moments while brushing. The cycle of irritation begins to break.</p>"
+          }
+        },
+        {
+          "type": "timeline_item",
+          "settings": {
+            "kicker": "MONTHS 2–3 – ACCELERATION",
+            "title": "Plaque Feels Manageable",
+            "text": "<p>The good bacteria form a protective biofilm over your enamel. Plaque returns less aggressively between cleanings, and your teeth feel smoother throughout the day.</p>"
+          }
+        },
+        {
+          "type": "timeline_item",
+          "settings": {
+            "kicker": "MONTH 6 – PEAK STATE",
+            "title": "A Permanently Balanced Environment",
+            "text": "<p>Gum stability becomes your new baseline. Your dentist starts asking what you've changed. This is why 84% of our customers choose the 6-Month Restoration Kit.</p>"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

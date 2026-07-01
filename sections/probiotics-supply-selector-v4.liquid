@@ -1,0 +1,969 @@
+{% liquid
+  assign section_id = 'probiotics-supply-selector-v4-' | append: section.id
+  assign selected_variant = product.selected_or_first_available_variant
+  assign selected_variant_id = blank
+  assign selected_price = blank
+  assign selected_compare_price = blank
+
+  if selected_variant
+    assign selected_variant_id = selected_variant.id
+    assign selected_price = selected_variant.price | money_without_trailing_zeros
+    if selected_variant.compare_at_price > selected_variant.price
+      assign selected_compare_price = selected_variant.compare_at_price | money_without_trailing_zeros
+    endif
+  endif
+%}
+
+<section
+  id="{{ section_id }}"
+  class="probiotics-supply-selector-v4"
+  style="
+    --pssv4-bg: {{ section.settings.background_color }};
+    --pssv4-heading-color: {{ section.settings.heading_color }};
+    --pssv4-text-color: {{ section.settings.text_color }};
+    --pssv4-primary: {{ section.settings.primary_color }};
+    --pssv4-secondary: {{ section.settings.secondary_color }};
+    --pssv4-card-bg: {{ section.settings.card_background }};
+    --pssv4-card-border: {{ section.settings.card_border_color }};
+    --pssv4-card-selected-border: {{ section.settings.card_selected_border_color }};
+    --pssv4-card-radius: {{ section.settings.card_radius }}px;
+    --pssv4-button-bg: {{ section.settings.button_background }};
+    --pssv4-button-text: {{ section.settings.button_text_color }};
+    --pssv4-note-color: {{ section.settings.note_color }};
+    --pssv4-container-width: {{ section.settings.container_width }}px;
+    --pssv4-heading-size-desktop: {{ section.settings.heading_size_desktop }}px;
+    --pssv4-heading-size-mobile: {{ section.settings.heading_size_mobile }}px;
+    --pssv4-subheading-size-desktop: {{ section.settings.subheading_size_desktop }}px;
+    --pssv4-subheading-size-mobile: {{ section.settings.subheading_size_mobile }}px;
+    --pssv4-option-title-size-desktop: {{ section.settings.option_title_size_desktop }}px;
+    --pssv4-option-title-size-mobile: {{ section.settings.option_title_size_mobile }}px;
+    --pssv4-price-size-desktop: {{ section.settings.price_size_desktop }}px;
+    --pssv4-price-size-mobile: {{ section.settings.price_size_mobile }}px;
+    --pssv4-padding-top-desktop: {{ section.settings.padding_top_desktop }}px;
+    --pssv4-padding-bottom-desktop: {{ section.settings.padding_bottom_desktop }}px;
+    --pssv4-padding-top-mobile: {{ section.settings.padding_top_mobile }}px;
+    --pssv4-padding-bottom-mobile: {{ section.settings.padding_bottom_mobile }}px;
+    --pssv4-card-gap: {{ section.settings.card_gap }}px;
+  "
+>
+  <div class="probiotics-supply-selector-v4__inner page-width">
+    <div class="probiotics-supply-selector-v4__container">
+      {% if section.settings.heading != blank %}
+        <h2 class="probiotics-supply-selector-v4__heading">
+          {{ section.settings.heading }}
+        </h2>
+      {% endif %}
+
+      {% if section.settings.subheading != blank %}
+        <div class="probiotics-supply-selector-v4__subheading rte">
+          {{ section.settings.subheading }}
+        </div>
+      {% endif %}
+
+      <div class="probiotics-supply-selector-v4__options" data-supply-options>
+  {% if product and product.variants.size > 0 %}
+    {% for variant in product.variants %}
+      {% assign block = section.blocks[forloop.index0] %}
+      {% assign is_selected = false %}
+      {% if selected_variant and variant.id == selected_variant.id %}
+        {% assign is_selected = true %}
+      {% endif %}
+
+      {% assign display_title = variant.title %}
+      {% assign display_price = variant.price | money_without_trailing_zeros %}
+      {% assign display_compare_price = blank %}
+      {% if variant.compare_at_price > variant.price %}
+        {% assign display_compare_price = variant.compare_at_price | money_without_trailing_zeros %}
+      {% endif %}
+
+      {% assign savings_text = blank %}
+      {% if block and block.settings.savings_text != blank %}
+        {% assign savings_text = block.settings.savings_text %}
+      {% elsif variant.compare_at_price > variant.price %}
+        {% assign savings_amount = variant.compare_at_price | minus: variant.price | money_without_trailing_zeros %}
+        {% assign savings_text = 'You save ' | append: savings_amount %}
+      {% endif %}
+
+      <button
+        type="button"
+        class="probiotics-supply-selector-v4__option{% if is_selected %} is-selected{% endif %}"
+        data-option
+        data-variant-id="{{ variant.id }}"
+        data-price="{{ display_price | escape }}"
+        data-button-label="{% if block and block.settings.button_label != blank %}{{ block.settings.button_label | escape }}{% endif %}"
+        data-available="{{ variant.available }}"
+        aria-pressed="{% if is_selected %}true{% else %}false{% endif %}"
+        {% if block %}{{ block.shopify_attributes }}{% endif %}
+      >
+        {% if block and block.settings.badge_text != blank %}
+          <span class="probiotics-supply-selector-v4__badge">
+            {{ block.settings.badge_text }}
+          </span>
+        {% endif %}
+
+        <div class="probiotics-supply-selector-v4__option-main">
+          <div class="probiotics-supply-selector-v4__option-left">
+            <div class="probiotics-supply-selector-v4__option-title">
+              {% if block and block.settings.title != blank %}
+                {{ block.settings.title }}
+              {% else %}
+                {{ display_title }}
+              {% endif %}
+            </div>
+
+            {% if savings_text != blank %}
+              <div class="probiotics-supply-selector-v4__savings">
+                {{ savings_text }}
+              </div>
+            {% endif %}
+
+            {% if block and block.settings.feature_1 != blank
+              or block and block.settings.feature_2 != blank
+              or block and block.settings.feature_3 != blank
+            %}
+              <div class="probiotics-supply-selector-v4__features">
+                {% if block and block.settings.feature_1 != blank %}
+                  <div class="probiotics-supply-selector-v4__feature">
+                    <span class="probiotics-supply-selector-v4__feature-check" aria-hidden="true">✓</span>
+                    <span>{{ block.settings.feature_1 }}</span>
+                  </div>
+                {% endif %}
+                {% if block and block.settings.feature_2 != blank %}
+                  <div class="probiotics-supply-selector-v4__feature">
+                    <span class="probiotics-supply-selector-v4__feature-check" aria-hidden="true">✓</span>
+                    <span>{{ block.settings.feature_2 }}</span>
+                  </div>
+                {% endif %}
+                {% if block and block.settings.feature_3 != blank %}
+                  <div class="probiotics-supply-selector-v4__feature">
+                    <span class="probiotics-supply-selector-v4__feature-check" aria-hidden="true">✓</span>
+                    <span>{{ block.settings.feature_3 }}</span>
+                  </div>
+                {% endif %}
+              </div>
+            {% endif %}
+          </div>
+
+          <div class="probiotics-supply-selector-v4__option-right">
+            <div class="probiotics-supply-selector-v4__price-wrap">
+              <span class="probiotics-supply-selector-v4__price">
+                {{ display_price }}
+              </span>
+              {% if display_compare_price != blank %}
+                <span class="probiotics-supply-selector-v4__compare-price">
+                  {{ display_compare_price }}
+                </span>
+              {% endif %}
+            </div>
+          </div>
+        </div>
+      </button>
+    {% endfor %}
+  {% endif %}
+</div>
+
+      <div class="probiotics-supply-selector-v4__cta-wrap">
+  <form method="post" action="/cart/add" class="probiotics-supply-selector-v4__form" data-supply-form>
+    <input
+      type="hidden"
+      name="id"
+      value="{{ selected_variant_id }}"
+      data-selected-variant-id
+    >
+    <input type="hidden" name="quantity" value="1">
+
+    <button
+      type="submit"
+      class="probiotics-supply-selector-v4__button"
+      data-supply-submit
+      {% if selected_variant_id == blank %}disabled{% endif %}
+    >
+      <span class="probiotics-supply-selector-v4__button-text" data-button-text>
+        {{ section.settings.button_label_prefix }} {{ selected_price }}
+      </span>
+    </button>
+  </form>
+
+  <div class="probiotics-supply-selector-v4__status" data-supply-status aria-live="polite"></div>
+
+  {% if section.settings.bottom_note != blank %}
+    <div class="probiotics-supply-selector-v4__note">
+      {{ section.settings.bottom_note }}
+    </div>
+  {% endif %}
+</div>
+    </div>
+  </div>
+</section>
+
+<style>
+  #{{ section_id }} {
+    background: var(--pssv4-bg);
+  }
+
+  #{{ section_id }} .probiotics-supply-selector-v4__inner {
+    padding-top: var(--pssv4-padding-top-desktop);
+    padding-bottom: var(--pssv4-padding-bottom-desktop);
+  }
+
+  #{{ section_id }} .probiotics-supply-selector-v4__container {
+    max-width: var(--pssv4-container-width);
+    margin: 0 auto;
+  }
+
+  #{{ section_id }} .probiotics-supply-selector-v4__heading {
+    margin: 0;
+    font-family: "Barlow Condensed", sans-serif;
+    font-size: var(--pssv4-heading-size-desktop);
+    line-height: 1;
+    font-weight: 900;
+    color: var(--pssv4-heading-color);
+    text-align: center;
+    text-transform: none;
+  }
+
+  #{{ section_id }} .probiotics-supply-selector-v4__subheading {
+    max-width: 760px;
+    margin: 18px auto 0;
+    font-family: "Barlow", sans-serif;
+    font-size: var(--pssv4-subheading-size-desktop);
+    line-height: 1.5;
+    font-weight: 400;
+    color: var(--pssv4-text-color);
+    text-align: center;
+    opacity: 0.78;
+  }
+
+  #{{ section_id }} .probiotics-supply-selector-v4__subheading p {
+    margin: 0;
+  }
+
+  #{{ section_id }} .probiotics-supply-selector-v4__options {
+    margin-top: 34px;
+    display: flex;
+    flex-direction: column;
+    gap: var(--pssv4-card-gap);
+  }
+
+  #{{ section_id }} .probiotics-supply-selector-v4__option {
+    position: relative;
+    display: block;
+    width: 100%;
+    padding: 26px 20px 22px;
+    border: 1.5px solid var(--pssv4-card-border);
+    border-radius: var(--pssv4-card-radius);
+    background: var(--pssv4-card-bg);
+    text-align: left;
+    cursor: pointer;
+    transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.2s ease;
+  }
+
+  #{{ section_id }} .probiotics-supply-selector-v4__option:hover {
+    border-color: var(--pssv4-primary);
+  }
+
+  #{{ section_id }} .probiotics-supply-selector-v4__option.is-selected {
+    border-color: var(--pssv4-card-selected-border);
+    box-shadow: 0 10px 28px rgba(30, 142, 136, 0.08);
+  }
+
+  #{{ section_id }} .probiotics-supply-selector-v4__badge {
+    position: absolute;
+    top: -15px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 30px;
+    padding: 6px 14px;
+    border-radius: 999px;
+    background: var(--pssv4-primary);
+    color: #ffffff;
+    font-family: "Barlow", sans-serif;
+    font-size: 14px;
+    line-height: 1;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  #{{ section_id }} .probiotics-supply-selector-v4__option-main {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 20px;
+  }
+
+  #{{ section_id }} .probiotics-supply-selector-v4__option-left {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+
+  #{{ section_id }} .probiotics-supply-selector-v4__option-right {
+    flex: 0 0 auto;
+    text-align: right;
+  }
+
+  #{{ section_id }} .probiotics-supply-selector-v4__option-title {
+    font-family: "Barlow", sans-serif;
+    font-size: var(--pssv4-option-title-size-desktop);
+    line-height: 1.2;
+    font-weight: 700;
+    color: var(--pssv4-heading-color);
+    text-transform: none;
+  }
+
+  #{{ section_id }} .probiotics-supply-selector-v4__savings {
+    display: inline-flex;
+    align-items: center;
+    min-height: 30px;
+    margin-top: 14px;
+    padding: 6px 10px;
+    border-radius: 6px;
+    background: rgba(230, 57, 70, 0.08);
+    color: var(--pssv4-secondary);
+    font-family: "Barlow", sans-serif;
+    font-size: 15px;
+    line-height: 1.2;
+    font-weight: 700;
+  }
+
+  #{{ section_id }} .probiotics-supply-selector-v4__features {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 16px;
+  }
+
+  #{{ section_id }} .probiotics-supply-selector-v4__feature {
+    display: flex;
+    align-items: flex-start;
+    gap: 6px;
+    font-family: "Barlow", sans-serif;
+    font-size: 17px;
+    line-height: 1.4;
+    font-weight: 400;
+    color: var(--pssv4-heading-color);
+    text-transform: none;
+  }
+
+  #{{ section_id }} .probiotics-supply-selector-v4__feature-check {
+    color: var(--pssv4-primary);
+    font-weight: 700;
+    line-height: 1.2;
+  }
+
+  #{{ section_id }} .probiotics-supply-selector-v4__price-wrap {
+    display: inline-flex;
+    align-items: baseline;
+    justify-content: flex-end;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+
+  #{{ section_id }} .probiotics-supply-selector-v4__price {
+    font-family: "Barlow", sans-serif;
+    font-size: var(--pssv4-price-size-desktop);
+    line-height: 1;
+    font-weight: 800;
+    color: var(--pssv4-heading-color);
+    white-space: nowrap;
+  }
+
+  #{{ section_id }} .probiotics-supply-selector-v4__compare-price {
+    font-family: "Barlow", sans-serif;
+    font-size: 16px;
+    line-height: 1;
+    font-weight: 400;
+    color: var(--pssv4-text-color);
+    opacity: 0.55;
+    text-decoration: line-through;
+    white-space: nowrap;
+  }
+
+  #{{ section_id }} .probiotics-supply-selector-v4__cta-wrap {
+    margin-top: 24px;
+  }
+
+  #{{ section_id }} .probiotics-supply-selector-v4__form {
+    margin: 0;
+  }
+
+  #{{ section_id }} .probiotics-supply-selector-v4__button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: 68px;
+    padding: 16px 24px;
+    border: 0;
+    border-radius: 20px;
+    background: var(--pssv4-button-bg);
+    color: var(--pssv4-button-text);
+    font-family: "Barlow Condensed", sans-serif;
+    font-size: 22px;
+    line-height: 1;
+    font-weight: 900;
+    text-transform: uppercase;
+    cursor: pointer;
+    box-shadow: 0 10px 24px rgba(230, 57, 70, 0.18);
+    transition: transform 0.2s ease, opacity 0.25s ease, box-shadow 0.25s ease;
+  }
+
+  #{{ section_id }} .probiotics-supply-selector-v4__button:hover {
+    transform: translateY(-1px);
+  }
+
+  #{{ section_id }} .probiotics-supply-selector-v4__button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    box-shadow: none;
+  }
+
+  #{{ section_id }} .probiotics-supply-selector-v4__button-text {
+    display: block;
+  }
+
+  #{{ section_id }} .probiotics-supply-selector-v4__note {
+    margin-top: 14px;
+    font-family: "Barlow", sans-serif;
+    font-size: 15px;
+    line-height: 1.5;
+    font-weight: 400;
+    color: var(--pssv4-note-color);
+    text-align: center;
+    opacity: 0.85;
+    text-transform: none;
+  }
+
+    #{{ section_id }} .probiotics-supply-selector-v4__status {
+    margin-top: 10px;
+    font-family: "Barlow", sans-serif;
+    font-size: 14px;
+    line-height: 1.4;
+    font-weight: 500;
+    color: var(--pssv4-heading-color);
+    text-align: center;
+  }
+
+  #{{ section_id }} .probiotics-supply-selector-v4__button.is-loading {
+    opacity: 0.8;
+    pointer-events: none;
+  }
+
+  @media screen and (max-width: 749px) {
+    #{{ section_id }} .probiotics-supply-selector-v4__inner {
+      padding-top: var(--pssv4-padding-top-mobile);
+      padding-bottom: var(--pssv4-padding-bottom-mobile);
+    }
+    #{{ section_id }} .probiotics-supply-selector-v4__status {
+      font-size: 13px;
+    }
+    #{{ section_id }} .probiotics-supply-selector-v4__heading {
+      font-size: var(--pssv4-heading-size-mobile);
+    }
+
+    #{{ section_id }} .probiotics-supply-selector-v4__subheading {
+      margin-top: 14px;
+      font-size: var(--pssv4-subheading-size-mobile);
+    }
+
+    #{{ section_id }} .probiotics-supply-selector-v4__options {
+      margin-top: 24px;
+    }
+
+    #{{ section_id }} .probiotics-supply-selector-v4__option {
+      padding: 22px 16px 18px;
+    }
+
+    #{{ section_id }} .probiotics-supply-selector-v4__option-main {
+      gap: 14px;
+      flex-direction: column;
+      align-items: stretch;
+    }
+
+    #{{ section_id }} .probiotics-supply-selector-v4__option-right {
+      text-align: left;
+    }
+
+    #{{ section_id }} .probiotics-supply-selector-v4__option-title {
+      font-size: var(--pssv4-option-title-size-mobile);
+    }
+
+    #{{ section_id }} .probiotics-supply-selector-v4__savings {
+      margin-top: 12px;
+      font-size: 14px;
+    }
+
+    #{{ section_id }} .probiotics-supply-selector-v4__feature {
+      font-size: 15px;
+    }
+
+    #{{ section_id }} .probiotics-supply-selector-v4__price {
+      font-size: var(--pssv4-price-size-mobile);
+    }
+
+    #{{ section_id }} .probiotics-supply-selector-v4__compare-price {
+      font-size: 15px;
+    }
+
+    #{{ section_id }} .probiotics-supply-selector-v4__button {
+      min-height: 60px;
+      padding: 14px 20px;
+      font-size: 18px;
+      border-radius: 18px;
+    }
+
+    #{{ section_id }} .probiotics-supply-selector-v4__note {
+      font-size: 14px;
+    }
+  }
+</style>
+
+<script>
+  (function() {
+    const section = document.getElementById('{{ section_id }}');
+    if (!section) return;
+
+    const options = Array.from(section.querySelectorAll('[data-option]'));
+    const form = section.querySelector('[data-supply-form]');
+    const variantInput = section.querySelector('[data-selected-variant-id]');
+    const buttonText = section.querySelector('[data-button-text]');
+    const submitButton = section.querySelector('[data-supply-submit]');
+    const statusEl = section.querySelector('[data-supply-status]');
+    const buttonPrefix = {{ section.settings.button_label_prefix | json }};
+
+    if (!options.length || !form || !variantInput || !submitButton) return;
+
+    function setStatus(message) {
+      if (statusEl) statusEl.textContent = message || '';
+    }
+
+    function setSelected(option) {
+      options.forEach((item) => {
+        const isActive = item === option;
+        item.classList.toggle('is-selected', isActive);
+        item.setAttribute('aria-pressed', isActive ? 'true' : 'false');
+      });
+
+      const variantId = option.getAttribute('data-variant-id') || '';
+      const price = option.getAttribute('data-price') || '';
+      const customLabel = option.getAttribute('data-button-label') || '';
+      const available = option.getAttribute('data-available') === 'true';
+
+      variantInput.value = variantId;
+
+      if (buttonText) {
+        if (!available) {
+          buttonText.textContent = 'SOLD OUT';
+        } else {
+          buttonText.textContent = customLabel !== '' ? customLabel : (buttonPrefix + ' ' + price).trim();
+        }
+      }
+
+      submitButton.disabled = variantId === '' || !available;
+      setStatus('');
+    }
+
+    options.forEach((option) => {
+      option.addEventListener('click', function() {
+        setSelected(option);
+      });
+    });
+
+    form.addEventListener('submit', function(event) {
+  event.preventDefault();
+
+  const variantId = variantInput.value;
+  if (!variantId || submitButton.disabled) return;
+
+  const selectedOption = section.querySelector('[data-option].is-selected');
+  const available = selectedOption?.getAttribute('data-available') === 'true';
+  const price = selectedOption?.getAttribute('data-price') || '';
+  const customLabel = selectedOption?.getAttribute('data-button-label') || '';
+
+  if (!available) return;
+
+  // UI state
+  submitButton.classList.add('is-loading');
+  submitButton.disabled = true;
+
+  if (buttonText) {
+    buttonText.textContent = 'REDIRECTING...';
+  }
+
+  setStatus('');
+
+  // 🚀 Direct checkout (no UpCart trigger)
+  window.location.href = `/cart/${variantId}:1`;
+});
+
+    const preselected = section.querySelector('[data-option].is-selected') || options[0];
+    if (preselected) {
+      setSelected(preselected);
+    }
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "Probiotics Upsell v4",
+  "tag": "section",
+  "class": "section section-probiotics-supply-selector-v4",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Choose Your Supply"
+    },
+    {
+      "type": "richtext",
+      "id": "subheading",
+      "label": "Subheading",
+      "default": "<p>The longer you commit, the deeper the results. Most customers don't feel the full reset until Day 90.</p>"
+    },
+    {
+      "type": "text",
+      "id": "button_label_prefix",
+      "label": "Default button label prefix",
+      "default": "ADD TO CART —"
+    },
+    {
+      "type": "text",
+      "id": "bottom_note",
+      "label": "Bottom note",
+      "default": "Protected by 60-Day Money-Back Guarantee. Free shipping on bundles."
+    },
+    {
+      "type": "range",
+      "id": "container_width",
+      "label": "Container width",
+      "min": 600,
+      "max": 1200,
+      "step": 20,
+      "unit": "px",
+      "default": 600
+    },
+    {
+      "type": "range",
+      "id": "card_radius",
+      "label": "Card radius",
+      "min": 0,
+      "max": 40,
+      "step": 2,
+      "unit": "px",
+      "default": 20
+    },
+    {
+      "type": "range",
+      "id": "card_gap",
+      "label": "Card spacing",
+      "min": 8,
+      "max": 36,
+      "step": 2,
+      "unit": "px",
+      "default": 14
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Section background",
+      "default": "#E7F1F0"
+    },
+    {
+      "type": "color",
+      "id": "heading_color",
+      "label": "Heading color",
+      "default": "#1A252C"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text color",
+      "default": "#1A252C"
+    },
+    {
+      "type": "color",
+      "id": "primary_color",
+      "label": "Primary accent color",
+      "default": "#1e8e88"
+    },
+    {
+      "type": "color",
+      "id": "secondary_color",
+      "label": "Secondary accent color",
+      "default": "#e63946"
+    },
+    {
+      "type": "color",
+      "id": "card_background",
+      "label": "Card background",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "card_border_color",
+      "label": "Card border color",
+      "default": "#d9e3e2"
+    },
+    {
+      "type": "color",
+      "id": "card_selected_border_color",
+      "label": "Selected card border color",
+      "default": "#1e8e88"
+    },
+    {
+      "type": "color",
+      "id": "button_background",
+      "label": "Button background",
+      "default": "#e63946"
+    },
+    {
+      "type": "color",
+      "id": "button_text_color",
+      "label": "Button text color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "note_color",
+      "label": "Bottom note color",
+      "default": "#5F6E76"
+    },
+    {
+      "type": "range",
+      "id": "heading_size_desktop",
+      "label": "Heading size desktop",
+      "min": 28,
+      "max": 80,
+      "step": 2,
+      "unit": "px",
+      "default": 54
+    },
+    {
+      "type": "range",
+      "id": "heading_size_mobile",
+      "label": "Heading size mobile",
+      "min": 24,
+      "max": 54,
+      "step": 2,
+      "unit": "px",
+      "default": 38
+    },
+    {
+      "type": "range",
+      "id": "subheading_size_desktop",
+      "label": "Subheading size desktop",
+      "min": 14,
+      "max": 26,
+      "step": 1,
+      "unit": "px",
+      "default": 18
+    },
+    {
+      "type": "range",
+      "id": "subheading_size_mobile",
+      "label": "Subheading size mobile",
+      "min": 13,
+      "max": 22,
+      "step": 1,
+      "unit": "px",
+      "default": 16
+    },
+    {
+      "type": "range",
+      "id": "option_title_size_desktop",
+      "label": "Option title size desktop",
+      "min": 16,
+      "max": 34,
+      "step": 1,
+      "unit": "px",
+      "default": 19
+    },
+    {
+      "type": "range",
+      "id": "option_title_size_mobile",
+      "label": "Option title size mobile",
+      "min": 15,
+      "max": 28,
+      "step": 1,
+      "unit": "px",
+      "default": 18
+    },
+    {
+      "type": "range",
+      "id": "price_size_desktop",
+      "label": "Price size desktop",
+      "min": 20,
+      "max": 42,
+      "step": 1,
+      "unit": "px",
+      "default": 24
+    },
+    {
+      "type": "range",
+      "id": "price_size_mobile",
+      "label": "Price size mobile",
+      "min": 18,
+      "max": 34,
+      "step": 1,
+      "unit": "px",
+      "default": 22
+    },
+    {
+      "type": "range",
+      "id": "padding_top_desktop",
+      "label": "Padding top desktop",
+      "min": 20,
+      "max": 180,
+      "step": 4,
+      "unit": "px",
+      "default": 84
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_desktop",
+      "label": "Padding bottom desktop",
+      "min": 20,
+      "max": 180,
+      "step": 4,
+      "unit": "px",
+      "default": 84
+    },
+    {
+      "type": "range",
+      "id": "padding_top_mobile",
+      "label": "Padding top mobile",
+      "min": 16,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "default": 48
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_mobile",
+      "label": "Padding bottom mobile",
+      "min": 16,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "default": 48
+    }
+  ],
+  "blocks": [
+    {
+      "type": "supply_option",
+      "name": "Supply option",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "1-Month Supply"
+        },
+        {
+          "type": "text",
+          "id": "price",
+          "label": "Price text",
+          "default": "$29.99"
+        },
+        {
+          "type": "text",
+          "id": "compare_price",
+          "label": "Compare price text",
+          "default": "$40.00"
+        },
+        {
+          "type": "text",
+          "id": "savings_text",
+          "label": "Savings text",
+          "default": "You save $10.00"
+        },
+        {
+          "type": "text",
+          "id": "badge_text",
+          "label": "Badge text",
+          "default": "Most Popular"
+        },
+        {
+          "type": "text",
+          "id": "feature_1",
+          "label": "Feature 1",
+          "default": "Buy 3 Bottles, Get 3 FREE"
+        },
+        {
+          "type": "text",
+          "id": "feature_2",
+          "label": "Feature 2",
+          "default": "FREE Priority Shipping"
+        },
+        {
+          "type": "text",
+          "id": "feature_3",
+          "label": "Feature 3",
+          "default": "Text"
+        },
+        {
+          "type": "text",
+          "id": "button_label",
+          "label": "Custom button label",
+          "default": "ADD TO CART"
+        },
+        {
+          "type": "checkbox",
+          "id": "default_selected",
+          "label": "Default selected",
+          "default": false
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Probiotics Upsell v4",
+      "blocks": [
+        {
+          "type": "supply_option",
+          "settings": {
+            "title": "1-Month Supply",
+            "price": "$29.99",
+            "compare_price": "$40.00",
+            "savings_text": "You save $10.00",
+            "button_label": "ADD TO CART — $29.99",
+            "default_selected": true
+          }
+        },
+        {
+          "type": "supply_option",
+          "settings": {
+            "title": "6-Month Supply",
+            "price": "$89.99",
+            "compare_price": "$200.00",
+            "savings_text": "You save $110.01",
+            "badge_text": "MOST POPULAR",
+            "feature_1": "Buy 3 Bottles, Get 3 FREE",
+            "feature_2": "FREE Priority Shipping",
+            "button_label": "ADD TO CART — $89.99"
+          }
+        },
+        {
+          "type": "supply_option",
+          "settings": {
+            "title": "3-Month Supply",
+            "price": "$59.99",
+            "compare_price": "$120.00",
+            "savings_text": "You save $60.01",
+            "feature_1": "Buy 2 Bottles, Get 1 FREE",
+            "feature_2": "FREE Shipping",
+            "button_label": "ADD TO CART — $59.99"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

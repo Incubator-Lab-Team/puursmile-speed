@@ -1,0 +1,75 @@
+<section class="section--has-sidebar-option is-flex is-flex-wrap has-padding-top">
+      {% section 'Den-header' %}
+      {% section 'Den-banner-section1' %}
+      {% section 'Den-logos' %}
+      {% section 'Den-image-blocks' %}
+      {% section 'Den-care-section' %}
+      {% section 'Den-banner-section2' %}
+      {% section 'Den-image-blocks2' %}
+      {% section 'Den-image-blocks3' %}     
+      {% section 'Den-video' %}
+      {% section 'Den-text-section' %}
+      {% section 'Den-image-blocks5' %}
+      {% section 'Den-image-blocks4' %}
+      {% section 'Den-video2' %}
+      {% section 'Den-product-compare' %}
+
+  {% if product.id == 8585626157355 %}
+    <style>
+      div#shopify-section-Den-product-packs {
+    display: block;
+}
+      #custom-cart-form{
+        display:none;
+      }
+    </style>
+  <script>
+        $('.get_btn').click(function(){
+          $("html, body").animate({ scrollTop: $('#scroll_pcks').offset().top }, 1000);
+});
+
+  </script>
+      {% section 'Den-product-packs' %}
+      This product is available!
+{% else %}
+         $('.get_btn').click(function(){
+    $('.custom-checkout form').submit();
+});
+  {% endif %}
+
+      {% section 'Den-FAQ' %}
+      <div class = "custom-checkout" style="display:none">
+        {% section 'main-product' %}
+      </div>
+
+<style>
+  .custom-slick .slick-track .slick-slide:nth-child(2){
+        transform: scale(1) !important;
+  }
+  #shopify-section-Den-product-compare thead tr th img {
+    height: 200px;
+    object-fit: contain;
+    margin-bottom: -7px !important;
+    border-radius: 4px 4px 0px 0px;
+}
+  img[src*="purr12_large"] {
+   display: none;
+}
+  @media (max-width: 991px) {
+    #shopify-section-Den-product-compare thead th img {
+        margin-top: 25px;
+        top: -25px;
+        position: relative
+    }
+}
+</style>
+  <script>
+    jQuery(document).ready(function() {
+  jQuery('img[src*="purr12_large"]').parent().parent().hide();
+});
+
+  </script>
+<div id="looxReviews" data-product-id="{{product.id}}" class="loox-reviews-default"></div><br>
+	   
+    </section>
+  <div id='Areviewsapp' class='page-full'>{%  render 'aliexpress_reviews' , product: product %}</div>

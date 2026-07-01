@@ -1,0 +1,52 @@
+/* ==========================================================================
+   Override per: product handle "...-pdp-new-67"
+   Scope: just that page (uploaded via snippets/page-overrides.liquid)
+   -------------------------------------------------------------------------- */
+
+/* Add to Cart button — versione test rosso squadrato */
+body button.btn.btn--full.add-to-cart {
+  background-color: #c20000 !important;
+  border: 1px solid #c20000 !important;
+  color: #fff !important;
+  box-shadow: none !important;
+  padding: 10px 0 !important;
+  min-height: 44px !important;
+  height: 100% !important;
+  transition: background-color 0.3s, border-color 0.3s !important;
+  font-family: "Oswald", sans-serif !important;
+  font-weight: 400 !important;
+  font-size: 14px !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0 !important;
+  line-height: 1.5 !important;
+  border-radius: 0 !important;
+}
+
+body button.btn.btn--full.add-to-cart:hover,
+body button.btn.btn--full.add-to-cart:focus,
+body button.btn.btn--full.add-to-cart:active {
+  background-color: #a10303 !important;
+  border: 1px solid #a10303 !important;
+  color: #fff !important;
+  border-radius: 0 !important;
+}
+
+/* Countdown alert row: keep icon + message on one line on the clone PDP */
+body .Autoketing-Spu_countdown-timer-module_wrapTimer {
+  display: flex !important;
+  flex-wrap: nowrap !important;
+  align-items: center !important;
+  gap: 6px !important;
+}
+
+body #ak-timer-clock-icon {
+  flex: 0 0 auto !important;
+}
+
+body #ak-timer-message {
+  flex: 1 1 auto !important;
+  min-width: 0 !important;
+  white-space: nowrap !important;
+  font-size: 13px !important;
+  line-height: 1.2 !important;
+}

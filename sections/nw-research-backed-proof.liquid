@@ -1,0 +1,98 @@
+{{ 'nw-research-backed-proof.css' | asset_url | stylesheet_tag }}
+
+<div class="nw-main-section nw-research-backed-proof-main {% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}" id="section-{{ section.id }}">
+    <div class="page-width">
+        {%  if section.settings.heading != blank %}
+            <h2 class="nw-research-backed-proof-heading">{{ section.settings.heading | newline_to_br }}</h2>
+        {% endif %}
+
+        <div class="nw-research-backed-proof-row">
+            <div class="nw-research-backed-proof-col">
+                <div class="nw-research-backed-proof-blocks">
+                    {% for block in section.blocks %}
+                        <div class="nw-research-backed-proof-block">
+                            {% if block.settings.image != blank %}
+                                <div class="nw-research-backed-proof-block-img">
+                                    <img loading="lazy" src="{{ block.settings.image | image_url: width: auto }}" width="" height="" alt="{{ block.settings.image.alt }}">
+                                </div>
+                            {% endif %}
+                            {%  if block.settings.title != blank %}
+                                <h3 class="nw-research-backed-proof-title">{{ block.settings.title }}</h3>
+                            {% endif %}
+                        </div>
+                    {% endfor %}
+                </div>
+            </div>
+            
+            <div class="nw-research-backed-proof-col nw-research-backed-proof-col-img">
+                {% if section.settings.image != blank %}
+                    <img loading="lazy" src="{{ section.settings.image | image_url: width: auto }}" width="" height="" alt="{{ section.settings.image.alt }}">
+                {% endif %}
+            </div>
+        </div>
+        {% if section.settings.button_label != blank %}
+            <div class="nw-research-backed-proof-cover">
+                <a href="{{ section.settings.button_url }}" class="button">
+                    {{ section.settings.button_label }}
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M16.1716 10.9999L10.8076 5.63589L12.2218 4.22168L20 11.9999L12.2218 19.778L10.8076 18.3638L16.1716 12.9999H4V10.9999H16.1716Z"></path></svg>
+                </a>
+            </div>
+        {% endif %}
+    </div>
+</div>
+
+
+{% schema %}
+{
+  "name": "NW Research Backed Proof",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "image_picker",
+      "label": "Image",
+      "id": "image"
+    },
+    {
+      "type": "textarea",
+      "label": "Heading",
+      "id": "heading",
+      "default": "Real people. Real results. Real research"
+    },
+    {
+      "type": "text",
+      "label": "Button Label",
+      "id": "button_label",
+      "default": "See the Recommended Kit"
+    },
+    {
+      "type": "url",
+      "label": "Button URL",
+      "id": "button_url"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "image",
+      "name": "Image",
+      "settings": [
+        {
+          "type": "image_picker",
+          "label": "Image",
+          "id": "image"
+        },
+        {
+            "type": "text",
+            "label": "Title",
+            "id": "title",
+            "default": "85% of users reported fresher breath in 90 days"
+        },
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "NW Research Backed Proof"
+    }
+  ]
+}
+{% endschema %}

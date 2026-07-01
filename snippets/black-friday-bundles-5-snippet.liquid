@@ -1,0 +1,417 @@
+<style>
+  /* product setting */
+  .payment-buttons {
+    flex-direction: column;
+  }
+  button.btn.add-to-cart {
+    display: none;
+  }
+  .product-block--price{
+    display: none;
+  }
+  .stickyProductCon.stickyProductConFixed {
+    display: none !important;
+  }
+  .announcement-bar{
+    display: none;
+  }
+  .fffffffff{
+    display: none !important;
+  }
+  /* end product setting */
+  .black-price {
+    margin-bottom: 15px;
+  }
+    .black-sale-price{
+    font-size: 22px;
+    color: #c20000;
+  }
+  .black-real-price{
+    font-size: 22px;
+    color: #8c8b8b;
+    text-decoration: line-through;
+    margin-left: 10px;
+  }
+  .puur-device{
+    display: flex;
+    align-items: flex-end;
+    column-gap: 5px;
+    margin-bottom: 20px;
+  }
+  .main-drop-top{
+    margin-top: 20px;
+  }
+  .main-drop{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    border: solid 1px #bbbbbb;
+    border-radius: 6px;
+    padding: 10px;
+    cursor: pointer;
+  }
+  .bg-color {
+    background: #C9FFFF;
+  }
+  .main-attach{
+    display: flex;
+    align-items: center;
+    column-gap: 15px;
+    width: 100%;
+  }
+  .puur-device label.checkbox-label {
+    pointer-events: none;
+    display: inline-block;
+    position: relative;
+    width: 20px;
+    height: 20px;
+    margin-bottom: 0px !important;
+  }
+  input.exclusive-checkbox {
+    pointer-events: none;
+    cursor: pointer;
+    width: 20px;
+    height: 20px;
+  }
+  .puur-text {
+    margin: 0px;
+    font-size: 15px;
+    font-family: 'Roboto';
+  }
+  .add_cart_sub2, .add_cart_sub3{
+    display: none;
+  }
+  .btn-style {
+    border-radius: 6px;
+    color: #ffffff;
+    padding: 13px 30px;
+    background: linear-gradient(273.93deg, #00F736 -21.23%, #00A6FF 112.32%) !important;
+    text-align: center !important;
+    font-weight: bold !important;
+    cursor: pointer;
+    max-width: 100% !important;
+    width: 100% !important;
+    margin: 0 auto !important;
+  }
+  .fri-price-sale{
+    margin: 0px;
+    font-size: 11px;
+    font-family: 'Roboto';
+  }
+  .friday-badge{
+    font-size: 11px;
+    text-align: center;
+    color: white;
+    padding: 3px 8px;
+    font-weight: 700;
+    display: block;
+    width: 85%;
+    margin: 0 auto;
+    margin-bottom: -10px;
+    position: relative;
+    /* z-index: 999; */
+    border-radius: 3px;
+  }
+  .black-most{
+    background-color: #928D8C;
+  }
+  .friday-most{
+    background-color: #4B90E1;
+    font-weight: 700;
+  }
+  .main-fri{
+    width: 100%;
+  }
+  #black-time{
+    display: flex;
+    align-items: center;
+    column-gap: 12px;
+    background: linear-gradient(to bottom, #61AEB7, #5BBA92);
+    padding: 5px 6px;
+    margin-bottom: 15px;
+    margin-top: 13px;
+  }
+  .black-img{
+    width: 90px;
+  }
+  span#timer {
+    color: #000000;
+  }
+  .Autoketing-Spu__countdown-timer-module__wrapTimer {
+    align-items: center;
+  }
+  .fri-rated{
+    color: #000000;
+    margin: 0px;
+  }
+  #black-time #ak-timer-message {
+    color: #000000;
+    font-size: 14px;
+  }
+  @media screen and (max-width: 1080px){
+    .grid.product__details_with_image{
+      grid-template-columns: 50% 50% !important;
+    }
+    .main-drop{
+      padding: 10px 5px;
+    }
+  }
+  @media screen and (max-width: 768px){
+    .main-attach {
+      column-gap: 10px;
+    }
+    p.puur-text {
+      font-size: 13px;
+      line-height: 1.2;
+      margin-right: 10px;
+    }
+    .fri-price-sale{
+      font-size: 10px;
+    }
+    .grid.product__details_with_image {
+        grid-template-columns: 100% !important;
+    }
+    .puur-device label.checkbox-label{
+      width: 15px;
+      height: 15px;
+    }
+  }
+  @media screen and (max-width: 400px){
+    .main-drop {
+      padding: 10px 3px;
+    }
+    .main-attach {
+      column-gap: 7px;
+    }
+    .friday-badge{
+      font-size: 10px;
+    }
+  }
+</style>
+
+
+
+<div id="black-time" class="custom-timer Autoketing-Spu__countdown-timer-module__containerWrapTimer">
+  <img class="black-img" src="https://cdn.shopify.com/s/files/1/0735/4672/7723/files/OFFER_5cc09fcc-5fef-4b1c-8d05-8a21ccbfa930.png?v=1745857048"> 
+  <div>
+    <div class="Autoketing-Spu__countdown-timer-module__wrapTimer" style="justify-content: flex-start;">
+      <div id="ak-timer-clock-icon" class="Autoketing-Spu__countdown-timer-module__wrapClock" style="fill: #000000;">
+        <svg version="1.1" xmlns="http://www.w3.org/2000/svg" viewbox="0 0 129 129" enable-background="new 0 0 129 129"><g><g><path d="m12.3,70.2c0,28.8 23.4,52.2 52.2,52.2s52.2-23.4 52.2-52.2c0-14.3-5.8-27.4-15.2-36.8l4.1-4.1 1.9,1.9c0.8,0.8 1.8,1.2 2.9,1.2s2.1-0.4 2.9-1.2c1.6-1.6 1.6-4.2 0-5.8l-9.5-9.5c-1.6-1.6-4.2-1.6-5.8,0-1.6,1.6-1.6,4.2 0,5.8l1.9,1.9-4.5,4.5c-7.6-5.6-16.7-9.1-26.7-9.9v-3.5h9.1c2.3,0 4.1-1.8 4.1-4.1s-1.8-4.1-4.1-4.1h-27c-2.3,0-4.1,1.8-4.1,4.1s1.8,4.1 4.1,4.1h9.7v3.5c-27,2.1-48.2,24.6-48.2,52zm52.2-44c24.3-3.55271e-15 44.1,19.8 44.1,44.1 0,24.3-19.8,44.1-44.1,44.1-24.3,0-44.1-19.8-44.1-44.1 0-24.4 19.8-44.1 44.1-44.1z"></path> <path d="m64.5,73.6h17.5c2.3,0 4.1-1.8 4.1-4.1 0-2.3-1.8-4.1-4.1-4.1h-13.4v-21.1c0-2.3-1.8-4.1-4.1-4.1-2.3,0-4.1,1.8-4.1,4.1v25.3c0,2.2 1.8,4 4.1,4z"></path></g></g></svg>
+      </div>
+      <div id="ak-timer-message" class="Autoketing-Spu__countdown-timer-module__wrapMessage secrit-order">Sale Ending Soon! Order Now & Get 50% Off</div>
+    </div>
+    <span id="timer" class="countdown1 time-bottom"> 
+      <span id="mins"></span>:<span id="secs"></span> 
+    </span>
+    <p class="fri-rated">"#1 Rated Water Flosser of 2026"</p>
+  </div>
+</div>
+
+<script>
+    var mins = document.getElementById("mins");
+    var secs = document.getElementById("secs");
+    var timer = document.getElementById("timer");
+
+    // Set Your Duration Here as Minute
+    var totalMins = 7;
+    var interval = totalMins * 60000;
+
+    function reset() {
+        localStorage.endTime = +new Date() + interval;
+    }
+
+    if (!localStorage.endTime) {
+        reset();
+    }
+
+    function updateTimer() {
+        var remaining = localStorage.endTime - new Date();
+        var secsLeft = Math.floor(remaining / 1000);
+        var minsLeft = Math.floor(secsLeft / 60);
+
+        if (remaining >= 0) {
+            mins.innerHTML = Math.floor(minsLeft) + '';
+            secs.innerHTML = Math.floor(secsLeft % 60) + '';
+        } else {
+            reset(); // Reset the timer
+        }
+    }
+
+    setInterval(updateTimer, 1000); // Check every second
+</script>
+
+<div class="black-price">
+  <div class="add_cart_sub1"><span class="black-sale-price">$99.95</span><span class="black-real-price">$200.00</span></div>
+  <div class="add_cart_sub2"><span class="black-sale-price">$180.00</span><span class="black-real-price">$400.00</span></div>
+  <div class="add_cart_sub3"><span class="black-sale-price">$225.00</span><span class="black-real-price">$600.00</span></div>
+</div>
+
+<div class="puur-device">
+
+  <div class="main-drop click_1">
+    <div class="main-attach">
+      <label class="checkbox-label"><input type="radio" class="exclusive-checkbox check-1" checked></label>
+      <div class="black-sale">
+        <p class="puur-text smile-text"><strong>1 Device</strong></p>
+        <p class="fri-price-sale">$99.95/each</p>
+        <p class="fri-price-sale">50% OFF</p>
+      </div>
+    </div>
+  </div>
+  <div class="main-fri">
+    <span class="black-most friday-badge">Most Popular</span>
+    <div class="main-drop click_2">
+      <div class="main-attach">
+        <label class="checkbox-label"><input type="radio" class="exclusive-checkbox check-2" ></label>
+        <div class="black-sale">
+          <p class="puur-text smile-text"><strong>2 Devices</strong></p>
+          <p class="fri-price-sale">$89.95/each</p>
+          <p class="fri-price-sale">55% OFF</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="main-fri">
+    <span class="friday-most friday-badge">Best value</span>
+    <div class="main-drop click_3">
+      <div class="main-attach">
+        <label class="checkbox-label"><input type="radio" class="exclusive-checkbox check-3"></label>
+        <div class="black-sale">
+          <p class="puur-text smile-text"><strong>3 Devices</strong></p>
+          <p class="fri-price-sale">$74.95/each</p>
+          <p class="fri-price-sale">62% OFF</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+</div>
+
+  <div class="bundle-1">
+    <p class="btn-style atc-btn-1 add_cart_sub1">ADD TO BAG →</p>
+    <p class="btn-style atc-btn-2 add_cart_sub2">ADD TO BAG →</p>
+    <p class="btn-style atc-btn-3 add_cart_sub3">ADD TO BAG →</p>
+  </div>
+
+<script>
+   $(document).ready(function() {
+     // Function to handle checkbox clicks and add a class
+     function handleCheckboxClick(clickClass, checkClass, otherCheckClasses, bgClasses) {
+       $(clickClass).on("click", function() {
+         if (!$(checkClass).is(':checked')) {
+           $(checkClass).prop('checked', true);
+           // Uncheck other checkboxes
+           $(otherCheckClasses).prop('checked', false);
+           // Add bg-color class to the selected div and remove from the others
+           $(bgClasses).removeClass('bg-color');
+           $(clickClass).addClass('bg-color');
+         }
+       });
+     }
+
+     // Adding functionality for all three options
+     handleCheckboxClick(".click_1", ".check-1", ".check-2, .check-3", ".click_2, .click_3");
+     handleCheckboxClick(".click_2", ".check-2", ".check-1, .check-3", ".click_1, .click_3");
+     handleCheckboxClick(".click_3", ".check-3", ".check-1, .check-2", ".click_1, .click_2");
+
+     // Initial check to add bg-color to the pre-selected radio button's parent div
+     if ($(".check-1").is(':checked')) {
+       $(".click_1").addClass('bg-color');
+     } else if ($(".check-2").is(':checked')) {
+       $(".click_2").addClass('bg-color');
+     } else if ($(".check-3").is(':checked')) {
+       $(".click_3").addClass('bg-color');
+     }
+
+     // Function to handle Add to Cart button visibility
+     function handleATCButtonClick(clickClass, showButtonClass, hideButtonClasses) {
+       $(clickClass).on("click", function() {
+         $(showButtonClass).css("display", "block");
+         $(hideButtonClasses).css("display", "none");
+       });
+     }
+
+     // Adding functionality for ATC buttons
+     handleATCButtonClick(".click_1", ".add_cart_sub1", ".add_cart_sub2, .add_cart_sub3");
+     handleATCButtonClick(".click_2", ".add_cart_sub2", ".add_cart_sub1, .add_cart_sub3");
+     handleATCButtonClick(".click_3", ".add_cart_sub3", ".add_cart_sub1, .add_cart_sub2");
+   });
+
+
+  // 1st atc button
+  
+    $('.atc-btn-1').on('click',function(){
+      $.ajax({
+        type: 'POST',
+        url: '/cart/add.js',
+        data: {
+          items: [{
+            quantity: 1,
+            id: 50014659150123
+          }]
+        },
+        dataType: 'json', 
+        success: function (data) { 
+          $('#CartCount span:first').text(data.quantity);
+          console.log(data.quantity);
+          // window.location = '/checkout'
+        } 
+     });
+   });
+
+  
+  // 1st atc button
+    $('.atc-btn-2').on('click',function(){
+      $.ajax({
+        type: 'POST',
+        url: '/cart/add.js',
+        data: {
+          items: [{
+            quantity: 2,
+            id: 50014659182891
+          }]
+        },
+        dataType: 'json', 
+        success: function (data) { 
+          $('#CartCount span:first').text(data.quantity);
+          console.log(data.quantity);
+          // window.location = '/checkout'
+        } 
+     });
+   });
+  
+  // 1st atc button
+    $('.atc-btn-3').on('click',function(){
+      $.ajax({
+        type: 'POST',
+        url: '/cart/add.js',
+        data: {
+          items: [{
+            quantity: 3,
+            id: 50014659215659
+          }]
+        },
+        dataType: 'json', 
+        success: function (data) { 
+          $('#CartCount span:first').text(data.quantity);
+          console.log(data.quantity);
+          // window.location = '/checkout'
+        } 
+     });
+   });
+  
+</script>
+
+
+
+
+
+
+
+
+
+
+
+

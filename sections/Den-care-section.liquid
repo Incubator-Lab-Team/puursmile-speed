@@ -1,0 +1,83 @@
+<div class="Product-page-care-section" {% if section.settings.bg-img != blank %} style="background-image: url('{{ section.settings.bg-img | img_url: 'master' }}');"{% endif %} >
+{% if section.settings.section-heading != blank %} <h2 class="section-hds">{{ section.settings.section-heading }}</h2>   {% endif %} 
+
+ {% if section.settings.Mbg-img != blank %} 
+  <img class="mobile_img" src="{{ section.settings.Mbg-img | img_url: 'master' }}">
+  {% endif %} 
+  
+  <div class="care-blocks">
+    <div class="care-left">
+      <div class="care-blocks-contnet">
+        {{ section.settings.s1 }}
+      </div>
+      <div class="care-blocks-contnet">
+        {{ section.settings.s2 }}
+      </div>
+      <div class="care-blocks-contnet">
+        {{ section.settings.s3 }}
+      </div>
+    </div>
+
+    <div class="care-center">
+    </div>
+    
+     <div class="care-right">
+      <div class="care-blocks-contnet">
+        {{ section.settings.s4 }}
+      </div>
+    </div>
+  </div>
+</div>
+
+
+{% schema %}
+{
+"name": "Product New era",
+    "settings": [ 
+      {
+        "type": "image_picker",
+        "id": "bg-img",
+        "label": "Banner image"
+      },
+      {
+        "type": "image_picker",
+        "id": "Mbg-img",
+        "label": "Mobile image"
+      },
+      {
+        "type": "text",
+        "id": "section-heading",
+        "label": "Header"
+      },
+      {
+        "type": "header",
+        "content": "Left Side Content"
+      },
+      {
+        "type": "richtext",
+        "id": "s1",
+        "label": "Left Content Block 1"
+      },
+      {
+        "type": "richtext",
+        "id": "s2",
+        "label": "Left Content Block 2"
+      },
+      {
+        "type": "richtext",
+        "id": "s3",
+        "label": "Left Content Block 3"
+      },
+      {
+        "type": "header",
+        "content": "Right Side Content"
+      },
+      {
+        "type": "richtext",
+        "id": "s4",
+        "label": "Right Content Block 1"
+      }
+      ]
+	}
+
+  {% endschema %}

@@ -1,0 +1,128 @@
+<div class="stock-count">
+  <span id="timer"></span>
+  <span> available. Due to low stock in United States & Canada, the sale is now ending for the hair styler. We are restocking in the U.S. on April 27th.</span>
+</div>
+
+<style>
+  .stock-count {
+    font-size: 14.72px;
+    color: #000;
+    letter-spacing: 0px !important;
+    text-transform: none !important;
+  }
+  #timer {
+     font-weight: bold;
+     color: #000;
+  }
+</style>
+
+<script>
+  var interval = 110000;
+
+  function reset()
+  {
+      localStorage.timerEndTime = +new Date + interval;
+  }
+  
+  if(!localStorage.timerEndTime)
+  {
+      reset();
+  }
+  
+  setInterval(function()
+  {
+    if(window.localStorage.getItem('current_stock')==2){
+      document.querySelector('#timer').innerHTML = 2;
+    }else{
+      var remaining = localStorage.timerEndTime - new Date;
+      console.log(localStorage.stock)
+      if(remaining >= 106000){
+        document.querySelector('#timer').innerHTML = 39;
+      }else if(remaining >= 105000){
+        document.querySelector('#timer').innerHTML = 38;
+      }else if(remaining >= 104000){
+        document.querySelector('#timer').innerHTML = 37;
+      }else if(remaining >= 100000){
+        document.querySelector('#timer').innerHTML = 36;
+      }else if(remaining >= 96000){
+        document.querySelector('#timer').innerHTML = 35;
+      }else if(remaining >= 94000){
+        document.querySelector('#timer').innerHTML = 34;
+      }else if(remaining >= 93000){
+        document.querySelector('#timer').innerHTML = 33;
+      }else if(remaining >= 87000){
+        document.querySelector('#timer').innerHTML = 32;
+      }else if(remaining >= 81000){
+        document.querySelector('#timer').innerHTML = 31;
+      }else if(remaining >= 79000){
+        document.querySelector('#timer').innerHTML = 30;
+      }else if(remaining >= 75000){
+        document.querySelector('#timer').innerHTML = 29;
+      }
+
+      else if(remaining >= 74000){
+        document.querySelector('#timer').innerHTML = 28;
+      }else if(remaining >= 73000){
+        document.querySelector('#timer').innerHTML = 27;
+      }else if(remaining >= 69000){
+        document.querySelector('#timer').innerHTML = 26;
+      }else if(remaining >= 65000){
+        document.querySelector('#timer').innerHTML = 25;
+      }else if(remaining >= 63000){
+        document.querySelector('#timer').innerHTML = 24;
+      }else if(remaining >= 62000){
+        document.querySelector('#timer').innerHTML = 23;
+      }else if(remaining >= 56000){
+        document.querySelector('#timer').innerHTML = 22;
+      }else if(remaining >= 50000){
+        document.querySelector('#timer').innerHTML = 21;
+      }else if(remaining >= 48000){
+        document.querySelector('#timer').innerHTML = 20;
+      }else if(remaining >= 44000){
+        document.querySelector('#timer').innerHTML = 19;
+      }
+
+      else if(remaining >= 43000){
+        document.querySelector('#timer').innerHTML = 18;
+      }else if(remaining >= 42000){
+        document.querySelector('#timer').innerHTML = 17;
+      }else if(remaining >= 38000){
+        document.querySelector('#timer').innerHTML = 16;
+      }else if(remaining >= 34000){
+        document.querySelector('#timer').innerHTML = 15;
+      }else if(remaining >= 32000){
+        document.querySelector('#timer').innerHTML = 14;
+      }else if(remaining >= 31000){
+        document.querySelector('#timer').innerHTML = 13;
+      }else if(remaining >= 25000){
+        document.querySelector('#timer').innerHTML = 12;
+      }else if(remaining >= 19000){
+        document.querySelector('#timer').innerHTML = 11;
+      }else if(remaining >= 17000){
+        document.querySelector('#timer').innerHTML = 10;
+      }else if(remaining >= 13000){
+        document.querySelector('#timer').innerHTML = 9;
+      }
+
+
+      else if(remaining >= 12000){
+        document.querySelector('#timer').innerHTML = 8;
+      }else if(remaining >= 11000){
+        document.querySelector('#timer').innerHTML = 7;
+      }else if(remaining >= 7000){
+        document.querySelector('#timer').innerHTML = 6;
+      }else if(remaining >= 3000){
+        document.querySelector('#timer').innerHTML = 5;
+      }else if(remaining >= 1000){
+        document.querySelector('#timer').innerHTML = 4;
+      }else if(remaining >= 0){
+        document.querySelector('#timer').innerHTML = 3;
+      }
+      else{
+        document.querySelector('#timer').innerHTML = 2;
+        window.localStorage.setItem('current_stock', 2)
+      }
+    }
+  }, 1000);
+
+</script>
